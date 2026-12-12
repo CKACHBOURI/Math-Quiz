@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Bibliothèque partagée backend / Unity.
+    netstandard2.1 + C# 9 : compatible avec le profil .NET Standard 2.1 de Unity (2021 LTS et suivants).
+    Aucune dépendance externe : Unity n'embarque ni System.Text.Json ni les packages NuGet du backend.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>MathQuest.ExerciseEngine</RootNamespace>
+  </PropertyGroup>
+</Project>
