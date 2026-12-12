@@ -32,7 +32,8 @@ Date : 2026-12-12. Décisions : [ADR-0010](../ADR/0010-comptes-parents-profils-e
 - **Vérification réelle des achats** App Store / Google Play non implémentée : en production la vente reste désactivée
   (`Billing:Verifier=None`, 503). Notifications serveur des boutiques, restauration multi-appareils et droits hors ligne : à faire.
 - Envoi SMTP réel non testé (aucun relais configuré) ; Docker Compose toujours non exécuté (Docker absent du poste).
-- Tests sur SQLite uniquement, pas sur un vrai SQL Server.
+- Tests automatisés sur SQLite uniquement. Vérification manuelle sur SQL Server LocalDB (DACPAC publié, inscription →
+  achat simulé → réponse → export → suppression en cascade) ; pas encore de tests automatisés sur SQL Server.
 - Pas de double authentification, pas d'association d'appareil par code/QR, pas de mode invité hors ligne.
 - Le jeton d'accès reste valide jusqu'à 15 min après un changement de mot de passe ou une suppression de compte.
 - Les CGU et la politique de confidentialité ne sont pas rédigées ; la version `2026-12` est un repère technique.
