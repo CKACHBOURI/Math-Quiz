@@ -4,18 +4,21 @@
     "http": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "jeu.html",
       "applicationUrl": "http://localhost:5080",
       "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
     },
     "https": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "jeu.html",
       "applicationUrl": "https://localhost:7080;http://localhost:5080",
       "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
     },
     "http - sans confirmation d'e-mail": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "jeu.html",
       "applicationUrl": "http://localhost:5080",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
@@ -25,6 +28,7 @@
     "http - SQL Server LocalDB": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "jeu.html",
       "applicationUrl": "http://localhost:5080",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
@@ -36,6 +40,7 @@
     "http - OpenAPI": {
       "commandName": "Project",
       "launchBrowser": true,
+     "launchUrl": "jeu.html",
       "launchUrl": "openapi/v1.json",
       "applicationUrl": "http://localhost:5080",
       "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
