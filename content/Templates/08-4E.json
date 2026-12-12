@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "4E-PUIS-T01", "skillCode": "4E-NC-PUISS", "schoolLevel": "4E", "title": "Puissances", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
+  { "id": "4E-PUIS-T01", "accessTier": "Free", "skillCode": "4E-NC-PUISS", "schoolLevel": "4E", "title": "Puissances", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
     "question": "Calcule {a} puissance {n}.", "variables": [ { "name": "a", "min": 2, "max": 5 }, { "name": "n", "min": 2, "max": 4 } ],
     "solution": "a ^ n", "answerFormat": "Integer",
     "distractors": [ { "expression": "a * n", "errorCode": "MultipliedByExponent", "feedback": "{a} puissance {n}, c'est {a} multiplié par lui-même {n} fois, pas {a} × {n}." } ],

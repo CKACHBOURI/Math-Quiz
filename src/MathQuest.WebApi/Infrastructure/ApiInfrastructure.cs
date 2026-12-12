@@ -1,4 +1,6 @@
+using MathQuest.Application.Accounts;
 using MathQuest.Application.Common;
+using Microsoft.EntityFrameworkCore;
 using MathQuest.ExerciseEngine.Expressions;
 using MathQuest.ExerciseEngine.Generation;
 using Microsoft.AspNetCore.Diagnostics;
@@ -9,6 +11,9 @@ namespace MathQuest.WebApi.Infrastructure;
 internal static class RateLimitPolicies
 {
     public const string Exercises = "exercises";
+
+    /// <summary>Inscription, connexion, mots de passe, achats : limite plus stricte contre la force brute.</summary>
+    public const string Authentication = "authentication";
 }
 
 /// <summary>
@@ -31,6 +36,36 @@ internal sealed partial class ApiExceptionHandler(IProblemDetailsService problem
                 break;
             case NotFoundException notFound:
                 problem = new ProblemDetails { Status = StatusCodes.Status404NotFound, Title = "Ressource introuvable.", Detail = notFound.Message };
+                break;
+            case PremiumRequiredException premium:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status403Forbidden,
+                    Title = "Contenu réservé aux abonnés.",
+                    Detail = premium.Message,
+                    Extensions = { ["code"] = "premium-required" },
+                };
+                break;
+            case ConflictException conflict:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status409Conflict,
+                    Title = "Action impossible.",
+                    Detail = conflict.Message,
+                    Extensions = { ["code"] = conflict.Code },
+                };
+                break;
+            case DbUpdateConcurrencyException:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status409Conflict,
+                    Title = "Modification concurrente.",
+                    Detail = "La donnée a été modifiée en même temps par une autre requête. Réessayez.",
+                    Extensions = { ["code"] = "concurrency-conflict" },
+                };
+                break;
+            case ServiceUnavailableException unavailable:
+                problem = new ProblemDetails { Status = StatusCodes.Status503ServiceUnavailable, Title = "Service indisponible.", Detail = unavailable.Message };
                 break;
             case TemplateGenerationException or ExpressionException:
                 LogContentError(logger, exception);

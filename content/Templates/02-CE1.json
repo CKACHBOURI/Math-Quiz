@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "CE1-ADD-T01", "skillCode": "CE1-NC-ADD3", "schoolLevel": "CE1", "title": "Additions à trois chiffres", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
+  { "id": "CE1-ADD-T01", "accessTier": "Free", "skillCode": "CE1-NC-ADD3", "schoolLevel": "CE1", "title": "Additions à trois chiffres", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
     "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 100, "max": 899 }, { "name": "b", "min": 10, "max": 99 } ],
     "solution": "a + b", "answerFormat": "Integer",
     "distractors": [ { "expression": "a + b - 10", "errorCode": "ForgotCarry", "feedback": "As-tu pensé à la retenue ?" } ],

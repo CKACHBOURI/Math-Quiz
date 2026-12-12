@@ -18,6 +18,8 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /app .
+# Dossier des clés Data Protection (volume « dpkeys ») accessible à l'utilisateur non root.
+RUN mkdir -p /keys && chown $APP_UID /keys
 ENV ASPNETCORE_URLS=http://+:8080 \
     DOTNET_RUNNING_IN_CONTAINER=true
 EXPOSE 8080

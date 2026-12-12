@@ -31,8 +31,12 @@ async function loadLevels() {
 async function loadExercises() {
   const level = $("level").value;
   const page = await getJson(`${api}/exercises?schoolLevel=${encodeURIComponent(level)}&pageSize=100`);
-  $("exercise").replaceChildren(...page.items.map((e) =>
-    option(`${e.kind}|${e.code}`, `${e.kind === "Template" ? "🎲" : "📄"} ${e.code} – ${e.title}`)));
+  // La page de test est anonyme : les contenus Premium apparaissent verrouillés (🔒), comme dans l'application gratuite.
+  $("exercise").replaceChildren(...page.items.map((e) => {
+    const o = option(`${e.kind}|${e.code}`, `${e.locked ? "🔒" : e.kind === "Template" ? "🎲" : "📄"} ${e.code} – ${e.title}${e.locked ? " (Premium)" : ""}`);
+    o.disabled = e.locked;
+    return o;
+  }));
 }
 
 function showError(message) {

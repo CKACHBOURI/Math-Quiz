@@ -1,5 +1,5 @@
 { "exercises": [
-  { "id": "CM2-FRA-001", "skillCode": "CM2-NC-FRAADD", "schoolLevel": "CM2", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 30,
+  { "id": "CM2-FRA-001", "accessTier": "Free", "skillCode": "CM2-NC-FRAADD", "schoolLevel": "CM2", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 30,
     "question": "Combien font 2/7 + 3/7 ?", "choices": [ "5/7", "5/14", "6/7", "1/7" ], "correctAnswer": "5/7",
     "commonErrors": [ { "answer": "5/14", "errorCode": "AddedDenominators", "feedback": "On additionne les numérateurs et on garde le dénominateur." } ],
     "hint": "Les dénominateurs sont identiques.", "explanation": "On additionne les numérateurs et on conserve le dénominateur.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },

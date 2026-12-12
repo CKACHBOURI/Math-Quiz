@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "5E-REL-T01", "skillCode": "5E-NC-RELADD", "schoolLevel": "5E", "title": "Addition de relatifs", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
+  { "id": "5E-REL-T01", "accessTier": "Free", "skillCode": "5E-NC-RELADD", "schoolLevel": "5E", "title": "Addition de relatifs", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
     "question": "Calcule ({a}) + ({b}).", "variables": [ { "name": "a", "min": -20, "max": 20, "exclude": [ 0 ] }, { "name": "b", "min": -20, "max": 20, "exclude": [ 0 ] } ],
     "constraints": [ "a < 0 or b < 0" ], "solution": "a + b", "answerFormat": "Integer",
     "distractors": [ { "expression": "abs(a) + abs(b)", "errorCode": "IgnoredSigns", "feedback": "Attention aux signes : les distances à zéro ne s'ajoutent que si les nombres ont le même signe." }, { "expression": "-(a + b)", "errorCode": "WrongSign" } ],

@@ -1,5 +1,5 @@
 { "exercises": [
-  { "id": "CP-FIX-001", "skillCode": "CP-NC-NUM100", "schoolLevel": "CP", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+  { "id": "CP-FIX-001", "accessTier": "Free", "skillCode": "CP-NC-NUM100", "schoolLevel": "CP", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
     "question": "Combien y a-t-il de dizaines dans 47 ?", "correctAnswer": "4",
     "commonErrors": [ { "answer": "7", "errorCode": "UnitsInsteadOfTens", "feedback": "7, ce sont les unités. Les dizaines sont à gauche." } ],
     "hint": "47, c'est 4 paquets de 10 et 7 unités.", "explanation": "47 = 4 dizaines et 7 unités.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },

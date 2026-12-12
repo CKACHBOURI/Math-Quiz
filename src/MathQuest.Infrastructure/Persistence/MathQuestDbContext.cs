@@ -1,6 +1,12 @@
 using MathQuest.Application.Common;
+using MathQuest.Domain.Accounts;
+using MathQuest.Domain.Billing;
 using MathQuest.Domain.Common;
 using MathQuest.Domain.Education;
+using MathQuest.Domain.Progress;
+using MathQuest.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,9 +17,12 @@ namespace MathQuest.Infrastructure.Persistence;
 /// ce mapping doit rester aligné avec lui (voir ADR-0003). Aucune migration EF Core n'est utilisée.
 /// </summary>
 public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> options, TimeProvider timeProvider)
-    : DbContext(options), IApplicationDbContext
+    : IdentityUserContext<ParentAccount, Guid>(options), IApplicationDbContext
 {
     public const string EducationSchema = "Education";
+    public const string AccountsSchema = "Accounts";
+    public const string ProgressSchema = "Progress";
+    public const string BillingSchema = "Billing";
 
     public DbSet<EducationSystem> EducationSystems => Set<EducationSystem>();
     public DbSet<Subject> Subjects => Set<Subject>();
@@ -26,6 +35,11 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
     public DbSet<SkillPrerequisite> SkillPrerequisites => Set<SkillPrerequisite>();
     public DbSet<ExerciseContent> Exercises => Set<ExerciseContent>();
     public DbSet<DocumentSource> DocumentSources => Set<DocumentSource>();
+    public DbSet<ChildProfile> ChildProfiles => Set<ChildProfile>();
+    public DbSet<ConsentRecord> Consents => Set<ConsentRecord>();
+    public DbSet<ExerciseAttempt> ExerciseAttempts => Set<ExerciseAttempt>();
+    public DbSet<SkillProgress> SkillProgress => Set<SkillProgress>();
+    public DbSet<Subscription> Subscriptions => Set<Subscription>();
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
@@ -39,10 +53,17 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder builder)
     {
+        base.OnModelCreating(builder);
+        var modelBuilder = builder;
+
         // SQLite (développement sans SQL Server, tests) ne gère pas les schémas.
-        var schema = Database.IsSqlServer() ? EducationSchema : null;
+        var isSqlServer = Database.IsSqlServer();
+        var schema = isSqlServer ? EducationSchema : null;
+        ConfigureAccounts(modelBuilder, isSqlServer ? AccountsSchema : null);
+        ConfigureProgress(modelBuilder, isSqlServer ? ProgressSchema : null);
+        ConfigureBilling(modelBuilder, isSqlServer ? BillingSchema : null);
 
         modelBuilder.Entity<EducationSystem>(b =>
         {
@@ -150,6 +171,7 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
             b.Property(x => x.LanguageCode).HasMaxLength(16);
             b.Property(x => x.Kind).HasConversion<string>().HasMaxLength(16);
             b.Property(x => x.Status).HasConversion<string>().HasMaxLength(32);
+            b.Property(x => x.AccessTier).HasConversion<string>().HasMaxLength(16);
             // NVARCHAR(MAX) + contrainte ISJSON côté DACPAC (voir ADR-0005).
             b.Property(x => x.DefinitionJson);
             b.HasIndex(x => x.Code).IsUnique();
@@ -157,6 +179,76 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
             b.HasIndex(x => new { x.Status, x.Kind });
             b.HasOne(x => x.Skill).WithMany().HasForeignKey(x => x.SkillId).OnDelete(DeleteBehavior.Restrict);
             b.HasOne(x => x.DocumentSource).WithMany().HasForeignKey(x => x.DocumentSourceId).OnDelete(DeleteBehavior.Restrict);
+        });
+    }
+
+    /// <summary>Comptes parents (Identity), profils enfants et consentements.</summary>
+    private static void ConfigureAccounts(ModelBuilder modelBuilder, string? schema)
+    {
+        modelBuilder.Entity<ParentAccount>(b =>
+        {
+            b.ToTable("ParentAccount", schema);
+            b.Property(x => x.CreatedAtUtc);
+        });
+        modelBuilder.Entity<IdentityUserClaim<Guid>>().ToTable("ParentAccountClaim", schema);
+        modelBuilder.Entity<IdentityUserLogin<Guid>>().ToTable("ParentAccountLogin", schema);
+        modelBuilder.Entity<IdentityUserToken<Guid>>().ToTable("ParentAccountToken", schema);
+
+        modelBuilder.Entity<ChildProfile>(b =>
+        {
+            ConfigureEntity(b, "ChildProfile", schema);
+            b.Property(x => x.DisplayName).HasMaxLength(ChildProfile.DisplayNameMaxLength);
+            b.Property(x => x.SchoolLevelCode).HasMaxLength(16);
+            b.Property(x => x.AvatarCode).HasMaxLength(32);
+            b.HasIndex(x => x.ParentAccountId);
+            b.HasOne<ParentAccount>().WithMany().HasForeignKey(x => x.ParentAccountId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ConsentRecord>(b =>
+        {
+            ConfigureEntity(b, "Consent", schema);
+            b.Property(x => x.Type).HasConversion<string>().HasMaxLength(32);
+            b.Property(x => x.DocumentVersion).HasMaxLength(32);
+            b.HasIndex(x => new { x.ParentAccountId, x.Type });
+            b.HasOne<ParentAccount>().WithMany().HasForeignKey(x => x.ParentAccountId).OnDelete(DeleteBehavior.Cascade);
+        });
+    }
+
+    /// <summary>Réponses et progression des enfants.</summary>
+    private static void ConfigureProgress(ModelBuilder modelBuilder, string? schema)
+    {
+        modelBuilder.Entity<ExerciseAttempt>(b =>
+        {
+            ConfigureEntity(b, "ExerciseAttempt", schema);
+            b.Property(x => x.ExerciseCode).HasMaxLength(64);
+            b.Property(x => x.SkillCode).HasMaxLength(64);
+            b.Property(x => x.Outcome).HasMaxLength(32);
+            b.HasIndex(x => new { x.ChildProfileId, x.ExerciseCode, x.Seed });
+            b.HasOne<ChildProfile>().WithMany().HasForeignKey(x => x.ChildProfileId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<SkillProgress>(b =>
+        {
+            ConfigureEntity(b, "SkillProgress", schema);
+            b.Property(x => x.SkillCode).HasMaxLength(64);
+            b.HasIndex(x => new { x.ChildProfileId, x.SkillCode }).IsUnique();
+            b.HasOne<ChildProfile>().WithMany().HasForeignKey(x => x.ChildProfileId).OnDelete(DeleteBehavior.Cascade);
+        });
+    }
+
+    /// <summary>Abonnements achetés dans les boutiques d'applications.</summary>
+    private static void ConfigureBilling(ModelBuilder modelBuilder, string? schema)
+    {
+        modelBuilder.Entity<Subscription>(b =>
+        {
+            ConfigureEntity(b, "Subscription", schema);
+            b.Property(x => x.Store).HasConversion<string>().HasMaxLength(16);
+            b.Property(x => x.Status).HasConversion<string>().HasMaxLength(16);
+            b.Property(x => x.ProductId).HasMaxLength(100);
+            b.Property(x => x.OriginalTransactionId).HasMaxLength(200);
+            b.HasIndex(x => new { x.Store, x.OriginalTransactionId }).IsUnique();
+            b.HasIndex(x => x.ParentAccountId);
+            b.HasOne<ParentAccount>().WithMany().HasForeignKey(x => x.ParentAccountId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 

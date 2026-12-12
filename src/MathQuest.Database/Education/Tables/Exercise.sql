@@ -16,6 +16,7 @@ CREATE TABLE [Education].[Exercise]
     [DefinitionJson] NVARCHAR (MAX) NOT NULL,
     [DocumentSourceId] UNIQUEIDENTIFIER NULL,
     [PublishedAtUtc] DATETIME2 (7) NULL,
+    [AccessTier] NVARCHAR (16) NOT NULL CONSTRAINT [DF_Exercise_AccessTier] DEFAULT (N'Premium'),
     [CreatedAtUtc] DATETIME2 (7) NOT NULL,
     [UpdatedAtUtc] DATETIME2 (7) NOT NULL,
     [RowVersion] BIGINT NOT NULL,
@@ -26,6 +27,7 @@ CREATE TABLE [Education].[Exercise]
     CONSTRAINT [CK_Exercise_DefinitionJson] CHECK (ISJSON([DefinitionJson]) = 1),
     CONSTRAINT [CK_Exercise_Kind] CHECK ([Kind] IN (N'Fixed', N'Template')),
     CONSTRAINT [CK_Exercise_Status] CHECK ([Status] IN (N'Draft', N'Generated', N'PendingValidation', N'Validated', N'Published', N'Rejected', N'Archived')),
+    CONSTRAINT [CK_Exercise_AccessTier] CHECK ([AccessTier] IN (N'Free', N'Premium')),
     CONSTRAINT [CK_Exercise_Difficulty] CHECK ([Difficulty] BETWEEN 1 AND 5),
     CONSTRAINT [CK_Exercise_ExperiencePoints] CHECK ([ExperiencePoints] BETWEEN 0 AND 1000)
 );

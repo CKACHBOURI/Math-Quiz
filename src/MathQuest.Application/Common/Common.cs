@@ -1,6 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using MathQuest.Domain.Accounts;
+using MathQuest.Domain.Billing;
 using MathQuest.Domain.Education;
+using MathQuest.Domain.Progress;
 using Microsoft.EntityFrameworkCore;
 
 namespace MathQuest.Application.Common;
@@ -19,12 +22,27 @@ public interface IApplicationDbContext
     DbSet<SkillPrerequisite> SkillPrerequisites { get; }
     DbSet<ExerciseContent> Exercises { get; }
     DbSet<DocumentSource> DocumentSources { get; }
+    DbSet<ChildProfile> ChildProfiles { get; }
+    DbSet<ConsentRecord> Consents { get; }
+    DbSet<ExerciseAttempt> ExerciseAttempts { get; }
+    DbSet<SkillProgress> SkillProgress { get; }
+    DbSet<Subscription> Subscriptions { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
 
 /// <summary>Ressource introuvable (traduite en HTTP 404).</summary>
 public sealed class NotFoundException(string message) : Exception(message);
+
+/// <summary>Contenu réservé aux abonnés (traduit en HTTP 403 avec le code « premium-required »).</summary>
+public sealed class PremiumRequiredException(string message) : Exception(message);
+
+/// <summary>Action refusée par une règle métier ou un conflit d'état (traduite en HTTP 409).</summary>
+public sealed class ConflictException(string code, string message) : Exception(message)
+{
+    /// <summary>Code stable exploitable par le client (ex. « child-profile-limit »).</summary>
+    public string Code { get; } = code;
+}
 
 /// <summary>Requête invalide (traduite en HTTP 400 avec le détail des erreurs).</summary>
 public sealed class RequestValidationException(IDictionary<string, string[]> errors)

@@ -389,6 +389,12 @@ public sealed partial class ContentImporter(IApplicationDbContext db, ILogger<Co
                 continue;
             }
 
+            if (!Enum.TryParse<AccessTier>(metadata.AccessTier, ignoreCase: false, out var accessTier))
+            {
+                errors.Add($"{prefix} : offre '{metadata.AccessTier}' inconnue (Free ou Premium).");
+                continue;
+            }
+
             DocumentSource? source = null;
             if (metadata.Source != null && !sources.TryGetValue(metadata.Source, out source))
             {
@@ -444,6 +450,7 @@ public sealed partial class ContentImporter(IApplicationDbContext db, ILogger<Co
             entity.Version = metadata.Version;
             entity.DefinitionJson = definitionJson;
             entity.DocumentSourceId = source?.Id;
+            entity.AccessTier = accessTier;
             imported++;
         }
 

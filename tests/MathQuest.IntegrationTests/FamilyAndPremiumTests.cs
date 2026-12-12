@@ -1,0 +1,225 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using MathQuest.Contracts;
+
+namespace MathQuest.IntegrationTests;
+
+/// <summary>Profils enfants, offre gratuite / Premium, achats in-app (vérificateur simulé) et progression.</summary>
+public sealed partial class FamilyAndPremiumTests(AccountsApiFactory factory) : IClassFixture<AccountsApiFactory>
+{
+    private const string FreeTemplate = "CE2-MUL-001";
+    private const string PremiumTemplate = "CE2-MUL-T02";
+    private const string Product = "mathquest.premium.monthly";
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    private readonly HttpClient _anonymous = factory.CreateClient();
+
+    [Fact]
+    public async Task Catalog_ShowsPremiumContentAsLocked_ForAnonymousAndFreeAccounts()
+    {
+        var anonymous = await _anonymous.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
+        Assert.Equal(18, anonymous!.Items.Count(e => e.AccessTier == "Free"));
+        Assert.All(anonymous.Items, e => Assert.Equal(e.AccessTier == "Premium", e.Locked));
+
+        var (client, _) = await factory.CreateParentAsync();
+        var free = await client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
+        Assert.Equal(36, free!.Items.Count(e => e.Locked));
+    }
+
+    [Fact]
+    public async Task PremiumContent_IsNeitherServedNorCorrected_WithoutSubscription()
+    {
+        Assert.Equal(HttpStatusCode.OK, (await _anonymous.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest(FreeTemplate, 1))).StatusCode);
+
+        foreach (var client in new[] { _anonymous, (await factory.CreateParentAsync()).Client })
+        {
+            var generate = await client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest(PremiumTemplate, 1));
+            Assert.Equal(HttpStatusCode.Forbidden, generate.StatusCode);
+            Assert.Contains("premium-required", await generate.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+            var validate = await client.PostAsJsonAsync("/api/v1/exercises/validate", new ValidateAnswerRequest(PremiumTemplate, "100", 1));
+            Assert.Equal(HttpStatusCode.Forbidden, validate.StatusCode);
+            Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/v1/exercises/CE2-FIX-002")).StatusCode);
+        }
+    }
+
+    [Fact]
+    public async Task FreePlan_AllowsOneChild_PremiumAllowsMore()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        await AccountTests.CreateChildAsync(client, "Léa", "CE2");
+
+        var second = await client.PostAsJsonAsync("/api/v1/children", new ChildProfileRequest("Tom", "CP", "owl-2"));
+        Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
+        Assert.Contains("child-profile-limit-free", await second.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+        await PurchaseAsync(client, $"sim:{Guid.NewGuid():N}:30");
+        var account = await client.GetFromJsonAsync<AccountDto>("/api/v1/account", Json);
+        Assert.Equal("Premium", account!.Plan);
+        Assert.Equal(4, account.MaxChildProfiles);
+        Assert.True(account.Subscription!.IsSandbox);
+
+        await AccountTests.CreateChildAsync(client, "Tom", "CP");
+        Assert.Equal(2, (await client.GetFromJsonAsync<List<ChildProfileDto>>("/api/v1/children", Json))!.Count);
+    }
+
+    [Fact]
+    public async Task Purchase_UnlocksPremium_AndCannotBeReusedByAnotherAccount()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var token = $"sim:{Guid.NewGuid():N}:30";
+        var subscription = await PurchaseAsync(client, token);
+        Assert.True(subscription.GrantsAccess);
+        Assert.Equal("Active", subscription.Status);
+
+        Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest(PremiumTemplate, 1))).StatusCode);
+        var catalog = await client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
+        Assert.DoesNotContain(catalog!.Items, e => e.Locked);
+
+        // Soumettre à nouveau le même achat (restauration) est idempotent.
+        Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync("/api/v1/subscription/purchases", new SubmitPurchaseRequest("AppStore", Product, token))).StatusCode);
+
+        var (other, _) = await factory.CreateParentAsync();
+        var stolen = await other.PostAsJsonAsync("/api/v1/subscription/purchases", new SubmitPurchaseRequest("AppStore", Product, token));
+        Assert.Equal(HttpStatusCode.Conflict, stolen.StatusCode);
+        Assert.Contains("purchase-already-linked", await stolen.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("AppStore", "autre.produit", "sim:x:30", "productId")]
+    [InlineData("Steam", Product, "sim:x:30", "store")]
+    [InlineData("GooglePlay", Product, "jeton-invente", "purchaseToken")]
+    [InlineData("GooglePlay", Product, "sim:x:9999", "purchaseToken")]
+    public async Task Purchase_Invalid_IsRejected(string store, string product, string token, string field)
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var response = await client.PostAsJsonAsync("/api/v1/subscription/purchases", new SubmitPurchaseRequest(store, product, token));
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Contains(field, await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ExpiredPurchase_DoesNotUnlockPremium()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var subscription = await PurchaseAsync(client, $"sim:{Guid.NewGuid():N}:expired");
+        Assert.False(subscription.GrantsAccess);
+        Assert.Equal("Free", (await client.GetFromJsonAsync<AccountDto>("/api/v1/account", Json))!.Plan);
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest(PremiumTemplate, 1))).StatusCode);
+    }
+
+    [Theory]
+    [InlineData("lea@exemple.fr", "CE2")]
+    [InlineData("Léa", "TERMINALE")]
+    public async Task ChildProfile_InvalidData_IsRejected(string name, string level)
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var response = await client.PostAsJsonAsync("/api/v1/children", new ChildProfileRequest(name, level, "fox-1"));
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task ChildProfile_CanBeRenamedAndDeleted()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await AccountTests.CreateChildAsync(client, "Léa", "CE2");
+
+        var updated = await client.PutAsJsonAsync($"/api/v1/children/{child.Id}", new ChildProfileRequest("Léa la grande", "CM1", "owl-2"));
+        Assert.Equal(HttpStatusCode.OK, updated.StatusCode);
+        var dto = (await updated.Content.ReadFromJsonAsync<ChildProfileDto>(Json))!;
+        Assert.Equal("CM1", dto.SchoolLevel);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync($"/api/v1/children/{child.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/api/v1/children/{child.Id}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Children_OfAnotherFamily_AreInvisible()
+    {
+        var (parentA, _) = await factory.CreateParentAsync();
+        var child = await AccountTests.CreateChildAsync(parentA, "Léa", "CE2");
+        var (parentB, _) = await factory.CreateParentAsync();
+
+        Assert.Equal(HttpStatusCode.NotFound, (await parentB.GetAsync($"/api/v1/children/{child.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await parentB.GetAsync($"/api/v1/children/{child.Id}/progress")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await parentB.DeleteAsync($"/api/v1/children/{child.Id}")).StatusCode);
+        var answer = await parentB.PostAsJsonAsync($"/api/v1/children/{child.Id}/answers", new ValidateAnswerRequest("CE2-FIX-001", "1"));
+        Assert.Equal(HttpStatusCode.NotFound, answer.StatusCode);
+        Assert.Empty((await parentB.GetFromJsonAsync<List<ChildProfileDto>>("/api/v1/children", Json))!);
+    }
+
+    [Fact]
+    public async Task Answers_AreRecorded_AndAnInstanceRewardsOnlyOnce()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await AccountTests.CreateChildAsync(client, "Léa", "CE2");
+        const long seed = 5;
+        var answer = await CorrectAnswerAsync(seed);
+
+        var first = await SubmitAsync(client, child.Id, new ValidateAnswerRequest(FreeTemplate, answer, seed));
+        Assert.True(first.Answer.IsCorrect);
+        Assert.False(first.AlreadyRewarded);
+        Assert.True(first.Answer.ExperienceEarned > 0);
+        Assert.Equal(first.Answer.ExperienceEarned, first.TotalExperience);
+
+        var replay = await SubmitAsync(client, child.Id, new ValidateAnswerRequest(FreeTemplate, answer, seed));
+        Assert.True(replay.Answer.IsCorrect);
+        Assert.True(replay.AlreadyRewarded);
+        Assert.Equal(0, replay.Answer.ExperienceEarned);
+        Assert.Equal(first.TotalExperience, replay.TotalExperience);
+
+        var wrong = await SubmitAsync(client, child.Id, new ValidateAnswerRequest(FreeTemplate, "1", seed + 1));
+        Assert.False(wrong.Answer.IsCorrect);
+        Assert.Equal(0, wrong.Answer.ExperienceEarned);
+        Assert.Null(wrong.Answer.CorrectAnswer);
+
+        var progress = await client.GetFromJsonAsync<ChildProgressDto>($"/api/v1/children/{child.Id}/progress", Json);
+        Assert.Equal(3, progress!.AttemptCount);
+        Assert.Equal(first.TotalExperience, progress.TotalExperience);
+        var skill = Assert.Single(progress.Skills);
+        Assert.Equal("CE2-NC-TABLES", skill.SkillCode);
+        Assert.Equal(3, skill.AttemptCount);
+        Assert.Equal(2, skill.CorrectCount);
+        Assert.Equal(67, skill.SuccessRatePercent);
+    }
+
+    [Fact]
+    public async Task ChildAnswers_OnPremiumContent_RequireSubscription()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await AccountTests.CreateChildAsync(client, "Léa", "CE2");
+        var request = new ValidateAnswerRequest(PremiumTemplate, "100", 3);
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.PostAsJsonAsync($"/api/v1/children/{child.Id}/answers", request)).StatusCode);
+        await PurchaseAsync(client, $"sim:{Guid.NewGuid():N}:30");
+        Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync($"/api/v1/children/{child.Id}/answers", request)).StatusCode);
+    }
+
+    private async Task<string> CorrectAnswerAsync(long seed)
+    {
+        var response = await _anonymous.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest(FreeTemplate, seed));
+        var exercise = (await response.Content.ReadFromJsonAsync<List<PlayableExerciseDto>>(Json))!.Single();
+        var match = MultiplicationRegex().Match(exercise.Question);
+        Assert.True(match.Success, exercise.Question);
+        return (int.Parse(match.Groups["a"].Value, System.Globalization.CultureInfo.InvariantCulture)
+            * int.Parse(match.Groups["b"].Value, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private static async Task<ChildAnswerResultDto> SubmitAsync(HttpClient client, Guid childId, ValidateAnswerRequest request)
+    {
+        var response = await client.PostAsJsonAsync($"/api/v1/children/{childId}/answers", request);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<ChildAnswerResultDto>(Json))!;
+    }
+
+    private static async Task<SubscriptionDto> PurchaseAsync(HttpClient client, string token)
+    {
+        var response = await client.PostAsJsonAsync("/api/v1/subscription/purchases", new SubmitPurchaseRequest("AppStore", Product, token));
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<SubscriptionDto>(Json))!;
+    }
+
+    [GeneratedRegex(@"(?<a>\d+) × (?<b>\d+)")]
+    private static partial Regex MultiplicationRegex();
+}

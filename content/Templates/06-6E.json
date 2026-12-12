@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "6E-DEC-T01", "skillCode": "6E-NC-DECMUL", "schoolLevel": "6E", "title": "Décimal × décimal", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
+  { "id": "6E-DEC-T01", "accessTier": "Free", "skillCode": "6E-NC-DECMUL", "schoolLevel": "6E", "title": "Décimal × décimal", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
     "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 0.2, "max": 3, "step": 0.1 }, { "name": "b", "min": 0.2, "max": 3, "step": 0.1 } ],
     "constraints": [ "a != floor(a)", "b != floor(b)" ], "solution": "a * b", "answerFormat": "Decimal",
     "distractors": [ { "expression": "a * b * 10", "errorCode": "DecimalPlacesCount", "feedback": "Compte le nombre total de chiffres après la virgule dans les deux facteurs." } ],

@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "CM2-FRA-T01", "skillCode": "CM2-NC-FRAADD", "schoolLevel": "CM2", "title": "Fractions de même dénominateur", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 30,
+  { "id": "CM2-FRA-T01", "accessTier": "Free", "skillCode": "CM2-NC-FRAADD", "schoolLevel": "CM2", "title": "Fractions de même dénominateur", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 30,
     "question": "Combien font {a}/{d} + {b}/{d} ?", "variables": [ { "name": "d", "min": 3, "max": 12 }, { "name": "a", "min": 1, "max": 9 }, { "name": "b", "min": 1, "max": 9 } ],
     "constraints": [ "a < d", "b < d", "a + b < d" ], "solution": "(a + b) / d", "answerFormat": "Fraction", "presentation": "MultipleChoice", "choiceCount": 4,
     "distractors": [ { "expression": "(a + b) / (2 * d)", "errorCode": "AddedDenominators", "feedback": "On additionne les numérateurs et on garde le dénominateur." }, { "expression": "(a * b) / d", "errorCode": "MultipliedNumerators" } ],

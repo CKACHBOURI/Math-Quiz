@@ -1,5 +1,5 @@
 { "exercises": [
-  { "id": "CE2-FIX-001", "skillCode": "CE2-GM-HMIN", "schoolLevel": "CE2", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+  { "id": "CE2-FIX-001", "accessTier": "Free", "skillCode": "CE2-GM-HMIN", "schoolLevel": "CE2", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
     "question": "Combien de minutes y a-t-il dans 2 heures ?", "correctAnswer": "120", "unit": "min",
     "commonErrors": [ { "answer": "200", "errorCode": "HundredMinutesPerHour", "feedback": "Une heure dure 60 minutes, pas 100." } ],
     "hint": "1 h = 60 min.", "explanation": "2 × 60 = 120 minutes.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },

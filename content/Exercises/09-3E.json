@@ -1,5 +1,5 @@
 { "exercises": [
-  { "id": "3E-FIX-001", "skillCode": "3E-NC-PREMIER", "schoolLevel": "3E", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
+  { "id": "3E-FIX-001", "accessTier": "Free", "skillCode": "3E-NC-PREMIER", "schoolLevel": "3E", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
     "question": "Vrai ou faux : 17 est un nombre premier.", "correctAnswer": "Vrai",
     "hint": "17 a-t-il d'autres diviseurs que 1 et lui-même ?", "explanation": "17 n'est divisible que par 1 et par 17 : il est premier.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
   { "id": "3E-FIX-002", "skillCode": "3E-EG-TRIGO", "schoolLevel": "3E", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 15,

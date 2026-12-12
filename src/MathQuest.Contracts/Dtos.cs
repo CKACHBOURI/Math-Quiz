@@ -35,7 +35,9 @@ public sealed record ExerciseSummaryDto(
     int ExperiencePoints,
     string Status,
     int Version,
-    string Title);
+    string Title,
+    string AccessTier = "Premium",
+    bool Locked = false);
 
 /// <summary>Exercice prêt à être joué. Ne contient jamais la réponse attendue.</summary>
 public sealed record PlayableExerciseDto(

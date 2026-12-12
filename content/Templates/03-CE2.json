@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "CE2-MUL-001", "skillCode": "CE2-NC-TABLES", "schoolLevel": "CE2", "title": "Tables de multiplication", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
+  { "id": "CE2-MUL-001", "accessTier": "Free", "skillCode": "CE2-NC-TABLES", "schoolLevel": "CE2", "title": "Tables de multiplication", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
     "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 2, "max": 10 }, { "name": "b", "min": 2, "max": 10 } ],
     "solution": "a * b", "answerFormat": "Integer",
     "distractors": [ { "expression": "a + b", "errorCode": "AddedInsteadOfMultiplied", "feedback": "Attention : il faut multiplier, pas additionner." }, { "expression": "a * b + a", "errorCode": "TableOffByOne" } ],

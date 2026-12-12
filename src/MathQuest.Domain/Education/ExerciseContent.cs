@@ -21,6 +21,16 @@ public enum ExerciseKind
     Template,
 }
 
+/// <summary>Offre donnant accès à un contenu.</summary>
+public enum AccessTier
+{
+    /// <summary>Accessible à tous, y compris sans compte.</summary>
+    Free,
+
+    /// <summary>Réservé aux comptes disposant d'un abonnement actif.</summary>
+    Premium,
+}
+
 /// <summary>
 /// Exercice (fixe ou modèle dynamique). Les colonnes relationnelles portent ce qui est filtré/indexé ;
 /// le contenu pédagogique variable est stocké en JSON (<see cref="DefinitionJson"/>), validé par le moteur.
@@ -59,6 +69,9 @@ public sealed class ExerciseContent : Entity
     public Guid? DocumentSourceId { get; set; }
     public DocumentSource? DocumentSource { get; set; }
     public DateTime? PublishedAtUtc { get; private set; }
+
+    /// <summary>Offre requise. Par défaut Premium : un contenu n'est gratuit que s'il est explicitement déclaré comme tel.</summary>
+    public AccessTier AccessTier { get; set; } = AccessTier.Premium;
 
     /// <summary>
     /// Change le statut en respectant le workflow éditorial : un contenu ne peut être publié

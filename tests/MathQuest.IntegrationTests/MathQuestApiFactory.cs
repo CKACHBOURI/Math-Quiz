@@ -35,6 +35,13 @@ public class MathQuestApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("Content:RootPath", TestPaths.ContentRoot);
         builder.UseSetting("Content:IncludeUnpublished", IncludeUnpublished ? "true" : "false");
         builder.UseSetting("RateLimiting:PermitPerMinute", PermitPerMinute.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        builder.UseSetting("RateLimiting:AuthenticationPermitPerMinute", PermitPerMinute.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        ConfigureSettings(builder);
+    }
+
+    /// <summary>Réglages supplémentaires propres à une fabrique dérivée.</summary>
+    protected virtual void ConfigureSettings(IWebHostBuilder builder)
+    {
     }
 
     protected override void Dispose(bool disposing)

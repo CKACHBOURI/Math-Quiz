@@ -90,4 +90,7 @@ public sealed class ContentMetadata
     public int Version { get; init; } = 1;
     public string LanguageCode { get; init; } = "fr-FR";
     public string? Source { get; init; }
+
+    /// <summary>« Free » ou « Premium » (défaut) : un contenu n'est gratuit que s'il est explicitement déclaré comme tel.</summary>
+    public string AccessTier { get; init; } = "Premium";
 }

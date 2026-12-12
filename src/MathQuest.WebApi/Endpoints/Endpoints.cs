@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using MathQuest.Application.Accounts;
 using MathQuest.Application.Curriculum;
 using MathQuest.Application.Exercises;
 using MathQuest.Contracts;
@@ -40,24 +42,25 @@ internal static class ExerciseEndpoints
     {
         var group = api.MapGroup("/exercises").WithTags("Exercices");
 
-        group.MapGet("/", (string? schoolLevel, string? skill, string? kind, int? difficulty, int? page, int? pageSize,
-                ExerciseService service, CancellationToken ct) =>
-                service.ListAsync(schoolLevel, skill, kind, difficulty, page, pageSize, ct))
+        group.MapGet("/", async (string? schoolLevel, string? skill, string? kind, int? difficulty, int? page, int? pageSize,
+                ClaimsPrincipal user, EntitlementService entitlements, ExerciseService service, CancellationToken ct) =>
+                await service.ListAsync(schoolLevel, skill, kind, difficulty, page, pageSize, await entitlements.ResolveAsync(user.OptionalParentId(), ct), ct))
             .WithName("ListExercises")
             .WithSummary("Catalogue paginé des exercices fixes et modèles dynamiques (sans les réponses).");
 
-        group.MapGet("/{code}", (string code, ExerciseService service, CancellationToken ct) => service.GetFixedAsync(code, ct))
+        group.MapGet("/{code}", async (string code, ClaimsPrincipal user, EntitlementService entitlements, ExerciseService service, CancellationToken ct) =>
+                await service.GetFixedAsync(code, await entitlements.ResolveAsync(user.OptionalParentId(), ct), ct))
             .WithName("GetExercise")
             .WithSummary("Exercice fixe prêt à jouer (sans la réponse).");
 
-        group.MapPost("/generate", (GenerateExercisesRequest request, ExerciseService service, CancellationToken ct) =>
-                service.GenerateAsync(request, ct))
+        group.MapPost("/generate", async (GenerateExercisesRequest request, ClaimsPrincipal user, EntitlementService entitlements, ExerciseService service, CancellationToken ct) =>
+                await service.GenerateAsync(request, await entitlements.ResolveAsync(user.OptionalParentId(), ct), ct))
             .RequireRateLimiting(RateLimitPolicies.Exercises)
             .WithName("GenerateExercises")
             .WithSummary("Génère une ou plusieurs instances d'un modèle dynamique (déterministe si une seed est fournie).");
 
-        group.MapPost("/validate", (ValidateAnswerRequest request, ExerciseService service, CancellationToken ct) =>
-                service.ValidateAsync(request, ct))
+        group.MapPost("/validate", async (ValidateAnswerRequest request, ClaimsPrincipal user, EntitlementService entitlements, ExerciseService service, CancellationToken ct) =>
+                await service.ValidateAsync(request, await entitlements.ResolveAsync(user.OptionalParentId(), ct), ct))
             .RequireRateLimiting(RateLimitPolicies.Exercises)
             .WithName("ValidateAnswer")
             .WithSummary("Corrige une réponse côté serveur (le modèle est régénéré à partir de la seed).");

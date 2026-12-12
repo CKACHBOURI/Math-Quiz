@@ -1,5 +1,5 @@
 { "exercises": [
-  { "id": "5E-FIX-001", "skillCode": "5E-NC-RELADD", "schoolLevel": "5E", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
+  { "id": "5E-FIX-001", "accessTier": "Free", "skillCode": "5E-NC-RELADD", "schoolLevel": "5E", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
     "question": "Vrai ou faux : −5 est plus grand que −2.", "correctAnswer": "Faux",
     "hint": "Place les deux nombres sur une droite graduée.", "explanation": "−5 est plus loin de zéro du côté négatif : −5 < −2.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
   { "id": "5E-FIX-002", "skillCode": "5E-NC-FRAADD", "schoolLevel": "5E", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 15,

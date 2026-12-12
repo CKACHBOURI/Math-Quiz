@@ -1,5 +1,5 @@
 { "exercises": [
-  { "id": "6E-FIX-001", "skillCode": "6E-GM-ANGLE", "schoolLevel": "6E", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+  { "id": "6E-FIX-001", "accessTier": "Free", "skillCode": "6E-GM-ANGLE", "schoolLevel": "6E", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
     "question": "Combien de degrés mesure un angle droit ?", "correctAnswer": "90", "unit": "°",
     "commonErrors": [ { "answer": "180", "errorCode": "FlatAngle", "feedback": "180°, c'est un angle plat." } ],
     "hint": "Pense au coin d'une feuille.", "explanation": "Un angle droit mesure 90°.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },

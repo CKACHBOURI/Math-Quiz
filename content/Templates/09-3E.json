@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "3E-AFF-T01", "skillCode": "3E-OGD-AFFINE", "schoolLevel": "3E", "title": "Image par une fonction affine", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
+  { "id": "3E-AFF-T01", "accessTier": "Free", "skillCode": "3E-OGD-AFFINE", "schoolLevel": "3E", "title": "Image par une fonction affine", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
     "question": "Soit f(x) = {a}x + {b}. Calcule f({x}).", "variables": [ { "name": "a", "min": 2, "max": 9 }, { "name": "b", "min": 1, "max": 10 }, { "name": "x", "min": -5, "max": 5, "exclude": [ 0 ] } ],
     "solution": "a * x + b", "answerFormat": "Integer",
     "distractors": [ { "expression": "a * (x + b)", "errorCode": "ParenthesesError", "feedback": "On multiplie d'abord x par {a}, puis on ajoute {b}." } ],

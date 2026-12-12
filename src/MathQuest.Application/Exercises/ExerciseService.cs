@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using MathQuest.Application.Accounts;
 using MathQuest.Application.Common;
 using MathQuest.Contracts;
 using MathQuest.Domain.Education;
@@ -25,7 +26,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
     private readonly ContentOptions _options = options.Value;
 
     public async Task<PagedResult<ExerciseSummaryDto>> ListAsync(
-        string? schoolLevel, string? skill, string? kind, int? difficulty, int? page, int? pageSize, CancellationToken cancellationToken)
+        string? schoolLevel, string? skill, string? kind, int? difficulty, int? page, int? pageSize, AccessContext access, CancellationToken cancellationToken)
     {
         var paging = Paging.Normalize(page, pageSize);
         var query = VisibleExercises();
@@ -59,21 +60,23 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
                 e.Status,
                 e.Version,
                 e.Title,
+                e.AccessTier,
             })
             .ToListAsync(cancellationToken);
 
         return new PagedResult<ExerciseSummaryDto>(
             items.Select(e => new ExerciseSummaryDto(
-                e.Code, e.Kind.ToString(), e.ExerciseType, e.SkillCode, e.Level, e.Difficulty, e.ExperiencePoints, e.Status.ToString(), e.Version, e.Title)).ToList(),
+                e.Code, e.Kind.ToString(), e.ExerciseType, e.SkillCode, e.Level, e.Difficulty, e.ExperiencePoints, e.Status.ToString(), e.Version, e.Title,
+                e.AccessTier.ToString(), e.AccessTier == AccessTier.Premium && !access.HasPremium)).ToList(),
             paging.Page,
             paging.PageSize,
             total);
     }
 
     /// <summary>Renvoie un exercice fixe jouable (sans la réponse).</summary>
-    public async Task<PlayableExerciseDto> GetFixedAsync(string code, CancellationToken cancellationToken)
+    public async Task<PlayableExerciseDto> GetFixedAsync(string code, AccessContext access, CancellationToken cancellationToken)
     {
-        var row = await LoadAsync(code, cancellationToken);
+        var row = await LoadAsync(code, access, cancellationToken);
         if (row.Kind != ExerciseKind.Fixed)
         {
             throw RequestValidationException.For("code", "Cet exercice est un modèle dynamique : utilisez /exercises/generate.");
@@ -96,7 +99,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
             definition.EstimatedDurationSeconds);
     }
 
-    public async Task<IReadOnlyList<PlayableExerciseDto>> GenerateAsync(GenerateExercisesRequest request, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<PlayableExerciseDto>> GenerateAsync(GenerateExercisesRequest request, AccessContext access, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(request.TemplateCode)) throw RequestValidationException.For("templateCode", "Obligatoire.");
         if (request.Count is < 1 or > MaxGeneratedPerRequest)
@@ -106,7 +109,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
 
         if (request.Seed is < 0) throw RequestValidationException.For("seed", "Doit être positif ou nul.");
 
-        var row = await LoadAsync(request.TemplateCode, cancellationToken);
+        var row = await LoadAsync(request.TemplateCode, access, cancellationToken);
         if (row.Kind != ExerciseKind.Template)
         {
             throw RequestValidationException.For("templateCode", "Cet exercice n'est pas un modèle dynamique.");
@@ -141,7 +144,11 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
     /// Corrige une réponse côté serveur. Pour un modèle dynamique, l'exercice est régénéré à partir de la seed :
     /// la correction ne dépend jamais d'une information fournie par le client autre que la réponse elle-même.
     /// </summary>
-    public async Task<AnswerResultDto> ValidateAsync(ValidateAnswerRequest request, CancellationToken cancellationToken)
+    public async Task<AnswerResultDto> ValidateAsync(ValidateAnswerRequest request, AccessContext access, CancellationToken cancellationToken) =>
+        (await EvaluateAsync(request, access, cancellationToken)).Result;
+
+    /// <summary>Correction avec les informations nécessaires à l'enregistrement de la progression.</summary>
+    internal async Task<EvaluatedAnswer> EvaluateAsync(ValidateAnswerRequest request, AccessContext access, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(request.ExerciseCode)) throw RequestValidationException.For("exerciseCode", "Obligatoire.");
         if (request.Answer is null || request.Answer.Length > AnswerParser.MaxInputLength * 4)
@@ -151,7 +158,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
 
         if (request.AttemptNumber is < 1 or > 100) throw RequestValidationException.For("attemptNumber", "Doit être compris entre 1 et 100.");
 
-        var row = await LoadAsync(request.ExerciseCode, cancellationToken);
+        var row = await LoadAsync(request.ExerciseCode, access, cancellationToken);
         AnswerValidationResult validation;
         string? explanation;
         int baseXp;
@@ -174,7 +181,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
         }
 
         var reveal = validation.IsCorrect || request.AttemptNumber >= RevealAnswerFromAttempt;
-        return new AnswerResultDto(
+        var result = new AnswerResultDto(
             validation.Outcome.ToString(),
             validation.IsCorrect,
             validation.Feedback,
@@ -182,6 +189,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
             reveal ? validation.CorrectAnswer : null,
             reveal && !string.IsNullOrWhiteSpace(explanation) ? explanation : null,
             ExperienceCalculator.Calculate(baseXp, validation.IsCorrect, request.AttemptNumber, request.HintUsed));
+        return new EvaluatedAnswer(result, row.Code, row.SkillCode, row.Kind == ExerciseKind.Template ? request.Seed : null);
     }
 
     private IQueryable<ExerciseContent> VisibleExercises()
@@ -190,15 +198,25 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
         return db.Exercises.AsNoTracking().Where(e => statuses.Contains(e.Status));
     }
 
-    private async Task<ExerciseRow> LoadAsync(string code, CancellationToken cancellationToken)
+    /// <summary>
+    /// Charge un exercice visible et vérifie l'offre : un contenu Premium n'est ni servi ni corrigé sans abonnement actif
+    /// (la correction est aussi protégée, sinon elle permettrait de jouer un contenu Premium connu à l'avance).
+    /// </summary>
+    private async Task<ExerciseRow> LoadAsync(string code, AccessContext access, CancellationToken cancellationToken)
     {
         if (code.Length > 64) throw RequestValidationException.For("code", "64 caractères maximum.");
         var row = await VisibleExercises()
             .Where(e => e.Code == code)
             .Select(e => new ExerciseRow(
-                e.Code, e.Kind, e.Version, e.RowVersion, e.DefinitionJson, e.Skill!.Code, e.Skill.Chapter!.SchoolLevel!.Code))
-            .FirstOrDefaultAsync(cancellationToken);
-        return row ?? throw new NotFoundException($"Exercice '{code}' introuvable.");
+                e.Code, e.Kind, e.Version, e.RowVersion, e.DefinitionJson, e.Skill!.Code, e.Skill.Chapter!.SchoolLevel!.Code, e.AccessTier))
+            .FirstOrDefaultAsync(cancellationToken)
+            ?? throw new NotFoundException($"Exercice '{code}' introuvable.");
+        if (row.AccessTier == AccessTier.Premium && !access.HasPremium)
+        {
+            throw new PremiumRequiredException($"L'exercice '{code}' est réservé aux abonnés.");
+        }
+
+        return row;
     }
 
     private T GetDefinition<T>(ExerciseRow row)
@@ -215,5 +233,8 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
     }
 
     private sealed record ExerciseRow(
-        string Code, ExerciseKind Kind, int Version, long RowVersion, string DefinitionJson, string SkillCode, string SchoolLevel);
+        string Code, ExerciseKind Kind, int Version, long RowVersion, string DefinitionJson, string SkillCode, string SchoolLevel, AccessTier AccessTier);
 }
+
+/// <summary>Réponse corrigée et identifiants de l'instance jouée (seed null pour un exercice fixe).</summary>
+internal sealed record EvaluatedAnswer(AnswerResultDto Result, string ExerciseCode, string SkillCode, long? Seed);

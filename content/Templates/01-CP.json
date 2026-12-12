@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "CP-ADD-T01", "skillCode": "CP-NC-ADD20", "schoolLevel": "CP", "title": "Additions jusqu'à 20", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 20,
+  { "id": "CP-ADD-T01", "accessTier": "Free", "skillCode": "CP-NC-ADD20", "schoolLevel": "CP", "title": "Additions jusqu'à 20", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 20,
     "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 1, "max": 10 }, { "name": "b", "min": 1, "max": 10 } ],
     "constraints": [ "a + b <= 20" ], "solution": "a + b", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 3,
     "distractors": [ { "expression": "a + b - 1", "errorCode": "CountingOffByOne", "feedback": "Presque ! Recompte en partant de {a}." }, { "expression": "abs(a - b)", "errorCode": "SubtractedInsteadOfAdded", "feedback": "Ici, il faut ajouter : on met ensemble." } ],

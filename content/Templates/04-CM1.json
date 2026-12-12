@@ -1,5 +1,5 @@
 { "templates": [
-  { "id": "CM1-DIV-T01", "skillCode": "CM1-NC-DIVEUC", "schoolLevel": "CM1", "title": "Quotient d'une division euclidienne", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
+  { "id": "CM1-DIV-T01", "accessTier": "Free", "skillCode": "CM1-NC-DIVEUC", "schoolLevel": "CM1", "title": "Quotient d'une division euclidienne", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
     "question": "Dans la division euclidienne de {a} par {b}, quel est le quotient ?", "variables": [ { "name": "a", "min": 20, "max": 99 }, { "name": "b", "min": 3, "max": 9 } ],
     "constraints": [ "a % b != 0" ], "solution": "floor(a / b)", "answerFormat": "Integer",
     "distractors": [ { "expression": "a % b", "errorCode": "GaveRemainder", "feedback": "Ça, c'est le reste. Le quotient est le nombre de fois que {b} entre dans {a}." }, { "expression": "floor(a / b) + 1", "errorCode": "QuotientTooBig", "feedback": "Vérifie : {b} × ce nombre ne doit pas dépasser {a}." } ],
