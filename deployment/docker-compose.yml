@@ -1,0 +1,87 @@
+# MathQuest – socle Docker Compose (VPS unique). Les secrets viennent du fichier .env (voir .env.example).
+# SQL Server n'est exposé sur aucun port de l'hôte : seul Nginx est joignable depuis l'extérieur.
+name: mathquest
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: ${MSSQL_ACCEPT_EULA:?Lire et accepter la licence SQL Server puis définir MSSQL_ACCEPT_EULA=Y}
+      MSSQL_PID: ${MSSQL_PID:-Express}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?MSSQL_SA_PASSWORD manquant}
+    volumes:
+      - sqldata:/var/opt/mssql
+    networks: [backend]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+    deploy:
+      resources:
+        limits: { memory: 4g }
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  db-deploy:
+    build:
+      context: ..
+      dockerfile: deployment/db-deploy/Dockerfile
+    environment:
+      SQL_SERVER: sqlserver
+      SQL_DATABASE: ${MATHQUEST_DB_NAME:-MathQuest}
+      SQL_USER: sa
+      SQL_PASSWORD: ${MSSQL_SA_PASSWORD}
+    depends_on:
+      sqlserver: { condition: service_healthy }
+    networks: [backend]
+    restart: "no"
+    logging: *logging
+
+  api:
+    build:
+      context: ..
+      dockerfile: src/MathQuest.WebApi/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__MathQuest: "Server=sqlserver;Database=${MATHQUEST_DB_NAME:-MathQuest};User Id=${MATHQUEST_DB_USER:-sa};Password=${MATHQUEST_DB_PASSWORD:-${MSSQL_SA_PASSWORD}};TrustServerCertificate=True;Encrypt=True"
+      Database__Provider: SqlServer
+      Database__EnsureCreated: "false"
+      Content__ImportOnStartup: ${CONTENT_IMPORT_ON_STARTUP:-false}
+      Content__IncludeUnpublished: ${CONTENT_INCLUDE_UNPUBLISHED:-false}
+      Content__RootPath: /content
+    volumes:
+      - ../content:/content:ro
+    depends_on:
+      db-deploy: { condition: service_completed_successfully }
+    networks: [backend, frontend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 1g }
+    logging: *logging
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [frontend]
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  sqldata:
+
+networks:
+  backend:
+    internal: true
+  frontend:

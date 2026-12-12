@@ -1,0 +1,21 @@
+# Surcharges pour un poste de développement : contenus non publiés visibles et importés au démarrage,
+# API et SQL Server accessibles uniquement depuis la machine locale (127.0.0.1).
+# Nginx (TLS) n'est démarré qu'avec le profil "proxy" : docker compose --profile proxy up
+services:
+  sqlserver:
+    ports:
+      - "127.0.0.1:1433:1433"
+    networks: [backend, devhost]
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Content__ImportOnStartup: "true"
+      Content__IncludeUnpublished: "true"
+      OpenApi__Enabled: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+  nginx:
+    profiles: ["proxy"]
+
+networks:
+  devhost:

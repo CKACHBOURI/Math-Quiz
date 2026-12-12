@@ -487,3 +487,6 @@ $RECYCLE.BIN/
 *.db-wal
 .env
 
+
+deployment/nginx/certs/*.pem
+deployment/.env

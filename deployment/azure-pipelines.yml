@@ -1,0 +1,60 @@
+# Intégration continue MathQuest (Azure DevOps).
+# Périmètre du lot 1 : restore, build, tests + couverture, audit des dépendances, DACPAC, images Docker.
+# Les étapes de déploiement DEV/INT/REC/PRD (environnements avec approbations) sont prévues au lot « Mise en production ».
+trigger:
+  branches: { include: [ main ] }
+pr:
+  branches: { include: [ main ] }
+
+variables:
+  buildConfiguration: Release
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  DOTNET_NOLOGO: 'true'
+
+stages:
+  - stage: Build
+    jobs:
+      - job: BuildAndTest
+        pool: { vmImage: ubuntu-latest }
+        steps:
+          - task: UseDotNet@2
+            inputs: { packageType: sdk, useGlobalJson: true }
+
+          - script: dotnet restore MathQuest.sln
+            displayName: Restore
+
+          - script: dotnet build MathQuest.sln -c $(buildConfiguration) --no-restore
+            displayName: Build (analyse statique : avertissements = erreurs)
+
+          - script: dotnet test MathQuest.sln -c $(buildConfiguration) --no-build --logger trx --collect:"XPlat Code Coverage" --results-directory $(Agent.TempDirectory)/tests
+            displayName: Tests
+
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs: { testResultsFormat: VSTest, testResultsFiles: '$(Agent.TempDirectory)/tests/**/*.trx' }
+
+          - task: PublishCodeCoverageResults@2
+            condition: succeededOrFailed()
+            inputs: { summaryFileLocation: '$(Agent.TempDirectory)/tests/**/coverage.cobertura.xml' }
+
+          - script: |
+              dotnet list MathQuest.sln package --vulnerable --include-transitive 2>&1 | tee vulnerable.txt
+              ! grep -q -E "(High|Critical)" vulnerable.txt
+            displayName: Audit des dépendances (échec si vulnérabilité haute ou critique)
+
+          - script: |
+              mkdir -p $(Build.ArtifactStagingDirectory)/dacpac
+              find . -path ./node_modules -prune -o -name 'MathQuest.Database.dacpac' -path '*Release*' -print -exec cp {} $(Build.ArtifactStagingDirectory)/dacpac/ \;
+            displayName: Collecte du DACPAC
+
+          - task: PublishPipelineArtifact@1
+            inputs: { targetPath: '$(Build.ArtifactStagingDirectory)/dacpac', artifact: dacpac }
+
+      - job: DockerImages
+        dependsOn: BuildAndTest
+        pool: { vmImage: ubuntu-latest }
+        steps:
+          - script: docker build -f src/MathQuest.WebApi/Dockerfile -t mathquest-api:$(Build.BuildId) .
+            displayName: Image API
+          - script: docker build -f deployment/db-deploy/Dockerfile -t mathquest-db-deploy:$(Build.BuildId) .
+            displayName: Image de déploiement DACPAC

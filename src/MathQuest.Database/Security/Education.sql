@@ -1,0 +1,1 @@
+CREATE SCHEMA [Education] AUTHORIZATION [dbo];

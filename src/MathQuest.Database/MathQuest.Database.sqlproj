@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.Build.Sql/2.4.0">
+  <!--
+    Source de vérité du schéma SQL Server (ADR-0003). Produit MathQuest.Database.dacpac.
+    Déploiement : sqlpackage /Action:Publish (voir deployment/scripts) — jamais de suppression de données
+    sans rapport de déploiement relu (BlockOnPossibleDataLoss=True).
+  -->
+  <PropertyGroup>
+    <Name>MathQuest.Database</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <ModelCollation>1036,CI</ModelCollation>
+    <DefaultCollation>French_100_CI_AS_SC_UTF8</DefaultCollation>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

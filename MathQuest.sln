@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathQuest.IntegrationTests"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathQuest.ArchitectureTests", "tests\MathQuest.ArchitectureTests\MathQuest.ArchitectureTests.csproj", "{8CBED076-86E8-46F6-95BB-2B22B6C6825E}"
 EndProject
+Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "MathQuest.Database", "src\MathQuest.Database\MathQuest.Database.sqlproj", "{74739DF7-FDF6-4D46-BBF7-848A8166B229}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -157,6 +159,18 @@ Global
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E}.Release|x64.Build.0 = Release|Any CPU
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E}.Release|x86.ActiveCfg = Release|Any CPU
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E}.Release|x86.Build.0 = Release|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x64.Build.0 = Debug|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x86.Build.0 = Debug|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x64.ActiveCfg = Release|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x64.Build.0 = Release|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x86.ActiveCfg = Release|Any CPU
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -172,5 +186,6 @@ Global
 		{EB0F9CC9-D3CC-4766-9BED-1D9B8471AFE0} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{833B7633-DD1A-41D5-85AD-174D280B3282} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{74739DF7-FDF6-4D46-BBF7-848A8166B229} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
