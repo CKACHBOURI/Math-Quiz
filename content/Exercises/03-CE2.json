@@ -1,0 +1,12 @@
+{ "exercises": [
+  { "id": "CE2-FIX-001", "skillCode": "CE2-GM-HMIN", "schoolLevel": "CE2", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Combien de minutes y a-t-il dans 2 heures ?", "correctAnswer": "120", "unit": "min",
+    "commonErrors": [ { "answer": "200", "errorCode": "HundredMinutesPerHour", "feedback": "Une heure dure 60 minutes, pas 100." } ],
+    "hint": "1 h = 60 min.", "explanation": "2 × 60 = 120 minutes.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE2-FIX-002", "skillCode": "CE2-NC-TABLES", "schoolLevel": "CE2", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 10,
+    "question": "Combien font 7 × 8 ?", "choices": [ "56", "54", "15", "48" ], "correctAnswer": "56",
+    "commonErrors": [ { "answer": "15", "errorCode": "AddedInsteadOfMultiplied", "feedback": "7 + 8 = 15, mais ici on multiplie." } ],
+    "hint": "7 × 8 = 7 × 4 × 2.", "explanation": "7 × 8 = 56.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE2-FIX-003", "skillCode": "CE2-GM-HMIN", "schoolLevel": "CE2", "type": "TrueFalse", "difficulty": 1, "experiencePoints": 10,
+    "question": "Vrai ou faux : un quart d'heure dure 15 minutes.", "correctAnswer": "Vrai",
+    "hint": "Partage 60 minutes en 4.", "explanation": "60 ÷ 4 = 15 : un quart d'heure dure 15 minutes.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

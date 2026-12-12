@@ -1,0 +1,7 @@
+{ "schoolLevel": "CE2", "chapters": [
+  { "code": "CE2-NC-MUL", "name": "La multiplication", "domain": "NC", "order": 1, "skills": [
+    { "code": "CE2-NC-TABLES", "name": "Connaître les tables de multiplication de 2 à 10", "officialReference": "Cycle 2 – Calcul mental (repère CE2 à vérifier)", "prerequisites": [ "CE1-NC-TAB25" ] },
+    { "code": "CE2-NC-MUL21", "name": "Multiplier un nombre à deux chiffres par un nombre à un chiffre", "officialReference": "Cycle 2 – Calcul (repère CE2 à vérifier)", "prerequisites": [ "CE2-NC-TABLES" ] },
+    { "code": "CE2-NC-PARTAGE", "name": "Résoudre des problèmes de partage équitable", "officialReference": "Cycle 2 – Résolution de problèmes (repère CE2 à vérifier)", "prerequisites": [ "CE2-NC-TABLES" ] } ] },
+  { "code": "CE2-GM-TEMPS", "name": "Le temps et les durées", "domain": "GM", "order": 2, "skills": [
+    { "code": "CE2-GM-HMIN", "name": "Connaître la relation entre heures et minutes", "officialReference": "Cycle 2 – Grandeurs et mesures (repère CE2 à vérifier)" } ] } ] }

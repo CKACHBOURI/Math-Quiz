@@ -1,0 +1,12 @@
+{ "exercises": [
+  { "id": "CP-FIX-001", "skillCode": "CP-NC-NUM100", "schoolLevel": "CP", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Combien y a-t-il de dizaines dans 47 ?", "correctAnswer": "4",
+    "commonErrors": [ { "answer": "7", "errorCode": "UnitsInsteadOfTens", "feedback": "7, ce sont les unités. Les dizaines sont à gauche." } ],
+    "hint": "47, c'est 4 paquets de 10 et 7 unités.", "explanation": "47 = 4 dizaines et 7 unités.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CP-FIX-002", "skillCode": "CP-NC-NUM100", "schoolLevel": "CP", "type": "TrueFalse", "difficulty": 1, "experiencePoints": 10,
+    "question": "Vrai ou faux : 15 est plus grand que 51.", "correctAnswer": "Faux",
+    "hint": "Compare d'abord les dizaines.", "explanation": "15 a 1 dizaine, 51 en a 5 : 51 est plus grand.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CP-FIX-003", "skillCode": "CP-NC-NUM100", "schoolLevel": "CP", "type": "MultipleChoice", "difficulty": 1, "experiencePoints": 10,
+    "question": "Quel nombre vient juste après 39 ?", "choices": [ "40", "30", "310", "38" ], "correctAnswer": "40",
+    "commonErrors": [ { "answer": "310", "errorCode": "Concatenation", "feedback": "Après 9 unités, on passe à la dizaine suivante." } ],
+    "hint": "39 + 1 = ?", "explanation": "39 + 1 = 40 : on passe à 4 dizaines.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

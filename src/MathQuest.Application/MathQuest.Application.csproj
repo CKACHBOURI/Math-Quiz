@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Cas d'utilisation. Dépend d'EF Core (abstractions DbSet/IQueryable) mais d'aucun fournisseur de base de données :
+    le choix SQL Server / SQLite reste dans Infrastructure (voir ADR-0004).
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MathQuest.Domain\MathQuest.Domain.csproj" />
+    <ProjectReference Include="..\MathQuest.Contracts\MathQuest.Contracts.csproj" />
+    <ProjectReference Include="..\MathQuest.ExerciseEngine\MathQuest.ExerciseEngine.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MathQuest.UnitTests" />
+  </ItemGroup>
+</Project>

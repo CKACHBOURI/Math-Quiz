@@ -1,0 +1,16 @@
+{ "templates": [
+  { "id": "CP-ADD-T01", "skillCode": "CP-NC-ADD20", "schoolLevel": "CP", "title": "Additions jusqu'à 20", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 20,
+    "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 1, "max": 10 }, { "name": "b", "min": 1, "max": 10 } ],
+    "constraints": [ "a + b <= 20" ], "solution": "a + b", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 3,
+    "distractors": [ { "expression": "a + b - 1", "errorCode": "CountingOffByOne", "feedback": "Presque ! Recompte en partant de {a}." }, { "expression": "abs(a - b)", "errorCode": "SubtractedInsteadOfAdded", "feedback": "Ici, il faut ajouter : on met ensemble." } ],
+    "hint": "Pars de {a} et avance de {b}.", "explanation": "{a} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CP-SUB-T01", "skillCode": "CP-NC-SUB20", "schoolLevel": "CP", "title": "Soustractions jusqu'à 20", "difficulty": 2, "experiencePoints": 10, "estimatedDurationSeconds": 25,
+    "question": "{a} − {b} = ?", "variables": [ { "name": "a", "min": 5, "max": 20 }, { "name": "b", "min": 1, "max": 10 } ],
+    "constraints": [ "b < a" ], "solution": "a - b", "answerFormat": "Integer",
+    "distractors": [ { "expression": "a + b", "errorCode": "AddedInsteadOfSubtracted", "feedback": "Attention au signe − : on enlève." } ],
+    "hint": "Pars de {a} et recule de {b}.", "explanation": "{a} − {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CP-COMP-T01", "skillCode": "CP-NC-COMP10", "schoolLevel": "CP", "title": "Compléments à 10", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
+    "question": "Combien faut-il ajouter à {a} pour faire 10 ?", "variables": [ { "name": "a", "min": 1, "max": 9 } ],
+    "solution": "10 - a", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 3,
+    "distractors": [ { "expression": "10 + a", "errorCode": "AddedInsteadOfComplement", "feedback": "On cherche ce qui manque pour arriver à 10." } ],
+    "hint": "Compte sur tes doigts à partir de {a} jusqu'à 10.", "explanation": "{a} + {answer} = 10.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

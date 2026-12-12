@@ -1,0 +1,18 @@
+{ "templates": [
+  { "id": "3E-AFF-T01", "skillCode": "3E-OGD-AFFINE", "schoolLevel": "3E", "title": "Image par une fonction affine", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
+    "question": "Soit f(x) = {a}x + {b}. Calcule f({x}).", "variables": [ { "name": "a", "min": 2, "max": 9 }, { "name": "b", "min": 1, "max": 10 }, { "name": "x", "min": -5, "max": 5, "exclude": [ 0 ] } ],
+    "solution": "a * x + b", "answerFormat": "Integer",
+    "distractors": [ { "expression": "a * (x + b)", "errorCode": "ParenthesesError", "feedback": "On multiplie d'abord x par {a}, puis on ajoute {b}." } ],
+    "hint": "Remplace x par {x} : f({x}) = {a} × ({x}) + {b}.", "explanation": "f({x}) = {a} × ({x}) + {b} = {=a * x} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "3E-PROBA-T01", "skillCode": "3E-OGD-PROBA", "schoolLevel": "3E", "title": "Probabilité dans une urne", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
+    "question": "Une urne contient {r} boules rouges et {b} boules bleues indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité de tirer une boule rouge ?",
+    "variables": [ { "name": "r", "min": 1, "max": 9 }, { "name": "b", "min": 1, "max": 9 } ],
+    "solution": "r / (r + b)", "answerFormat": "Fraction",
+    "distractors": [ { "expression": "r / b", "errorCode": "RatioInsteadOfProbability", "feedback": "On divise par le nombre total de boules, pas par le nombre de boules bleues." } ],
+    "hint": "Probabilité = nombre de cas favorables ÷ nombre de cas possibles.", "explanation": "Il y a {r} boules rouges sur {=r + b} boules : la probabilité est {r}/{=r + b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "3E-THAL-T01", "skillCode": "3E-EG-THALES", "schoolLevel": "3E", "title": "Théorème de Thalès", "difficulty": 4, "experiencePoints": 30, "estimatedDurationSeconds": 120,
+    "question": "Dans le triangle ABC, M est sur [AB] et N sur [AC], avec (MN) parallèle à (BC). AM = {m} cm, AB = {=k * m} cm et AN = {n} cm. Calcule AC.",
+    "variables": [ { "name": "k", "values": [ 2, 3, 4 ] }, { "name": "m", "min": 2, "max": 6 }, { "name": "n", "min": 2, "max": 6 } ],
+    "constraints": [ "m != n" ], "solution": "k * n", "answerFormat": "Integer", "unit": "cm",
+    "distractors": [ { "expression": "n + (k * m - m)", "errorCode": "AdditiveReasoning", "feedback": "Le théorème de Thalès donne des rapports égaux : AM/AB = AN/AC." } ],
+    "hint": "AM/AB = AN/AC.", "explanation": "AM/AB = AN/AC donne {m}/{=k * m} = {n}/AC, donc AC = {n} × {=k * m} ÷ {m} = {answer} cm.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

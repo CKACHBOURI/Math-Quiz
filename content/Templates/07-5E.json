@@ -1,0 +1,17 @@
+{ "templates": [
+  { "id": "5E-REL-T01", "skillCode": "5E-NC-RELADD", "schoolLevel": "5E", "title": "Addition de relatifs", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
+    "question": "Calcule ({a}) + ({b}).", "variables": [ { "name": "a", "min": -20, "max": 20, "exclude": [ 0 ] }, { "name": "b", "min": -20, "max": 20, "exclude": [ 0 ] } ],
+    "constraints": [ "a < 0 or b < 0" ], "solution": "a + b", "answerFormat": "Integer",
+    "distractors": [ { "expression": "abs(a) + abs(b)", "errorCode": "IgnoredSigns", "feedback": "Attention aux signes : les distances à zéro ne s'ajoutent que si les nombres ont le même signe." }, { "expression": "-(a + b)", "errorCode": "WrongSign" } ],
+    "hint": "Représente les deux nombres sur une droite graduée.", "explanation": "({a}) + ({b}) = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "5E-PRIO-T01", "skillCode": "5E-NC-PRIO", "schoolLevel": "5E", "title": "Priorités opératoires", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
+    "question": "Calcule {a} + {b} × {c}.", "variables": [ { "name": "a", "min": 2, "max": 20 }, { "name": "b", "min": 2, "max": 9 }, { "name": "c", "min": 2, "max": 9 } ],
+    "solution": "a + b * c", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 4,
+    "distractors": [ { "expression": "(a + b) * c", "errorCode": "PriorityIgnored", "feedback": "La multiplication est prioritaire sur l'addition." } ],
+    "hint": "Effectue d'abord la multiplication.", "explanation": "{b} × {c} = {=b * c}, puis {a} + {=b * c} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "5E-FRA-T01", "skillCode": "5E-NC-FRAADD", "schoolLevel": "5E", "title": "Additionner des fractions", "difficulty": 3, "experiencePoints": 25, "estimatedDurationSeconds": 90,
+    "question": "Calcule {a}/{d} + {b}/{=k * d} et donne le résultat sous forme de fraction irréductible.",
+    "variables": [ { "name": "d", "min": 2, "max": 6 }, { "name": "k", "values": [ 2, 3 ] }, { "name": "a", "min": 1, "max": 9 }, { "name": "b", "min": 1, "max": 9 } ],
+    "constraints": [ "a % d != 0", "b % (k * d) != 0" ], "solution": "a / d + b / (k * d)", "answerFormat": "Fraction", "requireSimplifiedFraction": true,
+    "distractors": [ { "expression": "(a + b) / (d + k * d)", "errorCode": "AddedDenominators", "feedback": "On ne peut additionner que des fractions de même dénominateur : mets-les au même dénominateur {=k * d}." } ],
+    "hint": "{a}/{d} = {=a * k}/{=k * d}.", "explanation": "{a}/{d} + {b}/{=k * d} = {=a * k}/{=k * d} + {b}/{=k * d} = {=a * k + b}/{=k * d} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

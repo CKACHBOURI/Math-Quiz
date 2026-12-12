@@ -1,0 +1,12 @@
+{ "exercises": [
+  { "id": "CM2-FRA-001", "skillCode": "CM2-NC-FRAADD", "schoolLevel": "CM2", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 30,
+    "question": "Combien font 2/7 + 3/7 ?", "choices": [ "5/7", "5/14", "6/7", "1/7" ], "correctAnswer": "5/7",
+    "commonErrors": [ { "answer": "5/14", "errorCode": "AddedDenominators", "feedback": "On additionne les numérateurs et on garde le dénominateur." } ],
+    "hint": "Les dénominateurs sont identiques.", "explanation": "On additionne les numérateurs et on conserve le dénominateur.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM2-FIX-002", "skillCode": "CM2-GM-KM", "schoolLevel": "CM2", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Combien de mètres y a-t-il dans 3 km ?", "correctAnswer": "3000", "unit": "m",
+    "commonErrors": [ { "answer": "300", "errorCode": "HundredInsteadOfThousand", "feedback": "1 km = 1 000 m." } ],
+    "hint": "1 km = 1 000 m.", "explanation": "3 × 1 000 = 3 000 m.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM2-FIX-003", "skillCode": "CM2-NC-DECCOMP", "schoolLevel": "CM2", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
+    "question": "Vrai ou faux : 0,7 est plus grand que 0,65.", "correctAnswer": "Vrai",
+    "hint": "Écris 0,7 avec deux chiffres après la virgule : 0,70.", "explanation": "0,70 > 0,65 : 70 centièmes contre 65 centièmes.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

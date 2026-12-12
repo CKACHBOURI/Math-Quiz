@@ -1,0 +1,8 @@
+{ "schoolLevel": "6E", "chapters": [
+  { "code": "6E-NC-DEC", "name": "Nombres décimaux", "domain": "NC", "order": 1, "skills": [
+    { "code": "6E-NC-DECMUL", "name": "Multiplier deux nombres décimaux", "officialReference": "Cycle 3 – Nombres décimaux (repère 6ème à vérifier)", "prerequisites": [ "CM2-NC-DECMUL" ] } ] },
+  { "code": "6E-OGD-POURC", "name": "Pourcentages", "domain": "OGD", "order": 2, "skills": [
+    { "code": "6E-OGD-POURC", "name": "Appliquer un pourcentage simple", "officialReference": "Cycle 3 – Proportionnalité (repère 6ème à vérifier)", "prerequisites": [ "CM2-OGD-PROP" ] } ] },
+  { "code": "6E-GM-AIRE", "name": "Aires et angles", "domain": "GM", "order": 3, "skills": [
+    { "code": "6E-GM-AIREREC", "name": "Calculer l'aire d'un rectangle et d'un carré", "officialReference": "Cycle 3 – Grandeurs et mesures (repère 6ème à vérifier)", "prerequisites": [ "CM1-GM-PERIREC" ] },
+    { "code": "6E-GM-ANGLE", "name": "Connaître la mesure d'un angle droit", "officialReference": "Cycle 3 – Grandeurs et mesures (repère 6ème à vérifier)" } ] } ] }

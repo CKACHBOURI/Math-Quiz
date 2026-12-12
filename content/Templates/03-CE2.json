@@ -1,0 +1,17 @@
+{ "templates": [
+  { "id": "CE2-MUL-001", "skillCode": "CE2-NC-TABLES", "schoolLevel": "CE2", "title": "Tables de multiplication", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
+    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 2, "max": 10 }, { "name": "b", "min": 2, "max": 10 } ],
+    "solution": "a * b", "answerFormat": "Integer",
+    "distractors": [ { "expression": "a + b", "errorCode": "AddedInsteadOfMultiplied", "feedback": "Attention : il faut multiplier, pas additionner." }, { "expression": "a * b + a", "errorCode": "TableOffByOne" } ],
+    "hint": "Récite la table de {a}.", "explanation": "{a} × {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE2-MUL-T02", "skillCode": "CE2-NC-MUL21", "schoolLevel": "CE2", "title": "Multiplier par un chiffre", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
+    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 12, "max": 99 }, { "name": "b", "min": 2, "max": 9 } ],
+    "solution": "a * b", "answerFormat": "Integer",
+    "distractors": [ { "expression": "(a - a % 10) * b + a % 10", "errorCode": "MultipliedOnlyTens", "feedback": "N'oublie pas de multiplier aussi les unités." } ],
+    "hint": "Décompose : {=a - a % 10} × {b} puis {=a % 10} × {b}.", "explanation": "{=a - a % 10} × {b} = {=(a - a % 10) * b} et {=a % 10} × {b} = {=(a % 10) * b}, donc {a} × {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE2-PART-T01", "skillCode": "CE2-NC-PARTAGE", "schoolLevel": "CE2", "title": "Partages équitables", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
+    "question": "On partage équitablement {n} billes entre {b} enfants. Combien de billes reçoit chaque enfant ?",
+    "variables": [ { "name": "b", "min": 2, "max": 9 }, { "name": "q", "min": 2, "max": 10 }, { "name": "n", "expression": "b * q" } ],
+    "solution": "q", "answerFormat": "Integer", "unit": "billes",
+    "distractors": [ { "expression": "n - b", "errorCode": "SubtractedInsteadOfShared", "feedback": "On partage entre {b} enfants : cherche combien de fois {b} dans {n}." } ],
+    "hint": "Cherche le nombre qui, multiplié par {b}, donne {n}.", "explanation": "{b} × {answer} = {n}, donc chaque enfant reçoit {answer} billes.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

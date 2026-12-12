@@ -1,0 +1,16 @@
+{ "templates": [
+  { "id": "CE1-ADD-T01", "skillCode": "CE1-NC-ADD3", "schoolLevel": "CE1", "title": "Additions à trois chiffres", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
+    "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 100, "max": 899 }, { "name": "b", "min": 10, "max": 99 } ],
+    "solution": "a + b", "answerFormat": "Integer",
+    "distractors": [ { "expression": "a + b - 10", "errorCode": "ForgotCarry", "feedback": "As-tu pensé à la retenue ?" } ],
+    "hint": "Ajoute d'abord les unités, puis les dizaines, sans oublier la retenue.", "explanation": "{a} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE1-TAB-T01", "skillCode": "CE1-NC-TAB25", "schoolLevel": "CE1", "title": "Tables de 2 et de 5", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
+    "question": "{t} × {n} = ?", "variables": [ { "name": "t", "values": [ 2, 5 ] }, { "name": "n", "min": 1, "max": 10 } ],
+    "solution": "t * n", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 4,
+    "distractors": [ { "expression": "t + n", "errorCode": "AddedInsteadOfMultiplied", "feedback": "× veut dire « fois » : {n} fois {t}." }, { "expression": "t * (n + 1)", "errorCode": "TableOffByOne" } ],
+    "hint": "Compte de {t} en {t}, {n} fois.", "explanation": "{t} × {n} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE1-DBL-T01", "skillCode": "CE1-NC-DOUBLE", "schoolLevel": "CE1", "title": "Le double", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
+    "question": "Quel est le double de {a} ?", "variables": [ { "name": "a", "min": 2, "max": 50 } ],
+    "solution": "2 * a", "answerFormat": "Integer",
+    "distractors": [ { "expression": "a + 2", "errorCode": "AddedTwo", "feedback": "Le double, c'est {a} + {a}, pas {a} + 2." } ],
+    "hint": "Le double de {a}, c'est {a} + {a}.", "explanation": "{a} + {a} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

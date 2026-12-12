@@ -1,0 +1,39 @@
+{
+  "educationSystem": { "code": "FR-EN", "name": "Éducation nationale (France)", "countryCode": "FR", "languageCode": "fr-FR" },
+  "subject": { "code": "MATH", "name": "Mathématiques" },
+  "curriculumVersion": {
+    "code": "FR-MATH-C2C3C4",
+    "name": "Programmes de mathématiques – cycles 2, 3 et 4",
+    "officialReference": "À compléter : références des bulletins officiels en vigueur (programmes et repères annuels de progression), à vérifier par un relecteur pédagogique."
+  },
+  "cycles": [
+    { "code": "C2", "name": "Cycle 2 – cycle des apprentissages fondamentaux", "levels": [
+      { "code": "CP", "name": "CP", "order": 1 },
+      { "code": "CE1", "name": "CE1", "order": 2 },
+      { "code": "CE2", "name": "CE2", "order": 3 } ] },
+    { "code": "C3", "name": "Cycle 3 – cycle de consolidation", "levels": [
+      { "code": "CM1", "name": "CM1", "order": 4 },
+      { "code": "CM2", "name": "CM2", "order": 5 },
+      { "code": "6E", "name": "6ème", "order": 6 } ] },
+    { "code": "C4", "name": "Cycle 4 – cycle des approfondissements", "levels": [
+      { "code": "5E", "name": "5ème", "order": 7 },
+      { "code": "4E", "name": "4ème", "order": 8 },
+      { "code": "3E", "name": "3ème", "order": 9 } ] }
+  ],
+  "domains": [
+    { "code": "NC", "name": "Nombres et calculs" },
+    { "code": "GM", "name": "Grandeurs et mesures" },
+    { "code": "EG", "name": "Espace et géométrie" },
+    { "code": "OGD", "name": "Organisation et gestion de données, fonctions" },
+    { "code": "AP", "name": "Algorithmique et programmation" }
+  ],
+  "sources": [
+    {
+      "code": "MATHQUEST-ORIGINAL",
+      "title": "Contenus originaux MathQuest (rédaction interne)",
+      "license": "Propriétaire – A4SCONSULTING",
+      "commercialUseAllowed": true,
+      "notes": "Exercices rédigés pour MathQuest, sans reprise de manuels ni de ressources tierces. Statut PendingValidation : relecture pédagogique requise."
+    }
+  ]
+}

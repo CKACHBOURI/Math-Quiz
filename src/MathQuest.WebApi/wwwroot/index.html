@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathQuest – banc d'essai des exercices</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>MathQuest <span>banc d'essai du moteur d'exercices</span></h1>
+    <p class="notice">Outil interne de test. Contenus de démonstration en attente de validation pédagogique.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="choose-title">
+      <h2 id="choose-title">1. Choisir</h2>
+      <label for="level">Niveau scolaire</label>
+      <select id="level"></select>
+      <label for="exercise">Exercice</label>
+      <select id="exercise"></select>
+      <label for="seed">Seed (facultative, pour rejouer exactement le même exercice)</label>
+      <input id="seed" type="number" min="0" inputmode="numeric" placeholder="aléatoire">
+      <button id="play" type="button">Nouvel exercice</button>
+    </section>
+
+    <section class="panel" aria-labelledby="play-title" aria-live="polite">
+      <h2 id="play-title">2. Jouer</h2>
+      <p id="meta" class="meta"></p>
+      <p id="question" class="question">Choisis un exercice puis clique sur « Nouvel exercice ».</p>
+      <div id="choices" class="choices" role="group" aria-label="Réponses proposées"></div>
+      <form id="answer-form" hidden>
+        <label for="answer">Ta réponse</label>
+        <div class="row">
+          <input id="answer" autocomplete="off" maxlength="64">
+          <button type="submit">Valider</button>
+        </div>
+      </form>
+      <button id="hint-button" type="button" class="secondary" hidden>Afficher l'indice</button>
+      <p id="hint" class="hint" hidden></p>
+      <div id="feedback" class="feedback" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="/openapi/v1.json">OpenAPI</a> · <a href="/health/ready">Santé</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

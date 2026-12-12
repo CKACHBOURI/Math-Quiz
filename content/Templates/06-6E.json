@@ -1,0 +1,16 @@
+{ "templates": [
+  { "id": "6E-DEC-T01", "skillCode": "6E-NC-DECMUL", "schoolLevel": "6E", "title": "Décimal × décimal", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
+    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 0.2, "max": 3, "step": 0.1 }, { "name": "b", "min": 0.2, "max": 3, "step": 0.1 } ],
+    "constraints": [ "a != floor(a)", "b != floor(b)" ], "solution": "a * b", "answerFormat": "Decimal",
+    "distractors": [ { "expression": "a * b * 10", "errorCode": "DecimalPlacesCount", "feedback": "Compte le nombre total de chiffres après la virgule dans les deux facteurs." } ],
+    "hint": "Calcule {=a * 10} × {=b * 10}, puis divise par 100.", "explanation": "{=a * 10} × {=b * 10} = {=a * b * 100} ; il y a deux chiffres après la virgule au total, donc {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "6E-POURC-T01", "skillCode": "6E-OGD-POURC", "schoolLevel": "6E", "title": "Appliquer un pourcentage", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
+    "question": "Combien font {p} % de {n} ?", "variables": [ { "name": "p", "values": [ 10, 20, 25, 50, 75 ] }, { "name": "n", "values": [ 20, 40, 60, 80, 100, 120, 200, 400 ] } ],
+    "solution": "p * n / 100", "answerFormat": "Auto",
+    "distractors": [ { "expression": "n - p", "errorCode": "SubtractedPercent", "feedback": "{p} % de {n}, c'est {p} centièmes de {n}." } ],
+    "hint": "{p} % de {n}, c'est {n} × {p} ÷ 100.", "explanation": "{n} × {p} ÷ 100 = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "6E-AIRE-T01", "skillCode": "6E-GM-AIREREC", "schoolLevel": "6E", "title": "Aire du rectangle", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 40,
+    "question": "Quelle est l'aire d'un rectangle de {L} cm sur {l} cm ?", "variables": [ { "name": "L", "min": 3, "max": 15 }, { "name": "l", "min": 2, "max": 10 } ],
+    "constraints": [ "L > l" ], "solution": "L * l", "answerFormat": "Integer", "unit": "cm²",
+    "distractors": [ { "expression": "2 * (L + l)", "errorCode": "PerimeterInsteadOfArea", "feedback": "Tu as calculé le périmètre. L'aire est la surface : longueur × largeur." } ],
+    "hint": "Aire du rectangle = longueur × largeur.", "explanation": "{L} × {l} = {answer} cm².", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

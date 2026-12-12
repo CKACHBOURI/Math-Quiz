@@ -1,0 +1,9 @@
+{ "schoolLevel": "CE1", "chapters": [
+  { "code": "CE1-NC-NUM", "name": "Les nombres jusqu'à 1 000", "domain": "NC", "order": 1, "skills": [
+    { "code": "CE1-NC-NUM1000", "name": "Lire, écrire et décomposer les nombres jusqu'à 1 000", "officialReference": "Cycle 2 – Nombres et calculs (repère CE1 à vérifier)", "prerequisites": [ "CP-NC-NUM100" ] } ] },
+  { "code": "CE1-NC-CALC", "name": "Additionner et multiplier", "domain": "NC", "order": 2, "skills": [
+    { "code": "CE1-NC-ADD3", "name": "Additionner un nombre à trois chiffres et un nombre à deux chiffres", "officialReference": "Cycle 2 – Calcul (repère CE1 à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] },
+    { "code": "CE1-NC-TAB25", "name": "Connaître les tables de multiplication par 2 et par 5", "officialReference": "Cycle 2 – Calcul mental (repère CE1 à vérifier)" },
+    { "code": "CE1-NC-DOUBLE", "name": "Calculer le double d'un nombre", "officialReference": "Cycle 2 – Calcul mental (repère CE1 à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] } ] },
+  { "code": "CE1-GM-LONG", "name": "Mesurer des longueurs", "domain": "GM", "order": 3, "skills": [
+    { "code": "CE1-GM-METRE", "name": "Connaître la relation entre le mètre et le centimètre", "officialReference": "Cycle 2 – Grandeurs et mesures (repère CE1 à vérifier)" } ] } ] }

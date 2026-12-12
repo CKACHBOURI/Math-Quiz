@@ -1,0 +1,8 @@
+{ "schoolLevel": "CM1", "chapters": [
+  { "code": "CM1-NC-DIV", "name": "La division euclidienne", "domain": "NC", "order": 1, "skills": [
+    { "code": "CM1-NC-DIVEUC", "name": "Déterminer le quotient d'une division euclidienne", "officialReference": "Cycle 3 – Nombres et calculs (repère CM1 à vérifier)", "prerequisites": [ "CE2-NC-PARTAGE" ] } ] },
+  { "code": "CM1-NC-FRADEC", "name": "Fractions et nombres décimaux", "domain": "NC", "order": 2, "skills": [
+    { "code": "CM1-NC-FRAC", "name": "Comprendre et utiliser des fractions simples", "officialReference": "Cycle 3 – Fractions (repère CM1 à vérifier)" },
+    { "code": "CM1-NC-DECADD", "name": "Additionner des nombres décimaux (dixièmes)", "officialReference": "Cycle 3 – Nombres décimaux (repère CM1 à vérifier)", "prerequisites": [ "CM1-NC-FRAC" ] } ] },
+  { "code": "CM1-GM-PERIM", "name": "Périmètres", "domain": "GM", "order": 3, "skills": [
+    { "code": "CM1-GM-PERIREC", "name": "Calculer le périmètre d'un rectangle", "officialReference": "Cycle 3 – Grandeurs et mesures (repère CM1 à vérifier)", "prerequisites": [ "CE1-GM-METRE" ] } ] } ] }

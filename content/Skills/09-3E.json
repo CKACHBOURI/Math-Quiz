@@ -1,0 +1,10 @@
+{ "schoolLevel": "3E", "chapters": [
+  { "code": "3E-OGD-FONC", "name": "Fonctions et probabilités", "domain": "OGD", "order": 1, "skills": [
+    { "code": "3E-OGD-AFFINE", "name": "Calculer l'image d'un nombre par une fonction affine", "officialReference": "Cycle 4 – Fonctions (repère 3ème à vérifier)", "prerequisites": [ "5E-NC-SUBST" ] },
+    { "code": "3E-OGD-PROBA", "name": "Calculer une probabilité dans une situation d'équiprobabilité", "officialReference": "Cycle 4 – Probabilités (repère 3ème à vérifier)", "prerequisites": [ "CM1-NC-FRAC" ] } ] },
+  { "code": "3E-NC-LIT", "name": "Calcul littéral et arithmétique", "domain": "NC", "order": 2, "skills": [
+    { "code": "3E-NC-IDREM", "name": "Utiliser l'égalité a² − b² = (a + b)(a − b)", "officialReference": "Cycle 4 – Calcul littéral (repère 3ème à vérifier)", "prerequisites": [ "4E-NC-PUISS" ] },
+    { "code": "3E-NC-PREMIER", "name": "Reconnaître un nombre premier", "officialReference": "Cycle 4 – Arithmétique (repère à vérifier)" } ] },
+  { "code": "3E-EG-THALES", "name": "Théorème de Thalès et trigonométrie", "domain": "EG", "order": 3, "skills": [
+    { "code": "3E-EG-THALES", "name": "Calculer une longueur avec le théorème de Thalès", "officialReference": "Cycle 4 – Espace et géométrie (repère 3ème à vérifier)", "prerequisites": [ "CM2-OGD-PROP" ] },
+    { "code": "3E-EG-TRIGO", "name": "Connaître les rapports trigonométriques dans le triangle rectangle", "officialReference": "Cycle 4 – Espace et géométrie (repère 3ème à vérifier)", "prerequisites": [ "4E-EG-PYTH" ] } ] } ] }

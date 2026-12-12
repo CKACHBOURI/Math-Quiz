@@ -1,0 +1,12 @@
+{ "exercises": [
+  { "id": "CM1-FIX-001", "skillCode": "CM1-NC-FRAC", "schoolLevel": "CM1", "type": "MultipleChoice", "difficulty": 1, "experiencePoints": 10,
+    "question": "Quelle fraction représente la moitié ?", "choices": [ "1/2", "1/3", "2/1", "1/4" ], "correctAnswer": "1/2",
+    "commonErrors": [ { "answer": "2/1", "errorCode": "InvertedFraction", "feedback": "2/1 vaut 2. La moitié, c'est une part sur deux." } ],
+    "hint": "On partage en 2 parts égales et on en prend 1.", "explanation": "La moitié s'écrit 1/2.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM1-FIX-002", "skillCode": "CM1-NC-FRAC", "schoolLevel": "CM1", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 10,
+    "question": "Vrai ou faux : 3/4 est plus grand que 1.", "correctAnswer": "Faux",
+    "hint": "1 = 4/4.", "explanation": "3/4 est plus petit que 4/4, donc plus petit que 1.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM1-FIX-003", "skillCode": "CM1-NC-DECADD", "schoolLevel": "CM1", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Combien font 0,5 + 0,5 ?", "correctAnswer": "1",
+    "commonErrors": [ { "answer": "0,10", "errorCode": "DecimalAsWholeNumbers", "feedback": "5 dixièmes + 5 dixièmes = 10 dixièmes = 1 unité." } ],
+    "hint": "0,5, c'est 5 dixièmes.", "explanation": "5 dixièmes + 5 dixièmes = 10 dixièmes = 1.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

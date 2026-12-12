@@ -1,0 +1,8 @@
+{ "schoolLevel": "5E", "chapters": [
+  { "code": "5E-NC-REL", "name": "Nombres relatifs", "domain": "NC", "order": 1, "skills": [
+    { "code": "5E-NC-RELADD", "name": "Additionner et comparer des nombres relatifs", "officialReference": "Cycle 4 – Nombres et calculs (repère 5ème à vérifier)" } ] },
+  { "code": "5E-NC-CALC", "name": "Calcul numérique et littéral", "domain": "NC", "order": 2, "skills": [
+    { "code": "5E-NC-PRIO", "name": "Appliquer les priorités opératoires", "officialReference": "Cycle 4 – Nombres et calculs (repère 5ème à vérifier)", "prerequisites": [ "CE2-NC-TABLES" ] },
+    { "code": "5E-NC-SUBST", "name": "Calculer la valeur d'une expression littérale (substitution)", "officialReference": "Cycle 4 – Calcul littéral (repère 5ème à vérifier)", "prerequisites": [ "5E-NC-PRIO" ] } ] },
+  { "code": "5E-NC-FRA", "name": "Fractions", "domain": "NC", "order": 3, "skills": [
+    { "code": "5E-NC-FRAADD", "name": "Additionner des fractions dont un dénominateur est multiple de l'autre", "officialReference": "Cycle 4 – Fractions (repère 5ème à vérifier)", "prerequisites": [ "CM2-NC-FRAADD" ] } ] } ] }

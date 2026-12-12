@@ -1,0 +1,93 @@
+namespace MathQuest.Application.Content;
+
+// Modèles des fichiers JSON du dossier content/ (voir docs/Specifications/ExerciseDocumentSchema.md).
+
+public sealed class CurriculumFile
+{
+    public required EducationSystemItem EducationSystem { get; init; }
+    public required CodeNameItem Subject { get; init; }
+    public required CurriculumVersionItem CurriculumVersion { get; init; }
+    public List<CycleItem> Cycles { get; init; } = [];
+    public List<CodeNameItem> Domains { get; init; } = [];
+    public List<SourceItem> Sources { get; init; } = [];
+}
+
+public sealed class EducationSystemItem
+{
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+    public required string CountryCode { get; init; }
+    public required string LanguageCode { get; init; }
+}
+
+public sealed class CodeNameItem
+{
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+}
+
+public sealed class CurriculumVersionItem
+{
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+    public string? OfficialReference { get; init; }
+}
+
+public sealed class CycleItem
+{
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+    public List<LevelItem> Levels { get; init; } = [];
+}
+
+public sealed class LevelItem
+{
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+    public int Order { get; init; }
+}
+
+public sealed class SourceItem
+{
+    public required string Code { get; init; }
+    public required string Title { get; init; }
+    public string? Url { get; init; }
+    public required string License { get; init; }
+    public bool CommercialUseAllowed { get; init; }
+    public DateTime? RetrievedAtUtc { get; init; }
+    public string? Notes { get; init; }
+}
+
+public sealed class SkillsFile
+{
+    public required string SchoolLevel { get; init; }
+    public List<ChapterItem> Chapters { get; init; } = [];
+}
+
+public sealed class ChapterItem
+{
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+    public required string Domain { get; init; }
+    public int Order { get; init; }
+    public List<SkillItem> Skills { get; init; } = [];
+}
+
+public sealed class SkillItem
+{
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+    public string? Description { get; init; }
+    public string? OfficialReference { get; init; }
+    public bool ReferenceVerified { get; init; }
+    public List<string> Prerequisites { get; init; } = [];
+}
+
+/// <summary>Métadonnées éditoriales communes aux exercices fixes et aux modèles (lues à côté de la définition).</summary>
+public sealed class ContentMetadata
+{
+    public string Status { get; init; } = "Draft";
+    public int Version { get; init; } = 1;
+    public string LanguageCode { get; init; } = "fr-FR";
+    public string? Source { get; init; }
+}

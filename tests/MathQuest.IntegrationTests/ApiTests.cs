@@ -1,0 +1,226 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using MathQuest.Application.Content;
+using MathQuest.Contracts;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace MathQuest.IntegrationTests;
+
+public sealed partial class ApiTests(MathQuestApiFactory factory) : IClassFixture<MathQuestApiFactory>
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    private readonly HttpClient _client = factory.CreateClient();
+
+    [Theory]
+    [InlineData("/health/live")]
+    [InlineData("/health/ready")]
+    public async Task HealthChecks_AreHealthy(string url)
+    {
+        var response = await _client.GetAsync(url);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task SchoolLevels_AreTheNineFrenchLevelsInOrder()
+    {
+        var levels = await _client.GetFromJsonAsync<List<SchoolLevelDto>>("/api/v1/school-levels", Json);
+        Assert.Equal(["CP", "CE1", "CE2", "CM1", "CM2", "6E", "5E", "4E", "3E"], levels!.Select(l => l.Code));
+        Assert.Equal("C2", levels![0].CycleCode);
+        Assert.Equal("C4", levels[^1].CycleCode);
+    }
+
+    [Fact]
+    public async Task Skills_ArePagedAndFiltered()
+    {
+        var page = await _client.GetFromJsonAsync<PagedResult<SkillDto>>("/api/v1/skills?schoolLevel=CE2&pageSize=2", Json);
+        Assert.Equal(2, page!.Items.Count);
+        Assert.Equal(4, page.TotalCount);
+        Assert.All(page.Items, s => Assert.Equal("CE2", s.SchoolLevel));
+
+        var tables = await _client.GetFromJsonAsync<PagedResult<SkillDto>>("/api/v1/skills?search=CE2-NC-MUL21", Json);
+        var skill = Assert.Single(tables!.Items);
+        Assert.Contains("CE2-NC-TABLES", skill.Prerequisites);
+        Assert.False(skill.ReferenceVerified);
+    }
+
+    [Fact]
+    public async Task Chapters_UnknownLevel_Returns404ProblemDetails()
+    {
+        var response = await _client.GetAsync("/api/v1/chapters?schoolLevel=TERMINALE");
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+    }
+
+    [Fact]
+    public async Task ContentImport_IsCompleteIdempotentAndErrorFree()
+    {
+        using var scope = factory.Services.CreateScope();
+        var importer = scope.ServiceProvider.GetRequiredService<ContentImporter>();
+        var report = await importer.ImportAsync(TestPaths.ContentRoot, CancellationToken.None);
+        Assert.Empty(report.Errors);
+        Assert.Equal(9, report.SchoolLevels);
+        Assert.Equal(27, report.Templates);
+        Assert.Equal(27, report.FixedExercises);
+
+        var list = await _client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
+        Assert.Equal(54, list!.TotalCount);
+    }
+
+    [Fact]
+    public async Task Generate_WithSeed_IsDeterministicAndNeverLeaksAnswer()
+    {
+        var request = new GenerateExercisesRequest("CE2-MUL-001", Seed: 4242, Count: 3);
+        var first = await _client.PostAsJsonAsync("/api/v1/exercises/generate", request);
+        var second = await _client.PostAsJsonAsync("/api/v1/exercises/generate", request);
+        Assert.Equal(HttpStatusCode.OK, first.StatusCode);
+
+        var raw = await first.Content.ReadAsStringAsync();
+        Assert.Equal(raw, await second.Content.ReadAsStringAsync());
+        Assert.DoesNotContain("correctAnswer", raw, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("explanation", raw, StringComparison.OrdinalIgnoreCase);
+
+        var exercises = JsonSerializer.Deserialize<List<PlayableExerciseDto>>(raw, Json)!;
+        Assert.Equal([4242L, 4243L, 4244L], exercises.Select(e => e.Seed!.Value));
+    }
+
+    [Fact]
+    public async Task Validate_Template_CorrectAndIncorrectAnswers()
+    {
+        var generated = await GenerateAsync("CE2-MUL-001", 777);
+        var match = MultiplicationRegex().Match(generated.Question);
+        var product = int.Parse(match.Groups[1].Value) * int.Parse(match.Groups[2].Value);
+
+        var correct = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", product.ToString(), 777));
+        Assert.True(correct.IsCorrect);
+        Assert.Equal(10, correct.ExperienceEarned);
+        Assert.Equal(product.ToString(), correct.CorrectAnswer);
+
+        // Premier essai faux : ni réponse ni explication révélées, aucun XP, retour bienveillant.
+        var wrongFirst = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", (product + 1).ToString(), 777, AttemptNumber: 1));
+        Assert.False(wrongFirst.IsCorrect);
+        Assert.Null(wrongFirst.CorrectAnswer);
+        Assert.Null(wrongFirst.Explanation);
+        Assert.Equal(0, wrongFirst.ExperienceEarned);
+
+        // Deuxième essai faux : la correction est montrée.
+        var wrongSecond = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", (product + 1).ToString(), 777, AttemptNumber: 2));
+        Assert.Equal(product.ToString(), wrongSecond.CorrectAnswer);
+        Assert.NotNull(wrongSecond.Explanation);
+
+        // Réussite au deuxième essai avec indice : XP réduits mais jamais nuls.
+        var late = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", product.ToString(), 777, AttemptNumber: 2, HintUsed: true));
+        Assert.Equal(4, late.ExperienceEarned);
+    }
+
+    [Fact]
+    public async Task Validate_Template_WithoutSeed_Returns400()
+    {
+        var response = await _client.PostAsJsonAsync("/api/v1/exercises/validate", new ValidateAnswerRequest("CE2-MUL-001", "12"));
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.True(problem.GetProperty("errors").TryGetProperty("seed", out _));
+    }
+
+    [Fact]
+    public async Task FixedExercise_PlayAndValidateWithCommonError()
+    {
+        var exercise = await _client.GetFromJsonAsync<PlayableExerciseDto>("/api/v1/exercises/CM2-FRA-001", Json);
+        Assert.Equal("MultipleChoice", exercise!.Presentation);
+        Assert.Equal(4, exercise.Choices.Count);
+
+        var ok = await ValidateAsync(new ValidateAnswerRequest("CM2-FRA-001", "5/7"));
+        Assert.True(ok.IsCorrect);
+        Assert.Equal(20, ok.ExperienceEarned);
+
+        var error = await ValidateAsync(new ValidateAnswerRequest("CM2-FRA-001", "5/14"));
+        Assert.Equal("AddedDenominators", error.ErrorCode);
+    }
+
+    [Theory]
+    [InlineData("/api/v1/exercises/NOPE-000")]
+    public async Task UnknownExercise_Returns404(string url) =>
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync(url)).StatusCode);
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(21)]
+    public async Task Generate_InvalidCount_Returns400(int count)
+    {
+        var response = await _client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest("CE2-MUL-001", 1, count));
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Generate_MalformedJson_Returns400()
+    {
+        using var content = new StringContent("{ not json", System.Text.Encoding.UTF8, "application/json");
+        var response = await _client.PostAsync("/api/v1/exercises/generate", content);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Responses_CarrySecurityHeaders()
+    {
+        var response = await _client.GetAsync("/api/v1/school-levels");
+        Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+        Assert.Equal("DENY", response.Headers.GetValues("X-Frame-Options").Single());
+        Assert.Contains("frame-ancestors 'none'", response.Headers.GetValues("Content-Security-Policy").Single(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task TestPage_IsServed()
+    {
+        var html = await _client.GetStringAsync("/");
+        Assert.Contains("MathQuest", html, StringComparison.Ordinal);
+    }
+
+    private async Task<PlayableExerciseDto> GenerateAsync(string code, long seed)
+    {
+        var response = await _client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest(code, seed));
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<List<PlayableExerciseDto>>(Json))!.Single();
+    }
+
+    private async Task<AnswerResultDto> ValidateAsync(ValidateAnswerRequest request)
+    {
+        var response = await _client.PostAsJsonAsync("/api/v1/exercises/validate", request);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<AnswerResultDto>(Json))!;
+    }
+
+    [GeneratedRegex(@"^(\d+) × (\d+) = \?$")]
+    private static partial Regex MultiplicationRegex();
+}
+
+public sealed class PublishedOnlyTests(PublishedOnlyApiFactory factory) : IClassFixture<PublishedOnlyApiFactory>
+{
+    [Fact]
+    public async Task UnpublishedContent_IsNotServed()
+    {
+        var client = factory.CreateClient();
+        var list = await client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises", new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.Equal(0, list!.TotalCount);
+
+        var response = await client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest("CE2-MUL-001", 1));
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+}
+
+public sealed class RateLimitingTests(RateLimitedApiFactory factory) : IClassFixture<RateLimitedApiFactory>
+{
+    [Fact]
+    public async Task Generate_IsRateLimited()
+    {
+        var client = factory.CreateClient();
+        var statuses = new List<HttpStatusCode>();
+        for (var i = 0; i < 5; i++)
+        {
+            var response = await client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest("CE2-MUL-001", i));
+            statuses.Add(response.StatusCode);
+        }
+
+        Assert.Contains(HttpStatusCode.TooManyRequests, statuses);
+    }
+}

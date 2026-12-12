@@ -1,0 +1,16 @@
+{ "templates": [
+  { "id": "CM1-DIV-T01", "skillCode": "CM1-NC-DIVEUC", "schoolLevel": "CM1", "title": "Quotient d'une division euclidienne", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
+    "question": "Dans la division euclidienne de {a} par {b}, quel est le quotient ?", "variables": [ { "name": "a", "min": 20, "max": 99 }, { "name": "b", "min": 3, "max": 9 } ],
+    "constraints": [ "a % b != 0" ], "solution": "floor(a / b)", "answerFormat": "Integer",
+    "distractors": [ { "expression": "a % b", "errorCode": "GaveRemainder", "feedback": "Ça, c'est le reste. Le quotient est le nombre de fois que {b} entre dans {a}." }, { "expression": "floor(a / b) + 1", "errorCode": "QuotientTooBig", "feedback": "Vérifie : {b} × ce nombre ne doit pas dépasser {a}." } ],
+    "hint": "Cherche le plus grand multiple de {b} inférieur à {a}.", "explanation": "{a} = {b} × {answer} + {=a % b}, avec un reste {=a % b} inférieur à {b}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM1-PER-T01", "skillCode": "CM1-GM-PERIREC", "schoolLevel": "CM1", "title": "Périmètre du rectangle", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
+    "question": "Un rectangle mesure {L} cm de long et {l} cm de large. Quel est son périmètre ?", "variables": [ { "name": "L", "min": 3, "max": 20 }, { "name": "l", "min": 2, "max": 15 } ],
+    "constraints": [ "L > l" ], "solution": "2 * (L + l)", "answerFormat": "Integer", "unit": "cm",
+    "distractors": [ { "expression": "L + l", "errorCode": "HalfPerimeter", "feedback": "Un rectangle a quatre côtés : deux longueurs et deux largeurs." }, { "expression": "L * l", "errorCode": "AreaInsteadOfPerimeter", "feedback": "Tu as calculé l'aire. Le périmètre est le tour de la figure." } ],
+    "hint": "Le périmètre est le tour : longueur + largeur + longueur + largeur.", "explanation": "{L} + {l} + {L} + {l} = {answer} cm.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM1-DEC-T01", "skillCode": "CM1-NC-DECADD", "schoolLevel": "CM1", "title": "Additionner des dixièmes", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 40,
+    "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 1.1, "max": 9.9, "step": 0.1 }, { "name": "b", "min": 0.1, "max": 0.9, "step": 0.1 } ],
+    "constraints": [ "a != floor(a)" ], "solution": "a + b", "answerFormat": "Decimal",
+    "distractors": [ { "expression": "floor(a) + (a - floor(a) + b) / 10", "errorCode": "DecimalAlignment", "feedback": "Aligne bien les dixièmes : 0,9 + 0,2 = 1,1." } ],
+    "hint": "Additionne les dixièmes ensemble : 10 dixièmes font 1 unité.", "explanation": "{a} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

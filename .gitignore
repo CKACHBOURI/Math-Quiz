@@ -480,3 +480,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# MathQuest
+*.db
+*.db-shm
+*.db-wal
+.env
+

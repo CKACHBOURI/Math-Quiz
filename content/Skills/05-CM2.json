@@ -1,0 +1,9 @@
+{ "schoolLevel": "CM2", "chapters": [
+  { "code": "CM2-NC-FRA", "name": "Fractions", "domain": "NC", "order": 1, "skills": [
+    { "code": "CM2-NC-FRAADD", "name": "Additionner des fractions de même dénominateur", "officialReference": "Cycle 3 – Fractions (niveau à vérifier : CM2 ou 6ème)", "prerequisites": [ "CM1-NC-FRAC" ] } ] },
+  { "code": "CM2-NC-DEC", "name": "Calculer avec les décimaux", "domain": "NC", "order": 2, "skills": [
+    { "code": "CM2-NC-DECMUL", "name": "Multiplier un nombre décimal par un nombre entier", "officialReference": "Cycle 3 – Nombres décimaux (repère CM2 à vérifier)", "prerequisites": [ "CM1-NC-DECADD" ] },
+    { "code": "CM2-NC-DECCOMP", "name": "Comparer des nombres décimaux", "officialReference": "Cycle 3 – Nombres décimaux (repère CM2 à vérifier)", "prerequisites": [ "CM1-NC-DECADD" ] } ] },
+  { "code": "CM2-OGD-PROP", "name": "Proportionnalité", "domain": "OGD", "order": 3, "skills": [
+    { "code": "CM2-OGD-PROP", "name": "Résoudre un problème de proportionnalité simple", "officialReference": "Cycle 3 – Proportionnalité (repère CM2 à vérifier)", "prerequisites": [ "CE2-NC-MUL21" ] },
+    { "code": "CM2-GM-KM", "name": "Convertir des kilomètres en mètres", "officialReference": "Cycle 3 – Grandeurs et mesures (repère CM2 à vérifier)", "prerequisites": [ "CE1-GM-METRE" ] } ] } ] }

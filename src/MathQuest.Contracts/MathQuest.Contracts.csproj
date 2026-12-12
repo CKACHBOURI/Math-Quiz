@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- DTO publics de l'API : indépendants des entités EF Core, réutilisables par les clients .NET (Blazor, outils). -->
+</Project>

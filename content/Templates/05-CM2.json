@@ -1,0 +1,16 @@
+{ "templates": [
+  { "id": "CM2-FRA-T01", "skillCode": "CM2-NC-FRAADD", "schoolLevel": "CM2", "title": "Fractions de même dénominateur", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 30,
+    "question": "Combien font {a}/{d} + {b}/{d} ?", "variables": [ { "name": "d", "min": 3, "max": 12 }, { "name": "a", "min": 1, "max": 9 }, { "name": "b", "min": 1, "max": 9 } ],
+    "constraints": [ "a < d", "b < d", "a + b < d" ], "solution": "(a + b) / d", "answerFormat": "Fraction", "presentation": "MultipleChoice", "choiceCount": 4,
+    "distractors": [ { "expression": "(a + b) / (2 * d)", "errorCode": "AddedDenominators", "feedback": "On additionne les numérateurs et on garde le dénominateur." }, { "expression": "(a * b) / d", "errorCode": "MultipliedNumerators" } ],
+    "hint": "Les dénominateurs sont identiques.", "explanation": "On additionne les numérateurs ({a} + {b} = {=a + b}) et on conserve le dénominateur {d} : {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM2-DEC-T01", "skillCode": "CM2-NC-DECMUL", "schoolLevel": "CM2", "title": "Décimal × entier", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
+    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 1.1, "max": 9.9, "step": 0.1 }, { "name": "b", "min": 2, "max": 9 } ],
+    "constraints": [ "a != floor(a)" ], "solution": "a * b", "answerFormat": "Decimal",
+    "distractors": [ { "expression": "a * b * 10", "errorCode": "ForgotDecimalPoint", "feedback": "N'oublie pas la virgule dans le résultat." } ],
+    "hint": "Calcule {=a * 10} × {b}, puis replace la virgule.", "explanation": "{=a * 10} × {b} = {=a * 10 * b}, donc {a} × {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CM2-PROP-T01", "skillCode": "CM2-OGD-PROP", "schoolLevel": "CM2", "title": "Proportionnalité : le prix des cahiers", "difficulty": 3, "experiencePoints": 25, "estimatedDurationSeconds": 60,
+    "question": "{n1} cahiers coûtent {=n1 * p} €. Combien coûtent {n2} cahiers ?", "variables": [ { "name": "p", "min": 2, "max": 9 }, { "name": "n1", "min": 2, "max": 5 }, { "name": "n2", "min": 6, "max": 10 } ],
+    "solution": "n2 * p", "answerFormat": "Integer", "unit": "€",
+    "distractors": [ { "expression": "n1 * p + (n2 - n1)", "errorCode": "AdditiveReasoning", "feedback": "Ce n'est pas une situation où l'on ajoute : cherche d'abord le prix d'un cahier." } ],
+    "hint": "Calcule d'abord le prix d'un seul cahier.", "explanation": "Un cahier coûte {=n1 * p} ÷ {n1} = {p} €, donc {n2} cahiers coûtent {n2} × {p} = {answer} €.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

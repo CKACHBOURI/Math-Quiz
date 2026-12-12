@@ -1,0 +1,7 @@
+{ "schoolLevel": "CP", "chapters": [
+  { "code": "CP-NC-NUM", "name": "Les nombres jusqu'à 100", "domain": "NC", "order": 1, "skills": [
+    { "code": "CP-NC-NUM100", "name": "Lire, écrire, comparer et décomposer les nombres jusqu'à 100", "description": "Unités et dizaines, nombre suivant/précédent, comparaison.", "officialReference": "Cycle 2 – Nombres et calculs (repère CP à vérifier)" } ] },
+  { "code": "CP-NC-CALC", "name": "Calculer avec des petits nombres", "domain": "NC", "order": 2, "skills": [
+    { "code": "CP-NC-ADD20", "name": "Additionner deux nombres (somme jusqu'à 20)", "officialReference": "Cycle 2 – Calcul mental (repère CP à vérifier)" },
+    { "code": "CP-NC-SUB20", "name": "Soustraire dans les nombres jusqu'à 20", "officialReference": "Cycle 2 – Calcul mental (repère CP à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] },
+    { "code": "CP-NC-COMP10", "name": "Connaître les compléments à 10", "officialReference": "Cycle 2 – Calcul mental (repère CP à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] } ] } ] }

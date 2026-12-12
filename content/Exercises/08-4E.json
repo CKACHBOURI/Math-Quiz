@@ -1,0 +1,12 @@
+{ "exercises": [
+  { "id": "4E-FIX-001", "skillCode": "4E-NC-PUISS", "schoolLevel": "4E", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Combien vaut 10 puissance 3 ?", "correctAnswer": "1000",
+    "commonErrors": [ { "answer": "30", "errorCode": "MultipliedByExponent", "feedback": "10 puissance 3 = 10 × 10 × 10." } ],
+    "hint": "10 × 10 × 10.", "explanation": "10 × 10 × 10 = 1 000.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "4E-FIX-002", "skillCode": "4E-NC-RELMUL", "schoolLevel": "4E", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
+    "question": "Vrai ou faux : (−3) × (−4) = −12.", "correctAnswer": "Faux",
+    "hint": "Le produit de deux nombres négatifs est positif.", "explanation": "(−3) × (−4) = 12.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "4E-FIX-003", "skillCode": "4E-EG-PYTH", "schoolLevel": "4E", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 20,
+    "question": "Un triangle rectangle a des côtés de l'angle droit de 6 cm et 8 cm. Combien mesure l'hypoténuse ?", "choices": [ "10 cm", "14 cm", "100 cm", "48 cm" ], "correctAnswer": "10 cm", "unit": "cm",
+    "commonErrors": [ { "answer": "14 cm", "errorCode": "AddedSides", "feedback": "On additionne les carrés : 36 + 64." }, { "answer": "100 cm", "errorCode": "ForgotSquareRoot", "feedback": "100 est le carré de l'hypoténuse." } ],
+    "hint": "6² + 8² = ?", "explanation": "6² + 8² = 36 + 64 = 100, et la racine carrée de 100 est 10.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

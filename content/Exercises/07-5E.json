@@ -1,0 +1,11 @@
+{ "exercises": [
+  { "id": "5E-FIX-001", "skillCode": "5E-NC-RELADD", "schoolLevel": "5E", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
+    "question": "Vrai ou faux : −5 est plus grand que −2.", "correctAnswer": "Faux",
+    "hint": "Place les deux nombres sur une droite graduée.", "explanation": "−5 est plus loin de zéro du côté négatif : −5 < −2.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "5E-FIX-002", "skillCode": "5E-NC-FRAADD", "schoolLevel": "5E", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 15,
+    "question": "Quelle est la forme irréductible de 12/18 ?", "choices": [ "2/3", "6/9", "4/6", "3/2" ], "correctAnswer": "2/3", "requireSimplifiedFraction": true,
+    "hint": "Divise le numérateur et le dénominateur par 6.", "explanation": "12 ÷ 6 = 2 et 18 ÷ 6 = 3, donc 12/18 = 2/3.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "5E-FIX-003", "skillCode": "5E-NC-PRIO", "schoolLevel": "5E", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Calcule 2 + 3 × 4.", "correctAnswer": "14",
+    "commonErrors": [ { "answer": "20", "errorCode": "PriorityIgnored", "feedback": "La multiplication est prioritaire : 3 × 4 d'abord." } ],
+    "hint": "La multiplication passe avant l'addition.", "explanation": "3 × 4 = 12, puis 2 + 12 = 14.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

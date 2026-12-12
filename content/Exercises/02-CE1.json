@@ -1,0 +1,12 @@
+{ "exercises": [
+  { "id": "CE1-FIX-001", "skillCode": "CE1-NC-NUM1000", "schoolLevel": "CE1", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Dans le nombre 352, quel est le chiffre des centaines ?", "correctAnswer": "3",
+    "commonErrors": [ { "answer": "2", "errorCode": "UnitsInsteadOfHundreds", "feedback": "2 est le chiffre des unités." } ],
+    "hint": "Les centaines sont le premier chiffre d'un nombre à trois chiffres.", "explanation": "352 = 3 centaines, 5 dizaines et 2 unités.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE1-FIX-002", "skillCode": "CE1-GM-METRE", "schoolLevel": "CE1", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Combien de centimètres y a-t-il dans 1 mètre ?", "correctAnswer": "100", "unit": "cm",
+    "commonErrors": [ { "answer": "10", "errorCode": "ConfusedWithDecimetre", "feedback": "10 cm, c'est un décimètre." } ],
+    "hint": "Pense à la règle d'un mètre de la classe.", "explanation": "1 m = 100 cm.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "CE1-FIX-003", "skillCode": "CE1-NC-TAB25", "schoolLevel": "CE1", "type": "TrueFalse", "difficulty": 1, "experiencePoints": 10,
+    "question": "Vrai ou faux : 5 × 4 = 20.", "correctAnswer": "Vrai",
+    "hint": "Compte de 5 en 5 : 5, 10, 15, 20.", "explanation": "5 × 4 = 20.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }

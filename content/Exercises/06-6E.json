@@ -1,0 +1,12 @@
+{ "exercises": [
+  { "id": "6E-FIX-001", "skillCode": "6E-GM-ANGLE", "schoolLevel": "6E", "type": "Numeric", "difficulty": 1, "experiencePoints": 10,
+    "question": "Combien de degrés mesure un angle droit ?", "correctAnswer": "90", "unit": "°",
+    "commonErrors": [ { "answer": "180", "errorCode": "FlatAngle", "feedback": "180°, c'est un angle plat." } ],
+    "hint": "Pense au coin d'une feuille.", "explanation": "Un angle droit mesure 90°.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "6E-FIX-002", "skillCode": "6E-GM-AIREREC", "schoolLevel": "6E", "type": "MultipleChoice", "difficulty": 2, "experiencePoints": 15,
+    "question": "Quelle est l'aire d'un carré de côté 5 cm ?", "choices": [ "25 cm²", "20 cm²", "10 cm²", "5 cm²" ], "correctAnswer": "25 cm²", "unit": "cm²",
+    "commonErrors": [ { "answer": "20 cm²", "errorCode": "PerimeterInsteadOfArea", "feedback": "20 cm est le périmètre. L'aire est côté × côté." } ],
+    "hint": "Aire du carré = côté × côté.", "explanation": "5 × 5 = 25 cm².", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" },
+  { "id": "6E-FIX-003", "skillCode": "6E-GM-AIREREC", "schoolLevel": "6E", "type": "TrueFalse", "difficulty": 2, "experiencePoints": 15,
+    "question": "Vrai ou faux : le périmètre d'un carré de côté 3 cm est 9 cm.", "correctAnswer": "Faux",
+    "hint": "Un carré a quatre côtés.", "explanation": "4 × 3 = 12 cm. 9 cm² serait son aire.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL" } ] }
