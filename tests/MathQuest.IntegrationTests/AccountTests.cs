@@ -253,7 +253,7 @@ public sealed partial class AccountTests(AccountsApiFactory factory) : IClassFix
     }
 
     private static async Task<string?> TitleAsync(HttpResponseMessage response) =>
-        JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement.GetProperty("title").GetString();
+        JsonElement.Parse(await response.Content.ReadAsStringAsync()).GetProperty("title").GetString();
 
     internal static async Task<ChildProfileDto> CreateChildAsync(HttpClient client, string name, string level)
     {
