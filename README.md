@@ -1,7 +1,7 @@
 # MathQuest — L'aventure des nombres
 
 Plateforme éducative de mathématiques du CP à la 3ème. Premier produit : un RPG 2D mobile (Unity) où les
-mathématiques sont le mécanisme central de progression. Ce dépôt contient le socle technique (lot 1).
+mathématiques sont le mécanisme central de progression. Ce dépôt contient le socle technique (lot 1) et les comptes parents, profils enfants, progression et offre gratuite / Premium (lot 2).
 
 > Statut : **lot 1 — socle technique**. Les contenus pédagogiques fournis sont des démonstrations
 > en attente de validation pédagogique (`PendingValidation`). Aucune conformité au programme officiel n'est revendiquée.
@@ -44,4 +44,4 @@ Spécification OpenAPI : http://localhost:5080/openapi/v1.json.
 - [Moteur d'exercices](docs/Specifications/ExerciseEngine.md) et [schéma des documents](docs/Specifications/ExerciseDocumentSchema.md)
 - [Base de données](docs/Database/Database.md) · [API](docs/API/API.md) · [Tests](docs/Testing.md)
 - [Installation et déploiement](docs/Deployment/Deployment.md) · [Dépannage](docs/Troubleshooting.md)
-- [Backlog produit](docs/Backlog.md) · [Roadmap](docs/Roadmap.md) · [Bilan du lot 1](docs/Lots/Lot-01.md)
+- [Backlog produit](docs/Backlog.md) · [Roadmap](docs/Roadmap.md) · [Bilan du lot 1](docs/Lots/Lot-01.md) · [Bilan du lot 2](docs/Lots/Lot-02.md)

@@ -25,7 +25,30 @@ Conventions : clé `Id UNIQUEIDENTIFIER` (UUID v7 généré par l'application), 
 en `DATETIME2` UTC, `RowVersion BIGINT` incrémenté à chaque modification (concurrence optimiste, portable SQLite).
 `Exercise.DefinitionJson` : `NVARCHAR(MAX)` + `CHECK (ISJSON(...) = 1)` (ADR-0005) ; contraintes `CHECK` sur statut, type, difficulté, XP.
 
-Schémas prévus aux lots suivants : `Identity`, `Gaming`, `Progression`, `Billing`, `Administration` (cf. cahier des charges §16).
+`Exercise.AccessTier` (`Free` | `Premium`, défaut `Premium`) : offre requise pour jouer le contenu (ADR-0011).
+
+## Schémas `Accounts`, `Progress`, `Billing` (lot 2)
+
+```mermaid
+erDiagram
+  ParentAccount ||--o{ ParentAccountClaim : ""
+  ParentAccount ||--o{ ParentAccountLogin : ""
+  ParentAccount ||--o{ ParentAccountToken : ""
+  ParentAccount ||--o{ Consent : "trace"
+  ParentAccount ||--o{ ChildProfile : "possède"
+  ParentAccount ||--o{ Subscription : "achète"
+  ChildProfile ||--o{ ExerciseAttempt : ""
+  ChildProfile ||--o{ SkillProgress : ""
+```
+
+- `Accounts.ParentAccount*` : tables d'ASP.NET Core Identity (renommées). Seul le parent a des identifiants (ADR-0010).
+- `Accounts.ChildProfile` : pseudonyme (20 car. max), niveau, avatar, XP total. Ni nom réel, ni date de naissance, ni e-mail.
+- `Accounts.Consent` : objet, version des documents, date de recueil, date de retrait. Pas d'adresse IP.
+- `Progress.ExerciseAttempt` : résultat de chaque réponse (la réponse saisie n'est pas stockée) ; `Progress.SkillProgress` : agrégat par compétence.
+- `Billing.Subscription` : achat in-app vérifié ; `(Store, OriginalTransactionId)` unique. Aucune donnée bancaire.
+- Toutes les données d'une famille sont supprimées en cascade avec le compte parent (droit à l'effacement).
+
+Schémas prévus aux lots suivants : `Gaming`, `Administration` (cf. cahier des charges §16).
 
 ## Commandes
 ```powershell

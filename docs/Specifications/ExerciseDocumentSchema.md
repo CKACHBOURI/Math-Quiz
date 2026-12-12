@@ -21,6 +21,7 @@ L'import (`ContentImporter`) est idempotent (clé : `code`/`id`) et valide chaqu
 | `version` | entier | Version du contenu |
 | `languageCode` | texte | BCP 47, ex. `fr-FR` |
 | `source` | texte | Code d'une `source` déclarée dans `curriculum.json` (provenance et licence) |
+| `accessTier` | texte | `Free` ou `Premium` (défaut `Premium` si absent) : offre requise pour jouer le contenu (ADR-0011) |
 
 ## Modèle dynamique
 

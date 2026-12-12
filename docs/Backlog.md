@@ -41,10 +41,10 @@ Priorités : **P1** MVP jouable, **P2** commercialisation, **P3** évolutions. S
 ## E5 — Comptes, mineurs, RGPD
 | ID | Élément | Prio | Statut |
 |---|---|---|---|
-| E5.1 | ASP.NET Core Identity : compte parent, confirmation email, MFA facultative | P1 | 🔜 |
-| E5.2 | Profils enfants pseudonymes, mode invité local, rattachement ultérieur | P1 | 🔜 |
+| E5.1 | ASP.NET Core Identity : compte parent, confirmation email, MFA facultative | P1 | ✅ lot 2 (MFA non faite) |
+| E5.2 | Profils enfants pseudonymes, mode invité local, rattachement ultérieur | P1 | 🟡 lot 2 : profils faits ; invité local / rattachement à faire (Unity) |
 | E5.3 | Association d'appareil (code/QR à usage unique, expiration, tentatives limitées), rotation des refresh tokens | P1 | 🔜 |
-| E5.4 | Registre des consentements, politiques versionnées, export/suppression, rétention | P1 | ⏳ |
+| E5.4 | Registre des consentements, politiques versionnées, export/suppression, rétention | P1 | 🟡 lot 2 : registre, versions, export, suppression ; durées de rétention à fixer |
 | E5.5 | Modèle de menaces comptes enfants / appareils / paiements ; analyse AIPD | P1 | ⏳ |
 
 ## E6 — Jeu Unity (un monde jouable)
@@ -61,7 +61,7 @@ Maîtrise par compétence (NotStarted → Mastered / NeedsReview), répétition 
 Admin pédagogique (validation, publication, audit) P1 ⏳ ; espace parental (progression, temps de jeu, appareils, consentements) P1 ⏳.
 
 ## E9 — Monétisation
-Freemium, Google Play Billing, validation serveur des achats, droits Premium hors ligne, webhooks idempotents. P2 ⏳
+Freemium, Google Play Billing, validation serveur des achats, droits Premium hors ligne, webhooks idempotents. P2 🟡 lot 2 : offre gratuite/Premium, droits côté serveur, rattachement d'achat (vérificateur simulé) ; vérificateurs App Store / Google Play, notifications serveur des boutiques et droits hors ligne à faire
 
 ## E10 — Mise en production
 Audit sécurité et RGPD, tests de charge, sauvegardes chiffrées et restauration, supervision, publication Android. P2 ⏳

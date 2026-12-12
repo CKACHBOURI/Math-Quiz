@@ -8,7 +8,7 @@ Base : `/api/v1`. Erreurs au format ProblemDetails (RFC 9457). OpenAPI : `/opena
 | GET | `/domains` | Domaines mathématiques |
 | GET | `/chapters?schoolLevel=` | Chapitres (404 si niveau inconnu) |
 | GET | `/skills?schoolLevel=&domain=&chapter=&search=&page=&pageSize=` | Compétences paginées (max 100/page) avec prérequis |
-| GET | `/exercises?schoolLevel=&skill=&kind=&difficulty=&page=&pageSize=` | Catalogue (sans réponses) |
+| GET | `/exercises?schoolLevel=&skill=&kind=&difficulty=&page=&pageSize=` | Catalogue (sans réponses), avec `accessTier` et `locked` |
 | GET | `/exercises/{code}` | Exercice fixe jouable (sans réponse) |
 | POST | `/exercises/generate` | `{ templateCode, seed?, count (1–20) }` → instances jouables + seeds |
 | POST | `/exercises/validate` | `{ exerciseCode, answer, seed?, attemptNumber, hintUsed }` → correction serveur |
@@ -24,4 +24,51 @@ Protections : limitation de débit par IP sur `generate`/`validate` (`RateLimiti
 aux origines configurées, en-têtes de sécurité (CSP, X-Frame-Options, nosniff), HSTS hors développement,
 validation des entrées (400), aucun détail interne dans les erreurs 500.
 
-Non inclus dans ce lot : authentification, comptes, synchronisation, abonnements, administration (routes du cahier des charges §17).
+Les routes d'exercices sont accessibles sans compte : seul le contenu gratuit est alors servi. Avec un jeton (`Authorization: Bearer …`),
+les droits du compte s'appliquent. Un contenu Premium sans abonnement répond **403** avec `"code": "premium-required"` ;
+il reste listé dans le catalogue avec `locked: true` pour que l'application puisse proposer l'abonnement (au parent, voir ADR-0011).
+
+## Compte parent (lot 2)
+
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/account/register` | `{ email, password, acceptTermsOfService, acceptPrivacyPolicy, consentChildDataProcessing, confirmParentalAuthority, documentsVersion }` → 202 et e-mail de confirmation |
+| GET | `/account/confirm-email?userId=&code=` | Lien reçu par e-mail |
+| POST | `/account/resend-confirmation` | `{ email }` → 202 |
+| POST | `/account/login` | `{ email, password }` → `{ tokenType, accessToken, expiresIn, refreshToken }` ; 403 `email-not-confirmed` |
+| POST | `/account/refresh` | `{ refreshToken }` → nouveaux jetons |
+| POST | `/account/forgot-password` | `{ email }` → 202, code envoyé par e-mail |
+| POST | `/account/reset-password` | `{ email, resetCode, newPassword }` → 204 |
+| GET 🔒 | `/account` | E-mail, offre (`Free`/`Premium`), nombre max. de profils, abonnement |
+| POST 🔒 | `/account/change-password` | `{ currentPassword, newPassword }` → 204 |
+| GET 🔒 | `/account/consents` | Historique des consentements |
+| POST 🔒 | `/account/consents/child-data` | `{ documentsVersion }` : redonner le consentement |
+| DELETE 🔒 | `/account/consents/child-data` | Retrait : supprime tous les profils enfants et leur progression |
+| GET 🔒 | `/account/export` | Export JSON de toutes les données (RGPD art. 15 et 20) |
+| POST 🔒 | `/account/delete` | `{ password }` → suppression définitive du compte et des données |
+
+Les réponses à l'inscription et au mot de passe oublié sont identiques que l'adresse existe ou non (pas d'énumération) ;
+la connexion répond 401 de la même façon pour un compte inconnu, un mauvais mot de passe ou un compte verrouillé
+(5 échecs → 15 minutes). Jeton d'accès : 15 minutes ; jeton de renouvellement : 30 jours, invalidé par un changement
+de mot de passe. Limite de débit dédiée (`RateLimiting:AuthenticationPermitPerMinute`, 10/min/IP en production).
+
+## Profils enfants et progression 🔒
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET / POST | `/children` | Liste ; création `{ displayName, schoolLevel, avatarCode }` (409 `child-profile-limit-free` au-delà de l'offre) |
+| GET / PUT / DELETE | `/children/{id}` | Consultation, modification, suppression définitive |
+| GET | `/children/{id}/progress` | XP total, nombre de réponses, progression par compétence |
+| POST | `/children/{id}/answers` | Même corps que `/exercises/validate` ; corrige et enregistre. Une instance (code + seed) ne rapporte des XP qu'une fois (`alreadyRewarded`) |
+
+Un profil d'une autre famille répond 404.
+
+## Abonnement 🔒
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/subscription` | Offre en cours |
+| POST | `/subscription/purchases` | `{ store: AppStore\|GooglePlay, productId, purchaseToken }` : achat in-app vérifié par le serveur. 409 `purchase-already-linked` si l'achat appartient à un autre compte ; 503 si la vérification n'est pas configurée |
+
+Non inclus : vérification réelle auprès de l'App Store et de Google Play (seul le vérificateur simulé de développement existe),
+synchronisation hors ligne, administration (routes du cahier des charges §17).

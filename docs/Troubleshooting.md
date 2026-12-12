@@ -18,3 +18,13 @@ En développement, `Content:IncludeUnpublished=true` (appsettings.Development.js
 
 ## Repartir d'une base de développement vierge
 Arrêter l'API et supprimer `src/MathQuest.WebApi/mathquest-dev.db`.
+
+## « no such table » au démarrage en développement
+
+La base SQLite de développement (`src/MathQuest.WebApi/mathquest-dev.db`) est créée par `EnsureCreated`, qui n'ajoute pas les
+tables d'un schéma modifié. Arrêter l'API, supprimer `mathquest-dev.db*` puis relancer : la base est recréée et le contenu réimporté.
+
+## Se connecter en développement
+
+Les e-mails (confirmation d'adresse, code de mot de passe oublié) sont écrits dans `src/MathQuest.WebApi/dev-mail/` :
+ouvrir le dernier fichier `.eml` et suivre le lien. Les achats se simulent avec un jeton `sim:{transaction}:{jours}` (ADR-0011).

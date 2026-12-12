@@ -53,8 +53,20 @@ services:
       Content__ImportOnStartup: ${CONTENT_IMPORT_ON_STARTUP:-false}
       Content__IncludeUnpublished: ${CONTENT_INCLUDE_UNPUBLISHED:-false}
       Content__RootPath: /content
+      # Clés Data Protection (jetons de connexion) : volume persistant, sinon tout redémarrage déconnecte les parents.
+      DataProtection__KeysPath: /keys
+      Email__Mode: Smtp
+      Email__From: ${MATHQUEST_EMAIL_FROM}
+      Email__PublicBaseUrl: ${MATHQUEST_PUBLIC_BASE_URL}
+      Email__SmtpHost: ${MATHQUEST_SMTP_HOST}
+      Email__SmtpPort: ${MATHQUEST_SMTP_PORT:-587}
+      Email__SmtpUserName: ${MATHQUEST_SMTP_USER}
+      Email__SmtpPassword: ${MATHQUEST_SMTP_PASSWORD}
+      # « None » tant que les vérificateurs App Store / Google Play ne sont pas implémentés (Simulated est refusé en production).
+      Billing__Verifier: ${MATHQUEST_BILLING_VERIFIER:-None}
     volumes:
       - ../content:/content:ro
+      - dpkeys:/keys
     depends_on:
       db-deploy: { condition: service_completed_successfully }
     networks: [backend, frontend]
@@ -79,6 +91,7 @@ services:
     logging: *logging
 
 volumes:
+  dpkeys:
   sqldata:
 
 networks:
