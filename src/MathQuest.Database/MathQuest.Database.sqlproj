@@ -1,4 +1,6 @@
-<Project Sdk="Microsoft.Build.Sql/2.4.0">
+<Project Sdk="Microsoft.Build.Sql/2.2.0">
+  <!-- SDK 2.2.0 : dernière version compatible avec les outils SQL intégrés à Visual Studio 2026 (DacFx 170.4).
+       Les versions 2.3+ échouent dans l'IDE (MSB4064 : paramètre PreplanItem). Ne pas monter de version sans tester dans Visual Studio. -->
   <!--
     Source de vérité du schéma SQL Server (ADR-0003). Produit MathQuest.Database.dacpac.
     Déploiement : sqlpackage /Action:Publish (voir deployment/scripts) — jamais de suppression de données
@@ -11,5 +13,9 @@
     <DefaultCollation>French_100_CI_AS_SC_UTF8</DefaultCollation>
     <TargetFramework>netstandard2.1</TargetFramework>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <ProjectGuid>{d3b37c1f-5fb7-4faf-b800-86e0ad8d1238}</ProjectGuid>
   </PropertyGroup>
 </Project>

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.8.12105.206 oobstable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
@@ -27,7 +27,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathQuest.IntegrationTests"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathQuest.ArchitectureTests", "tests\MathQuest.ArchitectureTests\MathQuest.ArchitectureTests.csproj", "{8CBED076-86E8-46F6-95BB-2B22B6C6825E}"
 EndProject
-Project("{42EA0DBD-9CF1-443E-919E-BE9C484E4577}") = "MathQuest.Database", "src\MathQuest.Database\MathQuest.Database.sqlproj", "{74739DF7-FDF6-4D46-BBF7-848A8166B229}"
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "MathQuest.Database", "src\MathQuest.Database\MathQuest.Database.sqlproj", "{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -159,18 +159,18 @@ Global
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E}.Release|x64.Build.0 = Release|Any CPU
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E}.Release|x86.ActiveCfg = Release|Any CPU
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E}.Release|x86.Build.0 = Release|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x64.Build.0 = Debug|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Debug|x86.Build.0 = Debug|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|Any CPU.Build.0 = Release|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x64.ActiveCfg = Release|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x64.Build.0 = Release|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x86.ActiveCfg = Release|Any CPU
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229}.Release|x86.Build.0 = Release|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Debug|x64.Build.0 = Debug|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Debug|x86.Build.0 = Debug|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Release|x64.ActiveCfg = Release|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Release|x64.Build.0 = Release|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Release|x86.ActiveCfg = Release|Any CPU
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -186,6 +186,6 @@ Global
 		{EB0F9CC9-D3CC-4766-9BED-1D9B8471AFE0} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{833B7633-DD1A-41D5-85AD-174D280B3282} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{8CBED076-86E8-46F6-95BB-2B22B6C6825E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
-		{74739DF7-FDF6-4D46-BBF7-848A8166B229} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{D3B37C1F-5FB7-4FAF-B800-86E0AD8D1238} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
