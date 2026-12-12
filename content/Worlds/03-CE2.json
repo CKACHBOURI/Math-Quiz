@@ -1,0 +1,84 @@
+{
+  "world": {
+    "code": "W-CE2",
+    "title": "Le Village des Tables",
+    "description": "Les habitants du village comptent sur toi pour réciter les tables et partager les récoltes.",
+    "schoolLevel": "CE2",
+    "order": 3,
+    "theme": "village"
+  },
+  "stages": [
+    {
+      "code": "CE2-S1",
+      "order": 1,
+      "title": "Tables de multiplication",
+      "description": "Premiers pas : prends le temps, deux essais par question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-S2",
+      "order": 2,
+      "title": "Entraînement : tables de multiplication",
+      "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "CE2-MUL-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-S3",
+      "order": 3,
+      "title": "Multiplier par un chiffre",
+      "description": "Une nouvelle compétence à découvrir.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "CE2-S4",
+      "order": 4,
+      "title": "Le défi du gardien",
+      "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-003"
+        }
+      ]
+    }
+  ]
+}

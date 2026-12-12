@@ -83,3 +83,19 @@ Si `correctAnswer` est numérique, la comparaison est exacte (`10/14` = `5/7`, `
 - 50 seeds générées à l'import (500 dans les tests) : chaque instance est calculable, sa réponse affichée est acceptée,
   les QCM ont des choix distincts contenant la bonne réponse.
 - QCM fixes : exactement un choix correct ; aucune « erreur fréquente » n'est acceptée comme juste.
+
+## Mondes et stages (`content/Worlds/*.json`, lot 3)
+
+```json
+{
+  "world": { "code": "W-CE2", "title": "Le Village des Tables", "description": "…", "schoolLevel": "CE2", "order": 3, "theme": "village" },
+  "stages": [
+    { "code": "CE2-S1", "order": 1, "title": "Tables de multiplication", "challenge": false,
+      "rounds": [ { "exercise": "CE2-MUL-001", "count": 4 }, { "exercise": "CE2-FIX-001", "count": 1 } ] }
+  ]
+}
+```
+
+Règles contrôlées à l'import : niveau connu ; thème en minuscules (`a-z`, `-`) ; ordres uniques à partir de 1 ;
+chaque exercice existe ; un exercice fixe au plus 1 fois par stage, un modèle de 1 à 10 fois ; 15 questions maximum.
+Le stage est Premium si un de ses exercices l'est.

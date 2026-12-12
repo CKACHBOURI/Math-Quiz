@@ -3,6 +3,7 @@ using MathQuest.Application.Common;
 using MathQuest.Application.Content;
 using MathQuest.Application.Curriculum;
 using MathQuest.Application.Exercises;
+using MathQuest.Application.Gaming;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MathQuest.Application;
@@ -22,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<FamilyService>();
         services.AddScoped<ProgressService>();
         services.AddScoped<SubscriptionService>();
+        services.AddScoped<StageService>();
         return services;
     }
 }

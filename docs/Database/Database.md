@@ -48,7 +48,15 @@ erDiagram
 - `Billing.Subscription` : achat in-app vérifié ; `(Store, OriginalTransactionId)` unique. Aucune donnée bancaire.
 - Toutes les données d'une famille sont supprimées en cascade avec le compte parent (droit à l'effacement).
 
-Schémas prévus aux lots suivants : `Gaming`, `Administration` (cf. cahier des charges §16).
+## Schéma `Gaming` et progression par stage (lot 3)
+
+- `Gaming.World` : monde (code, titre, niveau scolaire, ordre, thème). `Gaming.Stage` : stage d'un monde (ordre, manches
+  `RoundsJson` contrôlées par `ISJSON`, nombre de questions 1–15, `AccessTier`). Importés depuis `content/Worlds`.
+- `Progress.StageProgress` : meilleur résultat d'un enfant par stage (étoiles 0–3, score, parties, première réussite), unique par (enfant, stage).
+- `Progress.StageRun` : parties ; `QuestionsJson` conserve exercice, seed et essais de chaque question. Aucune réponse saisie n'est stockée.
+- Les deux tables `Progress` sont supprimées en cascade avec le profil enfant.
+
+Schéma prévu aux lots suivants : `Administration` (cf. cahier des charges §16).
 
 ## Commandes
 ```powershell

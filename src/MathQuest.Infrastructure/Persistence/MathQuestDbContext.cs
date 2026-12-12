@@ -3,6 +3,7 @@ using MathQuest.Domain.Accounts;
 using MathQuest.Domain.Billing;
 using MathQuest.Domain.Common;
 using MathQuest.Domain.Education;
+using MathQuest.Domain.Gaming;
 using MathQuest.Domain.Progress;
 using MathQuest.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -23,6 +24,7 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
     public const string AccountsSchema = "Accounts";
     public const string ProgressSchema = "Progress";
     public const string BillingSchema = "Billing";
+    public const string GamingSchema = "Gaming";
 
     public DbSet<EducationSystem> EducationSystems => Set<EducationSystem>();
     public DbSet<Subject> Subjects => Set<Subject>();
@@ -40,6 +42,10 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
     public DbSet<ExerciseAttempt> ExerciseAttempts => Set<ExerciseAttempt>();
     public DbSet<SkillProgress> SkillProgress => Set<SkillProgress>();
     public DbSet<Subscription> Subscriptions => Set<Subscription>();
+    public DbSet<GameWorld> Worlds => Set<GameWorld>();
+    public DbSet<GameStage> Stages => Set<GameStage>();
+    public DbSet<ChildStageProgress> StageProgress => Set<ChildStageProgress>();
+    public DbSet<StageRun> StageRuns => Set<StageRun>();
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
@@ -64,6 +70,7 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
         ConfigureAccounts(modelBuilder, isSqlServer ? AccountsSchema : null);
         ConfigureProgress(modelBuilder, isSqlServer ? ProgressSchema : null);
         ConfigureBilling(modelBuilder, isSqlServer ? BillingSchema : null);
+        ConfigureGaming(modelBuilder, isSqlServer ? GamingSchema : null, isSqlServer ? ProgressSchema : null);
 
         modelBuilder.Entity<EducationSystem>(b =>
         {
@@ -232,6 +239,51 @@ public sealed class MathQuestDbContext(DbContextOptions<MathQuestDbContext> opti
             ConfigureEntity(b, "SkillProgress", schema);
             b.Property(x => x.SkillCode).HasMaxLength(64);
             b.HasIndex(x => new { x.ChildProfileId, x.SkillCode }).IsUnique();
+            b.HasOne<ChildProfile>().WithMany().HasForeignKey(x => x.ChildProfileId).OnDelete(DeleteBehavior.Cascade);
+        });
+    }
+
+    /// <summary>Mondes et stages (schéma Gaming) ; parties et meilleurs résultats des enfants (schéma Progress).</summary>
+    private static void ConfigureGaming(ModelBuilder modelBuilder, string? gamingSchema, string? progressSchema)
+    {
+        modelBuilder.Entity<GameWorld>(b =>
+        {
+            ConfigureEntity(b, "World", gamingSchema);
+            b.Property(x => x.Code).HasMaxLength(64);
+            b.Property(x => x.Title).HasMaxLength(200);
+            b.Property(x => x.Description).HasMaxLength(1000);
+            b.Property(x => x.SchoolLevelCode).HasMaxLength(16);
+            b.Property(x => x.Theme).HasMaxLength(32);
+            b.HasIndex(x => x.Code).IsUnique();
+        });
+
+        modelBuilder.Entity<GameStage>(b =>
+        {
+            ConfigureEntity(b, "Stage", gamingSchema);
+            b.Property(x => x.Code).HasMaxLength(64);
+            b.Property(x => x.Title).HasMaxLength(200);
+            b.Property(x => x.Description).HasMaxLength(1000);
+            b.Property(x => x.RoundsJson);
+            b.Property(x => x.AccessTier).HasConversion<string>().HasMaxLength(16);
+            b.HasIndex(x => x.Code).IsUnique();
+            b.HasIndex(x => new { x.WorldId, x.Order });
+            b.HasOne(x => x.World).WithMany().HasForeignKey(x => x.WorldId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<ChildStageProgress>(b =>
+        {
+            ConfigureEntity(b, "StageProgress", progressSchema);
+            b.Property(x => x.StageCode).HasMaxLength(64);
+            b.HasIndex(x => new { x.ChildProfileId, x.StageCode }).IsUnique();
+            b.HasOne<ChildProfile>().WithMany().HasForeignKey(x => x.ChildProfileId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<StageRun>(b =>
+        {
+            ConfigureEntity(b, "StageRun", progressSchema);
+            b.Property(x => x.StageCode).HasMaxLength(64);
+            b.Property(x => x.QuestionsJson);
+            b.HasIndex(x => new { x.ChildProfileId, x.StartedAtUtc });
             b.HasOne<ChildProfile>().WithMany().HasForeignKey(x => x.ChildProfileId).OnDelete(DeleteBehavior.Cascade);
         });
     }

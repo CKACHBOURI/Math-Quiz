@@ -160,6 +160,7 @@ public sealed class FamilyService(
         var skills = await db.SkillProgress.AsNoTracking().Where(s => childIds.Contains(s.ChildProfileId)).ToListAsync(cancellationToken);
         var attempts = await db.ExerciseAttempts.AsNoTracking().Where(a => childIds.Contains(a.ChildProfileId)).OrderBy(a => a.AnsweredAtUtc).ToListAsync(cancellationToken);
         var subscriptions = await db.Subscriptions.AsNoTracking().Where(s => s.ParentAccountId == parentAccountId).ToListAsync(cancellationToken);
+        var stages = await db.StageProgress.AsNoTracking().Where(p => childIds.Contains(p.ChildProfileId)).ToListAsync(cancellationToken);
 
         return new FamilyExportDto(
             await GetConsentsAsync(parentAccountId, cancellationToken),
@@ -167,7 +168,9 @@ public sealed class FamilyService(
                 ToDto(c),
                 skills.Where(s => s.ChildProfileId == c.Id).OrderBy(s => s.SkillCode, StringComparer.Ordinal).Select(ProgressService.ToDto).ToList(),
                 attempts.Where(a => a.ChildProfileId == c.Id).Select(a => new AttemptExportDto(
-                    a.ExerciseCode, a.SkillCode, a.Seed, a.AttemptNumber, a.Outcome, a.IsCorrect, a.HintUsed, a.ExperienceAwarded, a.AnsweredAtUtc)).ToList())).ToList(),
+                    a.ExerciseCode, a.SkillCode, a.Seed, a.AttemptNumber, a.Outcome, a.IsCorrect, a.HintUsed, a.ExperienceAwarded, a.AnsweredAtUtc)).ToList(),
+                stages.Where(p => p.ChildProfileId == c.Id).OrderBy(p => p.StageCode, StringComparer.Ordinal)
+                    .Select(p => new StageProgressDto(p.StageCode, p.BestStars, p.BestScorePercent, p.CompletedCount, p.FirstPassedAtUtc, p.LastPlayedAtUtc)).ToList())).ToList(),
             subscriptions.Select(s => SubscriptionService.ToDto(s, now)).ToList());
     }
 
@@ -186,6 +189,8 @@ public sealed class FamilyService(
         if (childIds.Count == 0) return;
         await db.ExerciseAttempts.Where(a => childIds.Contains(a.ChildProfileId)).ExecuteDeleteAsync(cancellationToken);
         await db.SkillProgress.Where(s => childIds.Contains(s.ChildProfileId)).ExecuteDeleteAsync(cancellationToken);
+        await db.StageRuns.Where(r => childIds.Contains(r.ChildProfileId)).ExecuteDeleteAsync(cancellationToken);
+        await db.StageProgress.Where(p => childIds.Contains(p.ChildProfileId)).ExecuteDeleteAsync(cancellationToken);
     }
 
     private async Task EnsureSchoolLevelExistsAsync(string? schoolLevel, CancellationToken cancellationToken)

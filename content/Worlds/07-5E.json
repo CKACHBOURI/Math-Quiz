@@ -1,0 +1,84 @@
+{
+  "world": {
+    "code": "W-5E",
+    "title": "Le Désert des Relatifs",
+    "description": "Au-dessus et au-dessous de zéro, les dunes cachent des nombres positifs et négatifs.",
+    "schoolLevel": "5E",
+    "order": 7,
+    "theme": "desert"
+  },
+  "stages": [
+    {
+      "code": "5E-S1",
+      "order": 1,
+      "title": "Addition de relatifs",
+      "description": "Premiers pas : prends le temps, deux essais par question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "5E-REL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "5E-S2",
+      "order": 2,
+      "title": "Entraînement : addition de relatifs",
+      "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "5E-REL-T01"
+        }
+      ]
+    },
+    {
+      "code": "5E-S3",
+      "order": 3,
+      "title": "Priorités opératoires",
+      "description": "Une nouvelle compétence à découvrir.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "5E-PRIO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "5E-S4",
+      "order": 4,
+      "title": "Le défi du gardien",
+      "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "5E-REL-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-PRIO-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-003"
+        }
+      ]
+    }
+  ]
+}

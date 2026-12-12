@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using MathQuest.Domain.Accounts;
 using MathQuest.Domain.Billing;
 using MathQuest.Domain.Education;
+using MathQuest.Domain.Gaming;
 using MathQuest.Domain.Progress;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,6 +28,10 @@ public interface IApplicationDbContext
     DbSet<ExerciseAttempt> ExerciseAttempts { get; }
     DbSet<SkillProgress> SkillProgress { get; }
     DbSet<Subscription> Subscriptions { get; }
+    DbSet<GameWorld> Worlds { get; }
+    DbSet<GameStage> Stages { get; }
+    DbSet<ChildStageProgress> StageProgress { get; }
+    DbSet<StageRun> StageRuns { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

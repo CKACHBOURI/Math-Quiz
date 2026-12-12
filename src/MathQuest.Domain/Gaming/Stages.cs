@@ -1,0 +1,184 @@
+using MathQuest.Domain.Common;
+using MathQuest.Domain.Education;
+
+namespace MathQuest.Domain.Gaming;
+
+/// <summary>Monde du jeu : un par niveau scolaire, composé de stages à franchir dans l'ordre.</summary>
+public sealed class GameWorld : Entity
+{
+    public required string Code { get; set; }
+
+    public required string Title { get; set; }
+
+    public string? Description { get; set; }
+
+    /// <summary>Niveau scolaire couvert (CP … 3E).</summary>
+    public required string SchoolLevelCode { get; set; }
+
+    public int Order { get; set; }
+
+    /// <summary>Clé d'ambiance graphique (prairie, forêt…) interprétée par le client.</summary>
+    public required string Theme { get; set; }
+}
+
+/// <summary>
+/// Stage : une suite courte de questions tirées d'exercices du catalogue (<see cref="RoundsJson"/>).
+/// Il est Premium dès qu'un de ses exercices l'est.
+/// </summary>
+public sealed class GameStage : Entity
+{
+    public required string Code { get; set; }
+
+    public Guid WorldId { get; set; }
+
+    public GameWorld? World { get; set; }
+
+    /// <summary>Position dans le monde (1 = premier stage, toujours ouvert).</summary>
+    public int Order { get; set; }
+
+    public required string Title { get; set; }
+
+    public string? Description { get; set; }
+
+    /// <summary>Stage « défi » de fin de monde.</summary>
+    public bool IsChallenge { get; set; }
+
+    /// <summary>Manches : [{ "exercise": code, "count": n }] (JSON validé à l'import).</summary>
+    public required string RoundsJson { get; set; }
+
+    public int QuestionCount { get; set; }
+
+    public AccessTier AccessTier { get; set; } = AccessTier.Premium;
+}
+
+/// <summary>
+/// Barème d'un stage, sans pénalité : réponse juste au premier essai = 1 point, au deuxième = ½ point.
+/// 50 % → 1 étoile (stage réussi), 70 % → 2 étoiles, 90 % → 3 étoiles.
+/// </summary>
+public static class StageScoring
+{
+    public const int ExperiencePerNewStar = 10;
+
+    public static int ScorePercent(int firstTryCorrect, int secondTryCorrect, int questionCount)
+    {
+        if (questionCount <= 0) throw new DomainException("Un stage contient au moins une question.");
+        if (firstTryCorrect < 0 || secondTryCorrect < 0 || firstTryCorrect + secondTryCorrect > questionCount)
+        {
+            throw new DomainException("Résultats de stage incohérents.");
+        }
+
+        return (int)Math.Floor((firstTryCorrect * 2 + secondTryCorrect) * 50.0 / questionCount);
+    }
+
+    public static int Stars(int scorePercent) => scorePercent switch
+    {
+        >= 90 => 3,
+        >= 70 => 2,
+        >= 50 => 1,
+        _ => 0,
+    };
+}
+
+/// <summary>Meilleur résultat d'un enfant sur un stage (sert au déverrouillage du stage suivant).</summary>
+public sealed class ChildStageProgress : Entity
+{
+    private ChildStageProgress()
+    {
+    }
+
+    public Guid ChildProfileId { get; private set; }
+
+    public string StageCode { get; private set; } = string.Empty;
+
+    public int BestStars { get; private set; }
+
+    public int BestScorePercent { get; private set; }
+
+    /// <summary>Nombre de parties terminées (réussies ou non).</summary>
+    public int CompletedCount { get; private set; }
+
+    public DateTime? FirstPassedAtUtc { get; private set; }
+
+    public DateTime LastPlayedAtUtc { get; private set; }
+
+    public bool IsPassed => BestStars >= 1;
+
+    public static ChildStageProgress Start(Guid childProfileId, string stageCode)
+    {
+        if (childProfileId == Guid.Empty) throw new DomainException("Progression de stage sans profil enfant.");
+        return new ChildStageProgress { ChildProfileId = childProfileId, StageCode = stageCode };
+    }
+
+    /// <summary>Enregistre une partie terminée et renvoie le nombre de nouvelles étoiles (jamais négatif).</summary>
+    public int RegisterCompletion(int stars, int scorePercent, DateTime nowUtc)
+    {
+        if (stars is < 0 or > 3 || scorePercent is < 0 or > 100) throw new DomainException("Résultat de stage invalide.");
+        var gained = Math.Max(0, stars - BestStars);
+        BestStars = Math.Max(BestStars, stars);
+        BestScorePercent = Math.Max(BestScorePercent, scorePercent);
+        CompletedCount++;
+        LastPlayedAtUtc = nowUtc;
+        if (stars >= 1 && FirstPassedAtUtc is null) FirstPassedAtUtc = nowUtc;
+        return gained;
+    }
+}
+
+/// <summary>
+/// Partie d'un stage. Les questions (exercice + seed) sont tirées par le serveur au lancement et conservées dans
+/// <see cref="QuestionsJson"/> avec le nombre d'essais : le client ne choisit ni les questions ni le numéro d'essai.
+/// </summary>
+public sealed class StageRun : Entity
+{
+    private StageRun()
+    {
+    }
+
+    public Guid ChildProfileId { get; private set; }
+
+    public string StageCode { get; private set; } = string.Empty;
+
+    public DateTime StartedAtUtc { get; private set; }
+
+    public DateTime? CompletedAtUtc { get; private set; }
+
+    public string QuestionsJson { get; set; } = "[]";
+
+    public int QuestionCount { get; private set; }
+
+    public int Stars { get; private set; }
+
+    public int ScorePercent { get; private set; }
+
+    /// <summary>Points gagnés pendant la partie (réponses + bonus d'étoiles).</summary>
+    public int ExperienceEarned { get; private set; }
+
+    public bool IsCompleted => CompletedAtUtc is not null;
+
+    public static StageRun Start(Guid childProfileId, string stageCode, string questionsJson, int questionCount, DateTime nowUtc)
+    {
+        if (childProfileId == Guid.Empty) throw new DomainException("Partie sans profil enfant.");
+        if (questionCount < 1) throw new DomainException("Un stage contient au moins une question.");
+        return new StageRun
+        {
+            ChildProfileId = childProfileId,
+            StageCode = stageCode,
+            QuestionsJson = questionsJson,
+            QuestionCount = questionCount,
+            StartedAtUtc = nowUtc,
+        };
+    }
+
+    public void AddExperience(int points)
+    {
+        if (points < 0) throw new DomainException("Les points d'expérience ne peuvent pas être retirés.");
+        ExperienceEarned = checked(ExperienceEarned + points);
+    }
+
+    public void Complete(int stars, int scorePercent, DateTime nowUtc)
+    {
+        if (IsCompleted) throw new DomainException("Cette partie est déjà terminée.");
+        Stars = stars;
+        ScorePercent = scorePercent;
+        CompletedAtUtc = nowUtc;
+    }
+}

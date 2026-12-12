@@ -63,6 +63,16 @@ de mot de passe. Limite de débit dédiée (`RateLimiting:AuthenticationPermitPe
 
 Un profil d'une autre famille répond 404.
 
+## Mondes et stages 🔒 (lot 3)
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/children/{id}/worlds` | Carte : mondes (`isRecommended` = classe de l'enfant, étoiles gagnées / max) et stages (`locked`, `lockReason` : `premium` ou `previous-stage`, `bestStars`, `completedCount`) |
+| POST | `/children/{id}/stages/{code}/runs` | Lance une partie (201) : `{ runId, questions[] }` tirées par le serveur, sans les réponses. 403 `premium-required`, 409 `stage-locked` |
+| POST | `/children/{id}/stage-runs/{runId}/answers` | `{ questionIndex, answer, hintUsed }` ; le serveur tient le numéro d'essai (2 par question). Réponse : `result`, `attemptsUsed`, `questionFinished` et, à la dernière question, `completion` (`stars`, `scorePercent`, `newStars`, `bonusExperience`, `nextStageCode`, `nextStageUnlocked`). 409 si la question ou la partie est terminée |
+
+Barème : 1 point au 1er essai, ½ au 2e ; 50 % → ★, 70 % → ★★, 90 % → ★★★ ; +10 XP par nouvelle étoile.
+
 ## Abonnement 🔒
 
 | Méthode | Route | Description |

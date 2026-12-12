@@ -83,4 +83,6 @@ public sealed record ContentImportReportDto(
     int Skills,
     int FixedExercises,
     int Templates,
-    IReadOnlyList<string> Errors);
+    IReadOnlyList<string> Errors,
+    int Worlds = 0,
+    int Stages = 0);

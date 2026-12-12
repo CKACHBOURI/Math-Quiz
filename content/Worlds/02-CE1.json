@@ -1,0 +1,84 @@
+{
+  "world": {
+    "code": "W-CE1",
+    "title": "La Forêt des Dizaines",
+    "description": "Sous les grands arbres, les dizaines se rangent par paquets. Trouve ton chemin entre les troncs.",
+    "schoolLevel": "CE1",
+    "order": 2,
+    "theme": "forest"
+  },
+  "stages": [
+    {
+      "code": "CE1-S1",
+      "order": 1,
+      "title": "Additions à trois chiffres",
+      "description": "Premiers pas : prends le temps, deux essais par question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE1-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "CE1-S2",
+      "order": 2,
+      "title": "Entraînement : additions à trois chiffres",
+      "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "CE1-ADD-T01"
+        }
+      ]
+    },
+    {
+      "code": "CE1-S3",
+      "order": 3,
+      "title": "Tables de 2 et de 5",
+      "description": "Une nouvelle compétence à découvrir.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE1-TAB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "CE1-S4",
+      "order": 4,
+      "title": "Le défi du gardien",
+      "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE1-ADD-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-TAB-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-DBL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-003"
+        }
+      ]
+    }
+  ]
+}

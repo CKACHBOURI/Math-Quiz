@@ -1,0 +1,84 @@
+{
+  "world": {
+    "code": "W-6E",
+    "title": "Le Port des Décimales",
+    "description": "Les bateaux chargent leurs marchandises au centième près. Calcule les cargaisons !",
+    "schoolLevel": "6E",
+    "order": 6,
+    "theme": "harbor"
+  },
+  "stages": [
+    {
+      "code": "6E-S1",
+      "order": 1,
+      "title": "Décimal × décimal",
+      "description": "Premiers pas : prends le temps, deux essais par question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "6E-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "6E-S2",
+      "order": 2,
+      "title": "Entraînement : décimal × décimal",
+      "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "6E-DEC-T01"
+        }
+      ]
+    },
+    {
+      "code": "6E-S3",
+      "order": 3,
+      "title": "Appliquer un pourcentage",
+      "description": "Une nouvelle compétence à découvrir.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "6E-POURC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "6E-S4",
+      "order": 4,
+      "title": "Le défi du gardien",
+      "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "6E-DEC-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-POURC-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-AIRE-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-003"
+        }
+      ]
+    }
+  ]
+}

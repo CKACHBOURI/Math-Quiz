@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text;
 using MathQuest.Application.Accounts;
+using MathQuest.Application.Gaming;
 using MathQuest.Contracts;
 using MathQuest.Infrastructure.Identity;
 using MathQuest.WebApi.Infrastructure;
@@ -313,6 +314,24 @@ internal static class ChildEndpoints
                 progress.SubmitAnswerAsync(user.ParentId(), childId, request, ct))
             .RequireRateLimiting(RateLimitPolicies.Exercises)
             .WithName("SubmitChildAnswer").WithSummary("Corrige la réponse côté serveur et l'enregistre dans la progression de l'enfant.");
+
+        group.MapGet("/{childId:guid}/worlds", (Guid childId, ClaimsPrincipal user, StageService stages, CancellationToken ct) =>
+                stages.GetWorldsAsync(user.ParentId(), childId, ct))
+            .WithTags("Mondes et stages")
+            .WithName("GetChildWorlds").WithSummary("Carte des mondes : stages, étoiles, verrous (stage précédent ou Premium).");
+        group.MapPost("/{childId:guid}/stages/{stageCode}/runs", async (Guid childId, string stageCode, ClaimsPrincipal user, StageService stages, CancellationToken ct) =>
+            {
+                var run = await stages.StartRunAsync(user.ParentId(), childId, stageCode, ct);
+                return Results.Created($"/api/v1/children/{childId}/stage-runs/{run.RunId}", run);
+            })
+            .RequireRateLimiting(RateLimitPolicies.Exercises)
+            .WithTags("Mondes et stages")
+            .WithName("StartStageRun").WithSummary("Lance une partie : le serveur tire les questions du stage.");
+        group.MapPost("/{childId:guid}/stage-runs/{runId:guid}/answers", (Guid childId, Guid runId, ClaimsPrincipal user, StageAnswerRequest request, StageService stages, CancellationToken ct) =>
+                stages.AnswerAsync(user.ParentId(), childId, runId, request, ct))
+            .RequireRateLimiting(RateLimitPolicies.Exercises)
+            .WithTags("Mondes et stages")
+            .WithName("AnswerStageQuestion").WithSummary("Répond à une question de la partie ; la dernière réponse donne les étoiles.");
 
         return api;
     }

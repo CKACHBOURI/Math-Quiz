@@ -51,7 +51,7 @@ Priorités : **P1** MVP jouable, **P2** commercialisation, **P3** évolutions. S
 | ID | Élément | Prio | Statut |
 |---|---|---|---|
 | E6.1 | Projet Unity 2D, intégration du moteur (vérif IL2CPP), SQLite local | P1 | ⏳ |
-| E6.2 | Premier monde, personnage, combats mathématiques, XP, récompenses | P1 | ⏳ |
+| E6.2 | Premier monde, personnage, combats mathématiques, XP, récompenses | P1 | 🟡 lot 3 : mondes, stages, étoiles, déverrouillage et progression côté serveur + prototype web ; Unity à faire |
 | E6.3 | File de synchronisation par lots, idempotence, revalidation serveur par seed | P1 | ⏳ |
 
 ## E7 — Progression adaptative

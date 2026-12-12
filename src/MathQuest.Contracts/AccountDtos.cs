@@ -72,7 +72,8 @@ public sealed record SubscriptionDto(string Store, string ProductId, string Stat
 public sealed record AttemptExportDto(
     string ExerciseCode, string SkillCode, long? Seed, int AttemptNumber, string Outcome, bool IsCorrect, bool HintUsed, int ExperienceAwarded, DateTime AnsweredAtUtc);
 
-public sealed record ChildExportDto(ChildProfileDto Profile, IReadOnlyList<SkillProgressDto> Skills, IReadOnlyList<AttemptExportDto> Attempts);
+public sealed record ChildExportDto(
+    ChildProfileDto Profile, IReadOnlyList<SkillProgressDto> Skills, IReadOnlyList<AttemptExportDto> Attempts, IReadOnlyList<StageProgressDto>? Stages = null);
 
 public sealed record FamilyExportDto(
     IReadOnlyList<ConsentDto> Consents, IReadOnlyList<ChildExportDto> Children, IReadOnlyList<SubscriptionDto> Subscriptions);

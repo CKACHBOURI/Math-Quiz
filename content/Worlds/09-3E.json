@@ -1,0 +1,84 @@
+{
+  "world": {
+    "code": "W-3E",
+    "title": "La Citadelle des Fonctions",
+    "description": "La dernière forteresse : fonctions, probabilités et Thalès gardent ses portes.",
+    "schoolLevel": "3E",
+    "order": 9,
+    "theme": "citadel"
+  },
+  "stages": [
+    {
+      "code": "3E-S1",
+      "order": 1,
+      "title": "Image par une fonction affine",
+      "description": "Premiers pas : prends le temps, deux essais par question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "3E-AFF-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "3E-S2",
+      "order": 2,
+      "title": "Entraînement : image par une fonction affine",
+      "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "3E-AFF-T01"
+        }
+      ]
+    },
+    {
+      "code": "3E-S3",
+      "order": 3,
+      "title": "Probabilité dans une urne",
+      "description": "Une nouvelle compétence à découvrir.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "3E-PROBA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "3E-S4",
+      "order": 4,
+      "title": "Le défi du gardien",
+      "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "3E-AFF-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-PROBA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-THAL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-003"
+        }
+      ]
+    }
+  ]
+}

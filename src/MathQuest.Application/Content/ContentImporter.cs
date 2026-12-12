@@ -2,6 +2,7 @@ using System.Text.Json;
 using MathQuest.Application.Common;
 using MathQuest.Contracts;
 using MathQuest.Domain.Education;
+using MathQuest.Domain.Gaming;
 using MathQuest.ExerciseEngine.Model;
 using MathQuest.ExerciseEngine.Validation;
 using Microsoft.EntityFrameworkCore;
@@ -52,9 +53,122 @@ public sealed partial class ContentImporter(IApplicationDbContext db, ILogger<Co
         }
 
         await db.SaveChangesAsync(cancellationToken);
+
+        var worldCount = 0;
+        var stageCount = 0;
+        foreach (var file in EnumerateJson(rootPath, "Worlds"))
+        {
+            var (worlds, stages) = await ImportWorldAsync(file, levels, errors, cancellationToken);
+            worldCount += worlds;
+            stageCount += stages;
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
         LogImported(logger, levels.Count, skillsByCode.Count, fixedCount, templateCount, errors.Count);
-        return new ContentImportReportDto(levels.Count, chapterCount, skillsByCode.Count, fixedCount, templateCount, errors);
+        return new ContentImportReportDto(levels.Count, chapterCount, skillsByCode.Count, fixedCount, templateCount, errors, worldCount, stageCount);
     }
+
+    /// <summary>
+    /// Importe un monde et ses stages. Chaque manche doit désigner un exercice importé ; un exercice fixe ne se joue
+    /// qu'une fois par stage, un modèle de 1 à 10 fois ; un stage compte de 1 à 15 questions.
+    /// </summary>
+    private async Task<(int Worlds, int Stages)> ImportWorldAsync(
+        string path, Dictionary<string, SchoolLevel> levels, List<string> errors, CancellationToken cancellationToken)
+    {
+        var name = Path.GetFileName(path);
+        var file = await ReadAsync<WorldFile>(path, cancellationToken);
+        if (file is null)
+        {
+            errors.Add($"{name} : fichier vide.");
+            return (0, 0);
+        }
+
+        var item = file.World;
+        if (!levels.ContainsKey(item.SchoolLevel))
+        {
+            errors.Add($"{name} : niveau '{item.SchoolLevel}' inconnu.");
+            return (0, 0);
+        }
+
+        if (item.Code.Length is 0 or > 64 || item.Title.Length is 0 or > 200 || !IsThemeKey(item.Theme))
+        {
+            errors.Add($"{name} : code, titre ou thème du monde invalide.");
+            return (0, 0);
+        }
+
+        var world = await db.Worlds.FirstOrDefaultAsync(w => w.Code == item.Code, cancellationToken);
+        if (world is null)
+        {
+            world = new GameWorld { Code = item.Code, Title = item.Title, SchoolLevelCode = item.SchoolLevel, Theme = item.Theme };
+            db.Worlds.Add(world);
+        }
+
+        world.Title = item.Title;
+        world.Description = item.Description;
+        world.SchoolLevelCode = item.SchoolLevel;
+        world.Order = item.Order;
+        world.Theme = item.Theme;
+
+        var exercises = await db.Exercises.AsNoTracking()
+            .Select(e => new { e.Code, e.Kind, e.AccessTier })
+            .ToDictionaryAsync(e => e.Code, StringComparer.Ordinal, cancellationToken);
+        var orders = new HashSet<int>();
+        var imported = 0;
+        foreach (var stageItem in file.Stages)
+        {
+            var prefix = $"{name} / {stageItem.Code}";
+            var stageErrors = new List<string>();
+            if (stageItem.Code.Length is 0 or > 64 || stageItem.Title.Length is 0 or > 200) stageErrors.Add("code ou titre invalide");
+            if (stageItem.Order < 1 || !orders.Add(stageItem.Order)) stageErrors.Add($"ordre {stageItem.Order} invalide ou en double");
+            if (stageItem.Rounds.Count == 0) stageErrors.Add("aucune manche");
+
+            var questionCount = 0;
+            var tier = AccessTier.Free;
+            foreach (var round in stageItem.Rounds)
+            {
+                if (!exercises.TryGetValue(round.Exercise, out var exercise))
+                {
+                    stageErrors.Add($"exercice '{round.Exercise}' inconnu");
+                    continue;
+                }
+
+                var maxCount = exercise.Kind == ExerciseKind.Fixed ? 1 : 10;
+                if (round.Count < 1 || round.Count > maxCount) stageErrors.Add($"'{round.Exercise}' : nombre {round.Count} hors de 1–{maxCount}");
+                questionCount += round.Count;
+                if (exercise.AccessTier == AccessTier.Premium) tier = AccessTier.Premium;
+            }
+
+            if (questionCount > 15) stageErrors.Add($"{questionCount} questions (15 maximum)");
+            if (stageErrors.Count > 0)
+            {
+                errors.AddRange(stageErrors.Select(e => $"{prefix} : {e}."));
+                continue;
+            }
+
+            var roundsJson = JsonSerializer.Serialize(stageItem.Rounds, ContentJson.Options);
+            var stage = await db.Stages.FirstOrDefaultAsync(s => s.Code == stageItem.Code, cancellationToken);
+            if (stage is null)
+            {
+                stage = new GameStage { Code = stageItem.Code, Title = stageItem.Title, RoundsJson = roundsJson };
+                db.Stages.Add(stage);
+            }
+
+            stage.WorldId = world.Id;
+            stage.Order = stageItem.Order;
+            stage.Title = stageItem.Title;
+            stage.Description = stageItem.Description;
+            stage.IsChallenge = stageItem.Challenge;
+            stage.RoundsJson = roundsJson;
+            stage.QuestionCount = questionCount;
+            stage.AccessTier = tier;
+            imported++;
+        }
+
+        return (1, imported);
+    }
+
+    private static bool IsThemeKey(string theme) =>
+        theme.Length is > 0 and <= 32 && theme.All(c => c is (>= 'a' and <= 'z') or '-');
 
     private async Task<(CurriculumVersion Version, Dictionary<string, SchoolLevel> Levels)> ImportCurriculumAsync(
         CurriculumFile file, CancellationToken cancellationToken)

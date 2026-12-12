@@ -94,3 +94,37 @@ public sealed class ContentMetadata
     /// <summary>« Free » ou « Premium » (défaut) : un contenu n'est gratuit que s'il est explicitement déclaré comme tel.</summary>
     public string AccessTier { get; init; } = "Premium";
 }
+
+/// <summary>Fichier content/Worlds/*.json : un monde et ses stages.</summary>
+public sealed class WorldFile
+{
+    public required WorldItem World { get; init; }
+    public List<StageItem> Stages { get; init; } = [];
+}
+
+public sealed class WorldItem
+{
+    public required string Code { get; init; }
+    public required string Title { get; init; }
+    public string? Description { get; init; }
+    public required string SchoolLevel { get; init; }
+    public int Order { get; init; }
+    public required string Theme { get; init; }
+}
+
+public sealed class StageItem
+{
+    public required string Code { get; init; }
+    public int Order { get; init; }
+    public required string Title { get; init; }
+    public string? Description { get; init; }
+    public bool Challenge { get; init; }
+    public List<RoundItem> Rounds { get; init; } = [];
+}
+
+/// <summary>Manche d'un stage : un exercice du catalogue, joué <see cref="Count"/> fois (1 pour un exercice fixe).</summary>
+public sealed class RoundItem
+{
+    public required string Exercise { get; init; }
+    public int Count { get; init; } = 1;
+}

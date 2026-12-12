@@ -1,0 +1,84 @@
+{
+  "world": {
+    "code": "W-4E",
+    "title": "L'Archipel des Puissances",
+    "description": "D'île en île, les puissances et les équations ouvrent les passages.",
+    "schoolLevel": "4E",
+    "order": 8,
+    "theme": "islands"
+  },
+  "stages": [
+    {
+      "code": "4E-S1",
+      "order": 1,
+      "title": "Puissances",
+      "description": "Premiers pas : prends le temps, deux essais par question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "4E-S2",
+      "order": 2,
+      "title": "Entraînement : puissances",
+      "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "4E-PUIS-T01"
+        }
+      ]
+    },
+    {
+      "code": "4E-S3",
+      "order": 3,
+      "title": "Équation ax + b = c",
+      "description": "Une nouvelle compétence à découvrir.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "4E-EQ-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "4E-S4",
+      "order": 4,
+      "title": "Le défi du gardien",
+      "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-EQ-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-PYTH-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-003"
+        }
+      ]
+    }
+  ]
+}

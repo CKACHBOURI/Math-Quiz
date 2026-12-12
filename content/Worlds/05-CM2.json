@@ -1,0 +1,84 @@
+{
+  "world": {
+    "code": "W-CM2",
+    "title": "Les Montagnes Fractionnées",
+    "description": "Les sommets sont découpés en morceaux : fractions et proportions t'aideront à grimper.",
+    "schoolLevel": "CM2",
+    "order": 5,
+    "theme": "mountain"
+  },
+  "stages": [
+    {
+      "code": "CM2-S1",
+      "order": 1,
+      "title": "Fractions de même dénominateur",
+      "description": "Premiers pas : prends le temps, deux essais par question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CM2-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FRA-001"
+        }
+      ]
+    },
+    {
+      "code": "CM2-S2",
+      "order": 2,
+      "title": "Entraînement : fractions de même dénominateur",
+      "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "CM2-FRA-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM2-S3",
+      "order": 3,
+      "title": "Décimal × entier",
+      "description": "Une nouvelle compétence à découvrir.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CM2-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "CM2-S4",
+      "order": 4,
+      "title": "Le défi du gardien",
+      "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CM2-FRA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-DEC-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-PROP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-003"
+        }
+      ]
+    }
+  ]
+}
