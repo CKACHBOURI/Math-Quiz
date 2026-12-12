@@ -22,7 +22,9 @@ Arrêter l'API et supprimer `src/MathQuest.WebApi/mathquest-dev.db`.
 ## « no such table » au démarrage en développement
 
 La base SQLite de développement (`src/MathQuest.WebApi/mathquest-dev.db`) est créée par `EnsureCreated`, qui n'ajoute pas les
-tables d'un schéma modifié. Arrêter l'API, supprimer `mathquest-dev.db*` puis relancer : la base est recréée et le contenu réimporté.
+tables d'un schéma modifié (erreur `no such table`). En développement, `Database:RecreateOutdatedSqlite` (activé dans
+`appsettings.Development.json`) détecte une base périmée au démarrage, la supprime et la recrée : les comptes de test sont perdus,
+le contenu est réimporté. Sans cette option : arrêter l'API, supprimer `mathquest-dev.db*` puis relancer.
 
 ## Se connecter en développement
 

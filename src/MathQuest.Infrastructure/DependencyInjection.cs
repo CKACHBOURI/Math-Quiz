@@ -23,6 +23,12 @@ public sealed class DatabaseOptions
     /// en environnement SQL Server partagé, le schéma est déployé exclusivement par le DACPAC.
     /// </summary>
     public bool EnsureCreated { get; set; }
+
+    /// <summary>
+    /// Développement uniquement, SQLite uniquement : supprime et recrée la base si son schéma ne correspond plus au modèle
+    /// (EnsureCreated n'ajoute ni tables ni colonnes). Sans effet sur SQL Server, dont le schéma vient du DACPAC.
+    /// </summary>
+    public bool RecreateOutdatedSqlite { get; set; }
 }
 
 /// <summary>Options des comptes parents.</summary>
