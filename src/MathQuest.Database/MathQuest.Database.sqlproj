@@ -17,5 +17,53 @@
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <TargetFrameworkProfile />
     <ProjectGuid>{d3b37c1f-5fb7-4faf-b800-86e0ad8d1238}</ProjectGuid>
+    <!-- Visual Studio ouvre ce projet avec le système SSDT classique, qui n'affiche que les fichiers listés ci-dessous.
+         L'inclusion automatique du SDK est donc désactivée et chaque script est déclaré explicitement :
+         un nouveau .sql doit être ajouté ici (Visual Studio le fait seul ; le test SqlProjectTests le vérifie). -->
+    <EnableDefaultSqlItems>false</EnableDefaultSqlItems>
   </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="Accounts\" />
+    <Folder Include="Accounts\Tables\" />
+    <Folder Include="Billing\" />
+    <Folder Include="Billing\Tables\" />
+    <Folder Include="Education\" />
+    <Folder Include="Education\Tables\" />
+    <Folder Include="Gaming\" />
+    <Folder Include="Gaming\Tables\" />
+    <Folder Include="Progress\" />
+    <Folder Include="Progress\Tables\" />
+    <Folder Include="Security\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Accounts\Tables\ChildProfile.sql" />
+    <Build Include="Accounts\Tables\Consent.sql" />
+    <Build Include="Accounts\Tables\ParentAccount.sql" />
+    <Build Include="Accounts\Tables\ParentAccountClaim.sql" />
+    <Build Include="Accounts\Tables\ParentAccountLogin.sql" />
+    <Build Include="Accounts\Tables\ParentAccountToken.sql" />
+    <Build Include="Billing\Tables\Subscription.sql" />
+    <Build Include="Education\Tables\Chapter.sql" />
+    <Build Include="Education\Tables\CurriculumVersion.sql" />
+    <Build Include="Education\Tables\DocumentSource.sql" />
+    <Build Include="Education\Tables\EducationSystem.sql" />
+    <Build Include="Education\Tables\Exercise.sql" />
+    <Build Include="Education\Tables\LearningDomain.sql" />
+    <Build Include="Education\Tables\SchoolCycle.sql" />
+    <Build Include="Education\Tables\SchoolLevel.sql" />
+    <Build Include="Education\Tables\Skill.sql" />
+    <Build Include="Education\Tables\SkillPrerequisite.sql" />
+    <Build Include="Education\Tables\Subject.sql" />
+    <Build Include="Gaming\Tables\Stage.sql" />
+    <Build Include="Gaming\Tables\World.sql" />
+    <Build Include="Progress\Tables\ExerciseAttempt.sql" />
+    <Build Include="Progress\Tables\SkillProgress.sql" />
+    <Build Include="Progress\Tables\StageProgress.sql" />
+    <Build Include="Progress\Tables\StageRun.sql" />
+    <Build Include="Security\Accounts.sql" />
+    <Build Include="Security\Billing.sql" />
+    <Build Include="Security\Education.sql" />
+    <Build Include="Security\Gaming.sql" />
+    <Build Include="Security\Progress.sql" />
+  </ItemGroup>
 </Project>

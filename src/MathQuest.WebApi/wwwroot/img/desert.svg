@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" preserveAspectRatio="none">
+  <!-- Décor de la 4e aventure : traversée des dunes jusqu'à l'oasis et son puits rempli d'eau (étape 8).
+       Les étapes suivent les repères du jeu web (pinX / pinY de jeu.js) ; la dune en bas à gauche accueille le héros. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6b26b"/>
+      <stop offset="0.55" stop-color="#ffd9a0"/>
+      <stop offset="1" stop-color="#fff1d6"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset="0.4" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d39a"/>
+      <stop offset="1" stop-color="#eec07e"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1c27e"/>
+      <stop offset="1" stop-color="#e6ad66"/>
+    </linearGradient>
+    <linearGradient id="dune3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ebb46c"/>
+      <stop offset="1" stop-color="#d99a52"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7fd9ec"/>
+      <stop offset="1" stop-color="#2f9fc0"/>
+    </radialGradient>
+    <!-- Palmier : origine au pied. -->
+    <g id="palm">
+      <path d="M0 0 C 4 -40 10 -80 22 -115" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+      <g fill="#3f9e44">
+        <path d="M22 -115 Q -5 -138 -48 -108 Q -5 -122 22 -115 Z"/>
+        <path d="M22 -115 Q 58 -142 94 -110 Q 52 -125 22 -115 Z"/>
+        <path d="M22 -115 Q 2 -160 -22 -166 Q 10 -146 22 -115 Z"/>
+        <path d="M22 -115 Q 46 -166 72 -160 Q 40 -146 22 -115 Z"/>
+        <path d="M22 -115 Q -12 -100 -32 -68 Q 0 -100 22 -115 Z"/>
+        <path d="M22 -115 Q 62 -104 78 -70 Q 46 -100 22 -115 Z"/>
+      </g>
+      <circle cx="18" cy="-110" r="6" fill="#6b4423"/>
+      <circle cx="27" cy="-107" r="6" fill="#7a4e28"/>
+    </g>
+    <!-- Cactus : origine au pied. -->
+    <g id="cactus" fill="#4f9a5a">
+      <rect x="-10" y="-90" width="20" height="90" rx="10"/>
+      <path d="M-10 -50 h-14 a6 6 0 0 1 -6 -6 v-22 a6 6 0 0 1 12 0 v16 h8 Z"/>
+      <path d="M10 -40 h14 a6 6 0 0 0 6 -6 v-26 a6 6 0 0 0 -12 0 v20 h-8 Z"/>
+      <path d="M-3 -80 v60 M3 -70 v50" stroke="#3d7f47" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- Ciel et soleil -->
+  <rect width="1672" height="941" fill="url(#sky)"/>
+  <circle cx="300" cy="150" r="150" fill="url(#sun)"/>
+  <circle cx="300" cy="150" r="58" fill="#fff4c4"/>
+  <g fill="none" stroke="#7a4a1c" stroke-width="3.5" stroke-linecap="round" opacity="0.7">
+    <path d="M900 120 q10 -10 20 0 q10 -10 20 0"/>
+    <path d="M960 95 q8 -8 16 0 q8 -8 16 0"/>
+  </g>
+
+  <!-- Plateaux lointains sur l'horizon -->
+  <path d="M0 250 L80 250 L100 200 L240 200 L260 250 L520 250 L540 215 L640 215 L660 250 L1672 250 L1672 300 L0 300 Z" fill="#d99a6b" opacity="0.55"/>
+  <path d="M1500 250 L1520 205 L1600 205 L1620 250 Z" fill="#cf8f60" opacity="0.6"/>
+
+  <!-- Dunes, de l'horizon au premier plan -->
+  <path d="M0 290 C 300 250 600 285 900 262 C 1200 238 1450 270 1672 248 L1672 941 L0 941 Z" fill="url(#dune1)"/>
+  <path d="M0 470 C 250 410 520 455 800 418 C 1100 378 1400 440 1672 395 L1672 941 L0 941 Z" fill="url(#dune2)"/>
+  <path d="M800 418 C 1100 378 1400 440 1672 395" fill="none" stroke="#fbe2b4" stroke-width="5" opacity="0.8"/>
+  <path d="M0 690 C 300 630 600 690 900 655 C 1200 620 1450 690 1672 650 L1672 941 L0 941 Z" fill="url(#dune3)"/>
+  <path d="M0 690 C 300 630 600 690 900 655 C 1200 620 1450 690 1672 650" fill="none" stroke="#f6cf92" stroke-width="5" opacity="0.8"/>
+  <g fill="none" stroke="#d29a55" stroke-width="3" opacity="0.6" stroke-linecap="round">
+    <path d="M200 560 q60 -14 120 0"/><path d="M1180 520 q60 -14 120 0"/><path d="M600 800 q80 -16 160 0"/><path d="M1300 830 q70 -14 140 0"/>
+  </g>
+
+  <!-- Traces de pas dans le sable (passent par les étapes 1 à 8) -->
+  <path d="M385 687 Q476 650 568 640 Q660 630 752 602 Q836 575 920 555 Q1004 535 1087 489 Q1000 420 903 376 Q1050 330 1204 348 Q1290 320 1371 254"
+        fill="none" stroke="#b9783a" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Cactus, rochers, crâne de bœuf stylisé et caravane au loin -->
+  <use href="#cactus" transform="translate(650 600) scale(0.9)"/>
+  <use href="#cactus" transform="translate(1160 470) scale(0.7)"/>
+  <use href="#cactus" transform="translate(800 420) scale(0.45)"/>
+  <g fill="#b07b4f">
+    <path d="M1000 600 l34 -26 l40 8 l14 30 z"/>
+    <path d="M480 720 l24 -18 l30 6 l8 18 z"/>
+  </g>
+  <g fill="#7a4a1c" opacity="0.55" transform="translate(560 300) scale(0.5)">
+    <path d="M0 0 h60 q10 -30 30 -30 q14 0 14 14 v26 h-6 v-18 q-4 -8 -12 0 l-6 28 h-6 l2 -24 h-48 l2 24 h-6 l-6 -28 q-8 -8 -12 0 v18 h-6 v-26 q0 -10 10 -10 z"/>
+    <path d="M120 0 h60 q10 -30 30 -30 q14 0 14 14 v26 h-6 v-18 q-4 -8 -12 0 l-6 28 h-6 l2 -24 h-48 l2 24 h-6 l-6 -28 q-8 -8 -12 0 v18 h-6 v-26 q0 -10 10 -10 z"/>
+  </g>
+
+  <!-- Oasis et puits rempli d'eau (défi final, étape 8) -->
+  <ellipse cx="1371" cy="270" rx="150" ry="34" fill="#9bd57a"/>
+  <ellipse cx="1300" cy="272" rx="46" ry="12" fill="url(#pool)"/>
+  <use href="#palm" transform="translate(1260 270) scale(0.62)"/>
+  <use href="#palm" transform="translate(1490 268) scale(0.7) scale(-1 1)"/>
+  <g transform="translate(1428 262)">
+    <!-- poteaux et toit -->
+    <path d="M-28 0 V-66 M28 0 V-66" stroke="#7a5230" stroke-width="6"/>
+    <path d="M-40 -64 L0 -88 L40 -64 Z" fill="#a0522d"/>
+    <path d="M-26 -50 H26" stroke="#7a5230" stroke-width="4"/>
+    <path d="M0 -50 V-28" stroke="#5c4a3a" stroke-width="2"/>
+    <rect x="-7" y="-30" width="14" height="12" rx="2" fill="#8a6a4a"/>
+    <!-- margelle de pierre et eau -->
+    <rect x="-32" y="-16" width="64" height="26" rx="4" fill="#c9b49a"/>
+    <path d="M-32 -6 H32 M-16 -16 V-6 M10 -16 V-6 M-4 -6 V10 M20 -6 V10" stroke="#a8927a" stroke-width="2"/>
+    <ellipse cx="0" cy="-16" rx="32" ry="9" fill="#a8927a"/>
+    <ellipse cx="0" cy="-16" rx="25" ry="6" fill="url(#pool)"/>
+    <path d="M-10 -17 q5 -3 10 0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.8"/>
+  </g>
+
+  <!-- Dune du héros, au premier plan à gauche, avec un palmier -->
+  <path d="M0 470 C 150 470 290 560 350 700 C 400 800 410 880 420 941 L0 941 Z" fill="url(#dune3)"/>
+  <use href="#palm" transform="translate(40 640) scale(1.5) rotate(-8)"/>
+  <use href="#cactus" transform="translate(1560 820) scale(1.3)"/>
+</svg>

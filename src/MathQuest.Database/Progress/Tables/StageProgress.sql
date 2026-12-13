@@ -15,6 +15,6 @@ CREATE TABLE [Progress].[StageProgress]
     CONSTRAINT [PK_StageProgress] PRIMARY KEY CLUSTERED ([Id]),
     CONSTRAINT [UQ_StageProgress_Child_Stage] UNIQUE ([ChildProfileId], [StageCode]),
     CONSTRAINT [FK_StageProgress_ChildProfile] FOREIGN KEY ([ChildProfileId]) REFERENCES [Accounts].[ChildProfile] ([Id]) ON DELETE CASCADE,
-    CONSTRAINT [CK_StageProgress_BestStars] CHECK ([BestStars] BETWEEN 0 AND 3),
+    CONSTRAINT [CK_StageProgress_BestStars] CHECK ([BestStars] BETWEEN 0 AND 5),
     CONSTRAINT [CK_StageProgress_BestScorePercent] CHECK ([BestScorePercent] BETWEEN 0 AND 100)
 );

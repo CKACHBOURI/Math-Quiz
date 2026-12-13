@@ -16,5 +16,7 @@
 ## Conséquences
 - Titres, descriptions et découpage de la 2e aventure : proposition à faire valider par l'équipe pédagogique.
 - Le client Unity n'affiche que la première aventure de la classe (`Array.Find`) ; le jeu web les affiche toutes.
-- Décors du jeu web, par rang d'aventure dans la classe : l'île (`img/island.jpg`), puis l'archipel dans l'océan
-  (`img/ocean.svg`, dessiné en SVG avec les îlots sur les positions des repères). Les titres de la 2e aventure suivent ce décor.
+- Quatre aventures par classe, dans l'ordre : l'île (`img/island.jpg`), l'archipel dans l'océan (`img/ocean.svg`), la montagne
+  jusqu'au sommet (`img/mountain.svg`, codes `W-<classe>-3`, étapes `<classe>-A3-S1` à `S8`) et le désert jusqu'au puits
+  (`img/desert.svg`, `W-<classe>-4`, `<classe>-A4-S1` à `S8`). Les décors SVG sont dessinés avec leurs étapes sur les positions
+  des repères du jeu web ; chaque décor a son thème de popups. Ordre des mondes : classe + 10, + 20, + 30.

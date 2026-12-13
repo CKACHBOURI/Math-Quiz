@@ -217,7 +217,9 @@ namespace MathQuest.ExerciseEngine.Generation
                 }
 
                 if (value == expected || result.Any(r => r.Value == value)) continue;
-                result.Add(new KnownWrongAnswer(value, definition.ErrorCode, definition.Feedback));
+                // Le message peut citer les variables (« Recompte en partant de {a}. ») : on les remplace comme dans l'énoncé.
+                var feedback = definition.Feedback is null ? null : TemplateRenderer.Render(definition.Feedback, variables);
+                result.Add(new KnownWrongAnswer(value, definition.ErrorCode, feedback));
             }
 
             return result;

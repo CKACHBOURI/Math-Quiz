@@ -17,22 +17,25 @@ public sealed class ProgressService(
     /// Le numéro d'essai est compté par le serveur à partir de l'historique de l'enfant pour cette instance
     /// (code + seed) : le client ne peut ni faire révéler la réponse d'avance, ni se déclarer au premier essai.
     /// </summary>
-    public Task<ChildAnswerResultDto> SubmitAnswerAsync(
+    public async Task<ChildAnswerResultDto> SubmitAnswerAsync(
         Guid parentAccountId, Guid childId, ValidateAnswerRequest request, CancellationToken cancellationToken) =>
-        RecordAnswerAsync(
+        (await RecordAnswerAsync(
             parentAccountId,
             childId,
             request,
             async (instance, ct) => await db.ExerciseAttempts.CountAsync(
                 a => a.ChildProfileId == childId && a.ExerciseCode == instance.ExerciseCode && a.Seed == instance.Seed, ct) + 1,
-            cancellationToken);
+            cancellationToken)).Result;
 
-    /// <summary>Réponse donnée dans une partie de stage : le numéro d'essai est celui tenu par la partie, côté serveur.</summary>
-    internal Task<ChildAnswerResultDto> SubmitStageAnswerAsync(
+    /// <summary>
+    /// Réponse donnée dans une partie de stage : le numéro d'essai est celui tenu par la partie, côté serveur.
+    /// Renvoie aussi la correction complète, conservée par la partie pour le bilan final.
+    /// </summary>
+    internal Task<(ChildAnswerResultDto Result, EvaluatedAnswer Evaluated)> SubmitStageAnswerAsync(
         Guid parentAccountId, Guid childId, ValidateAnswerRequest request, int attemptNumber, CancellationToken cancellationToken) =>
         RecordAnswerAsync(parentAccountId, childId, request, (_, _) => Task.FromResult(attemptNumber), cancellationToken);
 
-    private async Task<ChildAnswerResultDto> RecordAnswerAsync(
+    private async Task<(ChildAnswerResultDto Result, EvaluatedAnswer Evaluated)> RecordAnswerAsync(
         Guid parentAccountId,
         Guid childId,
         ValidateAnswerRequest request,
@@ -66,7 +69,7 @@ public sealed class ProgressService(
         child.AddExperience(experience);
         await db.SaveChangesAsync(cancellationToken);
 
-        return new ChildAnswerResultDto(result with { ExperienceEarned = experience }, alreadyRewarded, child.TotalExperience);
+        return (new ChildAnswerResultDto(result with { ExperienceEarned = experience }, alreadyRewarded, child.TotalExperience), evaluated);
     }
 
     public async Task<ChildProgressDto> GetProgressAsync(Guid parentAccountId, Guid childId, CancellationToken cancellationToken)

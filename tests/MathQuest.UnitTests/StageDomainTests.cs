@@ -8,28 +8,44 @@ public sealed class StageDomainTests
     private static readonly DateTime Now = new(2026, 12, 12, 10, 0, 0, DateTimeKind.Utc);
 
     [Theory]
-    [InlineData(5, 0, 5, 100, 3)]
-    [InlineData(4, 1, 5, 90, 3)]
-    [InlineData(4, 0, 5, 80, 2)]
-    [InlineData(3, 1, 5, 70, 2)]
-    [InlineData(2, 1, 5, 50, 1)]
-    [InlineData(0, 5, 5, 50, 1)]
-    [InlineData(2, 0, 5, 40, 0)]
-    [InlineData(0, 0, 5, 0, 0)]
-    [InlineData(2, 0, 7, 28, 0)]
-    public void Scoring_GivesHalfAPointOnSecondTry(int firstTry, int secondTry, int count, int expectedScore, int expectedStars)
+    [InlineData(5, 5, 100, 5)]
+    [InlineData(4, 5, 80, 4)]
+    [InlineData(1, 5, 20, 1)]
+    [InlineData(0, 5, 0, 0)]
+    [InlineData(3, 3, 100, 5)]
+    [InlineData(2, 3, 66, 3)]
+    [InlineData(1, 3, 33, 2)]
+    [InlineData(1, 6, 16, 1)]
+    [InlineData(3, 6, 50, 3)]
+    [InlineData(5, 6, 83, 4)]
+    [InlineData(1, 8, 12, 1)]
+    public void Scoring_GivesUpToFiveStars_InProportionToCorrectAnswers(int correct, int count, int expectedScore, int expectedStars)
     {
-        var score = StageScoring.ScorePercent(firstTry, secondTry, count);
-        Assert.Equal(expectedScore, score);
-        Assert.Equal(expectedStars, StageScoring.Stars(score));
+        Assert.Equal(expectedScore, StageScoring.ScorePercent(correct, count));
+        Assert.Equal(expectedStars, StageScoring.Stars(correct, count));
     }
 
     [Theory]
-    [InlineData(-1, 0, 5)]
-    [InlineData(3, 3, 5)]
-    [InlineData(0, 0, 0)]
-    public void Scoring_RejectsInconsistentResults(int firstTry, int secondTry, int count) =>
-        Assert.Throws<DomainException>(() => StageScoring.ScorePercent(firstTry, secondTry, count));
+    [InlineData(-1, 5)]
+    [InlineData(6, 5)]
+    [InlineData(0, 0)]
+    public void Scoring_RejectsInconsistentResults(int correct, int count)
+    {
+        Assert.Throws<DomainException>(() => StageScoring.ScorePercent(correct, count));
+        Assert.Throws<DomainException>(() => StageScoring.Stars(correct, count));
+    }
+
+    [Fact]
+    public void Progress_AndRun_AcceptFiveStars_ButNotMore()
+    {
+        var progress = ChildStageProgress.Start(Guid.NewGuid(), "CE2-S1");
+        Assert.Equal(5, progress.RegisterCompletion(5, 100, Now));
+        Assert.Throws<DomainException>(() => progress.RegisterCompletion(6, 100, Now));
+        var run = StageRun.Start(Guid.NewGuid(), "CE2-S1", "[]", 5, Now);
+        Assert.Throws<DomainException>(() => run.Complete(6, 100, Now));
+        run.Complete(5, 100, Now);
+        Assert.Equal(5, run.Stars);
+    }
 
     [Fact]
     public void Progress_KeepsTheBestResult_AndOnlyRewardsNewStars()

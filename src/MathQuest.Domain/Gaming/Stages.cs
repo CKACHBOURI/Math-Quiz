@@ -52,31 +52,32 @@ public sealed class GameStage : Entity
 }
 
 /// <summary>
-/// Barème d'un stage, sans pénalité : réponse juste au premier essai = 1 point, au deuxième = ½ point.
-/// 50 % → 1 étoile (stage réussi), 70 % → 2 étoiles, 90 % → 3 étoiles.
+/// Barème d'un stage en mode évaluation (ADR-0017) : une seule réponse par question, juste ou fausse, sans pénalité.
+/// La note va de 0 à 5 étoiles, proportionnelle aux bonnes réponses (arrondie) : 5 questions → 1 étoile par bonne réponse.
+/// Une étoile suffit à réussir le stage et à ouvrir le suivant.
 /// </summary>
 public static class StageScoring
 {
+    public const int MaxStars = 5;
     public const int ExperiencePerNewStar = 10;
 
-    public static int ScorePercent(int firstTryCorrect, int secondTryCorrect, int questionCount)
+    public static int ScorePercent(int correct, int questionCount)
     {
-        if (questionCount <= 0) throw new DomainException("Un stage contient au moins une question.");
-        if (firstTryCorrect < 0 || secondTryCorrect < 0 || firstTryCorrect + secondTryCorrect > questionCount)
-        {
-            throw new DomainException("Résultats de stage incohérents.");
-        }
-
-        return (int)Math.Floor((firstTryCorrect * 2 + secondTryCorrect) * 50.0 / questionCount);
+        Validate(correct, questionCount);
+        return correct * 100 / questionCount;
     }
 
-    public static int Stars(int scorePercent) => scorePercent switch
+    public static int Stars(int correct, int questionCount)
     {
-        >= 90 => 3,
-        >= 70 => 2,
-        >= 50 => 1,
-        _ => 0,
-    };
+        Validate(correct, questionCount);
+        return (int)Math.Round(correct * (double)MaxStars / questionCount, MidpointRounding.AwayFromZero);
+    }
+
+    private static void Validate(int correct, int questionCount)
+    {
+        if (questionCount <= 0) throw new DomainException("Un stage contient au moins une question.");
+        if (correct < 0 || correct > questionCount) throw new DomainException("Résultats de stage incohérents.");
+    }
 }
 
 /// <summary>Meilleur résultat d'un enfant sur un stage (sert au déverrouillage du stage suivant).</summary>
@@ -112,7 +113,7 @@ public sealed class ChildStageProgress : Entity
     /// <summary>Enregistre une partie terminée et renvoie le nombre de nouvelles étoiles (jamais négatif).</summary>
     public int RegisterCompletion(int stars, int scorePercent, DateTime nowUtc)
     {
-        if (stars is < 0 or > 3 || scorePercent is < 0 or > 100) throw new DomainException("Résultat de stage invalide.");
+        if (stars < 0 || stars > StageScoring.MaxStars || scorePercent is < 0 or > 100) throw new DomainException("Résultat de stage invalide.");
         var gained = Math.Max(0, stars - BestStars);
         BestStars = Math.Max(BestStars, stars);
         BestScorePercent = Math.Max(BestScorePercent, scorePercent);
@@ -177,6 +178,7 @@ public sealed class StageRun : Entity
     public void Complete(int stars, int scorePercent, DateTime nowUtc)
     {
         if (IsCompleted) throw new DomainException("Cette partie est déjà terminée.");
+        if (stars < 0 || stars > StageScoring.MaxStars || scorePercent is < 0 or > 100) throw new DomainException("Résultat de stage invalide.");
         Stars = stars;
         ScorePercent = scorePercent;
         CompletedAtUtc = nowUtc;

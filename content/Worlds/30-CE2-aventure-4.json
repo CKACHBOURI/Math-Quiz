@@ -1,0 +1,168 @@
+{
+  "world": {
+    "code": "W-CE2-4",
+    "title": "Les Sables des Tables",
+    "description": "Traverse les dunes brûlantes pour atteindre le puits rempli d'eau fraîche.",
+    "schoolLevel": "CE2",
+    "order": 33,
+    "theme": "desert"
+  },
+  "stages": [
+    {
+      "code": "CE2-A4-S1",
+      "order": 1,
+      "title": "Les premières dunes",
+      "description": "Chapeau sur la tête : la traversée commence.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "CE2-MUL-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A4-S2",
+      "order": 2,
+      "title": "La caravane",
+      "description": "Rejoins la caravane en six questions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A4-S3",
+      "order": 3,
+      "title": "Atelier : Multiplier par un chiffre",
+      "description": "Une notion à découvrir pas à pas.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A4-S4",
+      "order": 4,
+      "title": "Le rocher des scorpions",
+      "description": "Avance doucement : nouvelle notion et révisions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 3,
+          "exercise": "CE2-MUL-T02"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A4-S5",
+      "order": 5,
+      "title": "Atelier : Partages équitables",
+      "description": "Encore une notion : bois une gorgée et continue.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-003"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A4-S6",
+      "order": 6,
+      "title": "Le mirage",
+      "description": "Attention aux mirages : vérifie bien chaque calcul.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 3,
+          "exercise": "CE2-PART-T01"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A4-S7",
+      "order": 7,
+      "title": "Les palmiers de l'oasis",
+      "description": "L'oasis est proche : trois notions pour l'atteindre.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-PART-T01"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A4-S8",
+      "order": 8,
+      "title": "Le défi du puits",
+      "description": "Le dernier défi : remonte l'eau du puits avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-003"
+        }
+      ]
+    }
+  ]
+}

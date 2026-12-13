@@ -202,7 +202,9 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
             reveal ? validation.CorrectAnswer : null,
             reveal && !string.IsNullOrWhiteSpace(explanation) ? explanation : null,
             ExperienceCalculator.Calculate(baseXp, validation.IsCorrect, attemptNumber, request.HintUsed));
-        return new EvaluatedAnswer(result, instance.ExerciseCode, row.SkillCode, instance.Seed, attemptNumber);
+        return new EvaluatedAnswer(
+            result, instance.ExerciseCode, row.SkillCode, instance.Seed, attemptNumber,
+            validation.CorrectAnswer, string.IsNullOrWhiteSpace(explanation) ? null : explanation);
     }
 
     private static Task<int> FirstAttempt(ExerciseInstance instance, CancellationToken cancellationToken) => Task.FromResult(1);
@@ -252,7 +254,12 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
 }
 
 /// <summary>Réponse corrigée et identifiants de l'instance jouée (seed null pour un exercice fixe).</summary>
-internal sealed record EvaluatedAnswer(AnswerResultDto Result, string ExerciseCode, string SkillCode, long? Seed, int AttemptNumber);
+/// <remarks>
+/// <see cref="CorrectAnswer"/> et <see cref="Explanation"/> restent côté serveur : ils ne sont transmis au client que
+/// lorsque la règle de révélation l'autorise (réussite, 2e essai, ou bilan d'une partie terminée).
+/// </remarks>
+internal sealed record EvaluatedAnswer(
+    AnswerResultDto Result, string ExerciseCode, string SkillCode, long? Seed, int AttemptNumber, string CorrectAnswer, string? Explanation);
 
 /// <summary>Instance d'exercice jouée : code et seed (null pour un exercice fixe).</summary>
 internal sealed record ExerciseInstance(string ExerciseCode, long? Seed);

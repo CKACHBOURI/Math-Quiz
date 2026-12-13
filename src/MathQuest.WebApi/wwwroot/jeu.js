@@ -15,7 +15,6 @@ let index = 0;         // question affichée
 let hintUsed = false;
 let lastStageCode = null;
 let lastCompletion = null; // bilan de la dernière partie : fait sauter l'avatar au retour sur la carte
-const companionStage = {}; // par aventure (code du monde) : étape où l'avatar est posé
 
 // La partie et le bilan s'ouvrent en popup par-dessus la carte, qui reste visible derrière (et inerte).
 const popups = ["view-play", "view-result"];
@@ -169,7 +168,6 @@ async function simulatePurchase() {
 
 async function chooseChild(c) {
   child = c;
-  for (const key of Object.keys(companionStage)) delete companionStage[key];
   sessionStorage.setItem("mq-child", c.id);
   await openMap();
 }
@@ -181,7 +179,7 @@ function updateHud() {
 
 // ----- Carte des mondes -----
 
-function starText(count, max = 3) {
+function starText(count, max = 5) {
   const span = document.createElement("span");
   span.className = "stars";
   span.setAttribute("aria-label", `${count} étoile${count > 1 ? "s" : ""} sur ${max}`);
@@ -203,8 +201,11 @@ async function openMap(result = null) {
   if (child !== profile) return;
   const own = worlds.filter(w => w.schoolLevel === profile.schoolLevel);
   if (!own.length) setMessage("map-message", "Aucun parcours disponible pour cette classe. Recharge le profil.");
-  $("worlds").replaceChildren(...own.map((w, i) => renderWorld(w, result, i)));
+  const current = currentAdventure(own);
+  $("worlds").replaceChildren(...own.map((w, i) => renderWorld(w, result, i, w.code === current)));
   centerMaps();
+  // Au retour d'une partie, on montre l'aventure où l'avatar va se poser (utile quand il passe à l'aventure suivante).
+  if (result) document.querySelector(".island.current")?.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
 }
 
 /**
@@ -222,7 +223,7 @@ function centerMaps() {
   }
 }
 
-function renderWorld(w, result, adventure = 0) {
+function renderWorld(w, result, adventure = 0, isCurrent = false) {
   const article = document.createElement("article");
   article.className = `world theme-${w.theme}${w.isRecommended ? " recommended" : ""}`;
   const header = document.createElement("header");
@@ -239,7 +240,7 @@ function renderWorld(w, result, adventure = 0) {
   path.append(...w.stages.map(renderStage));
   const frame = document.createElement("div");
   frame.className = "island-scroll";
-  frame.append(renderIsland(w, result, adventure));
+  frame.append(renderIsland(w, result, adventure, isCurrent));
   article.append(header, description, frame, path);
   return article;
 }
@@ -254,21 +255,36 @@ const avatarTiles = { renard: "0% 0%", hibou: "100% 0%", tortue: "0% 100%", drag
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /**
- * Trajet de l'avatar, d'après les codes d'étape du serveur (l'ordre affiché peut différer des numéros).
- * Sans étape d'origine jouable : première étape ouverte sans étoile, sinon la dernière ouverte.
+ * Prochaine étape jouable d'une aventure : la première étape ouverte encore sans étoile ; si toutes les étapes
+ * ouvertes ont des étoiles, la dernière ouverte. -1 si aucune n'est ouverte.
  */
-function journey(stages, origin, result) {
-  let from = stages.findIndex((s) => s.code === origin && !s.locked);
-  if (from < 0) {
-    from = stages.findIndex((s) => !s.locked && s.bestStars === 0);
-    if (from < 0) from = stages.findLastIndex((s) => !s.locked);
-    return { from, to: from, jump: false };
-  }
-  if (!result || result.stars < 1) return { from, to: from, jump: false };
-  const next = result.nextStageUnlocked && result.nextStageCode
-    ? stages.findIndex((s) => s.code === result.nextStageCode && !s.locked)
-    : -1;
-  return { from, to: next < 0 ? from : next, jump: true };
+function nextPlayable(stages) {
+  const open = stages.findIndex((s) => !s.locked && s.bestStars === 0);
+  return open >= 0 ? open : stages.findLastIndex((s) => !s.locked);
+}
+
+/**
+ * Aventure en cours : la première aventure ouverte dont le défi final (dernière étape) n'a pas encore d'étoile ;
+ * si toutes sont finies, la dernière ouverte. L'avatar ne se pose que sur celle-ci.
+ */
+function currentAdventure(worlds) {
+  const open = worlds.filter((w) => !w.locked);
+  const unfinished = open.find((w) => !(w.stages.at(-1)?.bestStars > 0));
+  return (unfinished ?? open.at(-1))?.code ?? null;
+}
+
+/**
+ * Trajet de l'avatar : il va toujours se poser tout seul sur la prochaine étape jouable.
+ * Au retour d'une partie de cette aventure, il saute depuis l'étape jouée ; s'il arrive d'une aventure
+ * qui vient d'être terminée, il fait un bond sur place pour se montrer.
+ */
+function journey(stages, result) {
+  const to = nextPlayable(stages);
+  if (to < 0) return null;
+  if (!result) return { from: to, to, jump: false };
+  const from = stages.findIndex((s) => s.code === lastStageCode);
+  if (from < 0) return { from: to, to, jump: true };
+  return { from, to, jump: from !== to || result.stars > 0 };
 }
 
 /** Héros au pied de l'île, à la place du renard du décor : le compagnon choisi par l'enfant et son pseudo. */
@@ -288,12 +304,12 @@ function renderHero() {
   return hero;
 }
 
-// Décor de chaque aventure de la classe, dans l'ordre : l'île, puis l'archipel dans l'océan.
-const decors = ["island", "ocean"];
+// Décor de chaque aventure de la classe, dans l'ordre : l'île, l'océan, la montagne (vers le sommet), le désert (vers le puits).
+const decors = ["island", "ocean", "mountain", "desert"];
 const stageDecor = {}; // code d'étape → décor de son aventure
 let currentDecor = "island"; // décor de la partie en cours
 
-function renderIsland(w, result, adventure = 0) {
+function renderIsland(w, result, adventure = 0, isCurrent = false) {
   const island = document.createElement("div");
   const decor = decors[Math.min(adventure, decors.length - 1)];
   for (const s of w.stages) stageDecor[s.code] = decor;
@@ -320,23 +336,67 @@ function renderIsland(w, result, adventure = 0) {
     if (!s.locked) pin.addEventListener("click", () => startStage(s.code));
     const badge = document.createElement("span");
     badge.className = "pin-badge";
-    badge.textContent = s.locked ? (s.lockReason === "premium" ? "Premium" : "Verrouillé") : `${s.bestStars} / 3`;
+    badge.textContent = s.locked ? (s.lockReason === "premium" ? "Premium" : "Verrouillé") : `${s.bestStars} / 5`;
     badge.style.left = pin.style.left;
     badge.style.top = pin.style.top;
     island.append(pin, badge);
   });
 
-  const { from, to, jump } = journey(stages, result ? lastStageCode : companionStage[w.code], result);
-  if (from >= 0) {
-    companionStage[w.code] = stages[to].code;
-    island.dataset.focus = String(pinX[to]); // centrage de la carte sur téléphone
-    island.append(companion(from, to, jump && !reducedMotion.matches));
+  const trip = isCurrent ? journey(stages, result) : null;
+  if (trip) {
+    island.dataset.focus = String(pinX[trip.to]); // centrage de la carte sur téléphone
+    island.classList.add("current");
+    island.append(companion(trip.from, trip.to, trip.jump && !reducedMotion.matches, result ? moodOf(result) : null));
   }
   return island;
 }
 
 /** Avatar posé sur l'étape « from » ; s'il saute, vol en parabole vers « to » puis petit rebond (comme dans Unity). */
-function companion(from, to, jump) {
+/**
+ * Réaction de l'avatar au résultat de la partie qui vient de se terminer, d'après les étoiles obtenues :
+ * pirouette et feu d'étoiles pour un sans-faute, saut joyeux, saut simple, ou encouragement sans saut.
+ */
+function moodOf(result) {
+  const max = result.maxStars || 5;
+  const stars = result.stars ?? 0;
+  if (stars >= max) return { level: "perfect", text: "Parfait !", sparks: 16, spin: true };
+  if (stars >= Math.ceil(max * 0.6)) return { level: "great", text: "Super !", sparks: 9, spin: false };
+  if (stars >= 1) return { level: "ok", text: "Bien joué !", sparks: 4, spin: false };
+  return { level: "retry", text: "Courage, on réessaie ?", sparks: 0, spin: false };
+}
+
+/** Bulle au-dessus de l'avatar et, sauf si l'appareil demande moins d'animations, étincelles et hochement de tête. */
+function celebrate(anchor, hero, mood) {
+  const bubble = document.createElement("div");
+  bubble.className = `mood-bubble mood-${mood.level}`;
+  bubble.textContent = mood.text;
+  anchor.append(bubble);
+  setTimeout(() => bubble.classList.add("leaving"), 2600);
+  setTimeout(() => bubble.remove(), 3100);
+  if (reducedMotion.matches) return;
+  if (mood.level === "retry") {
+    hero.classList.add("shake");
+    setTimeout(() => hero.classList.remove("shake"), 900);
+    return;
+  }
+  const colors = mood.level === "perfect" ? ["#ffd54a", "#ff6b5a", "#4fc3f7", "#7bd389", "#ffffff"] : ["#ffd54a", "#fff3b0"];
+  for (let i = 0; i < mood.sparks; i++) {
+    const spark = document.createElement("span");
+    spark.className = "spark-burst";
+    spark.textContent = i % 3 === 0 || mood.level !== "perfect" ? "★" : "●";
+    const angle = (i / mood.sparks) * Math.PI * 2 + Math.random() * 0.4;
+    const distance = 4 + Math.random() * (mood.level === "perfect" ? 6 : 3.5);
+    spark.style.setProperty("--dx", `${Math.cos(angle) * distance}cqw`);
+    spark.style.setProperty("--dy", `${Math.sin(angle) * distance - 3}cqw`);
+    spark.style.color = colors[i % colors.length];
+    spark.style.animationDelay = `${Math.random() * 120}ms`;
+    anchor.append(spark);
+    setTimeout(() => spark.remove(), 1600);
+  }
+  if (mood.level === "perfect") fanfare();
+}
+
+function companion(from, to, jump, mood = null) {
   const anchor = document.createElement("div");
   anchor.className = "companion-anchor";
   anchor.setAttribute("aria-hidden", "true");
@@ -355,11 +415,17 @@ function companion(from, to, jump) {
     const dx = lerp(from === 3 ? 4 : -4, to === 3 ? 4 : -4, t);
     const rise = lerp(from === 7 ? 0 : -1, to === 7 ? 0 : -1, t);
     anchor.style.transform = `translate(${dx}cqw, ${rise}cqw)`;
-    hero.style.transform = `translateY(${-height}cqw)`;
+    // Sans-faute : une pirouette complète pendant le vol.
+    const spin = mood?.spin && t > 0 && t < 1 ? ` rotate(${t * 360}deg)` : "";
+    hero.style.transform = `translateY(${-height}cqw)${spin}`;
     shadow.style.opacity = String(0.44 - Math.min(1, height / 7.3) * 0.32);
   }
 
-  if (!jump) { pose(1, 0); return anchor; }
+  if (!jump) {
+    pose(1, 0);
+    if (mood) setTimeout(() => { if (anchor.isConnected) celebrate(anchor, hero, mood); }, 450);
+    return anchor;
+  }
   pose(0, 0);
   const launch = performance.now() + 470;
   const duration = from === to ? 520 : 760;
@@ -371,12 +437,36 @@ function companion(from, to, jump) {
       const t = Math.min(1, elapsed / duration);
       const bounce = Math.min(1, Math.max(0, (elapsed - duration) / 190));
       pose(t, 4 * peak * t * (1 - t) + 2.9 * bounce * (1 - bounce));
-      if (bounce >= 1) { chime(); return; }
+      if (bounce >= 1) {
+        chime();
+        if (mood) celebrate(anchor, hero, mood);
+        return;
+      }
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
   return anchor;
+}
+
+/** Petite mélodie montante pour un sans-faute (synthétisée, aucun fichier audio). */
+function fanfare() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    chime.context ??= new AudioContext();
+    const ctx = chime.context;
+    [523, 659, 784, 1047].forEach((frequency, i) => {
+      const start = ctx.currentTime + 0.12 + i * 0.11;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.1, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.3);
+    });
+  } catch { /* son facultatif */ }
 }
 
 /** Petit son d'atterrissage synthétisé (aucun fichier audio). */
@@ -423,6 +513,7 @@ async function startStage(code) {
   try {
     run = await call(`/children/${child.id}/stages/${encodeURIComponent(code)}/runs`, { method: "POST" });
     lastStageCode = code;
+    given = [];
     index = 0;
     show("view-play");
     $("stage-title").textContent = run.stageTitle;
@@ -432,14 +523,21 @@ async function startStage(code) {
   }
 }
 
+// Mode évaluation (ADR-0017) : une seule réponse par question, aucune correction pendant la partie.
+// Les réponses données sont gardées ici (dans la page seulement) pour les montrer dans le bilan final.
+let given = [];
+
+function questionText(q) {
+  return q.question + (q.unit ? ` (en ${q.unit})` : "");
+}
+
 function renderQuestion() {
   const q = run.questions[index];
   hintUsed = false;
   $("progress-bar").style.width = `${(index / run.questionCount) * 100}%`;
-  $("progress-text").textContent = `Question ${index + 1} sur ${run.questionCount} · 2 essais par question`;
-  $("question").textContent = q.question + (q.unit ? ` (en ${q.unit})` : "");
+  $("progress-text").textContent = `Question ${index + 1} sur ${run.questionCount} · une seule réponse, la correction est à la fin`;
+  $("question").textContent = questionText(q);
   $("feedback").hidden = true;
-  $("next").hidden = true;
   $("hint").hidden = true;
   $("hint").textContent = q.hint || "";
   $("hint-button").hidden = !q.hint;
@@ -471,31 +569,14 @@ async function answer(value) {
     });
     child.totalExperience = r.result.totalExperience;
     updateHud();
-    const a = r.result.answer;
-    const box = $("feedback");
-    box.hidden = false;
-    box.className = `feedback ${a.isCorrect ? "ok" : "ko"}`;
-    const lines = [a.feedback];
-    if (a.isCorrect && a.experienceEarned > 0) lines.push(`+${a.experienceEarned} XP`);
-    if (!a.isCorrect && !r.questionFinished) lines.push("Tu as encore un essai !");
-    if (a.correctAnswer && !a.isCorrect) lines.push(`La bonne réponse était : ${a.correctAnswer}`);
-    if (a.explanation && r.questionFinished) lines.push(a.explanation);
-    box.replaceChildren(...lines.map((t) => { const p = document.createElement("p"); p.textContent = t; return p; }));
-
+    given[index] = value.trim();
+    // Pas de « Bravo » ni de correction ici : on passe directement à la question suivante, ou au bilan.
     if (r.completion) {
-      $("next").textContent = "Voir mon résultat";
-      $("next").hidden = false;
-      $("next").onclick = () => showResult(r.completion);
-    } else if (r.questionFinished) {
-      $("next").textContent = "Question suivante";
-      $("next").hidden = false;
-      $("next").onclick = () => { index += 1; renderQuestion(); };
+      showResult(r.completion);
     } else {
-      setAnswering(true);
-      $("answer").value = "";
-      if (!$("answer-form").hidden) $("answer").focus();
+      index += 1;
+      renderQuestion();
     }
-    if (!$("next").hidden) $("next").focus();
   } catch (e) {
     setAnswering(true);
     showPlayError(e.message);
@@ -513,17 +594,44 @@ function showResult(c) {
   lastCompletion = c;
   show("view-result");
   $("progress-bar").style.width = "100%";
-  const titles = ["Bien essayé !", "Stage réussi !", "Très beau parcours !", "Parfait !"];
-  $("result-title").textContent = titles[c.stars];
-  $("result-stars").replaceChildren(starText(c.stars));
-  const parts = [`Score : ${c.scorePercent} %.`, `+${c.experienceEarned} XP gagnés pendant ce stage.`];
+  const max = c.maxStars || 5;
+  const titles = ["Continue de t'entraîner !", "C'est un bon début !", "Pas mal du tout !", "Bien joué !", "Très beau parcours !", "Parfait !"];
+  $("result-title").textContent = titles[Math.min(c.stars, titles.length - 1)];
+  $("result-stars").replaceChildren(starText(c.stars, max));
+  const count = run?.questionCount ?? c.review?.length ?? 0;
+  const parts = [`${c.correctCount} bonne${c.correctCount > 1 ? "s" : ""} réponse${c.correctCount > 1 ? "s" : ""} sur ${count} (${c.scorePercent} %).`,
+    `+${c.experienceEarned} XP gagnés pendant ce stage.`];
   if (c.newStars > 0) parts.push(`${c.newStars} nouvelle${c.newStars > 1 ? "s" : ""} étoile${c.newStars > 1 ? "s" : ""} : +${c.bonusExperience} XP de bonus !`);
-  if (c.stars === 0) parts.push("Il faut 1 étoile (la moitié des points) pour ouvrir le stage suivant. Tu peux rejouer autant que tu veux.");
+  if (c.stars === 0) parts.push("Il faut au moins 1 étoile pour ouvrir le stage suivant. Tu peux rejouer autant que tu veux.");
   else if (c.nextStageCode && !c.nextStageUnlocked) parts.push("Le stage suivant fait partie de l'abonnement Premium.");
   $("result-text").textContent = parts.join(" ");
+  renderReview(c.review || []);
   // Retour à la carte : l'avatar saute vers l'étape suivante si elle vient de s'ouvrir.
   $("next-stage").hidden = !c.nextStageUnlocked;
   $("next-stage").onclick = () => openMap(c);
+}
+
+/** Bilan question par question : la réponse de l'enfant, juste ou fausse, le message et la correction. */
+function renderReview(items) {
+  $("result-review").replaceChildren(...items.map((item) => {
+    const li = document.createElement("li");
+    li.className = item.isCorrect ? "ok" : "ko";
+    const q = run?.questions[item.questionIndex];
+    const lines = [
+      ["review-question", `${item.isCorrect ? "✔" : "✘"} ${q ? questionText(q) : `Question ${item.questionIndex + 1}`}`],
+      ["review-answer", `Ta réponse : ${given[item.questionIndex] ?? "—"}`],
+      ["review-feedback", item.feedback],
+    ];
+    if (!item.isCorrect) lines.push(["review-correct", `Bonne réponse : ${item.correctAnswer}`]);
+    if (item.explanation) lines.push(["review-explanation", item.explanation]);
+    li.append(...lines.filter(([, text]) => text).map(([cls, text]) => {
+      const p = document.createElement("p");
+      p.className = cls;
+      p.textContent = text;
+      return p;
+    }));
+    return li;
+  }));
 }
 
 // ----- Démarrage -----

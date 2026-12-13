@@ -25,8 +25,11 @@ public sealed class StageService(
     TimeProvider timeProvider,
     IOptions<ContentOptions> contentOptions)
 {
-    /// <summary>Essais par question : au deuxième, la bonne réponse et l'explication sont données.</summary>
-    public const int AttemptsPerQuestion = ExerciseService.RevealAnswerFromAttempt;
+    /// <summary>
+    /// Mode évaluation (ADR-0017) : une seule réponse par question, juste ou fausse, pour mesurer le vrai niveau.
+    /// Aucune correction pendant la partie : elle est donnée question par question dans le bilan final.
+    /// </summary>
+    public const int AttemptsPerQuestion = 1;
 
     public const string LockedByPreviousStage = "previous-stage";
     public const string LockedByPremium = "premium";
@@ -45,7 +48,7 @@ public sealed class StageService(
             w.Map.World.Code, w.Map.World.Title, w.Map.World.Description, w.Map.World.SchoolLevelCode, w.Map.World.Theme, w.Map.World.Order,
             string.Equals(w.Map.World.SchoolLevelCode, child.SchoolLevelCode, StringComparison.Ordinal),
             w.Stages.Sum(s => s.BestStars),
-            w.Stages.Count * 3,
+            w.Stages.Count * StageScoring.MaxStars,
             w.Stages,
             w.Locked)).ToList();
     }
@@ -118,19 +121,17 @@ public sealed class StageService(
         if (question.Finished) throw new ConflictException("question-finished", "Cette question est déjà terminée.");
 
         var attempt = question.Attempts + 1;
-        var result = await progress.SubmitStageAnswerAsync(
+        var (result, evaluated) = await progress.SubmitStageAnswerAsync(
             parentAccountId, child.Id, new ValidateAnswerRequest(question.Exercise, request.Answer, question.Seed, request.HintUsed), attempt, cancellationToken);
 
+        // La correction est gardée dans la partie (côté serveur) et ne sera révélée que dans le bilan final.
         question.Attempts = attempt;
-        if (result.Answer.IsCorrect)
-        {
-            question.SolvedOnAttempt = attempt;
-            question.Finished = true;
-        }
-        else if (attempt >= AttemptsPerQuestion)
-        {
-            question.Finished = true;
-        }
+        question.IsCorrect = result.Answer.IsCorrect;
+        question.Feedback = result.Answer.Feedback;
+        question.CorrectAnswer = evaluated.CorrectAnswer;
+        question.Explanation = evaluated.Explanation;
+        if (result.Answer.IsCorrect) question.SolvedOnAttempt = attempt;
+        question.Finished = result.Answer.IsCorrect || attempt >= AttemptsPerQuestion;
 
         run.QuestionsJson = Serialize(questions);
         run.AddExperience(result.Answer.ExperienceEarned);
@@ -151,10 +152,9 @@ public sealed class StageService(
         Guid parentAccountId, Domain.Accounts.ChildProfile child, StageRun run, List<RunQuestion> questions, WorldMap world, CancellationToken cancellationToken)
     {
         var now = Now();
-        var firstTry = questions.Count(q => q.SolvedOnAttempt == 1);
-        var secondTry = questions.Count(q => q.SolvedOnAttempt == 2);
-        var score = StageScoring.ScorePercent(firstTry, secondTry, questions.Count);
-        var stars = StageScoring.Stars(score);
+        var correct = questions.Count(q => q.IsCorrect == true);
+        var score = StageScoring.ScorePercent(correct, questions.Count);
+        var stars = StageScoring.Stars(correct, questions.Count);
 
         var stageProgress = await db.StageProgress.FirstOrDefaultAsync(p => p.ChildProfileId == child.Id && p.StageCode == run.StageCode, cancellationToken);
         if (stageProgress is null)
@@ -174,7 +174,10 @@ public sealed class StageService(
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
         var nextUnlocked = next is not null && stageProgress.IsPassed && (next.AccessTier == AccessTier.Free || access.HasPremium);
 
-        return new StageCompletionDto(stars, score, stageProgress.BestStars, newStars, bonus, run.ExperienceEarned, child.TotalExperience, next?.Code, nextUnlocked);
+        var review = questions.Select((q, i) => new StageReviewItemDto(i, q.IsCorrect == true, q.Feedback ?? string.Empty, q.CorrectAnswer ?? string.Empty, q.Explanation)).ToList();
+        return new StageCompletionDto(
+            stars, score, stageProgress.BestStars, newStars, bonus, run.ExperienceEarned, child.TotalExperience, next?.Code, nextUnlocked,
+            review, correct, StageScoring.MaxStars);
     }
 
     /// <summary>
@@ -271,5 +274,11 @@ public sealed class StageService(
         public int Attempts { get; set; }
         public int? SolvedOnAttempt { get; set; }
         public bool Finished { get; set; }
+
+        // Correction de la question (contenu pédagogique, pas la réponse tapée par l'enfant), pour le bilan final.
+        public bool? IsCorrect { get; set; }
+        public string? Feedback { get; set; }
+        public string? CorrectAnswer { get; set; }
+        public string? Explanation { get; set; }
     }
 }

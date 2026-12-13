@@ -231,7 +231,7 @@ body[data-decor="ocean"] {
 
 /* ----- Page de connexion aux couleurs de l'île ----- */
 body.on-auth::after { content: ""; position: fixed; inset: 0; z-index: -1;
-  background: linear-gradient(rgb(255 255 255 / 0%) 40%, rgb(8 29 53 / 45%)), url("img/island.jpg") 70% center / cover no-repeat; }
+  background: linear-gradient(rgb(255 255 255 / 0%) 45%, rgb(8 29 53 / 40%)), url("img/school.svg") center 70% / cover no-repeat; }
 body.on-auth .notice { background: rgb(255 250 240 / 85%); }
 body.on-auth #view-auth { margin-top: 28px; padding-top: 0; overflow: hidden; border: 0.25rem solid var(--pop-edge);
   border-bottom-width: 0.5rem; border-radius: 26px; background: var(--pop-bg); color: var(--pop-ink);
@@ -258,4 +258,77 @@ body.on-auth footer, body.on-auth footer a { color: #fff; text-shadow: 0 1px 3px
 @media (max-width: 700px) {
   body.on-auth #view-auth::before { margin: 0 -16px; height: 80px; }
   .auth-companions span { width: 60px; height: 60px; }
+}
+/* Page d'accueil : l'école en fond et dans le bandeau de la carte de connexion. */
+body.on-auth { --pop-banner: url("img/school.svg"); --pop-banner-place: 50% 38% / 150% auto; }
+
+/* Fenêtre de question : « Retour à la carte » en bas à droite. */
+.play-footer { margin-top: 16px; }
+.play-footer #quit { margin-left: auto; }
+/* « Retour à la carte » : une couleur à part, distincte des réponses, de l'indice et de « Question suivante ». */
+body[data-decor] #view-play #quit { background: var(--pop-quit); color: #fff; box-shadow: 0 4px 0 var(--pop-quit-edge); }
+body[data-decor="island"] { --pop-quit: #c0573f; --pop-quit-edge: #8e3b28; } /* terre cuite */
+body[data-decor="ocean"] { --pop-quit: #f06c55; --pop-quit-edge: #c24b38; }  /* corail */
+
+/* Bilan détaillé : une ligne par question, juste (vert) ou fausse (orangé), avec la correction. */
+.review-title { margin: 18px 0 8px; text-align: left; color: var(--pop-title, inherit); }
+.review { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+.review li { border-radius: 12px; padding: 10px 12px; }
+.review li.ok { background: #dcf4e3; color: #155347; }
+.review li.ko { background: #ffe4c5; color: #754416; }
+.review p { margin: 2px 0; }
+.review .review-question { font-weight: 700; }
+.review .review-correct { font-weight: 700; }
+.review .review-explanation { font-size: 0.9rem; opacity: 0.85; }
+#view-result { width: min(640px, calc(100vw - 24px)); }
+
+/* ----- Aventures 3 et 4 : montagne (sommet) et désert (puits) ----- */
+.island.decor-mountain { background-image: url("img/mountain.svg"); }
+.island.decor-desert { background-image: url("img/desert.svg"); }
+/* Montagne : neige, pierre et vert sapin. */
+body[data-decor="mountain"] {
+  --pop-bg: linear-gradient(180deg, #f7fbfe, #e3edf4); --pop-edge: #a9bccb; --pop-ink: #1f3a50;
+  --pop-title: #2a4a63; --pop-muted: #4d7088; --pop-track: #d5e2ec; --pop-fill: #4f9a6a;
+  --pop-btn: #3f7a55; --pop-btn-edge: #2a5a3c; --pop-ghost: #dfe9f1; --pop-ghost-ink: #2a4a63; --pop-ghost-edge: #a9bccb;
+  --pop-gold: #ffcf5c; --pop-gold-edge: #d9982e; --pop-choice: #ffffff; --pop-choice-edge: #a9bccb;
+  --pop-hint: #fff3c4; --pop-veil: rgb(24 40 56 / 50%); --pop-banner: url("img/mountain.svg");
+  --pop-banner-place: 92% 14% / 150% auto; /* sommet enneigé et drapeau */
+  --pop-quit: #c0573f; --pop-quit-edge: #8e3b28;
+}
+/* Désert : sable, ocre et eau du puits. */
+body[data-decor="desert"] {
+  --pop-bg: linear-gradient(180deg, #fffaf0, #f8e6c6); --pop-edge: #e2bf86; --pop-ink: #5a3614;
+  --pop-title: #7a4a1c; --pop-muted: #a0672e; --pop-track: #f1dcb4; --pop-fill: #2f9fc0;
+  --pop-btn: #c27a2c; --pop-btn-edge: #8f561c; --pop-ghost: #f3dfba; --pop-ghost-ink: #7a4a1c; --pop-ghost-edge: #d9b47a;
+  --pop-gold: #ffd27a; --pop-gold-edge: #d99a3e; --pop-choice: #fffdf6; --pop-choice-edge: #e2bf86;
+  --pop-hint: #fff3c4; --pop-veil: rgb(70 40 10 / 45%); --pop-banner: url("img/desert.svg");
+  --pop-banner-place: 96% 16% / 150% auto; /* oasis et puits */
+  --pop-quit: #2f8f9d; --pop-quit-edge: #1f6470; /* l'eau du puits */
+}
+
+/* ----- Réaction de l'avatar selon le résultat (bulle, étincelles, hochement de tête) ----- */
+.mood-bubble { position: absolute; left: 50%; bottom: max(6.8cqw, 54px); translate: -50% 0; z-index: 3; background: var(--bubble);
+  padding: max(0.5cqw, 5px) max(1.2cqw, 10px); border-radius: 999px; border: max(0.25cqw, 2px) solid #fff;
+  font-size: max(1.5cqw, 13px); font-weight: 800; white-space: nowrap; color: #fff;
+  box-shadow: 0 0.4cqw 1cqw rgb(0 0 0 / 25%); animation: bubble-in 0.35s cubic-bezier(.2, 1.6, .5, 1) both;
+  transition: opacity 0.4s, translate 0.4s; }
+.mood-bubble::after { content: ""; position: absolute; left: 50%; bottom: max(-0.9cqw, -8px); translate: -50% 0;
+  border: max(0.6cqw, 6px) solid transparent; border-top-color: var(--bubble); border-bottom: 0; }
+.mood-bubble.leaving { opacity: 0; translate: -50% -0.8cqw; }
+.mood-perfect { --bubble: #f0a020; border-color: #fff3c4; }
+.mood-great { --bubble: #18a383; }
+.mood-ok { --bubble: #2f6fde; }
+.mood-retry { --bubble: #7a5ad6; }
+@keyframes bubble-in { from { opacity: 0; transform: scale(0.4); } }
+.spark-burst { position: absolute; left: 0; top: max(-3cqw, -24px); z-index: 2; font-size: max(2.6cqw, 20px); line-height: 1;
+  pointer-events: none; text-shadow: 0 0 0.5cqw rgb(255 255 255 / 90%), 0 0.2cqw 0.3cqw rgb(0 0 0 / 25%); animation: spark-out 1.3s ease-out both; }
+@keyframes spark-out {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(160deg); }
+}
+.companion.shake { animation: head-shake 0.8s ease-in-out; }
+@keyframes head-shake {
+  0%, 100% { rotate: 0deg; } 20% { rotate: -9deg; } 40% { rotate: 8deg; } 60% { rotate: -6deg; } 80% { rotate: 4deg; }
 }

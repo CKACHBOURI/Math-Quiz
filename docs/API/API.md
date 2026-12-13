@@ -69,7 +69,7 @@ Un profil d'une autre famille répond 404.
 |---|---|---|
 | GET | `/children/{id}/worlds` | Carte : aventures de la classe dans l'ordre (`isRecommended`, étoiles gagnées / max, `locked` tant que la dernière étape de l'aventure précédente n'a pas d'étoile) et stages (`locked`, `lockReason` : `premium`, `previous-world` ou `previous-stage`, `bestStars`, `completedCount`) |
 | POST | `/children/{id}/stages/{code}/runs` | Lance une partie (201) : `{ runId, questions[] }` tirées par le serveur, sans les réponses ni les seeds (`seed: null`). 403 `premium-required`, 409 `stage-locked` |
-| POST | `/children/{id}/stage-runs/{runId}/answers` | `{ questionIndex, answer, hintUsed }` ; le serveur tient le numéro d'essai (2 par question). Réponse : `result`, `attemptsUsed`, `questionFinished` et, à la dernière question, `completion` (`stars`, `scorePercent`, `newStars`, `bonusExperience`, `nextStageCode`, `nextStageUnlocked`). 409 si la question ou la partie est terminée |
+| POST | `/children/{id}/stage-runs/{runId}/answers` | `{ questionIndex, answer, hintUsed }`. Mode évaluation (ADR-0017) : une seule réponse par question, aucune correction avant la fin. Réponse : `result`, `attemptsUsed`, `questionFinished` et, à la dernière question, `completion` (`stars` sur `maxStars` = 5, `correctCount`, `scorePercent`, `newStars`, `bonusExperience`, `nextStageCode`, `nextStageUnlocked`, `review` : `{ questionIndex, isCorrect, feedback, correctAnswer, explanation }` par question). 409 si la question ou la partie est terminée |
 
 Barème : 1 point au 1er essai, ½ au 2e ; 50 % → ★, 70 % → ★★, 90 % → ★★★ ; +10 XP par nouvelle étoile.
 

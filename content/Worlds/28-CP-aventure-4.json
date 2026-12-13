@@ -1,0 +1,168 @@
+{
+  "world": {
+    "code": "W-CP-4",
+    "title": "Les Dunes des Additions",
+    "description": "Traverse les dunes brûlantes pour atteindre le puits rempli d'eau fraîche.",
+    "schoolLevel": "CP",
+    "order": 31,
+    "theme": "desert"
+  },
+  "stages": [
+    {
+      "code": "CP-A4-S1",
+      "order": 1,
+      "title": "Les premières dunes",
+      "description": "Chapeau sur la tête : la traversée commence.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "CP-ADD-T01"
+        }
+      ]
+    },
+    {
+      "code": "CP-A4-S2",
+      "order": 2,
+      "title": "La caravane",
+      "description": "Rejoins la caravane en six questions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CP-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-ADD-T01"
+        }
+      ]
+    },
+    {
+      "code": "CP-A4-S3",
+      "order": 3,
+      "title": "Atelier : Soustractions jusqu'à 20",
+      "description": "Une notion à découvrir pas à pas.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CP-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "CP-A4-S4",
+      "order": 4,
+      "title": "Le rocher des scorpions",
+      "description": "Avance doucement : nouvelle notion et révisions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CP-ADD-T01"
+        },
+        {
+          "count": 3,
+          "exercise": "CP-SUB-T01"
+        }
+      ]
+    },
+    {
+      "code": "CP-A4-S5",
+      "order": 5,
+      "title": "Atelier : Compléments à 10",
+      "description": "Encore une notion : bois une gorgée et continue.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CP-COMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-003"
+        }
+      ]
+    },
+    {
+      "code": "CP-A4-S6",
+      "order": 6,
+      "title": "Le mirage",
+      "description": "Attention aux mirages : vérifie bien chaque calcul.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CP-SUB-T01"
+        },
+        {
+          "count": 3,
+          "exercise": "CP-COMP-T01"
+        }
+      ]
+    },
+    {
+      "code": "CP-A4-S7",
+      "order": 7,
+      "title": "Les palmiers de l'oasis",
+      "description": "L'oasis est proche : trois notions pour l'atteindre.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CP-ADD-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-SUB-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-COMP-T01"
+        }
+      ]
+    },
+    {
+      "code": "CP-A4-S8",
+      "order": 8,
+      "title": "Le défi du puits",
+      "description": "Le dernier défi : remonte l'eau du puits avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CP-ADD-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-SUB-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-COMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-003"
+        }
+      ]
+    }
+  ]
+}

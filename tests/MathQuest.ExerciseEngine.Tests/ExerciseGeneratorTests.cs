@@ -62,6 +62,22 @@ public class ExerciseGeneratorTests
     }
 
     [Fact]
+    public void Generate_FillsVariablesInCommonErrorFeedback()
+    {
+        // Régression : « Recompte en partant de {a}. » était affiché tel quel à l'enfant.
+        var template = MultiplicationTemplate();
+        template.Distractors.Add(new DistractorDefinition { Expression = "a * b - 1", ErrorCode = "CountingOffByOne", Feedback = "Recompte : {a} fois {b}." });
+        for (var seed = 0; seed < 50; seed++)
+        {
+            var ex = _generator.Generate(template, seed);
+            // Absent quand sa valeur coïncide avec une autre erreur connue (doublons écartés) : on vérifie s'il est là.
+            var offByOne = ex.KnownWrongAnswers.SingleOrDefault(w => w.ErrorCode == "CountingOffByOne");
+            if (offByOne is not null) Assert.Equal($"Recompte : {ex.Variables["a"]} fois {ex.Variables["b"]}.", offByOne.Feedback);
+            Assert.All(ex.KnownWrongAnswers, w => Assert.DoesNotContain("{", w.Feedback ?? string.Empty, StringComparison.Ordinal));
+        }
+    }
+
+    [Fact]
     public void Generate_RespectsRangesAndComputesSolution()
     {
         var template = MultiplicationTemplate();

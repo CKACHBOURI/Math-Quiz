@@ -23,8 +23,12 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
 
         var worlds = await GetWorldsAsync(client, child.Id);
 
-        // Deux aventures pour la classe, dans l'ordre ; la seconde est fermée tant que la première n'est pas finie.
-        Assert.Equal(["W-CE2", "W-CE2-2"], worlds.Select(w => w.Code));
+        // Quatre aventures pour la classe, dans l'ordre (île, océan, montagne, désert) ; chacune est fermée tant que
+        // la précédente n'est pas finie.
+        Assert.Equal(["W-CE2", "W-CE2-2", "W-CE2-3", "W-CE2-4"], worlds.Select(w => w.Code));
+        Assert.Equal(["mountain", "desert"], worlds.Skip(2).Select(w => w.Theme));
+        Assert.All(worlds.Skip(1), w => Assert.True(w.Locked));
+        Assert.All(worlds.Skip(2), w => Assert.Equal("previous-world", w.Stages[0].LockReason));
         Assert.All(worlds, w =>
         {
             Assert.Equal("CE2", w.SchoolLevel);
@@ -45,7 +49,7 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.Equal("premium", second.Stages[2].LockReason);
         Assert.True(ce2.IsRecommended);
         Assert.Equal("CE2", ce2.SchoolLevel);
-        Assert.Equal(24, ce2.MaxStars);
+        Assert.Equal(40, ce2.MaxStars); // 8 étapes × 5 étoiles
         Assert.Equal(0, ce2.EarnedStars);
 
         Assert.False(ce2.Stages[0].Locked);
@@ -78,7 +82,7 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
     }
 
     [Fact]
-    public async Task PerfectRun_GivesThreeStars_UnlocksNextStage_AndIsRecorded()
+    public async Task PerfectRun_GivesFiveStars_UnlocksNextStage_AndIsRecorded()
     {
         var (client, _) = await factory.CreateParentAsync();
         var child = await CreateChildAsync(client, "CE2");
@@ -99,16 +103,20 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         }
 
         var completion = last!.Completion!;
-        Assert.Equal(3, completion.Stars);
+        Assert.Equal(5, completion.Stars);
+        Assert.Equal(5, completion.MaxStars);
+        Assert.Equal(5, completion.CorrectCount);
         Assert.Equal(100, completion.ScorePercent);
-        Assert.Equal(3, completion.NewStars);
-        Assert.Equal(30, completion.BonusExperience);
+        Assert.Equal(5, completion.NewStars);
+        Assert.Equal(50, completion.BonusExperience);
         Assert.Equal("CE2-S2", completion.NextStageCode);
         Assert.True(completion.NextStageUnlocked);
         Assert.Equal(completion.ExperienceEarned, completion.TotalExperience);
+        Assert.Equal(5, completion.Review!.Count);
+        Assert.All(completion.Review, r => Assert.True(r.IsCorrect));
 
         var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
-        Assert.Equal(3, ce2.Stages[0].BestStars);
+        Assert.Equal(5, ce2.Stages[0].BestStars);
         Assert.Equal(1, ce2.Stages[0].CompletedCount);
         Assert.False(ce2.Stages[1].Locked);
         Assert.Equal("premium", ce2.Stages[4].LockReason);
@@ -119,50 +127,78 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         var export = await client.GetFromJsonAsync<AccountExportDto>("/api/v1/account/export", Json);
         var stage = Assert.Single(Assert.Single(export!.Family.Children).Stages!);
         Assert.Equal("CE2-S1", stage.StageCode);
-        Assert.Equal(3, stage.BestStars);
+        Assert.Equal(5, stage.BestStars);
     }
 
     [Fact]
-    public async Task SecondTry_RevealsAnswer_FailedRunKeepsNextStageLocked_AndAFinishedQuestionIsClosed()
+    public async Task EvaluationMode_OneAnswerPerQuestion_CorrectionOnlyInTheFinalReview()
     {
         var (client, _) = await factory.CreateParentAsync();
         var child = await CreateChildAsync(client, "CE2");
         var run = await StartAsync(client, child.Id, "CE2-S1");
 
-        var first = await AnswerAsync(client, child.Id, run.RunId, new StageAnswerRequest(0, "999999"));
-        Assert.False(first.Result.Answer.IsCorrect);
-        Assert.False(first.QuestionFinished);
-        Assert.Null(first.Result.Answer.CorrectAnswer);
-        Assert.Equal(1, first.AttemptsUsed);
+        // Une réponse fausse est acceptée telle quelle : la question est terminée, sans correction pendant la partie.
+        var wrong = await AnswerAsync(client, child.Id, run.RunId, new StageAnswerRequest(0, "999999"));
+        Assert.False(wrong.Result.Answer.IsCorrect);
+        Assert.True(wrong.QuestionFinished);
+        Assert.Equal(1, wrong.AttemptsUsed);
+        Assert.Null(wrong.Result.Answer.CorrectAnswer);
+        Assert.Null(wrong.Result.Answer.Explanation);
+        Assert.Null(wrong.Completion);
 
-        var second = await AnswerAsync(client, child.Id, run.RunId, new StageAnswerRequest(0, "999999"));
-        Assert.True(second.QuestionFinished);
-        Assert.Equal(2, second.AttemptsUsed);
-        Assert.NotNull(second.Result.Answer.CorrectAnswer);
+        var retry = await client.PostAsJsonAsync($"/api/v1/children/{child.Id}/stage-runs/{run.RunId}/answers", new StageAnswerRequest(0, "1"));
+        Assert.Equal(HttpStatusCode.Conflict, retry.StatusCode);
 
-        var closed = await client.PostAsJsonAsync($"/api/v1/children/{child.Id}/stage-runs/{run.RunId}/answers", new StageAnswerRequest(0, "1"));
-        Assert.Equal(HttpStatusCode.Conflict, closed.StatusCode);
-
-        // 1 juste au 2e essai, le reste faux : 10 % → 0 étoile, aucune pénalité d'XP.
+        // 1 bonne réponse sur 5 : 20 % → 1 étoile (le stage suivant s'ouvre), aucune pénalité d'XP.
         StageAnswerResultDto? last = null;
         for (var i = 1; i < run.QuestionCount; i++)
         {
-            await AnswerAsync(client, child.Id, run.RunId, new StageAnswerRequest(i, "999999"));
             last = await AnswerAsync(client, child.Id, run.RunId, new StageAnswerRequest(i, i == 1 ? CorrectAnswer(run.Questions[i]) : "999999"));
         }
 
         var completion = last!.Completion!;
-        Assert.Equal(0, completion.Stars);
-        Assert.Equal(10, completion.ScorePercent);
-        Assert.False(completion.NextStageUnlocked);
+        Assert.Equal(1, completion.CorrectCount);
+        Assert.Equal(20, completion.ScorePercent);
+        Assert.Equal(1, completion.Stars);
+        Assert.True(completion.NextStageUnlocked);
         Assert.True(completion.TotalExperience >= 0);
 
+        // Le bilan révèle tout : résultat, message et bonne réponse de chaque question.
+        var review = completion.Review!;
+        Assert.Equal(5, review.Count);
+        Assert.Equal([false, true, false, false, false], review.Select(r => r.IsCorrect));
+        Assert.All(review, r => Assert.False(string.IsNullOrEmpty(r.CorrectAnswer)));
+        Assert.All(review, r => Assert.False(string.IsNullOrEmpty(r.Feedback)));
+        Assert.Equal(CorrectAnswer(run.Questions[0]), review[0].CorrectAnswer);
+
         var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
-        Assert.Equal("previous-stage", ce2.Stages[1].LockReason);
-        Assert.Equal(1, ce2.Stages[0].CompletedCount);
+        Assert.Equal(1, ce2.Stages[0].BestStars);
+        Assert.False(ce2.Stages[1].Locked);
 
         var again = await client.PostAsJsonAsync($"/api/v1/children/{child.Id}/stage-runs/{run.RunId}/answers", new StageAnswerRequest(4, "1"));
         Assert.Equal(HttpStatusCode.Conflict, again.StatusCode);
+    }
+
+    [Fact]
+    public async Task EvaluationMode_AllWrong_GivesNoStar_AndKeepsNextStageLocked()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await CreateChildAsync(client, "CE2");
+        var run = await StartAsync(client, child.Id, "CE2-S1");
+
+        StageAnswerResultDto? last = null;
+        for (var i = 0; i < run.QuestionCount; i++)
+        {
+            last = await AnswerAsync(client, child.Id, run.RunId, new StageAnswerRequest(i, "999999"));
+        }
+
+        var completion = last!.Completion!;
+        Assert.Equal(0, completion.Stars);
+        Assert.Equal(0, completion.ScorePercent);
+        Assert.False(completion.NextStageUnlocked);
+        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
+        Assert.Equal("previous-stage", ce2.Stages[1].LockReason);
+        Assert.Equal(1, ce2.Stages[0].CompletedCount);
     }
 
     [Fact]
@@ -216,6 +252,23 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.False(second.Stages[0].Locked);
         Assert.Equal("previous-stage", second.Stages[1].LockReason);
         await StartAsync(client, child.Id, "CE2-A2-S1");
+
+        // Même chaîne pour la suite : la montagne s'ouvre après le défi de l'océan, le désert reste fermé.
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<MathQuestDbContext>();
+            var passed = ChildStageProgress.Start(child.Id, "CE2-A2-S8");
+            passed.RegisterCompletion(2, 40, DateTime.UtcNow);
+            db.StageProgress.Add(passed);
+            await db.SaveChangesAsync();
+        }
+
+        var worlds = await GetWorldsAsync(client, child.Id);
+        Assert.False(worlds.Single(w => w.Code == "W-CE2-3").Locked);
+        Assert.True(worlds.Single(w => w.Code == "W-CE2-4").Locked);
+        await StartAsync(client, child.Id, "CE2-A3-S1");
+        var desert = await client.PostAsync(new Uri($"/api/v1/children/{child.Id}/stages/CE2-A4-S1/runs", UriKind.Relative), null);
+        Assert.Equal(HttpStatusCode.Conflict, desert.StatusCode);
     }
 
     [Fact]

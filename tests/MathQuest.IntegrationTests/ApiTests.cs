@@ -63,6 +63,9 @@ public sealed partial class ApiTests(MathQuestApiFactory factory) : IClassFixtur
         Assert.Equal(9, report.SchoolLevels);
         Assert.Equal(27, report.Templates);
         Assert.Equal(27, report.FixedExercises);
+        // 4 aventures × 9 classes, 8 étapes chacune.
+        Assert.Equal(36, report.Worlds);
+        Assert.Equal(288, report.Stages);
 
         var list = await _client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
         Assert.Equal(54, list!.TotalCount);

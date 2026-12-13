@@ -1,0 +1,164 @@
+{
+  "world": {
+    "code": "W-CM1-3",
+    "title": "Le Col des Divisions",
+    "description": "Grimpe le sentier de montagne, lacet après lacet, pour planter ton drapeau au sommet.",
+    "schoolLevel": "CM1",
+    "order": 24,
+    "theme": "mountain"
+  },
+  "stages": [
+    {
+      "code": "CM1-A3-S1",
+      "order": 1,
+      "title": "Le pied de la montagne",
+      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "CM1-A3-S2",
+      "order": 2,
+      "title": "Le chalet du berger",
+      "description": "Six questions pour gagner les alpages.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 6,
+          "exercise": "CM1-DIV-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM1-A3-S3",
+      "order": 3,
+      "title": "Atelier : Périmètre du rectangle",
+      "description": "Une notion à découvrir pas à pas.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CM1-PER-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "CM1-A3-S4",
+      "order": 4,
+      "title": "Le pont de corde",
+      "description": "Avance prudemment : nouvelle notion et révisions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CM1-PER-T01"
+        },
+        {
+          "count": 3,
+          "exercise": "CM1-DIV-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM1-A3-S5",
+      "order": 5,
+      "title": "Atelier : Additionner des dixièmes",
+      "description": "Encore une notion : reprends ton souffle.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CM1-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-003"
+        }
+      ]
+    },
+    {
+      "code": "CM1-A3-S6",
+      "order": 6,
+      "title": "Le refuge des marmottes",
+      "description": "Les marmottes mélangent leurs questions : reste concentré.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CM1-DEC-T01"
+        },
+        {
+          "count": 3,
+          "exercise": "CM1-PER-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM1-A3-S7",
+      "order": 7,
+      "title": "Le col venteux",
+      "description": "Le vent souffle fort : trois notions pour passer le col.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-PER-T01"
+        },
+        {
+          "count": 3,
+          "exercise": "CM1-DEC-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM1-A3-S8",
+      "order": 8,
+      "title": "Le défi du sommet",
+      "description": "Le dernier défi : atteins le sommet avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-PER-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-003"
+        }
+      ]
+    }
+  ]
+}

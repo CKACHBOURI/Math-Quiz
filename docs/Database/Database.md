@@ -52,11 +52,18 @@ erDiagram
 
 - `Gaming.World` : monde (code, titre, niveau scolaire, ordre, thème). `Gaming.Stage` : stage d'un monde (ordre, manches
   `RoundsJson` contrôlées par `ISJSON`, nombre de questions 1–15, `AccessTier`). Importés depuis `content/Worlds`.
-- `Progress.StageProgress` : meilleur résultat d'un enfant par stage (étoiles 0–3, score, parties, première réussite), unique par (enfant, stage).
-- `Progress.StageRun` : parties ; `QuestionsJson` conserve exercice, seed et essais de chaque question. Aucune réponse saisie n'est stockée.
+- `Progress.StageProgress` : meilleur résultat d'un enfant par stage (étoiles 0–5, score, parties, première réussite), unique par (enfant, stage).
+- `Progress.StageRun` : parties ; `QuestionsJson` conserve exercice, seed, essais et correction de chaque question (pour le bilan final, ADR-0017). Aucune réponse saisie n'est stockée.
 - Les deux tables `Progress` sont supprimées en cascade avec le profil enfant.
 
 Schéma prévu aux lots suivants : `Administration` (cf. cahier des charges §16).
+
+## Projet MathQuest.Database dans Visual Studio
+Visual Studio ouvre ce projet avec le système SSDT classique (type de projet `{00D1A9C2-…}` dans la solution), qui
+n'affiche et ne compile que les scripts **listés dans le .sqlproj**. L'inclusion automatique du SDK Microsoft.Build.Sql est
+donc désactivée (`EnableDefaultSqlItems=false`) et chaque script est déclaré par un élément `<Build Include="…" />`.
+Un nouveau script ajouté depuis Visual Studio est déclaré automatiquement ; ajouté à la main, il doit l'être aussi.
+Le test `SqlProjectTests` échoue si un script du dossier n'est pas déclaré (ou l'inverse).
 
 ## Commandes
 ```powershell

@@ -17,7 +17,7 @@ CREATE TABLE [Progress].[StageRun]
     CONSTRAINT [PK_StageRun] PRIMARY KEY CLUSTERED ([Id]),
     CONSTRAINT [FK_StageRun_ChildProfile] FOREIGN KEY ([ChildProfileId]) REFERENCES [Accounts].[ChildProfile] ([Id]) ON DELETE CASCADE,
     CONSTRAINT [CK_StageRun_QuestionsJson] CHECK (ISJSON([QuestionsJson]) = 1),
-    CONSTRAINT [CK_StageRun_Stars] CHECK ([Stars] BETWEEN 0 AND 3),
+    CONSTRAINT [CK_StageRun_Stars] CHECK ([Stars] BETWEEN 0 AND 5),
     CONSTRAINT [CK_StageRun_ExperienceEarned] CHECK ([ExperienceEarned] >= 0)
 );
 GO
