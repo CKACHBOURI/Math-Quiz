@@ -30,38 +30,39 @@ public sealed class StageService(
 
     public const string LockedByPreviousStage = "previous-stage";
     public const string LockedByPremium = "premium";
+    public const string LockedByPreviousWorld = "previous-world";
 
     public async Task<IReadOnlyList<WorldDto>> GetWorldsAsync(Guid parentAccountId, Guid childId, CancellationToken cancellationToken)
     {
         var child = await family.GetOwnedChildAsync(parentAccountId, childId, cancellationToken);
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
-        var map = await LoadMapAsync(cancellationToken);
+        var map = await LoadMapAsync(child.SchoolLevelCode, cancellationToken);
         var stageProgress = await db.StageProgress.AsNoTracking()
             .Where(p => p.ChildProfileId == childId)
             .ToDictionaryAsync(p => p.StageCode, StringComparer.Ordinal, cancellationToken);
 
-        return map.Select(w =>
-        {
-            var stages = BuildStages(w.Stages, stageProgress, access);
-            return new WorldDto(
-                w.World.Code, w.World.Title, w.World.Description, w.World.SchoolLevelCode, w.World.Theme, w.World.Order,
-                string.Equals(w.World.SchoolLevelCode, child.SchoolLevelCode, StringComparison.Ordinal),
-                stages.Sum(s => s.BestStars),
-                stages.Count * 3,
-                stages);
-        }).ToList();
+        return BuildWorlds(map, stageProgress, access).Select(w => new WorldDto(
+            w.Map.World.Code, w.Map.World.Title, w.Map.World.Description, w.Map.World.SchoolLevelCode, w.Map.World.Theme, w.Map.World.Order,
+            string.Equals(w.Map.World.SchoolLevelCode, child.SchoolLevelCode, StringComparison.Ordinal),
+            w.Stages.Sum(s => s.BestStars),
+            w.Stages.Count * 3,
+            w.Stages,
+            w.Locked)).ToList();
     }
 
     public async Task<StageRunDto> StartRunAsync(Guid parentAccountId, Guid childId, string stageCode, CancellationToken cancellationToken)
     {
         var child = await family.GetOwnedChildAsync(parentAccountId, childId, cancellationToken);
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
-        var (world, stage) = await FindStageAsync(stageCode, cancellationToken);
+        var (_, stage) = await FindStageAsync(stageCode, child.SchoolLevelCode, cancellationToken);
         var stageProgress = await db.StageProgress.AsNoTracking()
             .Where(p => p.ChildProfileId == child.Id)
             .ToDictionaryAsync(p => p.StageCode, StringComparer.Ordinal, cancellationToken);
-        var state = BuildStages(world.Stages, stageProgress, access).Single(s => s.Code == stage.Code);
+        var map = await LoadMapAsync(child.SchoolLevelCode, cancellationToken);
+        var state = BuildWorlds(map, stageProgress, access).SelectMany(w => w.Stages).Single(s => s.Code == stage.Code);
         if (state.LockReason == LockedByPremium) throw new PremiumRequiredException($"Le stage '{stage.Code}' est réservé aux abonnés.");
+        if (state.LockReason == LockedByPreviousWorld)
+            throw new ConflictException("stage-locked", "Termine d'abord l'aventure précédente pour ouvrir celle-ci.");
         if (state.Locked) throw new ConflictException("stage-locked", "Termine d'abord le stage précédent pour ouvrir celui-ci.");
 
         var rounds = JsonSerializer.Deserialize<List<RoundItem>>(stage.RoundsJson, ContentJson.Options) ?? [];
@@ -78,7 +79,10 @@ public sealed class StageService(
                 if (kinds[round.Exercise] == ExerciseKind.Template)
                 {
                     var seed = (long)RandomNumberGenerator.GetInt32(int.MaxValue);
-                    playable.Add((await exercises.GenerateAsync(new GenerateExercisesRequest(round.Exercise, seed, 1), access, cancellationToken))[0]);
+                    // La seed reste côté serveur : la partie se joue par numéro de question. Envoyée au client, elle
+                    // permettrait de recalculer la réponse ou de la faire corriger ailleurs avant de répondre.
+                    var generated = (await exercises.GenerateAsync(new GenerateExercisesRequest(round.Exercise, seed, 1), access, cancellationToken))[0];
+                    playable.Add(generated with { Seed = null });
                     questions.Add(new RunQuestion { Exercise = round.Exercise, Seed = seed });
                 }
                 else
@@ -103,6 +107,7 @@ public sealed class StageService(
             ?? throw new NotFoundException("Partie introuvable.");
         if (run.IsCompleted) throw new ConflictException("run-completed", "Cette partie est terminée : lance une nouvelle partie.");
 
+        var (world, _) = await FindStageAsync(run.StageCode, child.SchoolLevelCode, cancellationToken);
         var questions = JsonSerializer.Deserialize<List<RunQuestion>>(run.QuestionsJson, ContentJson.Options) ?? [];
         if (request.QuestionIndex < 0 || request.QuestionIndex >= questions.Count)
         {
@@ -113,8 +118,8 @@ public sealed class StageService(
         if (question.Finished) throw new ConflictException("question-finished", "Cette question est déjà terminée.");
 
         var attempt = question.Attempts + 1;
-        var result = await progress.SubmitAnswerAsync(
-            parentAccountId, child.Id, new ValidateAnswerRequest(question.Exercise, request.Answer, question.Seed, attempt, request.HintUsed), cancellationToken);
+        var result = await progress.SubmitStageAnswerAsync(
+            parentAccountId, child.Id, new ValidateAnswerRequest(question.Exercise, request.Answer, question.Seed, request.HintUsed), attempt, cancellationToken);
 
         question.Attempts = attempt;
         if (result.Answer.IsCorrect)
@@ -133,7 +138,7 @@ public sealed class StageService(
         StageCompletionDto? completion = null;
         if (questions.TrueForAll(q => q.Finished))
         {
-            completion = await CompleteAsync(parentAccountId, child, run, questions, cancellationToken);
+            completion = await CompleteAsync(parentAccountId, child, run, questions, world, cancellationToken);
         }
 
         await db.SaveChangesAsync(cancellationToken);
@@ -143,7 +148,7 @@ public sealed class StageService(
     }
 
     private async Task<StageCompletionDto> CompleteAsync(
-        Guid parentAccountId, Domain.Accounts.ChildProfile child, StageRun run, List<RunQuestion> questions, CancellationToken cancellationToken)
+        Guid parentAccountId, Domain.Accounts.ChildProfile child, StageRun run, List<RunQuestion> questions, WorldMap world, CancellationToken cancellationToken)
     {
         var now = Now();
         var firstTry = questions.Count(q => q.SolvedOnAttempt == 1);
@@ -165,7 +170,6 @@ public sealed class StageService(
         run.Complete(stars, score, now);
 
         // Stage suivant du même monde, et s'il devient jouable.
-        var (world, _) = await FindStageAsync(run.StageCode, cancellationToken);
         var next = world.Stages.Where(s => s.Order > world.Stages.Single(x => x.Code == run.StageCode).Order).OrderBy(s => s.Order).FirstOrDefault();
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
         var nextUnlocked = next is not null && stageProgress.IsPassed && (next.AccessTier == AccessTier.Free || access.HasPremium);
@@ -177,13 +181,13 @@ public sealed class StageService(
     /// Mondes et stages jouables. Un stage n'apparaît que si tous ses exercices sont visibles
     /// (en production : publiés après validation humaine). Un monde sans stage visible n'apparaît pas.
     /// </summary>
-    private async Task<List<WorldMap>> LoadMapAsync(CancellationToken cancellationToken)
+    private async Task<List<WorldMap>> LoadMapAsync(string schoolLevel, CancellationToken cancellationToken)
     {
         var statuses = contentOptions.Value.VisibleStatuses.ToArray();
-        var visible = (await db.Exercises.AsNoTracking().Where(e => statuses.Contains(e.Status)).Select(e => e.Code).ToListAsync(cancellationToken))
+        var visible = (await db.Exercises.AsNoTracking().Where(e => statuses.Contains(e.Status) && e.Skill!.Chapter!.SchoolLevel!.Code == schoolLevel).Select(e => e.Code).ToListAsync(cancellationToken))
             .ToHashSet(StringComparer.Ordinal);
-        var worlds = await db.Worlds.AsNoTracking().OrderBy(w => w.Order).ToListAsync(cancellationToken);
-        var stages = await db.Stages.AsNoTracking().OrderBy(s => s.Order).ToListAsync(cancellationToken);
+        var worlds = await db.Worlds.AsNoTracking().Where(w => w.SchoolLevelCode == schoolLevel).OrderBy(w => w.Order).ToListAsync(cancellationToken);
+        var stages = await db.Stages.AsNoTracking().Where(s => db.Worlds.Any(w => w.Id == s.WorldId && w.SchoolLevelCode == schoolLevel)).OrderBy(s => s.Order).ToListAsync(cancellationToken);
 
         return worlds
             .Select(w => new WorldMap(w, stages
@@ -194,10 +198,10 @@ public sealed class StageService(
             .ToList();
     }
 
-    private async Task<(WorldMap World, GameStage Stage)> FindStageAsync(string stageCode, CancellationToken cancellationToken)
+    private async Task<(WorldMap World, GameStage Stage)> FindStageAsync(string stageCode, string schoolLevel, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(stageCode) || stageCode.Length > 64) throw new NotFoundException("Stage introuvable.");
-        foreach (var world in await LoadMapAsync(cancellationToken))
+        foreach (var world in await LoadMapAsync(schoolLevel, cancellationToken))
         {
             var stage = world.Stages.FirstOrDefault(s => s.Code == stageCode);
             if (stage is not null) return (world, stage);
@@ -207,10 +211,31 @@ public sealed class StageService(
     }
 
     /// <summary>
-    /// Le premier stage d'un monde est ouvert ; chaque suivant s'ouvre quand le précédent a au moins une étoile.
-    /// Un stage Premium est verrouillé « premium » sans abonnement.
+    /// Aventures d'une classe, dans l'ordre : chacune s'ouvre quand la dernière étape de la précédente a au moins une étoile.
     /// </summary>
-    private static List<StageDto> BuildStages(List<GameStage> stages, Dictionary<string, ChildStageProgress> progress, AccessContext access)
+    private static List<(WorldMap Map, List<StageDto> Stages, bool Locked)> BuildWorlds(
+        List<WorldMap> map, Dictionary<string, ChildStageProgress> progress, AccessContext access)
+    {
+        var result = new List<(WorldMap, List<StageDto>, bool)>(map.Count);
+        var previousWorldDone = true;
+        foreach (var world in map.OrderBy(w => w.World.Order))
+        {
+            var locked = !previousWorldDone;
+            result.Add((world, BuildStages(world.Stages, progress, access, locked), locked));
+            var last = world.Stages.OrderBy(s => s.Order).Last();
+            previousWorldDone = progress.TryGetValue(last.Code, out var p) && p.IsPassed;
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Le premier stage d'un monde est ouvert ; chaque suivant s'ouvre quand le précédent a au moins une étoile.
+    /// Un stage Premium est verrouillé « premium » sans abonnement ; tous les stages d'une aventure encore fermée
+    /// sont verrouillés « previous-world ».
+    /// </summary>
+    private static List<StageDto> BuildStages(
+        List<GameStage> stages, Dictionary<string, ChildStageProgress> progress, AccessContext access, bool worldLocked)
     {
         var result = new List<StageDto>(stages.Count);
         var previousPassed = true;
@@ -218,8 +243,10 @@ public sealed class StageService(
         {
             progress.TryGetValue(stage.Code, out var p);
             // Le verrou Premium prime : le parent voit ce que l'abonnement ouvre, quel que soit l'avancement.
+            // Une étape déjà jouée reste accessible après insertion de nouvelles étapes.
             var lockReason = stage.AccessTier == AccessTier.Premium && !access.HasPremium ? LockedByPremium
-                : !previousPassed ? LockedByPreviousStage
+                : worldLocked && p is null ? LockedByPreviousWorld
+                : !previousPassed && p is null ? LockedByPreviousStage
                 : null;
             result.Add(new StageDto(
                 stage.Code, stage.Order, stage.Title, stage.Description, stage.IsChallenge, stage.QuestionCount,

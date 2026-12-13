@@ -1,8 +1,8 @@
 namespace MathQuest.Contracts;
 
 /// <summary>
-/// Stage sur la carte d'un enfant. <see cref="LockReason"/> : « previous-stage » (franchir le stage précédent)
-/// ou « premium » (abonnement nécessaire) ; null si le stage est jouable.
+/// Stage sur la carte d'un enfant. <see cref="LockReason"/> : « previous-stage » (franchir le stage précédent),
+/// « previous-world » (terminer l'aventure précédente) ou « premium » (abonnement nécessaire) ; null si le stage est jouable.
 /// </summary>
 public sealed record StageDto(
     string Code,
@@ -17,6 +17,10 @@ public sealed record StageDto(
     int BestStars,
     int CompletedCount);
 
+/// <summary>
+/// Aventure (monde) d'une classe. Les aventures d'une même classe se suivent : <see cref="Locked"/> tant que la
+/// dernière étape de l'aventure précédente n'a pas au moins une étoile.
+/// </summary>
 public sealed record WorldDto(
     string Code,
     string Title,
@@ -27,7 +31,8 @@ public sealed record WorldDto(
     bool IsRecommended,
     int EarnedStars,
     int MaxStars,
-    IReadOnlyList<StageDto> Stages);
+    IReadOnlyList<StageDto> Stages,
+    bool Locked = false);
 
 /// <summary>Partie lancée : questions tirées par le serveur, sans les réponses.</summary>
 public sealed record StageRunDto(Guid RunId, string StageCode, string StageTitle, int QuestionCount, IReadOnlyList<PlayableExerciseDto> Questions);

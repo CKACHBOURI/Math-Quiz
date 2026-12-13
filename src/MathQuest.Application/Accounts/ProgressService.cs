@@ -14,13 +14,34 @@ public sealed class ProgressService(
     /// Corrige la réponse côté serveur, puis l'enregistre. Une même instance d'exercice (code + seed) ne rapporte
     /// des points qu'une seule fois : rejouer reste possible, mais ne permet pas d'accumuler des points sans fin.
     /// Deux envois simultanés pour le même enfant sont détectés par le jeton de concurrence du profil (HTTP 409).
+    /// Le numéro d'essai est compté par le serveur à partir de l'historique de l'enfant pour cette instance
+    /// (code + seed) : le client ne peut ni faire révéler la réponse d'avance, ni se déclarer au premier essai.
     /// </summary>
-    public async Task<ChildAnswerResultDto> SubmitAnswerAsync(
-        Guid parentAccountId, Guid childId, ValidateAnswerRequest request, CancellationToken cancellationToken)
+    public Task<ChildAnswerResultDto> SubmitAnswerAsync(
+        Guid parentAccountId, Guid childId, ValidateAnswerRequest request, CancellationToken cancellationToken) =>
+        RecordAnswerAsync(
+            parentAccountId,
+            childId,
+            request,
+            async (instance, ct) => await db.ExerciseAttempts.CountAsync(
+                a => a.ChildProfileId == childId && a.ExerciseCode == instance.ExerciseCode && a.Seed == instance.Seed, ct) + 1,
+            cancellationToken);
+
+    /// <summary>Réponse donnée dans une partie de stage : le numéro d'essai est celui tenu par la partie, côté serveur.</summary>
+    internal Task<ChildAnswerResultDto> SubmitStageAnswerAsync(
+        Guid parentAccountId, Guid childId, ValidateAnswerRequest request, int attemptNumber, CancellationToken cancellationToken) =>
+        RecordAnswerAsync(parentAccountId, childId, request, (_, _) => Task.FromResult(attemptNumber), cancellationToken);
+
+    private async Task<ChildAnswerResultDto> RecordAnswerAsync(
+        Guid parentAccountId,
+        Guid childId,
+        ValidateAnswerRequest request,
+        Func<ExerciseInstance, CancellationToken, Task<int>> attemptNumberFor,
+        CancellationToken cancellationToken)
     {
         var child = await family.GetOwnedChildAsync(parentAccountId, childId, cancellationToken);
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
-        var evaluated = await exercises.EvaluateAsync(request, access, cancellationToken);
+        var evaluated = await exercises.EvaluateAsync(request, attemptNumberFor, access, child.SchoolLevelCode, cancellationToken);
         var result = evaluated.Result;
 
         var alreadyRewarded = await db.ExerciseAttempts.AnyAsync(
@@ -30,7 +51,7 @@ public sealed class ProgressService(
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
         db.ExerciseAttempts.Add(ExerciseAttempt.Record(
-            childId, evaluated.ExerciseCode, evaluated.SkillCode, evaluated.Seed, request.AttemptNumber,
+            childId, evaluated.ExerciseCode, evaluated.SkillCode, evaluated.Seed, evaluated.AttemptNumber,
             result.Outcome, result.IsCorrect, request.HintUsed, experience, now));
 
         var progress = await db.SkillProgress.FirstOrDefaultAsync(

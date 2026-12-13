@@ -1,0 +1,571 @@
+{
+  "items": [
+    {
+      "schoolLevel": "CP",
+      "title": "La Prairie des Nombres",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "CP-S1",
+          "title": "Additions jusqu'à 20",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CP-S2",
+          "title": "Entraînement : additions jusqu'à 20",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CP-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "CP-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "CP-S3",
+          "title": "Soustractions jusqu'à 20",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CP-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "CP-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CP-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "CE1",
+      "title": "La Forêt des Dizaines",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "CE1-S1",
+          "title": "Additions à trois chiffres",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE1-S2",
+          "title": "Entraînement : additions à trois chiffres",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE1-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "CE1-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "CE1-S3",
+          "title": "Tables de 2 et de 5",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE1-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "CE1-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE1-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "CE2",
+      "title": "Le Village des Tables",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "CE2-S1",
+          "title": "Tables de multiplication",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE2-S2",
+          "title": "Entraînement : tables de multiplication",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE2-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "CE2-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "CE2-S3",
+          "title": "Multiplier par un chiffre",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE2-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "CE2-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CE2-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "CM1",
+      "title": "La Rivière des Partages",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "CM1-S1",
+          "title": "Quotient d'une division euclidienne",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM1-S2",
+          "title": "Entraînement : quotient d'une division euclidienne",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM1-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "CM1-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "CM1-S3",
+          "title": "Périmètre du rectangle",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM1-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "CM1-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM1-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "CM2",
+      "title": "Les Montagnes Fractionnées",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "CM2-S1",
+          "title": "Fractions de même dénominateur",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM2-S2",
+          "title": "Entraînement : fractions de même dénominateur",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM2-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "CM2-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "CM2-S3",
+          "title": "Décimal × entier",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM2-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "CM2-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "CM2-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "6E",
+      "title": "Le Port des Décimales",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "6E-S1",
+          "title": "Décimal × décimal",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "6E-S2",
+          "title": "Entraînement : décimal × décimal",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "6E-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "6E-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "6E-S3",
+          "title": "Appliquer un pourcentage",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "6E-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "6E-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "6E-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "5E",
+      "title": "Le Désert des Relatifs",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "5E-S1",
+          "title": "Addition de relatifs",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "5E-S2",
+          "title": "Entraînement : addition de relatifs",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "5E-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "5E-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "5E-S3",
+          "title": "Priorités opératoires",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "5E-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "5E-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "5E-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "4E",
+      "title": "L'Archipel des Puissances",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "4E-S1",
+          "title": "Puissances",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "4E-S2",
+          "title": "Entraînement : puissances",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "4E-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "4E-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "4E-S3",
+          "title": "Équation ax + b = c",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "4E-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "4E-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "4E-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    },
+    {
+      "schoolLevel": "3E",
+      "title": "La Citadelle des Fonctions",
+      "maxStars": 24,
+      "stages": [
+        {
+          "code": "3E-S1",
+          "title": "Image par une fonction affine",
+          "description": "Premiers pas : prends le temps, deux essais par question.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "3E-S2",
+          "title": "Entraînement : image par une fonction affine",
+          "description": "Encore un peu de pratique pour devenir rapide et sûr.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "3E-S5",
+          "title": "Les pierres du gué",
+          "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+          "isChallenge": false,
+          "questionCount": 3
+        },
+        {
+          "code": "3E-S6",
+          "title": "Le coffre du voyageur",
+          "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+          "isChallenge": true,
+          "questionCount": 6
+        },
+        {
+          "code": "3E-S3",
+          "title": "Probabilité dans une urne",
+          "description": "Une nouvelle compétence à découvrir.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "3E-S7",
+          "title": "Le pont suspendu",
+          "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+          "isChallenge": false,
+          "questionCount": 6
+        },
+        {
+          "code": "3E-S8",
+          "title": "Les lanternes du château",
+          "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+          "isChallenge": false,
+          "questionCount": 5
+        },
+        {
+          "code": "3E-S4",
+          "title": "Le défi du gardien",
+          "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
+          "isChallenge": true,
+          "questionCount": 7
+        }
+      ]
+    }
+  ]
+}

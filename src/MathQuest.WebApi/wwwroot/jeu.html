@@ -2,9 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MathQuest – carte des mondes</title>
-  <link rel="stylesheet" href="jeu.css?v=3">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6fde">
+  <title>MathQuest – ma carte</title>
+  <link rel="stylesheet" href="jeu.css?v=14">
 </head>
 <body>
   <header class="top">
@@ -19,6 +20,7 @@
 
   <!-- Espace parent : connexion / inscription -->
   <section id="view-auth" class="card narrow" hidden>
+    <div class="auth-companions" aria-hidden="true"><span class="renard"></span><span class="hibou"></span><span class="tortue"></span><span class="dragon"></span></div>
     <h2>Espace parent</h2>
     <form id="login-form">
       <label for="email">Adresse e-mail</label>
@@ -63,10 +65,10 @@
     <p id="children-message" class="message" role="status"></p>
   </section>
 
-  <!-- Carte des mondes -->
+  <!-- Ma carte -->
   <section id="view-map" hidden>
     <div class="row between">
-      <h2>Carte des mondes</h2>
+      <h2>Ma carte</h2>
       <button id="change-child" type="button" class="ghost">Changer de joueur</button>
     </div>
     <div id="worlds" class="worlds"></div>
@@ -103,12 +105,12 @@
     <p id="result-text"></p>
     <div class="row center">
       <button id="replay" type="button" class="ghost">Rejouer</button>
-      <button id="next-stage" type="button" hidden>Stage suivant</button>
-      <button id="back-map" type="button" class="ghost">Carte des mondes</button>
+      <button id="next-stage" type="button" hidden>Vers la prochaine étape</button>
+      <button id="back-map" type="button" class="ghost">Ma carte</button>
     </div>
   </section>
 
   <footer><a href="index.html">Banc d'essai des exercices</a> · <a href="/openapi/v1.json">OpenAPI</a></footer>
-  <script src="jeu.js?v=3"></script>
+  <script src="jeu.js?v=14"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ Base : `/api/v1`. Erreurs au format ProblemDetails (RFC 9457). OpenAPI : `/opena
 | GET | `/exercises?schoolLevel=&skill=&kind=&difficulty=&page=&pageSize=` | Catalogue (sans réponses), avec `accessTier` et `locked` |
 | GET | `/exercises/{code}` | Exercice fixe jouable (sans réponse) |
 | POST | `/exercises/generate` | `{ templateCode, seed?, count (1–20) }` → instances jouables + seeds |
-| POST | `/exercises/validate` | `{ exerciseCode, answer, seed?, attemptNumber, hintUsed }` → correction serveur |
+| POST | `/exercises/validate` | `{ exerciseCode, answer, seed?, hintUsed }` → correction serveur ; sans compte, chaque envoi est un 1er essai : réponse attendue révélée seulement après réussite (ADR-0015) |
 | GET | `/health/live`, `/health/ready` | Vivacité ; disponibilité (base de données) |
 
 Exemple de correction :
@@ -59,7 +59,7 @@ de mot de passe. Limite de débit dédiée (`RateLimiting:AuthenticationPermitPe
 | GET / POST | `/children` | Liste ; création `{ displayName, schoolLevel, avatarCode }` (409 `child-profile-limit-free` au-delà de l'offre) |
 | GET / PUT / DELETE | `/children/{id}` | Consultation, modification, suppression définitive |
 | GET | `/children/{id}/progress` | XP total, nombre de réponses, progression par compétence |
-| POST | `/children/{id}/answers` | Même corps que `/exercises/validate` ; corrige et enregistre. Une instance (code + seed) ne rapporte des XP qu'une fois (`alreadyRewarded`) |
+| POST | `/children/{id}/answers` | Même corps que `/exercises/validate` ; corrige et enregistre. Le numéro d'essai est compté par le serveur à partir de l'historique de l'enfant pour cette instance ; réponse attendue révélée après réussite ou au 2e essai. Une instance (code + seed) ne rapporte des XP qu'une fois (`alreadyRewarded`) |
 
 Un profil d'une autre famille répond 404.
 
@@ -67,8 +67,8 @@ Un profil d'une autre famille répond 404.
 
 | Méthode | Route | Description |
 |---|---|---|
-| GET | `/children/{id}/worlds` | Carte : mondes (`isRecommended` = classe de l'enfant, étoiles gagnées / max) et stages (`locked`, `lockReason` : `premium` ou `previous-stage`, `bestStars`, `completedCount`) |
-| POST | `/children/{id}/stages/{code}/runs` | Lance une partie (201) : `{ runId, questions[] }` tirées par le serveur, sans les réponses. 403 `premium-required`, 409 `stage-locked` |
+| GET | `/children/{id}/worlds` | Carte : aventures de la classe dans l'ordre (`isRecommended`, étoiles gagnées / max, `locked` tant que la dernière étape de l'aventure précédente n'a pas d'étoile) et stages (`locked`, `lockReason` : `premium`, `previous-world` ou `previous-stage`, `bestStars`, `completedCount`) |
+| POST | `/children/{id}/stages/{code}/runs` | Lance une partie (201) : `{ runId, questions[] }` tirées par le serveur, sans les réponses ni les seeds (`seed: null`). 403 `premium-required`, 409 `stage-locked` |
 | POST | `/children/{id}/stage-runs/{runId}/answers` | `{ questionIndex, answer, hintUsed }` ; le serveur tient le numéro d'essai (2 par question). Réponse : `result`, `attemptsUsed`, `questionFinished` et, à la dernière question, `completion` (`stars`, `scorePercent`, `newStars`, `bonusExperience`, `nextStageCode`, `nextStageUnlocked`). 409 si la question ou la partie est terminée |
 
 Barème : 1 point au 1er essai, ½ au 2e ; 50 % → ★, 70 % → ★★, 90 % → ★★★ ; +10 XP par nouvelle étoile.

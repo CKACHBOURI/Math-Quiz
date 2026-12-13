@@ -1,0 +1,15 @@
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/Obj/
+/Builds/
+/MemoryCaptures/
+/.vs/
+*.csproj
+*.sln
+*.slnx
+!/Packages/manifest.json
+!/Assets/Resources/Quest.tss
+# Les fichiers .meta lient les ressources entre elles : Unity en a besoin (le .gitignore racine les exclut).
+!*.meta

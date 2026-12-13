@@ -99,3 +99,163 @@ footer a { color: var(--accent); }
 #view-map > .row h2 { color: #fff; text-shadow: 0 2px 4px rgb(0 0 0 / 30%); }
 #view-play .question { color: #1d4fa8; }
 #view-result { background: linear-gradient(180deg, #fffbe8, #fff); }
+
+/* Île et compagnon (repris du client Unity). Tailles en cqw : tout suit la largeur de l'île. */
+.island { position: relative; container-type: inline-size; aspect-ratio: 1672 / 941; margin: 0 auto;
+  background: url("img/island.jpg") center / 100% 100% no-repeat; border-radius: 12px; overflow: hidden; }
+.pin { position: absolute; width: 5.8cqw; height: 5.8cqw; margin: -2.9cqw 0 0 -2.9cqw; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; border: 0.4cqw solid #fff8da; border-bottom-width: 0.65cqw;
+  font-size: 2.3cqw; font-weight: 800; background: #ffce52; color: #392d29; box-shadow: 0 0.3cqw 0.8cqw rgb(0 0 0 / 30%); }
+.pin.done { background: #107971; color: #fff; }
+.pin.locked { background: #345675; color: #fff; }
+.pin:disabled { opacity: 0.9; }
+.pin:hover:not(:disabled) { scale: 1.06; }
+.pin:active:not(:disabled) { transform: none; box-shadow: 0 0.3cqw 0.8cqw rgb(0 0 0 / 30%); }
+.pin.next { animation: pin-bob 0.9s ease-in-out infinite alternate; }
+@keyframes pin-bob { to { translate: 0 -0.45cqw; } }
+.pin-badge { position: absolute; transform: translate(-50%, 3.1cqw); padding: 0.25cqw 0.9cqw; border-radius: 999px;
+  background: #123550; color: #fff; font-size: 1.3cqw; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.companion-anchor { position: absolute; width: 0; height: 0; pointer-events: none; }
+.companion { position: absolute; width: 6cqw; height: 6cqw; left: -3cqw; top: -5.6cqw;
+  background: url("img/companions.png") 0 0 / 200% 200% no-repeat; }
+.landing-shadow { position: absolute; width: 4.2cqw; height: 0.9cqw; left: -2.1cqw; top: -0.45cqw; border-radius: 50%;
+  background: #152739; opacity: 0.44; }
+
+/* Partie et bilan en popup sur la carte. */
+body.has-popup::before { content: ""; position: fixed; inset: 0; z-index: 9; background: rgb(8 29 53 / 52%); }
+#view-play, #view-result { position: fixed; z-index: 10; top: 50%; left: 50%; translate: -50% -50%; margin: 0;
+  width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: popup-in 0.22s ease-out; }
+#view-result { width: min(560px, calc(100vw - 24px)); }
+@keyframes popup-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+
+/* Héros au pied de l'île (à la place du renard du décor) : compagnon choisi et pseudo de l'enfant. */
+.hero { position: absolute; left: 3%; top: 51.9%; width: 13.6%; height: 29.8%; pointer-events: none; }
+.hero-glow { position: absolute; inset: -14% -26%;
+  background: radial-gradient(closest-side, rgb(255 250 225 / 90%), rgb(255 250 225 / 60%) 55%, transparent); }
+.hero-sprite { position: absolute; left: 50%; bottom: 0; width: 15cqw; height: 15cqw; translate: -50% 0;
+  background: url("img/companions.png") 0 0 / 200% 200% no-repeat; filter: drop-shadow(0 0.4cqw 0.4cqw rgb(0 0 0 / 35%)); }
+.hero-name { position: absolute; left: 50%; top: -1.5cqw; translate: -50% 0; max-width: 20cqw; overflow: hidden;
+  text-overflow: ellipsis; padding: 0.35cqw 1.3cqw; border-radius: 999px; border: 0.25cqw solid #fff8da;
+  background: #123550; color: #fff; font-size: 1.7cqw; font-weight: 800; white-space: nowrap; }
+
+/* Aventure encore fermée. */
+.island.locked::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(20 30 45 / 50%); backdrop-filter: grayscale(0.7); }
+.island-veil { position: absolute; inset: auto 10% 8% 10%; margin: 0; padding: 1cqw 2cqw; border-radius: 1.5cqw;
+  background: rgb(18 53 80 / 88%); color: #fff; font-size: 2cqw; font-weight: 700; text-align: center; z-index: 2; }
+.island.decor-ocean { background-image: url("img/ocean.svg?v=2"); }
+
+/* ----- Téléphones Android et iOS ----- */
+html { -webkit-text-size-adjust: 100%; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Encoche et barre d'accueil des iPhone (viewport-fit=cover). */
+body { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+  max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+/* La carte tient dans la hauteur de l'écran (téléphone en paysage) et défile au doigt si l'écran est trop étroit. */
+.island-scroll { margin: 4px 0 14px; border-radius: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-behavior: smooth; scrollbar-width: none; }
+.island-scroll::-webkit-scrollbar { display: none; }
+.island { width: min(100%, calc((100svh - 24px) * 1672 / 941)); }
+/* Tailles minimales pour le doigt et la lecture, quelle que soit la largeur de la carte. */
+.pin { --pin: max(5.8cqw, 44px); width: var(--pin); height: var(--pin); margin: calc(var(--pin) / -2) 0 0 calc(var(--pin) / -2);
+  font-size: max(2.3cqw, 18px); }
+.pin-badge { font-size: max(1.3cqw, 11px); transform: translate(-50%, max(3.1cqw, 25px)); }
+.companion { --hero: max(6cqw, 46px); width: var(--hero); height: var(--hero); left: calc(var(--hero) / -2); top: calc(var(--hero) * -0.93); }
+.hero-name { font-size: max(1.7cqw, 13px); }
+.island-veil { font-size: max(2cqw, 14px); }
+#view-play, #view-result { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+
+@media (max-width: 700px) {
+  body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+  h1 { font-size: 1.7rem; }
+  .notice { font-size: 0.8rem; }
+  .world { padding: 12px; }
+  /* Écran étroit (portrait) : la carte garde une taille jouable et se fait défiler. */
+  .island { width: 760px; min-width: 760px; }
+  .card { padding: 16px; }
+  .question { font-size: 1.4rem; }
+}
+/* La grille des aventures ne doit pas s'élargir à la taille de la carte : c'est le cadre de la carte qui défile. */
+.worlds { grid-template-columns: minmax(0, 1fr); }
+.world, .island-scroll { min-width: 0; }
+
+/* ----- Popups aux couleurs de l'aventure jouée (body[data-decor]) ----- */
+/* Bandeau du décor en haut de la fenêtre, puis couleurs propres à chaque aventure (variables). */
+body[data-decor] :is(#view-play, #view-result) {
+  border: 0.25rem solid var(--pop-edge); border-bottom-width: 0.5rem; border-radius: 26px;
+  background: var(--pop-bg); color: var(--pop-ink); padding-top: 0; overflow-x: hidden;
+}
+body[data-decor] :is(#view-play, #view-result)::before {
+  content: ""; display: block; height: 76px; margin: 0 -22px 16px;
+  background: var(--pop-banner) var(--pop-banner-place, center 62% / cover) no-repeat;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+}
+body[data-decor] :is(#view-play, #view-result) h2,
+body[data-decor] #view-play .question { color: var(--pop-title); }
+body[data-decor] #view-play .meta { color: var(--pop-muted); }
+body[data-decor] .progress { background: var(--pop-track); height: 13px; }
+body[data-decor] #progress-bar { background: var(--pop-fill); }
+body[data-decor] :is(#view-play, #view-result) button { background: var(--pop-btn); color: #fff; box-shadow: 0 4px 0 var(--pop-btn-edge); border-radius: 16px; }
+body[data-decor] :is(#view-play, #view-result) button.ghost { background: var(--pop-ghost); color: var(--pop-ghost-ink); box-shadow: 0 4px 0 var(--pop-ghost-edge); }
+body[data-decor] :is(#next, #next-stage, #answer-form button) { background: var(--pop-gold); color: #392d29; box-shadow: 0 4px 0 var(--pop-gold-edge); }
+body[data-decor] #view-play .choices button { background: var(--pop-choice); color: var(--pop-title); border: 2px solid var(--pop-choice-edge); box-shadow: 0 4px 0 var(--pop-choice-edge); }
+body[data-decor] #view-play input { background: var(--pop-choice); border: 2px solid var(--pop-choice-edge); border-radius: 12px; color: var(--pop-ink); }
+body[data-decor] .hint { background: var(--pop-hint); color: var(--pop-ink); border-radius: 12px; }
+body[data-decor] .feedback { border: 0; border-radius: 12px; }
+body[data-decor] .feedback.ok { background: #dcf4e3; color: #155347; }
+body[data-decor] .feedback.ko { background: #ffe4c5; color: #754416; }
+body[data-decor] #view-result .stars.big { text-shadow: 0 3px 0 var(--pop-gold-edge); }
+body[data-decor].has-popup::before { background: var(--pop-veil); }
+
+/* L'île : parchemin crème, vert sapin et or, comme les cartes du client Unity. */
+body[data-decor="island"], body.on-auth {
+  --pop-bg: linear-gradient(180deg, #fffaf0, #f8edd6); --pop-edge: #e5cdaa; --pop-ink: #17354c;
+  --pop-title: #123952; --pop-muted: #26726f; --pop-track: #d7e5df; --pop-fill: #18a383;
+  --pop-btn: #107971; --pop-btn-edge: #065450; --pop-ghost: #345675; --pop-ghost-ink: #fff; --pop-ghost-edge: #203954;
+  --pop-gold: #ffce52; --pop-gold-edge: #df8d26; --pop-choice: #fffdf7; --pop-choice-edge: #c9a874;
+  --pop-hint: #fff3c4; --pop-veil: rgb(8 29 53 / 52%); --pop-banner: url("img/island.jpg");
+  --pop-banner-place: 78% 58% / 170% auto; /* rivière et cascade, loin de la zone retouchée */
+}
+/* L'océan : écume, sable et bleu marin. */
+body[data-decor="ocean"] {
+  --pop-bg: linear-gradient(180deg, #f4fcff, #dff3fa); --pop-edge: #9fd8ea; --pop-ink: #0d3b57;
+  --pop-title: #0d4f73; --pop-muted: #2b7fa6; --pop-track: #cdeaf3; --pop-fill: #2fc1c9;
+  --pop-btn: #1d86b8; --pop-btn-edge: #0f5f87; --pop-ghost: #e2f3f9; --pop-ghost-ink: #0d4f73; --pop-ghost-edge: #9fd8ea;
+  --pop-gold: #ffd27a; --pop-gold-edge: #e0a84a; --pop-choice: #ffffff; --pop-choice-edge: #7cc8e0;
+  --pop-hint: #fbecc4; --pop-veil: rgb(6 40 66 / 50%); --pop-banner: url("img/ocean.svg?v=2");
+  --pop-banner-place: 95% 18% / 150% auto; /* horizon, phare et derniers îlots */
+}
+@media (max-width: 700px) {
+  body[data-decor] :is(#view-play, #view-result)::before { margin: 0 -16px 12px; height: 60px; }
+}
+
+/* ----- Page de connexion aux couleurs de l'île ----- */
+body.on-auth::after { content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(rgb(255 255 255 / 0%) 40%, rgb(8 29 53 / 45%)), url("img/island.jpg") 70% center / cover no-repeat; }
+body.on-auth .notice { background: rgb(255 250 240 / 85%); }
+body.on-auth #view-auth { margin-top: 28px; padding-top: 0; overflow: hidden; border: 0.25rem solid var(--pop-edge);
+  border-bottom-width: 0.5rem; border-radius: 26px; background: var(--pop-bg); color: var(--pop-ink);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 35%); }
+body.on-auth #view-auth::before { content: ""; display: block; height: 96px; margin: 0 -22px;
+  background: var(--pop-banner) var(--pop-banner-place) no-repeat;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.auth-companions { display: flex; justify-content: center; gap: 4px; margin: -46px 0 4px; position: relative; }
+.auth-companions span { width: 72px; height: 72px; background: url("img/companions.png") 0 0 / 200% 200% no-repeat;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 30%)); }
+.auth-companions .hibou { background-position: 100% 0; }
+.auth-companions .tortue { background-position: 0 100%; }
+.auth-companions .dragon { background-position: 100% 100%; }
+body.on-auth #view-auth h2 { text-align: center; color: var(--pop-title); font-size: 1.6rem; }
+body.on-auth #view-auth label { color: var(--pop-title); }
+body.on-auth #view-auth input:not([type="checkbox"]) { background: var(--pop-choice); border: 2px solid var(--pop-choice-edge);
+  border-radius: 12px; color: var(--pop-ink); padding: 12px; }
+body.on-auth #view-auth fieldset { border: 2px solid var(--pop-choice-edge); border-radius: 12px; background: var(--pop-choice); }
+body.on-auth #view-auth button { border-radius: 16px; padding: 12px 22px; }
+body.on-auth #login-button { background: var(--pop-gold); color: #392d29; box-shadow: 0 4px 0 var(--pop-gold-edge); }
+body.on-auth #register-button { background: var(--pop-btn); color: #fff; box-shadow: 0 4px 0 var(--pop-btn-edge); }
+body.on-auth #view-auth .row { justify-content: center; }
+body.on-auth footer, body.on-auth footer a { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 60%); }
+@media (max-width: 700px) {
+  body.on-auth #view-auth::before { margin: 0 -16px; height: 80px; }
+  .auth-companions span { width: 60px; height: 60px; }
+}

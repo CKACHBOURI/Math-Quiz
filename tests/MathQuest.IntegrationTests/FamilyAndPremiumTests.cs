@@ -185,6 +185,39 @@ public sealed partial class FamilyAndPremiumTests(AccountsApiFactory factory) : 
     }
 
     [Fact]
+    public async Task ChildAnswers_AttemptNumberIsCountedByServer_NotTakenFromClient()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await AccountTests.CreateChildAsync(client, "Léa", "CE2");
+        var path = $"/api/v1/children/{child.Id}/answers";
+
+        // Premier envoi faux en se déclarant au 2e essai : la réponse n'est pas révélée.
+        const long seed = 42;
+        var answer = await CorrectAnswerAsync(seed);
+        var claimed = await SubmitRawAsync(client, path, new { exerciseCode = FreeTemplate, answer = "-1", seed, attemptNumber = 2 });
+        Assert.False(claimed.Answer.IsCorrect);
+        Assert.Null(claimed.Answer.CorrectAnswer);
+        Assert.Null(claimed.Answer.Explanation);
+
+        // Réussite en se déclarant au 1er essai : le serveur compte un 2e essai (60 % des XP, pas 100 %).
+        var success = await SubmitRawAsync(client, path, new { exerciseCode = FreeTemplate, answer, seed, attemptNumber = 1 });
+        Assert.True(success.Answer.IsCorrect);
+        Assert.Equal(6, success.Answer.ExperienceEarned);
+
+        // Sur une autre instance, la réponse n'est révélée qu'au 2e essai réellement joué.
+        var first = await SubmitAsync(client, child.Id, new ValidateAnswerRequest(FreeTemplate, "-1", seed + 1));
+        Assert.Null(first.Answer.CorrectAnswer);
+        var second = await SubmitAsync(client, child.Id, new ValidateAnswerRequest(FreeTemplate, "-1", seed + 1));
+        Assert.Equal(await CorrectAnswerAsync(seed + 1), second.Answer.CorrectAnswer);
+        Assert.NotNull(second.Answer.Explanation);
+
+        // Exercice fixe : une seed envoyée par le client ne remet pas le compteur à zéro.
+        await SubmitAsync(client, child.Id, new ValidateAnswerRequest("CE2-FIX-001", "0"));
+        var otherSeed = await SubmitAsync(client, child.Id, new ValidateAnswerRequest("CE2-FIX-001", "0", 999));
+        Assert.Equal("120", otherSeed.Answer.CorrectAnswer);
+    }
+
+    [Fact]
     public async Task ChildAnswers_OnPremiumContent_RequireSubscription()
     {
         var (client, _) = await factory.CreateParentAsync();
@@ -209,6 +242,14 @@ public sealed partial class FamilyAndPremiumTests(AccountsApiFactory factory) : 
     private static async Task<ChildAnswerResultDto> SubmitAsync(HttpClient client, Guid childId, ValidateAnswerRequest request)
     {
         var response = await client.PostAsJsonAsync($"/api/v1/children/{childId}/answers", request);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<ChildAnswerResultDto>(Json))!;
+    }
+
+    /// <summary>Envoie un corps JSON libre, pour simuler un client qui ajoute des champs non prévus (ex. attemptNumber).</summary>
+    private static async Task<ChildAnswerResultDto> SubmitRawAsync(HttpClient client, string path, object body)
+    {
+        var response = await client.PostAsJsonAsync(path, body);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<ChildAnswerResultDto>(Json))!;
     }

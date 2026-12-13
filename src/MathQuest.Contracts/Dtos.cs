@@ -60,12 +60,12 @@ public sealed record GenerateExercisesRequest(string TemplateCode, long? Seed = 
 /// <summary>
 /// Réponse d'un joueur. Pour un modèle dynamique, <see cref="Seed"/> est obligatoire : le serveur régénère
 /// l'exercice et vérifie la réponse lui-même (le client n'est jamais cru sur parole).
+/// Le numéro d'essai n'est pas fourni par le client : il est compté par le serveur (voir ADR-0015).
 /// </summary>
 public sealed record ValidateAnswerRequest(
     string ExerciseCode,
     string Answer,
     long? Seed = null,
-    int AttemptNumber = 1,
     bool HintUsed = false);
 
 public sealed record AnswerResultDto(

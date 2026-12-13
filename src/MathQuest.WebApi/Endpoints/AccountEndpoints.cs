@@ -318,7 +318,7 @@ internal static class ChildEndpoints
         group.MapGet("/{childId:guid}/worlds", (Guid childId, ClaimsPrincipal user, StageService stages, CancellationToken ct) =>
                 stages.GetWorldsAsync(user.ParentId(), childId, ct))
             .WithTags("Mondes et stages")
-            .WithName("GetChildWorlds").WithSummary("Carte des mondes : stages, étoiles, verrous (stage précédent ou Premium).");
+            .WithName("GetChildWorlds").WithSummary("Carte de la classe du profil avec ses étapes, étoiles et conditions d’accès.");
         group.MapPost("/{childId:guid}/stages/{stageCode}/runs", async (Guid childId, string stageCode, ClaimsPrincipal user, StageService stages, CancellationToken ct) =>
             {
                 var run = await stages.StartRunAsync(user.ParentId(), childId, stageCode, ct);

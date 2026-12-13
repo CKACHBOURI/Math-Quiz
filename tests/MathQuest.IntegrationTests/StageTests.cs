@@ -4,6 +4,9 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using MathQuest.Contracts;
+using MathQuest.Domain.Gaming;
+using MathQuest.Infrastructure.Persistence;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace MathQuest.IntegrationTests;
 
@@ -13,26 +16,65 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     [Fact]
-    public async Task Map_ShowsNineWorlds_FirstStageOpen_AndPremiumStagesLocked()
+    public async Task Map_ShowsOnlyProfileLevel_FirstStageOpen_AndPremiumStagesLocked()
     {
         var (client, _) = await factory.CreateParentAsync();
         var child = await CreateChildAsync(client, "CE2");
 
         var worlds = await GetWorldsAsync(client, child.Id);
 
-        Assert.Equal(9, worlds.Count);
-        Assert.All(worlds, w => Assert.Equal(4, w.Stages.Count));
-        var ce2 = Assert.Single(worlds, w => w.IsRecommended);
+        // Deux aventures pour la classe, dans l'ordre ; la seconde est fermée tant que la première n'est pas finie.
+        Assert.Equal(["W-CE2", "W-CE2-2"], worlds.Select(w => w.Code));
+        Assert.All(worlds, w =>
+        {
+            Assert.Equal("CE2", w.SchoolLevel);
+            Assert.Equal(8, w.Stages.Count);
+            Assert.Equal(Enumerable.Range(1, 8), w.Stages.Select(s => s.Order));
+            Assert.True(w.Stages[7].IsChallenge);
+        });
+        var ce2 = worlds[0];
+        Assert.False(ce2.Locked);
+        Assert.All(ce2.Stages.Take(4), s => Assert.Equal("Free", s.AccessTier));
+        Assert.True(ce2.Stages[3].IsChallenge);
+        Assert.Equal("CE2-S4", ce2.Stages[7].Code);
+
+        var second = worlds[1];
+        Assert.True(second.Locked);
+        Assert.All(second.Stages.Take(2), s => Assert.Equal("Free", s.AccessTier));
+        Assert.Equal("previous-world", second.Stages[0].LockReason);
+        Assert.Equal("premium", second.Stages[2].LockReason);
+        Assert.True(ce2.IsRecommended);
         Assert.Equal("CE2", ce2.SchoolLevel);
-        Assert.Equal(12, ce2.MaxStars);
+        Assert.Equal(24, ce2.MaxStars);
         Assert.Equal(0, ce2.EarnedStars);
 
         Assert.False(ce2.Stages[0].Locked);
         Assert.Equal("Free", ce2.Stages[0].AccessTier);
         Assert.Equal("previous-stage", ce2.Stages[1].LockReason);
-        Assert.Equal("Premium", ce2.Stages[2].AccessTier);
-        Assert.Equal("premium", ce2.Stages[2].LockReason);
-        Assert.True(ce2.Stages[3].IsChallenge);
+        Assert.Equal("Premium", ce2.Stages[4].AccessTier);
+        Assert.Equal("premium", ce2.Stages[4].LockReason);
+        Assert.Equal("previous-stage", ce2.Stages[2].LockReason);
+    }
+
+    [Fact]
+    public async Task ChangingLevel_BlocksOldRunsAndDirectAnswers_AndOpensNewWorld()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await CreateChildAsync(client, "CP");
+        var run = await StartAsync(client, child.Id, "CP-S1");
+        var path = $"/api/v1/children/{child.Id}";
+        var edit = await client.PutAsJsonAsync(path, new ChildProfileRequest("Léa", "CE2", "renard"));
+        Assert.Equal(HttpStatusCode.OK, edit.StatusCode);
+        Assert.All(await GetWorldsAsync(client, child.Id), w => Assert.Equal("CE2", w.SchoolLevel));
+        var oldStage = await client.PostAsync(new Uri($"{path}/stages/CP-S1/runs", UriKind.Relative), null);
+        Assert.Equal(HttpStatusCode.NotFound, oldStage.StatusCode);
+        var oldAnswer = await client.PostAsJsonAsync($"{path}/stage-runs/{run.RunId}/answers", new StageAnswerRequest(0, "1"));
+        Assert.Equal(HttpStatusCode.NotFound, oldAnswer.StatusCode);
+        var direct = await client.PostAsJsonAsync($"{path}/answers", new ValidateAnswerRequest("CP-FIX-001", "4"));
+        Assert.Equal(HttpStatusCode.NotFound, direct.StatusCode);
+        var progress = await client.GetFromJsonAsync<ChildProgressDto>($"{path}/progress", Json);
+        Assert.Equal(0, progress!.AttemptCount);
+        await StartAsync(client, child.Id, "CE2-S1");
     }
 
     [Fact]
@@ -44,6 +86,8 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         var run = await StartAsync(client, child.Id, "CE2-S1");
         Assert.Equal(5, run.QuestionCount);
         Assert.Equal(5, run.Questions.Count);
+        // La seed reste sur le serveur : elle permettrait de faire corriger la question ailleurs avant d'y répondre.
+        Assert.All(run.Questions, q => Assert.Null(q.Seed));
 
         StageAnswerResultDto? last = null;
         for (var i = 0; i < run.QuestionCount; i++)
@@ -63,11 +107,11 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.True(completion.NextStageUnlocked);
         Assert.Equal(completion.ExperienceEarned, completion.TotalExperience);
 
-        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.SchoolLevel == "CE2");
+        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
         Assert.Equal(3, ce2.Stages[0].BestStars);
         Assert.Equal(1, ce2.Stages[0].CompletedCount);
         Assert.False(ce2.Stages[1].Locked);
-        Assert.Equal("premium", ce2.Stages[2].LockReason);
+        Assert.Equal("premium", ce2.Stages[4].LockReason);
 
         // Progression enregistrée : profil (XP) et export RGPD.
         var profile = await client.GetFromJsonAsync<ChildProfileDto>($"/api/v1/children/{child.Id}", Json);
@@ -113,7 +157,7 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.False(completion.NextStageUnlocked);
         Assert.True(completion.TotalExperience >= 0);
 
-        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.SchoolLevel == "CE2");
+        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
         Assert.Equal("previous-stage", ce2.Stages[1].LockReason);
         Assert.Equal(1, ce2.Stages[0].CompletedCount);
 
@@ -141,9 +185,37 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.Equal(HttpStatusCode.OK, purchase.StatusCode);
 
         // Premium ouvre l'accès au contenu, mais l'ordre des stages reste à respecter.
-        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.SchoolLevel == "CE2");
-        Assert.Equal("previous-stage", ce2.Stages[2].LockReason);
+        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
+        Assert.Equal("previous-stage", ce2.Stages[4].LockReason);
         Assert.All(ce2.Stages, s => Assert.NotEqual("premium", s.LockReason));
+    }
+
+    [Fact]
+    public async Task SecondAdventure_OpensOnlyAfterTheFirstAdventuresLastStage()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await CreateChildAsync(client, "CE2");
+
+        var refused = await client.PostAsync(new Uri($"/api/v1/children/{child.Id}/stages/CE2-A2-S1/runs", UriKind.Relative), null);
+        Assert.Equal(HttpStatusCode.Conflict, refused.StatusCode);
+        Assert.Contains("aventure précédente", await refused.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+        // Le défi final de la 1re aventure (CE2-S4) est Premium : sa réussite est enregistrée directement,
+        // pour ne tester ici que le verrou entre aventures.
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<MathQuestDbContext>();
+            var passed = ChildStageProgress.Start(child.Id, "CE2-S4");
+            passed.RegisterCompletion(1, 50, DateTime.UtcNow);
+            db.StageProgress.Add(passed);
+            await db.SaveChangesAsync();
+        }
+
+        var second = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2-2");
+        Assert.False(second.Locked);
+        Assert.False(second.Stages[0].Locked);
+        Assert.Equal("previous-stage", second.Stages[1].LockReason);
+        await StartAsync(client, child.Id, "CE2-A2-S1");
     }
 
     [Fact]

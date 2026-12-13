@@ -3,7 +3,7 @@
 // Banc d'essai : toute la correction est faite côté serveur (/api/v1/exercises/validate).
 const api = "/api/v1";
 const $ = (id) => document.getElementById(id);
-let current = null; // { code, seed, attempt, hintUsed }
+let current = null; // { code, seed, hintUsed } — le numéro d'essai est compté par le serveur
 
 async function getJson(url, options) {
   const response = await fetch(url, options);
@@ -68,7 +68,7 @@ async function play() {
 }
 
 function render(exercise) {
-  current = { code: exercise.code, seed: exercise.seed, attempt: 1, hintUsed: false };
+  current = { code: exercise.code, seed: exercise.seed, hintUsed: false };
   $("meta").textContent = `${exercise.code} · compétence ${exercise.skillCode} · difficulté ${exercise.difficulty}/5 · ${exercise.experiencePoints} XP`
     + (exercise.seed !== null ? ` · seed ${exercise.seed}` : "");
   $("question").textContent = exercise.question;
@@ -97,7 +97,7 @@ async function submit(answer) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        exerciseCode: current.code, answer, seed: current.seed, attemptNumber: current.attempt, hintUsed: current.hintUsed,
+        exerciseCode: current.code, answer, seed: current.seed, hintUsed: current.hintUsed,
       }),
     });
     const box = $("feedback");
@@ -109,7 +109,6 @@ async function submit(answer) {
     if (result.explanation) lines.push(result.explanation);
     if (result.errorCode) lines.push(`(erreur détectée : ${result.errorCode})`);
     box.replaceChildren(...lines.map((t) => { const p = document.createElement("p"); p.textContent = t; return p; }));
-    if (!result.isCorrect) current.attempt += 1;
   } catch (e) {
     showError(e.message);
   }

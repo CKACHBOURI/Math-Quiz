@@ -56,7 +56,7 @@ Chemins Windows longs (erreur MSB3030) : définir `MATHQUEST_ARTIFACTS_PATH=C:\m
 
 ## Sécurité
 
-- La correction est faite côté serveur ; la réponse attendue n'est jamais renvoyée avant réussite ou 2e essai.
+- La correction est faite côté serveur ; la réponse attendue n'est jamais renvoyée avant réussite ou 2e essai, et le numéro d'essai est compté par le serveur (jamais lu dans la requête).
 - Le client n'est jamais une source de confiance (seed + réponse uniquement).
 - Pas de données personnelles, mots de passe ou jetons dans les logs.
 - SQL Server n'est jamais exposé sur Internet.

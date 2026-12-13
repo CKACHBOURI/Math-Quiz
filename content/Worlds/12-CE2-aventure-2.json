@@ -1,0 +1,164 @@
+{
+  "world": {
+    "code": "W-CE2-2",
+    "title": "Les Îles du Partage",
+    "description": "Les pêcheurs partagent leur pêche entre les îles : aide-les à compter juste.",
+    "schoolLevel": "CE2",
+    "order": 13,
+    "theme": "islands"
+  },
+  "stages": [
+    {
+      "code": "CE2-A2-S1",
+      "order": 1,
+      "title": "Le ponton du départ",
+      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "CE2-MUL-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A2-S2",
+      "order": 2,
+      "title": "La cabane du pêcheur",
+      "description": "Six questions pour gagner la première île, sans te presser.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A2-S3",
+      "order": 3,
+      "title": "Atelier : Multiplier par un chiffre",
+      "description": "Une notion à découvrir pas à pas.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A2-S4",
+      "order": 4,
+      "title": "Les bouées colorées",
+      "description": "Alterne la nouvelle notion et les révisions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A2-S5",
+      "order": 5,
+      "title": "Atelier : Partages équitables",
+      "description": "Encore une notion : prends ton temps.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-003"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A2-S6",
+      "order": 6,
+      "title": "Le marché flottant",
+      "description": "Les marchands mélangent leurs questions : reste attentif.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A2-S7",
+      "order": 7,
+      "title": "La crique aux trois clés",
+      "description": "Trois notions, trois clés : réunis-les toutes.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-PART-T01"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A2-S8",
+      "order": 8,
+      "title": "Le défi du phare",
+      "description": "Le dernier défi de l'aventure : allume le phare avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-003"
+        }
+      ]
+    }
+  ]
+}

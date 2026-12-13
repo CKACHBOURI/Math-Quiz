@@ -97,21 +97,33 @@ public sealed partial class ApiTests(MathQuestApiFactory factory) : IClassFixtur
         Assert.Equal(10, correct.ExperienceEarned);
         Assert.Equal(product.ToString(), correct.CorrectAnswer);
 
-        // Premier essai faux : ni réponse ni explication révélées, aucun XP, retour bienveillant.
-        var wrongFirst = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", (product + 1).ToString(), 777, AttemptNumber: 1));
+        // Réponse fausse : ni réponse ni explication révélées, aucun XP, retour bienveillant.
+        var wrongFirst = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", (product + 1).ToString(), 777));
         Assert.False(wrongFirst.IsCorrect);
         Assert.Null(wrongFirst.CorrectAnswer);
         Assert.Null(wrongFirst.Explanation);
         Assert.Equal(0, wrongFirst.ExperienceEarned);
 
-        // Deuxième essai faux : la correction est montrée.
-        var wrongSecond = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", (product + 1).ToString(), 777, AttemptNumber: 2));
-        Assert.Equal(product.ToString(), wrongSecond.CorrectAnswer);
-        Assert.NotNull(wrongSecond.Explanation);
+        // Réussite avec indice : XP réduits mais jamais nuls.
+        var withHint = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", product.ToString(), 777, HintUsed: true));
+        Assert.Equal(7, withHint.ExperienceEarned);
+    }
 
-        // Réussite au deuxième essai avec indice : XP réduits mais jamais nuls.
-        var late = await ValidateAsync(new ValidateAnswerRequest("CE2-MUL-001", product.ToString(), 777, AttemptNumber: 2, HintUsed: true));
-        Assert.Equal(4, late.ExperienceEarned);
+    [Fact]
+    public async Task Validate_Anonymous_NeverRevealsAnswerBeforeSuccess_EvenIfClientClaimsLaterAttempt()
+    {
+        // Sans compte, le serveur n'a pas d'historique : un numéro d'essai envoyé par le client est ignoré,
+        // sinon cet appel donnerait la réponse de n'importe quelle question (y compris celle d'une partie).
+        for (var i = 0; i < 3; i++)
+        {
+            var response = await _client.PostAsJsonAsync(
+                "/api/v1/exercises/validate", new { exerciseCode = "CE2-MUL-001", answer = "-1", seed = 777, attemptNumber = 2 });
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            var result = (await response.Content.ReadFromJsonAsync<AnswerResultDto>(Json))!;
+            Assert.False(result.IsCorrect);
+            Assert.Null(result.CorrectAnswer);
+            Assert.Null(result.Explanation);
+        }
     }
 
     [Fact]

@@ -4,7 +4,7 @@
 
 ## Décision
 - L'API de génération renvoie l'énoncé, les choix et la seed, **jamais la réponse ni l'explication**.
-- `POST /exercises/validate` reçoit uniquement code, seed, réponse, numéro d'essai et usage d'indice ; le serveur régénère
+- `POST /exercises/validate` reçoit uniquement code, seed, réponse et usage d'indice (numéro d'essai compté par le serveur, [ADR-0015](0015-numero-essai-cote-serveur.md)) ; le serveur régénère
   l'exercice et corrige lui-même.
 - La réponse attendue et l'explication ne sont renvoyées qu'en cas de réussite ou à partir du 2e essai.
 - Les XP calculés sont indicatifs dans ce lot (aucune persistance) ; au lot Progression, les récompenses seront attribuées

@@ -1,0 +1,29 @@
+#screen { background-color: #14324b; color: #17354c; -unity-font-style: bold; font-size: 22px; }
+.map { position: absolute; top: 0; bottom: 0; left: 0; right: 0; -unity-background-scale-mode: stretch-to-fill; }
+.shade { background-color: rgba(8,29,53,0.52); justify-content: center; align-items: center; }
+.row { flex-direction: row; align-items: center; justify-content: center; flex-wrap: wrap; flex-shrink: 0; }
+Label { white-space: normal; -unity-text-align: middle-center; margin: 4px 8px; flex-shrink: 0; }
+.title { font-size: 38px; color: #123952; }
+.small { font-size: 18px; color: #26726f; letter-spacing: 1px; }
+.copy { font-size: 22px; -unity-font-style: normal; }
+.card { background-color: #fffaf0; padding: 22px 30px; border-radius: 30px; border-bottom-width: 7px; border-bottom-color: #e5cdaa; width: 740px; max-height: 92%; }
+.bar { background-color: #123550; color: white; border-radius: 27px; padding: 6px 12px; }
+.top { position: absolute; top: 22px; left: 30px; right: 30px; justify-content: space-between; }
+.bottom { position: absolute; bottom: 18px; align-self: center; }
+Button { background-image: none; background-color: #107971; color: white; border-width: 0; border-bottom-width: 5px; border-bottom-color: #065450; border-radius: 16px; padding: 10px 21px; margin: 6px; min-height: 55px; font-size: 22px; -unity-font-style: bold; white-space: normal; transition-property: scale; transition-duration: 0.12s; }
+Button:hover { scale: 1.045 1.045; }
+Button:active { scale: 0.96 0.96; }
+.gold { background-color: #ffce52; border-bottom-color: #df8d26; color: #392d29; }
+.dim { background-color: #345675; border-bottom-color: #203954; }
+.pin { position: absolute; width: 80px; height: 80px; margin: -40px; padding: 0; border-radius: 40px; border-width: 5px; border-color: #fff8da; border-bottom-width: 9px; font-size: 32px; }
+.level { min-width: 86px; margin: 4px; padding: 6px 12px; }
+.field { font-size: 25px; margin: 7px; flex-shrink: 0; }
+.field .unity-text-field__input { background-color: #e4efee; border-radius: 12px; padding: 12px; color: #15394d; }
+.note { background-color: #dcf4e3; border-radius: 12px; padding: 12px; color: #155347; }
+.warn { background-color: #ffe4c5; border-radius: 12px; padding: 12px; color: #754416; }
+.track { height: 13px; background-color: #d7e5df; border-radius: 7px; margin: 10px; flex-shrink: 0; }
+.fill { height: 100%; background-color: #18a383; border-radius: 7px; }
+.spark { position: absolute; background-color: #ffe17c; border-radius: 8px; width: 9px; height: 9px; }
+
+.companion { position: absolute; width: 82px; height: 82px; left: -41px; top: -77px; }
+.landing-shadow { position: absolute; width: 58px; height: 12px; left: -29px; top: -6px; border-radius: 8px; background-color: #152739; }

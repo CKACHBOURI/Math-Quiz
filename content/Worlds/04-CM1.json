@@ -39,8 +39,42 @@
       ]
     },
     {
-      "code": "CM1-S3",
+      "code": "CM1-S5",
       "order": 3,
+      "title": "Les pierres du gué",
+      "description": "Traverse la rivière en résolvant trois calculs sans te presser.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CM1-DIV-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM1-S6",
+      "order": 4,
+      "title": "Le coffre du voyageur",
+      "description": "Retrouve les six clés du coffre en révisant les premières questions.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-DIV-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM1-S3",
+      "order": 5,
       "title": "Périmètre du rectangle",
       "description": "Une nouvelle compétence à découvrir.",
       "challenge": false,
@@ -56,8 +90,54 @@
       ]
     },
     {
+      "code": "CM1-S7",
+      "order": 6,
+      "title": "Le pont suspendu",
+      "description": "Alterne entre les deux premières compétences pour franchir le pont.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-PER-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-PER-T01"
+        }
+      ]
+    },
+    {
+      "code": "CM1-S8",
+      "order": 7,
+      "title": "Les lanternes du château",
+      "description": "Découvre le dernier type de question avant de rencontrer le gardien.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "CM1-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-003"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-DEC-T01"
+        }
+      ]
+    },
+    {
       "code": "CM1-S4",
-      "order": 4,
+      "order": 8,
       "title": "Le défi du gardien",
       "description": "Tout ce que tu as appris dans ce monde, réuni en un seul défi.",
       "challenge": true,

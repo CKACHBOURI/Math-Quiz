@@ -14,9 +14,20 @@ let run = null;        // partie en cours
 let index = 0;         // question affichée
 let hintUsed = false;
 let lastStageCode = null;
+let lastCompletion = null; // bilan de la dernière partie : fait sauter l'avatar au retour sur la carte
+const companionStage = {}; // par aventure (code du monde) : étape où l'avatar est posé
+
+// La partie et le bilan s'ouvrent en popup par-dessus la carte, qui reste visible derrière (et inerte).
+const popups = ["view-play", "view-result"];
 
 function show(view) {
-  for (const v of views) $(v).hidden = v !== view;
+  const popup = popups.includes(view);
+  for (const v of views) $(v).hidden = !(v === view || (popup && v === "view-map"));
+  $("view-map").inert = popup;
+  document.body.classList.toggle("has-popup", popup);
+  document.body.classList.toggle("on-auth", view === "view-auth"); // page de connexion aux couleurs de l'île
+  // Les popups prennent le style du décor de l'aventure jouée (île, océan…).
+  if (popup) document.body.dataset.decor = currentDecor; else delete document.body.dataset.decor;
   $("hud").hidden = !tokens;
 }
 
@@ -158,6 +169,7 @@ async function simulatePurchase() {
 
 async function chooseChild(c) {
   child = c;
+  for (const key of Object.keys(companionStage)) delete companionStage[key];
   sessionStorage.setItem("mq-child", c.id);
   await openMap();
 }
@@ -177,22 +189,45 @@ function starText(count, max = 3) {
   return span;
 }
 
-async function openMap() {
+/**
+ * Ouvre la carte. Avec le bilan d'une partie (result), l'avatar part de l'étape jouée et saute vers l'étape suivante
+ * si elle vient de s'ouvrir.
+ */
+async function openMap(result = null) {
   show("view-map");
   updateHud();
   setMessage("map-message", "");
-  const worlds = await call(`/children/${child.id}/worlds`);
-  $("worlds").replaceChildren(...worlds.map(renderWorld));
-  const recommended = document.querySelector(".world.recommended");
-  if (recommended) recommended.scrollIntoView({ block: "nearest" });
+  $("worlds").replaceChildren();
+  const profile = child;
+  const worlds = await call(`/children/${profile.id}/worlds`);
+  if (child !== profile) return;
+  const own = worlds.filter(w => w.schoolLevel === profile.schoolLevel);
+  if (!own.length) setMessage("map-message", "Aucun parcours disponible pour cette classe. Recharge le profil.");
+  $("worlds").replaceChildren(...own.map((w, i) => renderWorld(w, result, i)));
+  centerMaps();
 }
 
-function renderWorld(w) {
+/**
+ * Sur un écran étroit (téléphone en portrait), la carte défile au doigt : on la centre sur l'étape où l'avatar
+ * va se poser, sans animation pour ne pas faire glisser la page à l'ouverture.
+ */
+function centerMaps() {
+  for (const frame of document.querySelectorAll(".island-scroll")) {
+    const island = frame.firstElementChild;
+    const focus = Number(island.dataset.focus);
+    if (!Number.isFinite(focus) || island.clientWidth <= frame.clientWidth) continue;
+    frame.style.scrollBehavior = "auto";
+    frame.scrollLeft = (focus / 100) * island.clientWidth - frame.clientWidth / 2;
+    frame.style.scrollBehavior = "";
+  }
+}
+
+function renderWorld(w, result, adventure = 0) {
   const article = document.createElement("article");
   article.className = `world theme-${w.theme}${w.isRecommended ? " recommended" : ""}`;
   const header = document.createElement("header");
   const title = document.createElement("h3");
-  title.textContent = `${w.order}. ${w.title}`;
+  title.textContent = w.title;
   const badge = document.createElement("span");
   badge.className = "badge";
   badge.textContent = `${w.schoolLevel} · ★ ${w.earnedStars}/${w.maxStars}${w.isRecommended ? " · ta classe" : ""}`;
@@ -202,8 +237,163 @@ function renderWorld(w) {
   const path = document.createElement("div");
   path.className = "path";
   path.append(...w.stages.map(renderStage));
-  article.append(header, description, path);
+  const frame = document.createElement("div");
+  frame.className = "island-scroll";
+  frame.append(renderIsland(w, result, adventure));
+  article.append(header, description, frame, path);
   return article;
+}
+
+// ----- Île et compagnon (repris du client Unity) -----
+
+// Position des repères d'étape sur l'image de l'île, en % de sa largeur et de sa hauteur.
+const pinX = [23, 34, 45, 55, 65, 54, 72, 82];
+const pinY = [73, 68, 64, 59, 52, 40, 37, 27];
+// Planche 2 × 2 des compagnons : renard, hibou / tortue, dragon.
+const avatarTiles = { renard: "0% 0%", hibou: "100% 0%", tortue: "0% 100%", dragon: "100% 100%" };
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/**
+ * Trajet de l'avatar, d'après les codes d'étape du serveur (l'ordre affiché peut différer des numéros).
+ * Sans étape d'origine jouable : première étape ouverte sans étoile, sinon la dernière ouverte.
+ */
+function journey(stages, origin, result) {
+  let from = stages.findIndex((s) => s.code === origin && !s.locked);
+  if (from < 0) {
+    from = stages.findIndex((s) => !s.locked && s.bestStars === 0);
+    if (from < 0) from = stages.findLastIndex((s) => !s.locked);
+    return { from, to: from, jump: false };
+  }
+  if (!result || result.stars < 1) return { from, to: from, jump: false };
+  const next = result.nextStageUnlocked && result.nextStageCode
+    ? stages.findIndex((s) => s.code === result.nextStageCode && !s.locked)
+    : -1;
+  return { from, to: next < 0 ? from : next, jump: true };
+}
+
+/** Héros au pied de l'île, à la place du renard du décor : le compagnon choisi par l'enfant et son pseudo. */
+function renderHero() {
+  const hero = document.createElement("div");
+  hero.className = "hero";
+  hero.setAttribute("aria-hidden", "true");
+  const glow = document.createElement("div");
+  glow.className = "hero-glow";
+  const sprite = document.createElement("div");
+  sprite.className = "hero-sprite";
+  sprite.style.backgroundPosition = avatarTiles[child?.avatarCode] || avatarTiles.renard;
+  const name = document.createElement("div");
+  name.className = "hero-name";
+  name.textContent = child?.displayName || "";
+  hero.append(glow, sprite, name);
+  return hero;
+}
+
+// Décor de chaque aventure de la classe, dans l'ordre : l'île, puis l'archipel dans l'océan.
+const decors = ["island", "ocean"];
+const stageDecor = {}; // code d'étape → décor de son aventure
+let currentDecor = "island"; // décor de la partie en cours
+
+function renderIsland(w, result, adventure = 0) {
+  const island = document.createElement("div");
+  const decor = decors[Math.min(adventure, decors.length - 1)];
+  for (const s of w.stages) stageDecor[s.code] = decor;
+  island.className = `island decor-${decor}${w.locked ? " locked" : ""}`;
+  island.append(renderHero());
+  if (w.locked) {
+    const veil = document.createElement("p");
+    veil.className = "island-veil";
+    veil.textContent = "🔒 Termine le défi de l'aventure précédente pour ouvrir celle-ci.";
+    island.append(veil);
+  }
+  const stages = w.stages.slice(0, pinX.length);
+  const firstOpen = stages.findIndex((s) => !s.locked && s.bestStars === 0);
+  stages.forEach((s, i) => {
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = `pin ${s.locked ? "locked" : s.bestStars > 0 ? "done" : "open"}${i === firstOpen ? " next" : ""}`;
+    pin.textContent = String(i + 1);
+    pin.title = s.title;
+    pin.setAttribute("aria-label", `Étape ${i + 1} : ${s.title}`);
+    pin.style.left = `${pinX[i]}%`;
+    pin.style.top = `${pinY[i]}%`;
+    pin.disabled = s.locked;
+    if (!s.locked) pin.addEventListener("click", () => startStage(s.code));
+    const badge = document.createElement("span");
+    badge.className = "pin-badge";
+    badge.textContent = s.locked ? (s.lockReason === "premium" ? "Premium" : "Verrouillé") : `${s.bestStars} / 3`;
+    badge.style.left = pin.style.left;
+    badge.style.top = pin.style.top;
+    island.append(pin, badge);
+  });
+
+  const { from, to, jump } = journey(stages, result ? lastStageCode : companionStage[w.code], result);
+  if (from >= 0) {
+    companionStage[w.code] = stages[to].code;
+    island.dataset.focus = String(pinX[to]); // centrage de la carte sur téléphone
+    island.append(companion(from, to, jump && !reducedMotion.matches));
+  }
+  return island;
+}
+
+/** Avatar posé sur l'étape « from » ; s'il saute, vol en parabole vers « to » puis petit rebond (comme dans Unity). */
+function companion(from, to, jump) {
+  const anchor = document.createElement("div");
+  anchor.className = "companion-anchor";
+  anchor.setAttribute("aria-hidden", "true");
+  const shadow = document.createElement("div");
+  shadow.className = "landing-shadow";
+  const hero = document.createElement("div");
+  hero.className = "companion";
+  hero.style.backgroundPosition = avatarTiles[child?.avatarCode] || avatarTiles.renard;
+  anchor.append(shadow, hero);
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  // Décalages en cqw (largeur de l'île) : l'avatar se place à côté du repère pour laisser voir son numéro et son score.
+  function pose(t, height) {
+    anchor.style.left = `${lerp(pinX[from], pinX[to], t)}%`;
+    anchor.style.top = `${lerp(pinY[from], pinY[to], t)}%`;
+    const dx = lerp(from === 3 ? 4 : -4, to === 3 ? 4 : -4, t);
+    const rise = lerp(from === 7 ? 0 : -1, to === 7 ? 0 : -1, t);
+    anchor.style.transform = `translate(${dx}cqw, ${rise}cqw)`;
+    hero.style.transform = `translateY(${-height}cqw)`;
+    shadow.style.opacity = String(0.44 - Math.min(1, height / 7.3) * 0.32);
+  }
+
+  if (!jump) { pose(1, 0); return anchor; }
+  pose(0, 0);
+  const launch = performance.now() + 470;
+  const duration = from === to ? 520 : 760;
+  const peak = from === to ? 4.2 : 7.6;
+  function frame(now) {
+    if (!anchor.isConnected && now > launch) return; // carte quittée entre-temps
+    const elapsed = now - launch;
+    if (elapsed >= 0) {
+      const t = Math.min(1, elapsed / duration);
+      const bounce = Math.min(1, Math.max(0, (elapsed - duration) / 190));
+      pose(t, 4 * peak * t * (1 - t) + 2.9 * bounce * (1 - bounce));
+      if (bounce >= 1) { chime(); return; }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return anchor;
+}
+
+/** Petit son d'atterrissage synthétisé (aucun fichier audio). */
+function chime() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    chime.context ??= new AudioContext();
+    const ctx = chime.context;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = 660;
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.25);
+  } catch { /* son facultatif */ }
 }
 
 function renderStage(s) {
@@ -216,6 +406,7 @@ function renderStage(s) {
   const info = document.createElement("span");
   info.className = "info";
   info.textContent = s.lockReason === "premium" ? "Avec l'abonnement Premium"
+    : s.lockReason === "previous-world" ? "Termine d'abord l'aventure précédente"
     : s.lockReason === "previous-stage" ? "Gagne une étoile au stage précédent"
     : `${s.questionCount} questions${s.completedCount ? ` · joué ${s.completedCount} fois` : ""}`;
   b.append(name, starText(s.bestStars), info);
@@ -228,6 +419,7 @@ function renderStage(s) {
 // ----- Partie -----
 
 async function startStage(code) {
+  currentDecor = stageDecor[code] || "island";
   try {
     run = await call(`/children/${child.id}/stages/${encodeURIComponent(code)}/runs`, { method: "POST" });
     lastStageCode = code;
@@ -318,6 +510,7 @@ function showPlayError(message) {
 }
 
 function showResult(c) {
+  lastCompletion = c;
   show("view-result");
   $("progress-bar").style.width = "100%";
   const titles = ["Bien essayé !", "Stage réussi !", "Très beau parcours !", "Parfait !"];
@@ -328,12 +521,15 @@ function showResult(c) {
   if (c.stars === 0) parts.push("Il faut 1 étoile (la moitié des points) pour ouvrir le stage suivant. Tu peux rejouer autant que tu veux.");
   else if (c.nextStageCode && !c.nextStageUnlocked) parts.push("Le stage suivant fait partie de l'abonnement Premium.");
   $("result-text").textContent = parts.join(" ");
+  // Retour à la carte : l'avatar saute vers l'étape suivante si elle vient de s'ouvrir.
   $("next-stage").hidden = !c.nextStageUnlocked;
-  $("next-stage").onclick = () => startStage(c.nextStageCode);
+  $("next-stage").onclick = () => openMap(c);
 }
 
 // ----- Démarrage -----
 
+// Téléphone tourné : la carte change de taille, on la recentre sur l'étape en cours.
+window.matchMedia("(orientation: portrait)").addEventListener("change", () => requestAnimationFrame(centerMaps));
 $("login-form").addEventListener("submit", login);
 $("register-button").addEventListener("click", register);
 $("logout").addEventListener("click", logout);
@@ -341,7 +537,7 @@ $("child-form").addEventListener("submit", createChild);
 $("simulate-purchase").addEventListener("click", simulatePurchase);
 $("change-child").addEventListener("click", () => openChildren().catch((e) => setMessage("children-message", e.message, true)));
 $("quit").addEventListener("click", () => openMap());
-$("back-map").addEventListener("click", () => openMap());
+$("back-map").addEventListener("click", () => openMap(lastCompletion));
 $("replay").addEventListener("click", () => startStage(lastStageCode));
 $("hint-button").addEventListener("click", () => { $("hint").hidden = false; hintUsed = true; });
 $("answer-form").addEventListener("submit", (event) => { event.preventDefault(); answer($("answer").value); });

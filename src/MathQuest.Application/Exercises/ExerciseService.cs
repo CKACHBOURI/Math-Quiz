@@ -141,14 +141,25 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
     }
 
     /// <summary>
-    /// Corrige une réponse côté serveur. Pour un modèle dynamique, l'exercice est régénéré à partir de la seed :
-    /// la correction ne dépend jamais d'une information fournie par le client autre que la réponse elle-même.
+    /// Corrige une réponse côté serveur, sans compte ni historique. Pour un modèle dynamique, l'exercice est régénéré
+    /// à partir de la seed : la correction ne dépend jamais d'une information fournie par le client autre que la réponse.
+    /// Sans historique, chaque envoi est un premier essai : la réponse attendue n'est révélée qu'après une réussite
+    /// (sinon cet appel servirait à obtenir la réponse de n'importe quelle question, y compris celle d'une partie).
     /// </summary>
     public async Task<AnswerResultDto> ValidateAsync(ValidateAnswerRequest request, AccessContext access, CancellationToken cancellationToken) =>
-        (await EvaluateAsync(request, access, cancellationToken)).Result;
+        (await EvaluateAsync(request, FirstAttempt, access, null, cancellationToken)).Result;
 
-    /// <summary>Correction avec les informations nécessaires à l'enregistrement de la progression.</summary>
-    internal async Task<EvaluatedAnswer> EvaluateAsync(ValidateAnswerRequest request, AccessContext access, CancellationToken cancellationToken)
+    /// <summary>
+    /// Correction avec les informations nécessaires à l'enregistrement de la progression.
+    /// Le numéro d'essai est toujours déterminé par le serveur, jamais lu dans la requête : <paramref name="attemptNumberFor"/>
+    /// le calcule pour l'instance réellement jouée (code et seed normalisés, seed ignorée pour un exercice fixe).
+    /// </summary>
+    internal async Task<EvaluatedAnswer> EvaluateAsync(
+        ValidateAnswerRequest request,
+        Func<ExerciseInstance, CancellationToken, Task<int>> attemptNumberFor,
+        AccessContext access,
+        string? schoolLevel,
+        CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(request.ExerciseCode)) throw RequestValidationException.For("exerciseCode", "Obligatoire.");
         if (request.Answer is null || request.Answer.Length > AnswerParser.MaxInputLength * 4)
@@ -156,9 +167,8 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
             throw RequestValidationException.For("answer", "Réponse absente ou trop longue.");
         }
 
-        if (request.AttemptNumber is < 1 or > 100) throw RequestValidationException.For("attemptNumber", "Doit être compris entre 1 et 100.");
-
         var row = await LoadAsync(request.ExerciseCode, access, cancellationToken);
+        if (schoolLevel is not null && row.SchoolLevel != schoolLevel) throw new NotFoundException("Exercice introuvable.");
         AnswerValidationResult validation;
         string? explanation;
         int baseXp;
@@ -180,7 +190,10 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
             baseXp = definition.ExperiencePoints;
         }
 
-        var reveal = validation.IsCorrect || request.AttemptNumber >= RevealAnswerFromAttempt;
+        var instance = new ExerciseInstance(row.Code, row.Kind == ExerciseKind.Template ? request.Seed : null);
+        var attemptNumber = await attemptNumberFor(instance, cancellationToken);
+        ArgumentOutOfRangeException.ThrowIfLessThan(attemptNumber, 1);
+        var reveal = validation.IsCorrect || attemptNumber >= RevealAnswerFromAttempt;
         var result = new AnswerResultDto(
             validation.Outcome.ToString(),
             validation.IsCorrect,
@@ -188,9 +201,11 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
             validation.ErrorCode,
             reveal ? validation.CorrectAnswer : null,
             reveal && !string.IsNullOrWhiteSpace(explanation) ? explanation : null,
-            ExperienceCalculator.Calculate(baseXp, validation.IsCorrect, request.AttemptNumber, request.HintUsed));
-        return new EvaluatedAnswer(result, row.Code, row.SkillCode, row.Kind == ExerciseKind.Template ? request.Seed : null);
+            ExperienceCalculator.Calculate(baseXp, validation.IsCorrect, attemptNumber, request.HintUsed));
+        return new EvaluatedAnswer(result, instance.ExerciseCode, row.SkillCode, instance.Seed, attemptNumber);
     }
+
+    private static Task<int> FirstAttempt(ExerciseInstance instance, CancellationToken cancellationToken) => Task.FromResult(1);
 
     private IQueryable<ExerciseContent> VisibleExercises()
     {
@@ -237,4 +252,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
 }
 
 /// <summary>Réponse corrigée et identifiants de l'instance jouée (seed null pour un exercice fixe).</summary>
-internal sealed record EvaluatedAnswer(AnswerResultDto Result, string ExerciseCode, string SkillCode, long? Seed);
+internal sealed record EvaluatedAnswer(AnswerResultDto Result, string ExerciseCode, string SkillCode, long? Seed, int AttemptNumber);
+
+/// <summary>Instance d'exercice jouée : code et seed (null pour un exercice fixe).</summary>
+internal sealed record ExerciseInstance(string ExerciseCode, long? Seed);

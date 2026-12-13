@@ -1,0 +1,164 @@
+{
+  "world": {
+    "code": "W-4E-2",
+    "title": "Le Lagon des Équations",
+    "description": "Sous l'eau claire du lagon, chaque équation cache un trésor.",
+    "schoolLevel": "4E",
+    "order": 18,
+    "theme": "islands"
+  },
+  "stages": [
+    {
+      "code": "4E-A2-S1",
+      "order": 1,
+      "title": "Le ponton du départ",
+      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 5,
+          "exercise": "4E-PUIS-T01"
+        }
+      ]
+    },
+    {
+      "code": "4E-A2-S2",
+      "order": 2,
+      "title": "La cabane du pêcheur",
+      "description": "Six questions pour gagner la première île, sans te presser.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-001"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-PUIS-T01"
+        }
+      ]
+    },
+    {
+      "code": "4E-A2-S3",
+      "order": 3,
+      "title": "Atelier : Équation ax + b = c",
+      "description": "Une notion à découvrir pas à pas.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "4E-EQ-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-002"
+        }
+      ]
+    },
+    {
+      "code": "4E-A2-S4",
+      "order": 4,
+      "title": "Les bouées colorées",
+      "description": "Alterne la nouvelle notion et les révisions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "4E-EQ-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-PUIS-T01"
+        }
+      ]
+    },
+    {
+      "code": "4E-A2-S5",
+      "order": 5,
+      "title": "Atelier : Calculer l'hypoténuse",
+      "description": "Encore une notion : prends ton temps.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 4,
+          "exercise": "4E-PYTH-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-003"
+        }
+      ]
+    },
+    {
+      "code": "4E-A2-S6",
+      "order": 6,
+      "title": "Le marché flottant",
+      "description": "Les marchands mélangent leurs questions : reste attentif.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 3,
+          "exercise": "4E-PYTH-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-EQ-T01"
+        }
+      ]
+    },
+    {
+      "code": "4E-A2-S7",
+      "order": 7,
+      "title": "La crique aux trois clés",
+      "description": "Trois notions, trois clés : réunis-les toutes.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-EQ-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-PYTH-T01"
+        }
+      ]
+    },
+    {
+      "code": "4E-A2-S8",
+      "order": 8,
+      "title": "Le défi du phare",
+      "description": "Le dernier défi de l'aventure : allume le phare avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-EQ-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-PYTH-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-003"
+        }
+      ]
+    }
+  ]
+}
