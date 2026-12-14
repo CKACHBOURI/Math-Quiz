@@ -73,6 +73,13 @@ public static class StageScoring
         return (int)Math.Round(correct * (double)MaxStars / questionCount, MidpointRounding.AwayFromZero);
     }
 
+    /// <summary>
+    /// Points (bonnes réponses) retrouvés à partir du meilleur pourcentage enregistré : le pourcentage est arrondi à
+    /// l'entier inférieur, l'erreur reste sous 0,15 point pour 15 questions au plus, donc l'arrondi redonne le compte exact.
+    /// </summary>
+    public static int Points(int scorePercent, int questionCount) =>
+        Math.Clamp((int)Math.Round(scorePercent * questionCount / 100.0, MidpointRounding.AwayFromZero), 0, Math.Max(0, questionCount));
+
     private static void Validate(int correct, int questionCount)
     {
         if (questionCount <= 0) throw new DomainException("Un stage contient au moins une question.");
@@ -108,6 +115,26 @@ public sealed class ChildStageProgress : Entity
     {
         if (childProfileId == Guid.Empty) throw new DomainException("Progression de stage sans profil enfant.");
         return new ChildStageProgress { ChildProfileId = childProfileId, StageCode = stageCode };
+    }
+
+    /// <summary>
+    /// Progression reprise d'une sauvegarde (mode invité, ADR-0019) : meilleur résultat et nombre de parties, datés de
+    /// la sauvegarde. Les valeurs sont contrôlées comme celles d'une partie.
+    /// </summary>
+    public static ChildStageProgress Restore(Guid childProfileId, string stageCode, int bestStars, int bestScorePercent, int completedCount, DateTime savedAtUtc)
+    {
+        if (bestStars < 0 || bestStars > StageScoring.MaxStars || bestScorePercent is < 0 or > 100 || completedCount < 0)
+        {
+            throw new DomainException("Progression de stage invalide.");
+        }
+
+        var progress = Start(childProfileId, stageCode);
+        progress.BestStars = bestStars;
+        progress.BestScorePercent = bestScorePercent;
+        progress.CompletedCount = completedCount;
+        progress.LastPlayedAtUtc = savedAtUtc;
+        if (bestStars >= 1) progress.FirstPassedAtUtc = savedAtUtc;
+        return progress;
     }
 
     /// <summary>Enregistre une partie terminée et renvoie le nombre de nouvelles étoiles (jamais négatif).</summary>

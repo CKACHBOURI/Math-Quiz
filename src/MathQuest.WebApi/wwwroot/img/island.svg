@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" preserveAspectRatio="none">
+  <!-- Décor de la 1re aventure : une île volante, son village et le château au bout du chemin (étape 8).
+       Les étapes suivent les repères du jeu web (pinX / pinY de jeu.js), comme les décors océan, montagne et désert. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fc0f0"/>
+      <stop offset="1" stop-color="#dff3fd"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="0.45" stop-color="#fff1a8"/>
+      <stop offset="1" stop-color="#fff1a8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6dc78"/>
+      <stop offset="1" stop-color="#6fb24e"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a08670"/>
+      <stop offset="1" stop-color="#6e5a4a"/>
+    </linearGradient>
+    <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfeaff"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.2"/>
+    </linearGradient>
+    <g id="cloud" fill="#ffffff">
+      <circle cx="0" cy="0" r="34"/>
+      <circle cx="40" cy="-14" r="44"/>
+      <circle cx="88" cy="-2" r="36"/>
+      <rect x="-30" y="0" width="150" height="30" rx="15"/>
+    </g>
+    <!-- Arbre rond : origine au pied. -->
+    <g id="tree">
+      <rect x="-6" y="-30" width="12" height="30" fill="#7a4f2a"/>
+      <circle cx="0" cy="-52" r="34" fill="#4f9a3c"/>
+      <circle cx="-18" cy="-40" r="22" fill="#5fae47"/>
+      <circle cx="14" cy="-64" r="18" fill="#76c25a"/>
+    </g>
+    <!-- Maison du village : origine au pied, au milieu. -->
+    <g id="house">
+      <rect x="-30" y="-44" width="60" height="44" fill="#f3e2c3"/>
+      <path d="M-38 -42 L0 -78 L38 -42 Z" fill="#d9573f"/>
+      <rect x="-9" y="-26" width="18" height="26" fill="#8a5a33"/>
+      <rect x="14" y="-36" width="11" height="11" fill="#8fd0f2"/>
+    </g>
+    <!-- Îlot volant lointain : origine au centre du dessus. -->
+    <g id="islet">
+      <path d="M-70 0 Q0 -18 70 0 L40 40 L10 70 L-20 46 L-50 30 Z" fill="#9c8470"/>
+      <path d="M-74 2 Q0 -22 74 2 Q0 14 -74 2 Z" fill="#8fd06a"/>
+    </g>
+  </defs>
+
+  <!-- Ciel, soleil, nuages et îlots lointains -->
+  <rect width="1672" height="941" fill="url(#sky)"/>
+  <circle cx="170" cy="120" r="120" fill="url(#sun)"/>
+  <circle cx="170" cy="120" r="46" fill="#fff6c2"/>
+  <use href="#cloud" transform="translate(470 110) scale(1.1)" opacity="0.95"/>
+  <use href="#cloud" transform="translate(980 80) scale(0.8)" opacity="0.9"/>
+  <use href="#cloud" transform="translate(1520 150) scale(0.7)" opacity="0.9"/>
+  <use href="#islet" transform="translate(180 330) scale(0.8)" opacity="0.85"/>
+  <use href="#islet" transform="translate(1540 420) scale(0.6)" opacity="0.8"/>
+  <use href="#islet" transform="translate(700 200) scale(0.45)" opacity="0.75"/>
+  <g fill="none" stroke="#33506b" stroke-width="3.5" stroke-linecap="round">
+    <path d="M820 170 q10 -10 20 0 q10 -10 20 0"/>
+    <path d="M1300 110 q8 -8 16 0 q8 -8 16 0"/>
+  </g>
+
+  <!-- Mer de nuages sous l'île -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="200" cy="900" rx="320" ry="90"/>
+    <ellipse cx="760" cy="930" rx="420" ry="80"/>
+    <ellipse cx="1400" cy="900" rx="380" ry="100"/>
+  </g>
+
+  <!-- L'île : falaises dessous, prairie dessus -->
+  <path d="M250 720 Q700 790 1150 700 Q1450 640 1600 470 L1520 560 L1420 700 L1260 800 L1060 860 L820 880 L600 860 L420 820 Z" fill="url(#cliff)"/>
+  <path d="M600 860 L640 941 M820 880 L830 930 M1060 860 L1080 915" stroke="#6e5a4a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M250 720 C 220 600 330 520 470 500 C 600 470 650 400 780 360 C 900 320 980 260 1120 250 C 1260 240 1330 170 1450 190 C 1580 210 1640 330 1600 470 C 1560 600 1400 690 1150 720 C 900 760 600 780 250 720 Z" fill="url(#grass)"/>
+  <path d="M250 720 C 600 780 900 760 1150 720 C 1400 690 1560 600 1600 470" fill="none" stroke="#5c9c40" stroke-width="10"/>
+
+  <!-- Rivière et cascade -->
+  <path d="M1250 300 C 1220 380 1300 430 1290 520 C 1285 580 1330 640 1360 690" fill="none" stroke="#5cc4ee" stroke-width="22" stroke-linecap="round"/>
+  <path d="M1350 690 L1380 690 L1400 900 L1330 900 Z" fill="url(#fall)"/>
+
+  <!-- Chemin (passe par les étapes 1 à 8) -->
+  <path d="M300 705 Q340 690 385 687 Q476 650 568 640 Q660 630 752 602 Q836 575 920 555 Q1004 535 1087 489 Q1000 420 903 376 Q1050 330 1204 348 Q1290 320 1371 254"
+        fill="none" stroke="#d8b27a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 705 Q340 690 385 687 Q476 650 568 640 Q660 630 752 602 Q836 575 920 555 Q1004 535 1087 489 Q1000 420 903 376 Q1050 330 1204 348 Q1290 320 1371 254"
+        fill="none" stroke="#f1d9a6" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+
+  <!-- Village des Tables -->
+  <use href="#house" transform="translate(470 610) scale(0.9)"/>
+  <use href="#house" transform="translate(660 560) scale(0.8)"/>
+  <use href="#house" transform="translate(1000 610) scale(0.85)"/>
+  <use href="#house" transform="translate(780 450) scale(0.7)"/>
+  <!-- Puits de la place -->
+  <g transform="translate(840 650)">
+    <ellipse cx="0" cy="0" rx="24" ry="9" fill="#8a8f99"/>
+    <rect x="-24" y="-20" width="48" height="20" fill="#a9aeb8"/>
+    <path d="M-20 -20 V-48 M20 -20 V-48 M-26 -48 H26" stroke="#7a4f2a" stroke-width="5"/>
+  </g>
+
+  <!-- Arbres -->
+  <use href="#tree" transform="translate(330 640) scale(1.1)"/>
+  <use href="#tree" transform="translate(560 520) scale(0.9)"/>
+  <use href="#tree" transform="translate(1150 640) scale(1)"/>
+  <use href="#tree" transform="translate(1000 330) scale(0.7)"/>
+  <use href="#tree" transform="translate(1480 470) scale(0.9)"/>
+  <use href="#tree" transform="translate(1180 250) scale(0.6)"/>
+  <use href="#tree" transform="translate(680 400) scale(0.65)"/>
+
+  <!-- Fleurs -->
+  <g fill="#ffd54a">
+    <circle cx="420" cy="690" r="5"/><circle cx="620" cy="700" r="5"/><circle cx="900" cy="690" r="5"/>
+    <circle cx="1220" cy="560" r="5"/><circle cx="1420" cy="560" r="4"/><circle cx="760" cy="520" r="4"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="520" cy="690" r="4"/><circle cx="1080" cy="660" r="5"/><circle cx="1330" cy="420" r="4"/><circle cx="940" cy="460" r="4"/>
+  </g>
+
+  <!-- Château au bout du chemin (défi final) -->
+  <g transform="translate(1440 250)">
+    <rect x="-70" y="-90" width="140" height="90" fill="#f4ecdc"/>
+    <rect x="-90" y="-130" width="40" height="130" fill="#ebe1cc"/>
+    <rect x="50" y="-130" width="40" height="130" fill="#ebe1cc"/>
+    <rect x="-20" y="-160" width="40" height="70" fill="#f4ecdc"/>
+    <path d="M-96 -130 L-70 -180 L-44 -130 Z M44 -130 L70 -180 L96 -130 Z M-26 -160 L0 -214 L26 -160 Z" fill="#2f8f9d"/>
+    <path d="M-16 0 V-34 Q0 -52 16 -34 V0 Z" fill="#8a5a33"/>
+    <rect x="-80" y="-104" width="14" height="18" fill="#8fd0f2"/><rect x="62" y="-104" width="14" height="18" fill="#8fd0f2"/>
+    <path d="M0 -214 V-250" stroke="#6d4520" stroke-width="4"/>
+    <path d="M2 -250 L40 -240 L2 -228 Z" fill="#e0483d"/>
+  </g>
+</svg>

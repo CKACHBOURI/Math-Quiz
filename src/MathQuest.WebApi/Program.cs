@@ -17,6 +17,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<ContentOptions>(builder.Configuration.GetSection(ContentOptions.SectionName));
 builder.Services.Configure<PlanOptions>(builder.Configuration.GetSection(PlanOptions.SectionName));
 builder.Services.Configure<LegalOptions>(builder.Configuration.GetSection(LegalOptions.SectionName));
+builder.Services.Configure<MathQuest.Application.Gaming.GuestSessionOptions>(
+    builder.Configuration.GetSection(MathQuest.Application.Gaming.GuestSessionOptions.SectionName));
+builder.Services.AddSingleton<MathQuest.WebApi.Infrastructure.GuestSaveProtector>();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddMemoryCache(o => o.SizeLimit = 10_000);
@@ -69,7 +72,7 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 {
     if (allowedOrigins.Length > 0)
     {
-        policy.WithOrigins(allowedOrigins).WithMethods("GET", "POST", "PUT", "DELETE").WithHeaders("Content-Type", "Authorization");
+        policy.WithOrigins(allowedOrigins).WithMethods("GET", "POST", "PUT", "DELETE").WithHeaders("Content-Type", "Authorization", GuestEndpoints.SessionHeader);
     }
 }));
 
@@ -119,6 +122,7 @@ api.MapExerciseEndpoints();
 api.MapAccountEndpoints();
 api.MapChildEndpoints();
 api.MapSubscriptionEndpoints();
+api.MapGuestEndpoints();
 
 using (var scope = app.Services.CreateScope())
 {

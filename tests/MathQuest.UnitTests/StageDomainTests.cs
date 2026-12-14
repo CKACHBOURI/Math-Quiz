@@ -25,6 +25,18 @@ public sealed class StageDomainTests
         Assert.Equal(expectedStars, StageScoring.Stars(correct, count));
     }
 
+    [Fact]
+    public void Points_AreRecoveredExactlyFromTheStoredPercentage()
+    {
+        for (var count = 1; count <= 15; count++)
+        {
+            for (var correct = 0; correct <= count; correct++)
+            {
+                Assert.Equal(correct, StageScoring.Points(StageScoring.ScorePercent(correct, count), count));
+            }
+        }
+    }
+
     [Theory]
     [InlineData(-1, 5)]
     [InlineData(6, 5)]
@@ -70,6 +82,22 @@ public sealed class StageDomainTests
         Assert.Equal(3, progress.BestStars);
         Assert.Equal(4, progress.CompletedCount);
         Assert.Equal(Now.AddMinutes(5), progress.FirstPassedAtUtc);
+    }
+
+    [Fact]
+    public void Progress_Restore_KeepsSavedResult_AndRejectsInvalidValues()
+    {
+        var progress = ChildStageProgress.Restore(Guid.NewGuid(), "CE2-S1", 4, 80, 3, Now);
+        Assert.True(progress.IsPassed);
+        Assert.Equal(4, progress.BestStars);
+        Assert.Equal(3, progress.CompletedCount);
+        Assert.Equal(Now, progress.FirstPassedAtUtc);
+        Assert.Equal(1, progress.RegisterCompletion(5, 100, Now.AddMinutes(1))); // seule l'étoile en plus compte
+
+        Assert.Null(ChildStageProgress.Restore(Guid.NewGuid(), "CE2-S2", 0, 20, 1, Now).FirstPassedAtUtc);
+        Assert.Throws<DomainException>(() => ChildStageProgress.Restore(Guid.NewGuid(), "CE2-S1", 6, 80, 1, Now));
+        Assert.Throws<DomainException>(() => ChildStageProgress.Restore(Guid.NewGuid(), "CE2-S1", 3, 101, 1, Now));
+        Assert.Throws<DomainException>(() => ChildStageProgress.Restore(Guid.NewGuid(), "CE2-S1", 3, 80, -1, Now));
     }
 
     [Fact]

@@ -4,20 +4,25 @@
 // Les jetons sont gardés en sessionStorage : ils disparaissent à la fermeture de l'onglet.
 const api = "/api/v1";
 const $ = (id) => document.getElementById(id);
-const views = ["view-auth", "view-children", "view-map", "view-play", "view-result"];
+const views = ["view-auth", "view-children", "view-map", "view-stage", "view-play", "view-result"];
 const avatars = { renard: "🦊", hibou: "🦉", tortue: "🐢", dragon: "🐉" };
 const documentsVersion = "2026-12";
 
 let tokens = JSON.parse(sessionStorage.getItem("mq-tokens") || "null");
-let child = null;      // profil enfant choisi
+// Mode invité : jeton secret de la session (gardé le temps de l'onglet) et classe choisie. Aucune donnée personnelle.
+let guest = JSON.parse(sessionStorage.getItem("mq-guest") || "null");
+// Sauvegarde de la progression invité, gardée sur l'appareil entre deux visites (ADR-0019). Elle est chiffrée et signée
+// par le serveur : la page la garde et la renvoie telle quelle, sans pouvoir la lire ni la modifier.
+const guestSaveKey = "mq-guest-save";
+let child = null;      // profil enfant choisi (ou profil affiché pour l'invité)
 let run = null;        // partie en cours
 let index = 0;         // question affichée
 let hintUsed = false;
 let lastStageCode = null;
 let lastCompletion = null; // bilan de la dernière partie : fait sauter l'avatar au retour sur la carte
 
-// La partie et le bilan s'ouvrent en popup par-dessus la carte, qui reste visible derrière (et inerte).
-const popups = ["view-play", "view-result"];
+// La fenêtre d'étape, la partie et le bilan s'ouvrent en popup par-dessus la carte, qui reste visible derrière (et inerte).
+const popups = ["view-stage", "view-play", "view-result"];
 
 function show(view) {
   const popup = popups.includes(view);
@@ -25,9 +30,12 @@ function show(view) {
   $("view-map").inert = popup;
   document.body.classList.toggle("has-popup", popup);
   document.body.classList.toggle("on-auth", view === "view-auth"); // page de connexion aux couleurs de l'île
+  document.body.classList.toggle("on-map", view === "view-map" || popup); // sur téléphone : carte en plein écran
   // Les popups prennent le style du décor de l'aventure jouée (île, océan…).
   if (popup) document.body.dataset.decor = currentDecor; else delete document.body.dataset.decor;
-  $("hud").hidden = !tokens;
+  $("hud").hidden = !tokens && !guest;
+  $("logout").textContent = guest ? "Quitter le mode invité" : "Se déconnecter";
+  $("change-child").hidden = Boolean(guest);
 }
 
 function setMessage(id, text, isError = false) {
@@ -39,7 +47,15 @@ async function call(path, { method = "GET", body, auth = true, retry = true } = 
   const headers = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth && tokens) headers.Authorization = `Bearer ${tokens.accessToken}`;
+  if (auth && guest) headers["X-Guest-Session"] = guest.token;
   const response = await fetch(`${api}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  if (response.status === 401 && auth && guest) {
+    // Session invité effacée (inactivité, redémarrage du serveur) : retour à l'accueil, où la sauvegarde permet de reprendre.
+    endGuest(false);
+    setMessage("auth-message", readGuestSave()
+      ? "La partie invité s'est arrêtée. « Reprendre ma partie » te ramène à ton étape."
+      : "La partie invité a expiré. Choisis ta classe pour rejouer.", true);
+  }
   if (response.status === 401 && auth && retry && tokens && await refresh()) return call(path, { method, body, auth, retry: false });
   if (!response.ok) {
     let detail = response.statusText;
@@ -74,6 +90,8 @@ async function login(event) {
   event.preventDefault();
   try {
     saveTokens(await call("/account/login", { method: "POST", auth: false, body: { email: $("email").value, password: $("password").value } }));
+    guest = null; // un parent qui se connecte quitte le mode invité de cet onglet
+    sessionStorage.removeItem("mq-guest");
     $("password").value = "";
     await openChildren();
   } catch (e) {
@@ -112,10 +130,101 @@ async function register() {
 }
 
 function logout() {
+  if (guest) { endGuest(true); return; }
   saveTokens(null);
   child = null;
   sessionStorage.removeItem("mq-child");
   show("view-auth");
+}
+
+// ----- Mode invité -----
+
+/** Chemin des routes de jeu du joueur courant : session invité ou profil enfant. */
+function playerPath() {
+  return guest ? "/guest" : `/children/${child.id}`;
+}
+
+function guestProfile(g) {
+  return { id: null, displayName: "Invité", avatarCode: "renard", schoolLevel: g.schoolLevel, totalExperience: g.totalExperience };
+}
+
+function readGuestSave() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(guestSaveKey) || "null");
+    return saved && typeof saved.save === "string" && typeof saved.schoolLevel === "string" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Demande au serveur la sauvegarde à jour de la session invité et la garde sur l'appareil. */
+async function storeGuestSave() {
+  if (!guest) return;
+  try {
+    const saved = await call("/guest/save");
+    localStorage.setItem(guestSaveKey, JSON.stringify(saved));
+    updateGuestBox();
+  } catch { /* sauvegarde facultative : la partie continue */ }
+}
+
+function forgetGuestSave() {
+  localStorage.removeItem(guestSaveKey);
+  updateGuestBox();
+}
+
+/** Accueil : avec une sauvegarde, la classe sauvegardée est proposée et le bouton devient « Reprendre ma partie ». */
+function updateGuestBox() {
+  const saved = readGuestSave();
+  const resume = Boolean(saved) && $("guest-level").value === saved.schoolLevel;
+  $("guest-button").textContent = resume ? "Reprendre ma partie" : "Jouer en invité";
+  $("guest-forget").hidden = !saved;
+  $("guest-saved").hidden = !saved;
+  if (saved) {
+    const level = [...$("guest-level").options].find((o) => o.value === saved.schoolLevel)?.text || saved.schoolLevel;
+    $("guest-saved").textContent = `Partie sauvegardée sur cet appareil : ${level}.`;
+  }
+}
+
+async function startGuest() {
+  try {
+    const schoolLevel = $("guest-level").value;
+    const saved = readGuestSave();
+    const body = { schoolLevel, save: saved?.schoolLevel === schoolLevel ? saved.save : null };
+    const session = await call("/guest/sessions", { method: "POST", auth: false, body });
+    saveTokens(null);
+    guest = session;
+    sessionStorage.setItem("mq-guest", JSON.stringify(session));
+    child = guestProfile(session);
+    setMessage("auth-message", "");
+    await openMap(null, { whole: true });
+    storeGuestSave(); // nouvelle sauvegarde (la précédente a été reprise, ou une autre classe a été choisie)
+  } catch (e) {
+    setMessage("auth-message", `Mode invité indisponible : ${e.message}`, true);
+  }
+}
+
+/** Quitte le mode invité ; avec notifyServer, la session est aussi effacée tout de suite côté serveur. */
+function endGuest(notifyServer) {
+  const ending = guest;
+  guest = null;
+  child = null;
+  sessionStorage.removeItem("mq-guest");
+  if (notifyServer && ending) {
+    fetch(`${api}/guest/session`, { method: "DELETE", headers: { "X-Guest-Session": ending.token } }).catch(() => { /* expirée de toute façon */ });
+  }
+  show("view-auth");
+}
+
+async function loadGuestLevels() {
+  try {
+    const levels = await call("/school-levels", { auth: false });
+    $("guest-level").replaceChildren(...levels.map((l) => new Option(l.name, l.code)));
+    const saved = readGuestSave();
+    if (saved && levels.some((l) => l.code === saved.schoolLevel)) $("guest-level").value = saved.schoolLevel;
+    updateGuestBox();
+  } catch {
+    $("guest-button").disabled = true;
+  }
 }
 
 // ----- Profils enfants -----
@@ -169,7 +278,7 @@ async function simulatePurchase() {
 async function chooseChild(c) {
   child = c;
   sessionStorage.setItem("mq-child", c.id);
-  await openMap();
+  await openMap(null, { whole: true });
 }
 
 function updateHud() {
@@ -191,21 +300,135 @@ function starText(count, max = 5) {
  * Ouvre la carte. Avec le bilan d'une partie (result), l'avatar part de l'étape jouée et saute vers l'étape suivante
  * si elle vient de s'ouvrir.
  */
-async function openMap(result = null) {
+async function openMap(result = null, { openNext = false, whole = false } = {}) {
   show("view-map");
   updateHud();
   setMessage("map-message", "");
   $("worlds").replaceChildren();
   const profile = child;
-  const worlds = await call(`/children/${profile.id}/worlds`);
+  const worlds = await call(`${playerPath()}/worlds`);
   if (child !== profile) return;
   const own = worlds.filter(w => w.schoolLevel === profile.schoolLevel);
   if (!own.length) setMessage("map-message", "Aucun parcours disponible pour cette classe. Recharge le profil.");
+  else if (guest) setMessage("map-message", "Mode invité : les étapes Premium sont fermées. Ta progression est gardée sur cet appareil seulement ; "
+    + "un parent peut créer un compte pour la retrouver partout.");
+  mapWorlds = own;
   const current = currentAdventure(own);
-  $("worlds").replaceChildren(...own.map((w, i) => renderWorld(w, result, i, w.code === current)));
-  centerMaps();
-  // Au retour d'une partie, on montre l'aventure où l'avatar va se poser (utile quand il passe à l'aventure suivante).
-  if (result) document.querySelector(".island.current")?.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
+  const currentIndex = Math.max(0, own.findIndex((w) => w.code === current));
+  // Au retour d'une partie qui vient d'ouvrir l'aventure suivante : on revoit un instant l'aventure jouée, puis on
+  // passe à la nouvelle, où l'avatar fait son saut (il est d'abord posé sans animation, puis rejoué après le passage).
+  const playedIndex = result ? own.findIndex((w) => w.stages.some((s) => s.code === lastStageCode)) : -1;
+  const moving = playedIndex >= 0 && playedIndex !== currentIndex;
+  $("worlds").replaceChildren(...own.map((w, i) => renderWorld(w, moving && i === currentIndex ? null : result, i, w.code === current)));
+  renderWorldNav(own);
+  heroIntro.delay = 0;
+  showWorld(moving ? playedIndex : currentIndex, { instant: true });
+  // Au retour d'une partie : toute la carte d'abord, puis zoom sur l'étape actuelle (l'avatar saute ensuite).
+  // À l'arrivée sur la carte (avant la première étape) : la carte entière, puis zoom sur l'étape à jouer.
+  if ((result || whole) && !moving) mapIntro($("worlds").children[currentIndex]?.querySelector(".island-scroll"), { whole });
+  const switchDelay = moving ? (reducedMotion.matches ? 300 : 1300) : 0;
+  if (moving) {
+    setTimeout(() => {
+      if (child !== profile || $("view-map").hidden) return;
+      showWorld(currentIndex);
+      const frame = $("worlds").children[currentIndex]?.querySelector(".island-scroll");
+      frame?.replaceChildren(renderIsland(own[currentIndex], result, currentIndex, true));
+      mapIntro(frame);
+    }, switchDelay);
+  }
+  // « Continuer » après une étape réussie : une fois l'avatar posé sur l'étape suivante, sa fenêtre s'ouvre toute seule
+  // (après les feux d'artifice d'un sans-faute, pour ne pas les cacher).
+  if (openNext && result?.nextStageUnlocked && result.nextStageCode) {
+    const fireworksTime = moodOf(result).level === "perfect" && !reducedMotion.matches ? 3800 : 0;
+    setTimeout(() => setTimeout(() => {
+      if (child !== profile || $("view-map").hidden || document.body.classList.contains("has-popup")) return;
+      openStage(result.nextStageCode);
+    }, heroIntro.delay + (reducedMotion.matches ? 400 : 1800) + fireworksTime), switchDelay + 20);
+  }
+}
+
+// Vue d'ensemble puis zoom : durée de la carte entière, puis du zoom. Le saut de l'avatar attend la fin (heroIntro).
+const overviewHold = 1000;
+const zoomDuration = 1100;
+const heroIntro = { delay: 0 };
+
+/**
+ * Vue de départ dézoomée, puis zoom jusqu'à la vue habituelle, centrée sur l'étape actuelle. « whole » : la carte
+ * entière (à l'arrivée sur la carte) ; sinon deux fois plus grande (entre deux étapes). Seulement quand la carte est
+ * plus large que l'écran (téléphone) : ailleurs, elle est déjà entière.
+ */
+function mapIntro(frame, { whole = false } = {}) {
+  const island = frame?.firstElementChild;
+  if (!island || reducedMotion.matches) return;
+  centerMaps(); // position finale : la carte défilée jusqu'à l'étape actuelle
+  const width = frame.clientWidth;
+  if (island.offsetWidth <= width + 4) return;
+  // Vue de départ : la carte entière, ou deux fois plus grande (une bonne partie de la carte, sans être trop loin).
+  const scale = Math.min(1, ((whole ? 1 : 2) * width) / island.offsetWidth);
+  const top = (island.offsetHeight * (1 - scale)) / 2;
+  // Centrée sur l'étape actuelle, sans laisser de vide sur les côtés ; le décalage du défilement est compensé.
+  const focus = (Number(island.dataset.focus) / 100 || 0.5) * island.offsetWidth;
+  const left = Math.min(0, Math.max(width - scale * island.offsetWidth, width / 2 - scale * focus));
+  frame.classList.add("map-intro");
+  island.style.transition = "none";
+  island.style.transformOrigin = "0 0";
+  island.style.transform = `translate(${frame.scrollLeft + left}px, ${top}px) scale(${scale})`;
+  void island.offsetWidth;
+  heroIntro.delay = overviewHold + zoomDuration;
+  if (whole) launchMusic(); // arrivée sur la carte : petite musique de lancement, calée sur la vue d'ensemble et le zoom
+  setTimeout(() => {
+    island.style.transition = `transform ${zoomDuration}ms cubic-bezier(0.45, 0, 0.2, 1)`;
+    island.style.transform = "";
+  }, overviewHold);
+  setTimeout(() => {
+    island.style.transition = "";
+    island.style.transformOrigin = "";
+    frame.classList.remove("map-intro");
+  }, overviewHold + zoomDuration + 50);
+}
+
+// ----- Aventures empilées -----
+
+let mapIndex = 0; // aventure visible sur la carte
+let mapWorlds = []; // aventures de la carte (pour connaître l'étape qui suit celle en cours)
+
+/** Points de navigation : un par aventure (cadenas pour une aventure encore fermée). */
+function renderWorldNav(worlds) {
+  $("world-nav").hidden = worlds.length < 2;
+  $("world-dots").replaceChildren(...worlds.map((w, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = `world-dot${w.locked ? " locked" : ""}`;
+    dot.setAttribute("aria-label", `Aventure ${i + 1} : ${w.title}${w.locked ? " (fermée)" : ""}`);
+    dot.addEventListener("click", () => showWorld(i));
+    return dot;
+  }));
+}
+
+/** Affiche une seule aventure ; les autres restent cachées derrière. Petite animation de carte qui glisse. */
+function showWorld(index, { instant = false } = {}) {
+  const cards = [...$("worlds").children];
+  if (!cards.length) return;
+  index = Math.max(0, Math.min(cards.length - 1, index));
+  const direction = index >= mapIndex ? "next" : "prev";
+  cards.forEach((card, i) => {
+    card.hidden = i !== index;
+    card.classList.remove("enter-next", "enter-prev");
+  });
+  if (!instant && index !== mapIndex && !reducedMotion.matches) {
+    void cards[index].offsetWidth; // relance l'animation même si la même classe vient d'être retirée
+    cards[index].classList.add(`enter-${direction}`);
+  }
+  mapIndex = index;
+  $("worlds").classList.toggle("deck", cards.length > 1);
+  $("worlds").dataset.behind = String(Math.min(2, cards.length - 1));
+  [...$("world-dots").children].forEach((dot, i) => {
+    dot.classList.toggle("active", i === index);
+    if (i === index) dot.setAttribute("aria-current", "true"); else dot.removeAttribute("aria-current");
+  });
+  $("world-prev").disabled = index === 0;
+  $("world-next").disabled = index === cards.length - 1;
+  requestAnimationFrame(centerMaps);
 }
 
 /**
@@ -218,9 +441,42 @@ function centerMaps() {
     const focus = Number(island.dataset.focus);
     if (!Number.isFinite(focus) || island.clientWidth <= frame.clientWidth) continue;
     frame.style.scrollBehavior = "auto";
-    frame.scrollLeft = (focus / 100) * island.clientWidth - frame.clientWidth / 2;
+    // L'étape visée est placée un peu à droite du centre : on voit le chemin parcouru et le héros au départ.
+    frame.scrollLeft = (focus / 100) * island.clientWidth - frame.clientWidth * 0.6;
     frame.style.scrollBehavior = "";
   }
+}
+
+/**
+ * Deux médailles en fraction, comptées en étoiles (chaque étape vaut 5, meilleur résultat de l'étape) :
+ *  - parcours : étoiles des étapes déjà jouées jusqu'à l'étape actuelle / 5 × nombre de ces étapes ;
+ *  - aventure : étoiles de toute l'aventure / 5 × 8 étapes.
+ */
+function renderScores(w) {
+  const box = document.createElement("div");
+  box.className = "scores";
+  const perStage = w.stages.length ? Math.round(w.maxStars / w.stages.length) : 5;
+  const at = nextPlayable(w.stages);
+  const played = (w.locked || at < 0 ? [] : w.stages.slice(0, at + 1)).filter((s) => s.completedCount > 0);
+  const stars = (list) => list.reduce((total, s) => total + (s.bestStars || 0), 0);
+  const macaron = (kind, earned, max, label) => {
+    const el = document.createElement("span");
+    el.className = `macaron ${kind}`;
+    el.dataset.label = kind === "trail" ? "Parcours" : "Aventure";
+    el.title = `${label} : ${earned} étoile${earned > 1 ? "s" : ""} sur ${max}`;
+    el.setAttribute("aria-label", el.title);
+    const top = document.createElement("span");
+    top.className = "num";
+    top.textContent = String(earned);
+    const bottom = document.createElement("span");
+    bottom.className = "den";
+    bottom.textContent = String(max);
+    el.append(top, bottom);
+    return el;
+  };
+  if (played.length) box.append(macaron("trail", stars(played), played.length * perStage, "Étapes jouées jusqu'ici"));
+  box.append(macaron("total", w.earnedStars, w.maxStars, "Toute l'aventure"));
+  return box;
 }
 
 function renderWorld(w, result, adventure = 0, isCurrent = false) {
@@ -231,15 +487,15 @@ function renderWorld(w, result, adventure = 0, isCurrent = false) {
   title.textContent = w.title;
   const badge = document.createElement("span");
   badge.className = "badge";
-  badge.textContent = `${w.schoolLevel} · ★ ${w.earnedStars}/${w.maxStars}${w.isRecommended ? " · ta classe" : ""}`;
-  header.append(title, badge);
+  badge.textContent = w.schoolLevel; // la classe seulement : les étoiles sont déjà dans les médailles
+  header.append(title, renderHero(), renderScores(w), badge);
   const description = document.createElement("p");
   description.textContent = w.description || "";
   const path = document.createElement("div");
   path.className = "path";
   path.append(...w.stages.map(renderStage));
   const frame = document.createElement("div");
-  frame.className = "island-scroll";
+  frame.className = `island-scroll${w.locked ? " whole" : ""}`; // aventure fermée : la carte entière, sans défilement
   frame.append(renderIsland(w, result, adventure, isCurrent));
   article.append(header, description, frame, path);
   return article;
@@ -274,33 +530,28 @@ function currentAdventure(worlds) {
 }
 
 /**
- * Trajet de l'avatar : il va toujours se poser tout seul sur la prochaine étape jouable.
- * Au retour d'une partie de cette aventure, il saute depuis l'étape jouée ; s'il arrive d'une aventure
- * qui vient d'être terminée, il fait un bond sur place pour se montrer.
+ * Trajet de l'avatar : il est toujours posé sur la prochaine étape jouable. Au retour d'une partie de cette aventure
+ * qui a ouvert l'étape suivante, il fait un seul saut de l'étape jouée jusqu'à elle ; sinon il ne bouge pas.
  */
 function journey(stages, result) {
   const to = nextPlayable(stages);
   if (to < 0) return null;
-  if (!result) return { from: to, to, jump: false };
-  const from = stages.findIndex((s) => s.code === lastStageCode);
-  if (from < 0) return { from: to, to, jump: true };
-  return { from, to, jump: from !== to || result.stars > 0 };
+  const from = result ? stages.findIndex((s) => s.code === lastStageCode) : -1;
+  return from >= 0 && from !== to ? { from, to, jump: true } : { from: to, to, jump: false };
 }
 
-/** Héros au pied de l'île, à la place du renard du décor : le compagnon choisi par l'enfant et son pseudo. */
+/** Médaillon du joueur en haut au milieu de l'aventure : le compagnon choisi par l'enfant et son pseudo. */
 function renderHero() {
   const hero = document.createElement("div");
   hero.className = "hero";
   hero.setAttribute("aria-hidden", "true");
-  const glow = document.createElement("div");
-  glow.className = "hero-glow";
   const sprite = document.createElement("div");
   sprite.className = "hero-sprite";
   sprite.style.backgroundPosition = avatarTiles[child?.avatarCode] || avatarTiles.renard;
   const name = document.createElement("div");
   name.className = "hero-name";
   name.textContent = child?.displayName || "";
-  hero.append(glow, sprite, name);
+  hero.append(sprite, name);
   return hero;
 }
 
@@ -314,7 +565,6 @@ function renderIsland(w, result, adventure = 0, isCurrent = false) {
   const decor = decors[Math.min(adventure, decors.length - 1)];
   for (const s of w.stages) stageDecor[s.code] = decor;
   island.className = `island decor-${decor}${w.locked ? " locked" : ""}`;
-  island.append(renderHero());
   if (w.locked) {
     const veil = document.createElement("p");
     veil.className = "island-veil";
@@ -333,7 +583,7 @@ function renderIsland(w, result, adventure = 0, isCurrent = false) {
     pin.style.left = `${pinX[i]}%`;
     pin.style.top = `${pinY[i]}%`;
     pin.disabled = s.locked;
-    if (!s.locked) pin.addEventListener("click", () => startStage(s.code));
+    if (!s.locked) pin.addEventListener("click", () => openStage(s.code));
     const badge = document.createElement("span");
     badge.className = "pin-badge";
     badge.textContent = s.locked ? (s.lockReason === "premium" ? "Premium" : "Verrouillé") : `${s.bestStars} / 5`;
@@ -351,22 +601,21 @@ function renderIsland(w, result, adventure = 0, isCurrent = false) {
   return island;
 }
 
-/** Avatar posé sur l'étape « from » ; s'il saute, vol en parabole vers « to » puis petit rebond (comme dans Unity). */
 /**
- * Réaction de l'avatar au résultat de la partie qui vient de se terminer, d'après les étoiles obtenues :
- * pirouette et feu d'étoiles pour un sans-faute, saut joyeux, saut simple, ou encouragement sans saut.
+ * Réaction au résultat de la partie qui vient de se terminer, d'après les étoiles obtenues : bulle de texte et
+ * étincelles autour de l'avatar (il ne fait ni pirouette ni bond en plus de son saut).
  */
 function moodOf(result) {
   const max = result.maxStars || 5;
   const stars = result.stars ?? 0;
-  if (stars >= max) return { level: "perfect", text: "Parfait !", sparks: 16, spin: true };
-  if (stars >= Math.ceil(max * 0.6)) return { level: "great", text: "Super !", sparks: 9, spin: false };
-  if (stars >= 1) return { level: "ok", text: "Bien joué !", sparks: 4, spin: false };
-  return { level: "retry", text: "Courage, on réessaie ?", sparks: 0, spin: false };
+  if (stars >= max) return { level: "perfect", text: "Parfait !", sparks: 16 };
+  if (stars >= Math.ceil(max * 0.6)) return { level: "great", text: "Super !", sparks: 9 };
+  if (stars >= 1) return { level: "ok", text: "Bien joué !", sparks: 4 };
+  return { level: "retry", text: "Courage, on réessaie ?", sparks: 0 };
 }
 
-/** Bulle au-dessus de l'avatar et, sauf si l'appareil demande moins d'animations, étincelles et hochement de tête. */
-function celebrate(anchor, hero, mood) {
+/** Bulle au-dessus de l'avatar et, sauf si l'appareil demande moins d'animations, étincelles. */
+function celebrate(anchor, mood) {
   const bubble = document.createElement("div");
   bubble.className = `mood-bubble mood-${mood.level}`;
   bubble.textContent = mood.text;
@@ -374,11 +623,7 @@ function celebrate(anchor, hero, mood) {
   setTimeout(() => bubble.classList.add("leaving"), 2600);
   setTimeout(() => bubble.remove(), 3100);
   if (reducedMotion.matches) return;
-  if (mood.level === "retry") {
-    hero.classList.add("shake");
-    setTimeout(() => hero.classList.remove("shake"), 900);
-    return;
-  }
+  if (mood.level === "retry") return;
   const colors = mood.level === "perfect" ? ["#ffd54a", "#ff6b5a", "#4fc3f7", "#7bd389", "#ffffff"] : ["#ffd54a", "#fff3b0"];
   for (let i = 0; i < mood.sparks; i++) {
     const spark = document.createElement("span");
@@ -396,6 +641,191 @@ function celebrate(anchor, hero, mood) {
   if (mood.level === "perfect") fanfare();
 }
 
+// ----- Effets du saut -----
+
+const trailColors = { perfect: ["#ffd54a", "#ff6b5a", "#4fc3f7", "#7bd389", "#ffffff", "#c38bff"], other: ["#ffd54a", "#fff3b0", "#ffffff"] };
+
+/** Étincelle laissée derrière l'avatar pendant son saut (position en % de l'île, hauteur du saut en cqw). */
+function jumpTrail(island, left, top, height, perfect) {
+  const colors = perfect ? trailColors.perfect : trailColors.other;
+  const spark = document.createElement("span");
+  spark.className = "jump-trail";
+  spark.textContent = Math.random() < 0.5 ? "✦" : "★";
+  spark.style.left = `${left}%`;
+  spark.style.top = `${top}%`;
+  spark.style.setProperty("--h", `${height}cqw`);
+  spark.style.setProperty("--jx", `${(Math.random() - 0.5) * 2.4}cqw`);
+  spark.style.color = colors[Math.floor(Math.random() * colors.length)];
+  island.append(spark);
+  setTimeout(() => spark.remove(), 800);
+}
+
+/**
+ * Feux d'artifice d'un sans-faute, simulés dans un canvas posé sur la carte : chaque fusée monte en laissant des
+ * braises, ralentit, puis éclate en gerbe (pivoine, anneau, saule doré, crépitante) dont les étoiles freinent dans
+ * l'air, retombent et s'éteignent en scintillant. Les tirs se font dans la partie de la carte visible à l'écran.
+ */
+function fireworks(island, left, top) {
+  if (!island?.isConnected || reducedMotion.matches) return;
+  const w = island.clientWidth, h = island.clientHeight;
+  if (!w || !h) return;
+  const frame = island.parentElement;
+  const viewLeft = frame && island.offsetWidth > frame.clientWidth ? frame.scrollLeft : 0;
+  const viewWidth = frame && island.offsetWidth > frame.clientWidth ? frame.clientWidth : w;
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  const canvas = document.createElement("canvas");
+  canvas.className = "fireworks-canvas";
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  island.append(canvas);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const radius = Math.min(w * 0.13, viewWidth * 0.3, h * 0.24); // rayon d'une gerbe
+  const drag = 1.9; // freinage de l'air (par seconde)
+  const speed = radius * drag; // vitesse d'éjection pour atteindre ce rayon
+  const fall = radius * 0.55; // gravité des étoiles
+  const pinY = (top / 100) * h;
+  const yMin = Math.max(radius * 1.05, h * 0.06);
+  const yMax = Math.max(yMin + 1, Math.min(h * 0.55, pinY - radius * 0.7));
+  const hues = [0, 28, 48, 120, 188, 215, 275, 320];
+  const types = ["peony", "ring", "willow", "crackle", "peony", "ring", "peony", "willow"];
+  const schedule = [0, 380, 720, 1050, 1350, 1700, 2050, 2080].map((at, i) => ({
+    at, type: types[i],
+    x: viewLeft + viewWidth * rand(0.14, 0.86),
+    y: rand(yMin, yMax),
+    hue: hues[(i * 3) % hues.length],
+  }));
+  const rockets = [], stars = [], flashes = [];
+
+  function launch(shell) {
+    const y0 = Math.min(h + 10, shell.y + Math.max(radius * 2.6, h * 0.45));
+    const time = 0.9;
+    const g = (2 * (y0 - shell.y)) / (time * time);
+    rockets.push({ ...shell, px: shell.x + rand(-0.06, 0.06) * radius, py: y0, vx: rand(-0.15, 0.15) * radius, vy: -g * time, g });
+  }
+
+  function star(x, y, angle, v, o) {
+    stars.push({ x, y, vx: Math.cos(angle) * v, vy: Math.sin(angle) * v, life: o.life, max: o.life, hue: o.hue, light: o.light ?? 62,
+      width: o.width ?? Math.max(2.2, radius * 0.03), drag: o.drag ?? drag, fall: o.fall ?? fall, streak: o.streak ?? 0.06,
+      flicker: o.flicker ?? true, crackle: o.crackle ?? false });
+  }
+
+  function burst(r) {
+    flashes.push({ x: r.px, y: r.py, life: 0.28, max: 0.28, hue: r.hue });
+    if (r.type === "ring") {
+      const n = 72, tilt = rand(0.55, 1);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        const v = speed * 0.95;
+        stars.push({ x: r.px, y: r.py, vx: Math.cos(a) * v, vy: Math.sin(a) * v * tilt, life: rand(1.2, 1.5), max: 1.5, hue: r.hue, light: 64,
+          width: Math.max(2.4, radius * 0.032), drag, fall, streak: 0.07, flicker: true, crackle: false });
+      }
+      for (let i = 0; i < 24; i++) star(r.px, r.py, rand(0, Math.PI * 2), speed * rand(0.3, 0.45), { life: rand(0.9, 1.2), hue: (r.hue + 180) % 360 });
+    } else if (r.type === "willow") {
+      for (let i = 0; i < 110; i++) {
+        star(r.px, r.py, rand(0, Math.PI * 2), speed * Math.pow(Math.random(), 0.35) * 0.8,
+          { life: rand(2.2, 2.9), hue: 42, light: 58, drag: 2.6, fall: fall * 1.5, streak: 0.18, width: Math.max(1.8, radius * 0.022), flicker: true });
+      }
+    } else {
+      const crackle = r.type === "crackle";
+      for (let i = 0; i < 140; i++) {
+        const white = Math.random() < 0.1;
+        star(r.px, r.py, rand(0, Math.PI * 2), speed * Math.pow(Math.random(), 0.3),
+          { life: rand(1.3, 1.9), hue: white ? r.hue : r.hue + rand(-12, 12), light: white ? 92 : 62, crackle: crackle && Math.random() < 0.6 });
+      }
+    }
+  }
+
+  const start = performance.now();
+  let last = start;
+  function tick(now) {
+    if (!canvas.isConnected) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    while (schedule.length && schedule[0].at <= now - start) launch(schedule.shift());
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.vy += r.g * dt;
+      r.px += r.vx * dt;
+      r.py += r.vy * dt;
+      // Braises de la fusée.
+      for (let k = 0; k < 2; k++) {
+        stars.push({ x: r.px, y: r.py, vx: rand(-0.1, 0.1) * radius, vy: rand(0.05, 0.3) * radius, life: rand(0.25, 0.45), max: 0.45,
+          hue: 38, light: 70, width: Math.max(1.2, radius * 0.015), drag: 3, fall: fall * 0.5, streak: 0.04, flicker: true, crackle: false });
+      }
+      if (r.vy >= -radius * 0.08) {
+        rockets.splice(i, 1);
+        burst(r);
+      }
+    }
+
+    for (let i = stars.length - 1; i >= 0; i--) {
+      const p = stars[i];
+      const k = Math.exp(-p.drag * dt);
+      p.vx *= k;
+      p.vy = p.vy * k + p.fall * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) {
+        stars.splice(i, 1);
+        if (p.crackle) {
+          for (let c = 0; c < 3; c++) {
+            stars.push({ x: p.x, y: p.y, vx: rand(-1, 1) * radius * 0.35, vy: rand(-1, 1) * radius * 0.35, life: rand(0.12, 0.25), max: 0.25,
+              hue: 50, light: 95, width: Math.max(1.2, radius * 0.016), drag: 4, fall: 0, streak: 0.02, flicker: true, crackle: false });
+          }
+        }
+      }
+    }
+    for (let i = flashes.length - 1; i >= 0; i--) if ((flashes[i].life -= dt) <= 0) flashes.splice(i, 1);
+
+    ctx.clearRect(0, 0, w, h);
+    // Ciel de jour : couleurs franches (pas de mélange additif qui blanchit tout), avec un halo doux autour de chaque étoile.
+    ctx.globalCompositeOperation = "source-over";
+    for (const f of flashes) {
+      const a = f.life / f.max;
+      const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, radius * 1.2);
+      g.addColorStop(0, `hsla(${f.hue}, 100%, 92%, ${0.6 * a})`);
+      g.addColorStop(1, "hsla(0, 0%, 100%, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(f.x - radius * 1.2, f.y - radius * 1.2, radius * 2.4, radius * 2.4);
+    }
+    ctx.lineCap = "round";
+    for (const p of stars) {
+      const ratio = Math.max(0, p.life / p.max);
+      let alpha = Math.min(1, ratio * 1.6);
+      if (p.flicker && ratio < 0.45) alpha *= Math.random() < 0.55 ? 1 : 0.15; // scintillement en s'éteignant
+      const light = Math.min(95, p.light - 8 + (1 - ratio) * 12);
+      const width = p.width * (0.6 + 0.4 * ratio);
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.vx * p.streak, p.y - p.vy * p.streak);
+      ctx.lineTo(p.x, p.y);
+      ctx.strokeStyle = `hsla(${p.hue}, 100%, ${light}%, ${alpha * 0.22})`; // halo
+      ctx.lineWidth = width * 3.2;
+      ctx.stroke();
+      ctx.strokeStyle = `hsla(${p.hue}, 100%, ${light}%, ${alpha})`; // coeur
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    for (const r of rockets) {
+      ctx.fillStyle = "hsla(45, 100%, 85%, 0.95)";
+      ctx.beginPath();
+      ctx.arc(r.px, r.py, Math.max(1.8, radius * 0.025), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (!schedule.length && !rockets.length && !stars.length && !flashes.length) {
+      canvas.remove();
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 function companion(from, to, jump, mood = null) {
   const anchor = document.createElement("div");
   anchor.className = "companion-anchor";
@@ -408,40 +838,56 @@ function companion(from, to, jump, mood = null) {
   anchor.append(shadow, hero);
 
   const lerp = (a, b, t) => a + (b - a) * t;
-  // Décalages en cqw (largeur de l'île) : l'avatar se place à côté du repère pour laisser voir son numéro et son score.
+  // L'avatar se pose exactement sur le repère de l'étape, debout sur son bord haut (le numéro reste visible) :
+  // le décalage vertical (--lift, moitié de la taille du repère) est réglé dans jeu.css.
   function pose(t, height) {
     anchor.style.left = `${lerp(pinX[from], pinX[to], t)}%`;
     anchor.style.top = `${lerp(pinY[from], pinY[to], t)}%`;
-    const dx = lerp(from === 3 ? 4 : -4, to === 3 ? 4 : -4, t);
-    const rise = lerp(from === 7 ? 0 : -1, to === 7 ? 0 : -1, t);
-    anchor.style.transform = `translate(${dx}cqw, ${rise}cqw)`;
-    // Sans-faute : une pirouette complète pendant le vol.
-    const spin = mood?.spin && t > 0 && t < 1 ? ` rotate(${t * 360}deg)` : "";
-    hero.style.transform = `translateY(${-height}cqw)${spin}`;
+    hero.style.transform = `translateY(${-height}cqw)`;
     shadow.style.opacity = String(0.44 - Math.min(1, height / 7.3) * 0.32);
   }
 
+  const isPerfect = mood?.level === "perfect";
+  const perfect = isPerfect && !reducedMotion.matches;
+  // Sans-faute : feux d'artifice (seulement si l'appareil accepte les animations).
+  const party = () => fireworks(anchor.parentElement, pinX[to], pinY[to]);
   if (!jump) {
     pose(1, 0);
-    if (mood) setTimeout(() => { if (anchor.isConnected) celebrate(anchor, hero, mood); }, 450);
+    if (mood) setTimeout(() => setTimeout(() => {
+      if (!anchor.isConnected) return;
+      celebrate(anchor, mood);
+      if (isPerfect) party();
+    }, heroIntro.delay), 450);
     return anchor;
   }
+  // Un seul saut en arc, de l'étape jouée jusqu'à la suivante, sans rebond à l'arrivée.
   pose(0, 0);
-  const launch = performance.now() + 470;
-  const duration = from === to ? 520 : 760;
-  const peak = from === to ? 4.2 : 7.6;
+  const created = performance.now();
+  const duration = 760;
+  const peak = 7.6;
+  let lastTrail = 0;
+  let launched = false;
   function frame(now) {
+    const launch = created + 470 + heroIntro.delay; // lu à chaque image : la vue d'ensemble est décidée juste après le rendu
     if (!anchor.isConnected && now > launch) return; // carte quittée entre-temps
-    const elapsed = now - launch;
-    if (elapsed >= 0) {
-      const t = Math.min(1, elapsed / duration);
-      const bounce = Math.min(1, Math.max(0, (elapsed - duration) / 190));
-      pose(t, 4 * peak * t * (1 - t) + 2.9 * bounce * (1 - bounce));
-      if (bounce >= 1) {
-        chime();
-        if (mood) celebrate(anchor, hero, mood);
-        return;
+    const t = Math.min(1, Math.max(0, (now - launch) / duration));
+    const height = 4 * peak * t * (1 - t);
+    pose(t, height);
+    // Effets du saut : traînée d'étincelles derrière l'avatar ; feux d'artifice pour un sans-faute, dès le décollage.
+    if (t > 0 && t < 1 && anchor.isConnected) {
+      if (!launched) {
+        launched = true;
+        if (isPerfect) party();
       }
+      if (now - lastTrail > 40 && !reducedMotion.matches) {
+        lastTrail = now;
+        jumpTrail(anchor.parentElement, lerp(pinX[from], pinX[to], t), lerp(pinY[from], pinY[to], t), height, perfect);
+      }
+    }
+    if (t >= 1) {
+      chime();
+      if (mood) celebrate(anchor, mood);
+      return;
     }
     requestAnimationFrame(frame);
   }
@@ -466,6 +912,67 @@ function fanfare() {
       osc.start(start);
       osc.stop(start + 0.3);
     });
+  } catch { /* son facultatif */ }
+}
+
+/**
+ * Musique de lancement de la carte (environ 2,5 s), calée sur l'introduction : un accord doux qui s'ouvre pendant la
+ * vue d'ensemble, un arpège qui monte pendant le zoom, puis un accord clair quand la carte arrive sur l'étape.
+ * Synthétisée, aucun fichier audio.
+ */
+function launchMusic() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    chime.context ??= new AudioContext();
+    const ctx = chime.context;
+    if (ctx.state === "suspended") ctx.resume().catch(() => { /* pas encore de geste de l'utilisateur */ });
+    const out = ctx.createGain();
+    out.gain.value = 0.5;
+    out.connect(ctx.destination);
+    const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+    const t0 = ctx.currentTime + 0.05;
+    const zoomStart = t0 + overviewHold / 1000;
+    const zoomEnd = zoomStart + zoomDuration / 1000;
+
+    // Accord doux (do majeur) qui s'éclaircit : filtre qui s'ouvre jusqu'à la fin du zoom.
+    const pad = ctx.createBiquadFilter();
+    pad.type = "lowpass";
+    pad.frequency.setValueAtTime(500, t0);
+    pad.frequency.exponentialRampToValueAtTime(3200, zoomEnd);
+    const padGain = ctx.createGain();
+    padGain.gain.setValueAtTime(0.0001, t0);
+    padGain.gain.exponentialRampToValueAtTime(0.06, zoomStart);
+    padGain.gain.setValueAtTime(0.06, zoomEnd - 0.1);
+    padGain.gain.exponentialRampToValueAtTime(0.0001, zoomEnd + 0.5);
+    pad.connect(padGain).connect(out);
+    for (const midi of [48, 60, 64, 67]) {
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.value = hz(midi);
+      osc.connect(pad);
+      osc.start(t0);
+      osc.stop(zoomEnd + 0.6);
+    }
+
+    function bell(midi, at, length, volume) {
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = hz(midi);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, at);
+      env.gain.exponentialRampToValueAtTime(volume, at + 0.015);
+      env.gain.exponentialRampToValueAtTime(0.0001, at + length);
+      osc.connect(env).connect(out);
+      osc.start(at);
+      osc.stop(at + length + 0.05);
+    }
+    // Arpège qui monte pendant le zoom.
+    const arpeggio = [72, 76, 79, 84, 88, 91];
+    const step = (zoomDuration / 1000) / arpeggio.length;
+    arpeggio.forEach((midi, i) => bell(midi, zoomStart + i * step, 0.45, 0.11));
+    // Accord clair à l'arrivée sur l'étape.
+    for (const midi of [72, 76, 79, 84]) bell(midi, zoomEnd, 0.9, 0.07);
+    bell(48, zoomEnd, 0.9, 0.12);
   } catch { /* son facultatif */ }
 }
 
@@ -501,25 +1008,55 @@ function renderStage(s) {
     : `${s.questionCount} questions${s.completedCount ? ` · joué ${s.completedCount} fois` : ""}`;
   b.append(name, starText(s.bestStars), info);
   b.disabled = s.locked;
-  b.setAttribute("aria-label", `${s.title}, ${info.textContent}, ${s.bestStars} étoiles sur 3`);
-  if (!s.locked) b.addEventListener("click", () => startStage(s.code));
+  b.setAttribute("aria-label", `${s.title}, ${info.textContent}, ${s.bestStars} étoiles sur 5`);
+  if (!s.locked) b.addEventListener("click", () => openStage(s.code));
   return b;
 }
 
 // ----- Partie -----
 
+/** Étape de la carte et sa place dans son aventure. */
+function findStage(code) {
+  for (const w of mapWorlds) {
+    const i = w.stages.findIndex((s) => s.code === code);
+    if (i >= 0) return { stage: w.stages[i], number: i + 1, last: i === w.stages.length - 1 };
+  }
+  return null;
+}
+
+/** Fenêtre d'une étape, avant de jouer (comme un niveau sur une carte de jeu) : numéro, titre, étoiles, « Jouer ». */
+function openStage(code) {
+  const found = findStage(code);
+  if (!found) return;
+  const { stage, number, last } = found;
+  currentDecor = stageDecor[code] || "island";
+  $("stage-number").textContent = last || stage.isChallenge ? "🏆 Défi final" : `Étape ${number}`;
+  $("stage-name").textContent = stage.title;
+  $("stage-stars").replaceChildren(starText(stage.bestStars));
+  $("stage-info").textContent = `${stage.questionCount} questions${stage.completedCount ? ` · déjà jouée ${stage.completedCount} fois` : ""}`;
+  setMessage("stage-message", "");
+  $("stage-play").disabled = false;
+  $("stage-play").onclick = () => startStage(code);
+  show("view-stage");
+  $("stage-play").focus();
+}
+
 async function startStage(code) {
   currentDecor = stageDecor[code] || "island";
+  $("stage-play").disabled = true;
   try {
-    run = await call(`/children/${child.id}/stages/${encodeURIComponent(code)}/runs`, { method: "POST" });
+    run = await call(`${playerPath()}/stages/${encodeURIComponent(code)}/runs`, { method: "POST" });
     lastStageCode = code;
     given = [];
     index = 0;
-    show("view-play");
     $("stage-title").textContent = run.stageTitle;
+    show("view-play");
     renderQuestion();
   } catch (e) {
-    setMessage("map-message", e.message, true);
+    openStage(code); // fenêtre de l'étape, avec le message (aussi depuis « Rejouer »)
+    setMessage("stage-message", e.message, true);
+  } finally {
+    $("stage-play").disabled = false;
   }
 }
 
@@ -564,15 +1101,20 @@ async function answer(value) {
   if (!value.trim()) return;
   setAnswering(false);
   try {
-    const r = await call(`/children/${child.id}/stage-runs/${run.runId}/answers`, {
+    const r = await call(`${playerPath()}/stage-runs/${run.runId}/answers`, {
       method: "POST", body: { questionIndex: index, answer: value, hintUsed },
     });
     child.totalExperience = r.result.totalExperience;
+    if (guest) {
+      guest.totalExperience = r.result.totalExperience;
+      sessionStorage.setItem("mq-guest", JSON.stringify(guest));
+    }
     updateHud();
     given[index] = value.trim();
     // Pas de « Bravo » ni de correction ici : on passe directement à la question suivante, ou au bilan.
     if (r.completion) {
       showResult(r.completion);
+      if (guest) storeGuestSave(); // l'étape jouée est gardée sur l'appareil
     } else {
       index += 1;
       renderQuestion();
@@ -590,48 +1132,46 @@ function showPlayError(message) {
   box.textContent = message;
 }
 
-function showResult(c) {
-  lastCompletion = c;
+/** Bilan de l'étape : étoiles, XP, puis la correction de chaque question. */
+function showResult(completion) {
+  lastCompletion = completion;
   show("view-result");
   $("progress-bar").style.width = "100%";
-  const max = c.maxStars || 5;
+  const max = completion.maxStars || 5;
   const titles = ["Continue de t'entraîner !", "C'est un bon début !", "Pas mal du tout !", "Bien joué !", "Très beau parcours !", "Parfait !"];
-  $("result-title").textContent = titles[Math.min(c.stars, titles.length - 1)];
-  $("result-stars").replaceChildren(starText(c.stars, max));
-  const count = run?.questionCount ?? c.review?.length ?? 0;
-  const parts = [`${c.correctCount} bonne${c.correctCount > 1 ? "s" : ""} réponse${c.correctCount > 1 ? "s" : ""} sur ${count} (${c.scorePercent} %).`,
-    `+${c.experienceEarned} XP gagnés pendant ce stage.`];
-  if (c.newStars > 0) parts.push(`${c.newStars} nouvelle${c.newStars > 1 ? "s" : ""} étoile${c.newStars > 1 ? "s" : ""} : +${c.bonusExperience} XP de bonus !`);
-  if (c.stars === 0) parts.push("Il faut au moins 1 étoile pour ouvrir le stage suivant. Tu peux rejouer autant que tu veux.");
-  else if (c.nextStageCode && !c.nextStageUnlocked) parts.push("Le stage suivant fait partie de l'abonnement Premium.");
+  $("result-title").textContent = titles[Math.min(completion.stars, titles.length - 1)];
+  $("result-stars").replaceChildren(starText(completion.stars, max));
+  const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
+  const parts = [`${plural(completion.correctCount, "bonne")} ${completion.correctCount > 1 ? "réponses" : "réponse"} sur ${run.questions.length} (${completion.scorePercent} %).`];
+  if (completion.newStars > 0) parts.push(`${plural(completion.newStars, "nouvelle")} ${completion.newStars > 1 ? "étoiles" : "étoile"} : +${completion.bonusExperience} XP de bonus !`);
+  parts.push(`+${completion.experienceEarned} XP gagnés.`);
+  if (completion.stars === 0) parts.push("Il faut au moins 1 étoile pour ouvrir l'étape suivante. Tu peux rejouer autant que tu veux.");
+  else if (completion.nextStageCode && !completion.nextStageUnlocked) parts.push("L'étape suivante fait partie de l'abonnement Premium.");
   $("result-text").textContent = parts.join(" ");
-  renderReview(c.review || []);
-  // Retour à la carte : l'avatar saute vers l'étape suivante si elle vient de s'ouvrir.
-  $("next-stage").hidden = !c.nextStageUnlocked;
-  $("next-stage").onclick = () => openMap(c);
+  $("result-review").replaceChildren(...(completion.review || []).map((item) => reviewItem(item, run.questions, given)));
+  // « Continuer » : retour à la carte, l'avatar saute vers l'étape suivante, puis la fenêtre de celle-ci s'ouvre.
+  $("next-stage").hidden = !completion.nextStageUnlocked;
+  $("next-stage").onclick = () => openMap(completion, { openNext: true });
 }
 
-/** Bilan question par question : la réponse de l'enfant, juste ou fausse, le message et la correction. */
-function renderReview(items) {
-  $("result-review").replaceChildren(...items.map((item) => {
-    const li = document.createElement("li");
-    li.className = item.isCorrect ? "ok" : "ko";
-    const q = run?.questions[item.questionIndex];
-    const lines = [
-      ["review-question", `${item.isCorrect ? "✔" : "✘"} ${q ? questionText(q) : `Question ${item.questionIndex + 1}`}`],
-      ["review-answer", `Ta réponse : ${given[item.questionIndex] ?? "—"}`],
-      ["review-feedback", item.feedback],
-    ];
-    if (!item.isCorrect) lines.push(["review-correct", `Bonne réponse : ${item.correctAnswer}`]);
-    if (item.explanation) lines.push(["review-explanation", item.explanation]);
-    li.append(...lines.filter(([, text]) => text).map(([cls, text]) => {
-      const p = document.createElement("p");
-      p.className = cls;
-      p.textContent = text;
-      return p;
-    }));
-    return li;
+function reviewItem(item, questions, answers) {
+  const li = document.createElement("li");
+  li.className = item.isCorrect ? "ok" : "ko";
+  const q = questions[item.questionIndex];
+  const lines = [
+    ["review-question", `${item.isCorrect ? "✔" : "✘"} ${q ? questionText(q) : `Question ${item.questionIndex + 1}`}`],
+    ["review-answer", `Ta réponse : ${answers[item.questionIndex] ?? "—"}`],
+    ["review-feedback", item.feedback],
+  ];
+  if (!item.isCorrect) lines.push(["review-correct", `Bonne réponse : ${item.correctAnswer}`]);
+  if (item.explanation) lines.push(["review-explanation", item.explanation]);
+  li.append(...lines.filter(([, text]) => text).map(([cls, text]) => {
+    const p = document.createElement("p");
+    p.className = cls;
+    p.textContent = text;
+    return p;
   }));
+  return li;
 }
 
 // ----- Démarrage -----
@@ -644,19 +1184,38 @@ $("logout").addEventListener("click", logout);
 $("child-form").addEventListener("submit", createChild);
 $("simulate-purchase").addEventListener("click", simulatePurchase);
 $("change-child").addEventListener("click", () => openChildren().catch((e) => setMessage("children-message", e.message, true)));
+// Quitter en cours de série : le bilan des étapes déjà terminées est montré avant la carte.
 $("quit").addEventListener("click", () => openMap());
 $("back-map").addEventListener("click", () => openMap(lastCompletion));
 $("replay").addEventListener("click", () => startStage(lastStageCode));
+$("stage-later").addEventListener("click", () => show("view-map"));
 $("hint-button").addEventListener("click", () => { $("hint").hidden = false; hintUsed = true; });
 $("answer-form").addEventListener("submit", (event) => { event.preventDefault(); answer($("answer").value); });
+$("guest-button").addEventListener("click", startGuest);
+$("guest-level").addEventListener("change", updateGuestBox);
+$("guest-forget").addEventListener("click", forgetGuestSave);
+$("world-prev").addEventListener("click", () => showWorld(mapIndex - 1));
+$("world-next").addEventListener("click", () => showWorld(mapIndex + 1));
+loadGuestLevels();
 
 (async () => {
+  if (guest) {
+    // Onglet rechargé pendant une partie invité : la session est retrouvée si elle n'a pas expiré.
+    try {
+      guest = { ...guest, ...await call("/guest/session") };
+      child = guestProfile(guest);
+      await openMap(null, { whole: true });
+    } catch {
+      if (guest) endGuest(false);
+    }
+    return;
+  }
   if (!tokens) { show("view-auth"); return; }
   try {
     const savedChild = sessionStorage.getItem("mq-child");
     if (savedChild) {
       child = await call(`/children/${savedChild}`);
-      await openMap();
+      await openMap(null, { whole: true });
     } else {
       await openChildren();
     }

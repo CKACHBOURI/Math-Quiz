@@ -58,7 +58,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .worlds { display: grid; gap: 16px; }
 .world { border-radius: var(--radius); padding: 18px; color: #1d2330; box-shadow: 0 1px 4px rgb(0 0 0 / 8%); }
 .world.recommended { outline: 3px solid var(--accent); }
-.world header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.world header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
 .world h3 { margin: 0; font-size: 1.2rem; }
 .world p { margin: 6px 0 12px; }
 .badge { background: rgb(255 255 255 / 70%); border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; font-weight: 600; }
@@ -102,7 +102,7 @@ footer a { color: var(--accent); }
 
 /* Île et compagnon (repris du client Unity). Tailles en cqw : tout suit la largeur de l'île. */
 .island { position: relative; container-type: inline-size; aspect-ratio: 1672 / 941; margin: 0 auto;
-  background: url("img/island.jpg") center / 100% 100% no-repeat; border-radius: 12px; overflow: hidden; }
+  background: url("img/island.svg?v=1") center / 100% 100% no-repeat; border-radius: 12px; overflow: hidden; }
 .pin { position: absolute; width: 5.8cqw; height: 5.8cqw; margin: -2.9cqw 0 0 -2.9cqw; padding: 0;
   display: grid; place-items: center; border-radius: 50%; border: 0.4cqw solid #fff8da; border-bottom-width: 0.65cqw;
   font-size: 2.3cqw; font-weight: 800; background: #ffce52; color: #392d29; box-shadow: 0 0.3cqw 0.8cqw rgb(0 0 0 / 30%); }
@@ -123,27 +123,30 @@ footer a { color: var(--accent); }
 
 /* Partie et bilan en popup sur la carte. */
 body.has-popup::before { content: ""; position: fixed; inset: 0; z-index: 9; background: rgb(8 29 53 / 52%); }
-#view-play, #view-result { position: fixed; z-index: 10; top: 50%; left: 50%; translate: -50% -50%; margin: 0;
+#view-stage, #view-play, #view-result { position: fixed; z-index: 10; top: 50%; left: 50%; translate: -50% -50%; margin: 0;
   width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
   box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: popup-in 0.22s ease-out; }
 #view-result { width: min(560px, calc(100vw - 24px)); }
 @keyframes popup-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
 
-/* Héros au pied de l'île (à la place du renard du décor) : compagnon choisi et pseudo de l'enfant. */
-.hero { position: absolute; left: 3%; top: 51.9%; width: 13.6%; height: 29.8%; pointer-events: none; }
-.hero-glow { position: absolute; inset: -14% -26%;
-  background: radial-gradient(closest-side, rgb(255 250 225 / 90%), rgb(255 250 225 / 60%) 55%, transparent); }
-.hero-sprite { position: absolute; left: 50%; bottom: 0; width: 15cqw; height: 15cqw; translate: -50% 0;
-  background: url("img/companions.png") 0 0 / 200% 200% no-repeat; filter: drop-shadow(0 0.4cqw 0.4cqw rgb(0 0 0 / 35%)); }
-.hero-name { position: absolute; left: 50%; top: -1.5cqw; translate: -50% 0; max-width: 20cqw; overflow: hidden;
-  text-overflow: ellipsis; padding: 0.35cqw 1.3cqw; border-radius: 999px; border: 0.25cqw solid #fff8da;
-  background: #123550; color: #fff; font-size: 1.7cqw; font-weight: 800; white-space: nowrap; }
+/* Médaillon du joueur en haut au milieu de l'aventure : compagnon choisi et pseudo de l'enfant. */
+.world header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  grid-template-areas: "title hero scores" "badge hero scores"; gap: 2px 10px; }
+.world header h3 { grid-area: title; align-self: end; }
+.world header .badge { grid-area: badge; justify-self: start; align-self: start; }
+.world header .scores { grid-area: scores; justify-self: end; }
+.hero { grid-area: hero; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.hero-sprite { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff8da;
+  background: #ffe9a8 url("img/companions.png") 0 0 / 200% 200% no-repeat; box-shadow: 0 2px 6px rgb(0 0 0 / 30%); }
+.hero-name { margin-top: -8px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; padding: 2px 10px;
+  border-radius: 999px; border: 2px solid #fff8da; background: #123550; color: #fff; font-size: 12px; font-weight: 800;
+  white-space: nowrap; }
 
 /* Aventure encore fermée. */
 .island.locked::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(20 30 45 / 50%); backdrop-filter: grayscale(0.7); }
 .island-veil { position: absolute; inset: auto 10% 8% 10%; margin: 0; padding: 1cqw 2cqw; border-radius: 1.5cqw;
   background: rgb(18 53 80 / 88%); color: #fff; font-size: 2cqw; font-weight: 700; text-align: center; z-index: 2; }
-.island.decor-ocean { background-image: url("img/ocean.svg?v=2"); }
+.island.decor-ocean { background-image: url("img/ocean.jpg"), url("img/ocean.svg?v=2"); }
 
 /* ----- Téléphones Android et iOS ----- */
 html { -webkit-text-size-adjust: 100%; }
@@ -161,9 +164,8 @@ body { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inse
   font-size: max(2.3cqw, 18px); }
 .pin-badge { font-size: max(1.3cqw, 11px); transform: translate(-50%, max(3.1cqw, 25px)); }
 .companion { --hero: max(6cqw, 46px); width: var(--hero); height: var(--hero); left: calc(var(--hero) / -2); top: calc(var(--hero) * -0.93); }
-.hero-name { font-size: max(1.7cqw, 13px); }
 .island-veil { font-size: max(2cqw, 14px); }
-#view-play, #view-result { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+#view-stage, #view-play, #view-result { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 
 @media (max-width: 700px) {
   body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
@@ -181,22 +183,23 @@ body { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inse
 
 /* ----- Popups aux couleurs de l'aventure jouée (body[data-decor]) ----- */
 /* Bandeau du décor en haut de la fenêtre, puis couleurs propres à chaque aventure (variables). */
-body[data-decor] :is(#view-play, #view-result) {
+body[data-decor] :is(#view-stage, #view-play, #view-result) {
   border: 0.25rem solid var(--pop-edge); border-bottom-width: 0.5rem; border-radius: 26px;
   background: var(--pop-bg); color: var(--pop-ink); padding-top: 0; overflow-x: hidden;
 }
-body[data-decor] :is(#view-play, #view-result)::before {
+body[data-decor] :is(#view-stage, #view-play, #view-result)::before {
   content: ""; display: block; height: 76px; margin: 0 -22px 16px;
-  background: var(--pop-banner) var(--pop-banner-place, center 62% / cover) no-repeat;
+  background-image: var(--pop-banner); background-repeat: no-repeat;
+  background-position: var(--pop-banner-pos, center 62%); background-size: var(--pop-banner-size, cover);
   -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
 }
-body[data-decor] :is(#view-play, #view-result) h2,
+body[data-decor] :is(#view-stage, #view-play, #view-result) h2,
 body[data-decor] #view-play .question { color: var(--pop-title); }
 body[data-decor] #view-play .meta { color: var(--pop-muted); }
 body[data-decor] .progress { background: var(--pop-track); height: 13px; }
 body[data-decor] #progress-bar { background: var(--pop-fill); }
-body[data-decor] :is(#view-play, #view-result) button { background: var(--pop-btn); color: #fff; box-shadow: 0 4px 0 var(--pop-btn-edge); border-radius: 16px; }
-body[data-decor] :is(#view-play, #view-result) button.ghost { background: var(--pop-ghost); color: var(--pop-ghost-ink); box-shadow: 0 4px 0 var(--pop-ghost-edge); }
+body[data-decor] :is(#view-stage, #view-play, #view-result) button { background: var(--pop-btn); color: #fff; box-shadow: 0 4px 0 var(--pop-btn-edge); border-radius: 16px; }
+body[data-decor] :is(#view-stage, #view-play, #view-result) button.ghost { background: var(--pop-ghost); color: var(--pop-ghost-ink); box-shadow: 0 4px 0 var(--pop-ghost-edge); }
 body[data-decor] :is(#next, #next-stage, #answer-form button) { background: var(--pop-gold); color: #392d29; box-shadow: 0 4px 0 var(--pop-gold-edge); }
 body[data-decor] #view-play .choices button { background: var(--pop-choice); color: var(--pop-title); border: 2px solid var(--pop-choice-edge); box-shadow: 0 4px 0 var(--pop-choice-edge); }
 body[data-decor] #view-play input { background: var(--pop-choice); border: 2px solid var(--pop-choice-edge); border-radius: 12px; color: var(--pop-ink); }
@@ -213,8 +216,8 @@ body[data-decor="island"], body.on-auth {
   --pop-title: #123952; --pop-muted: #26726f; --pop-track: #d7e5df; --pop-fill: #18a383;
   --pop-btn: #107971; --pop-btn-edge: #065450; --pop-ghost: #345675; --pop-ghost-ink: #fff; --pop-ghost-edge: #203954;
   --pop-gold: #ffce52; --pop-gold-edge: #df8d26; --pop-choice: #fffdf7; --pop-choice-edge: #c9a874;
-  --pop-hint: #fff3c4; --pop-veil: rgb(8 29 53 / 52%); --pop-banner: url("img/island.jpg");
-  --pop-banner-place: 78% 58% / 170% auto; /* rivière et cascade, loin de la zone retouchée */
+  --pop-hint: #fff3c4; --pop-veil: rgb(8 29 53 / 52%); --pop-banner: url("img/island.svg?v=1");
+  --pop-banner-pos: 85% 30%; --pop-banner-size: 170% auto; /* le château et la rivière */
 }
 /* L'océan : écume, sable et bleu marin. */
 body[data-decor="ocean"] {
@@ -222,11 +225,11 @@ body[data-decor="ocean"] {
   --pop-title: #0d4f73; --pop-muted: #2b7fa6; --pop-track: #cdeaf3; --pop-fill: #2fc1c9;
   --pop-btn: #1d86b8; --pop-btn-edge: #0f5f87; --pop-ghost: #e2f3f9; --pop-ghost-ink: #0d4f73; --pop-ghost-edge: #9fd8ea;
   --pop-gold: #ffd27a; --pop-gold-edge: #e0a84a; --pop-choice: #ffffff; --pop-choice-edge: #7cc8e0;
-  --pop-hint: #fbecc4; --pop-veil: rgb(6 40 66 / 50%); --pop-banner: url("img/ocean.svg?v=2");
-  --pop-banner-place: 95% 18% / 150% auto; /* horizon, phare et derniers îlots */
+  --pop-hint: #fbecc4; --pop-veil: rgb(6 40 66 / 50%); --pop-banner: url("img/ocean.jpg"), url("img/ocean.svg?v=2");
+  --pop-banner-pos: 95% 18%; --pop-banner-size: 150% auto; /* horizon, phare et derniers îlots */
 }
 @media (max-width: 700px) {
-  body[data-decor] :is(#view-play, #view-result)::before { margin: 0 -16px 12px; height: 60px; }
+  body[data-decor] :is(#view-stage, #view-play, #view-result)::before { margin: 0 -16px 12px; height: 60px; }
 }
 
 /* ----- Page de connexion aux couleurs de l'île ----- */
@@ -237,7 +240,8 @@ body.on-auth #view-auth { margin-top: 28px; padding-top: 0; overflow: hidden; bo
   border-bottom-width: 0.5rem; border-radius: 26px; background: var(--pop-bg); color: var(--pop-ink);
   box-shadow: 0 18px 50px rgb(0 0 0 / 35%); }
 body.on-auth #view-auth::before { content: ""; display: block; height: 96px; margin: 0 -22px;
-  background: var(--pop-banner) var(--pop-banner-place) no-repeat;
+  background-image: var(--pop-banner); background-repeat: no-repeat;
+  background-position: var(--pop-banner-pos, center 62%); background-size: var(--pop-banner-size, cover);
   -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 .auth-companions { display: flex; justify-content: center; gap: 4px; margin: -46px 0 4px; position: relative; }
 .auth-companions span { width: 72px; height: 72px; background: url("img/companions.png") 0 0 / 200% 200% no-repeat;
@@ -259,8 +263,54 @@ body.on-auth footer, body.on-auth footer a { color: #fff; text-shadow: 0 1px 3px
   body.on-auth #view-auth::before { margin: 0 -16px; height: 80px; }
   .auth-companions span { width: 60px; height: 60px; }
 }
+/* ----- Téléphone en portrait : chaque aventure occupe tout l'écran, les boutons flottent par-dessus ----- */
+@media (max-width: 700px) {
+  body.on-map { padding: 0; }
+  body.on-map :is(h1, .notice, footer, #view-map > .row h2, .world > p, .path) { display: none; }
+  /* Joueur, XP et déconnexion en haut, par-dessus la carte. */
+  body.on-map .top { position: fixed; z-index: 5; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right)); pointer-events: none; }
+  body.on-map .hud { pointer-events: auto; gap: 8px; box-shadow: 0 2px 8px rgb(0 0 0 / 25%); }
+  body.on-map .hud button { padding: 8px 12px; font-size: 0.9rem; }
+  /* « Changer de joueur » en bas à droite. */
+  body.on-map #view-map > .row { position: fixed; z-index: 5; right: max(10px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom)); }
+  body.on-map #change-child { margin: 0; box-shadow: 0 2px 8px rgb(0 0 0 / 25%); }
+  body.on-map .worlds { gap: 0; }
+  body.on-map .world { position: relative; padding: 0; border-radius: 0; outline: 0; box-shadow: none; }
+  /* Titre et étoiles de l'aventure sous la barre du joueur. */
+  body.on-map .world header { position: absolute; z-index: 3; top: calc(max(8px, env(safe-area-inset-top)) + 58px); left: 8px; right: 8px;
+    display: grid; gap: 4px 10px;
+    padding: 8px 12px; border-radius: 16px; background: rgb(255 255 255 / 82%); box-shadow: 0 2px 8px rgb(0 0 0 / 20%); }
+  body.on-map .world h3 { grid-area: title; align-self: end; font-size: 1.05rem; }
+  body.on-map .world .badge { grid-area: badge; justify-self: start; align-self: start; padding: 0; background: none; font-size: 0.8rem; }
+  body.on-map .scores { grid-area: scores; align-self: center; gap: 10px; padding-bottom: 10px; margin: 0; }
+  body.on-map .macaron { scale: 0.85; }
+  /* La carte prend toute la hauteur de l'écran et défile au doigt de gauche à droite. */
+  body.on-map .island-scroll { margin: 0; border-radius: 0; height: 100svh; }
+  body.on-map .island { height: 100svh; width: calc(100svh * 1672 / 941); min-width: 0; aspect-ratio: auto; border-radius: 0; }
+  /* L'île est ici très large : étapes, avatar et héros reprennent une taille de doigt raisonnable. */
+  body.on-map .pin { --pin: 54px; font-size: 22px; }
+  body.on-map .pin-badge { font-size: 12px; transform: translate(-50%, 31px); }
+  body.on-map .companion { --hero: 52px; }
+  body.on-map .hero-sprite { width: 54px; height: 54px; }
+  body.on-map .hero-name { max-width: 90px; font-size: 11px; }
+}
+
 /* Page d'accueil : l'école en fond et dans le bandeau de la carte de connexion. */
-body.on-auth { --pop-banner: url("img/school.svg"); --pop-banner-place: 50% 38% / 150% auto; }
+body.on-auth { --pop-banner: url("img/school.svg"); --pop-banner-pos: 50% 38%; --pop-banner-size: 150% auto; }
+/* La carte de connexion est centrée verticalement dans l'écran, les liens du bas centrés sous elle. */
+body.on-auth { display: flex; flex-direction: column; min-height: 100svh; }
+body.on-auth #view-auth { width: 100%; margin-block: auto; }
+body.on-auth footer { text-align: center; }
+/* Mode invité : encadré sous le formulaire de connexion. */
+.guest-box { margin-top: 8px; padding-top: 14px; border-top: 2px dashed var(--pop-choice-edge, #c9a874); text-align: center; }
+.guest-box h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--pop-title, inherit); }
+.guest-box .row { justify-content: center; }
+.guest-box select { padding: 11px 12px; border-radius: 12px; border: 2px solid var(--pop-choice-edge, #c9a874);
+  background: var(--pop-choice, #fff); color: var(--pop-ink, inherit); font: inherit; }
+body.on-auth #guest-button { background: var(--pop-ghost); color: var(--pop-ghost-ink); box-shadow: 0 4px 0 var(--pop-ghost-edge); }
+.guest-note { margin: 10px 0 0; font-size: 0.85rem; color: var(--pop-muted, var(--muted)); }
 
 /* Fenêtre de question : « Retour à la carte » en bas à droite. */
 .play-footer { margin-top: 16px; }
@@ -283,16 +333,16 @@ body[data-decor="ocean"] { --pop-quit: #f06c55; --pop-quit-edge: #c24b38; }  /* 
 #view-result { width: min(640px, calc(100vw - 24px)); }
 
 /* ----- Aventures 3 et 4 : montagne (sommet) et désert (puits) ----- */
-.island.decor-mountain { background-image: url("img/mountain.svg"); }
-.island.decor-desert { background-image: url("img/desert.svg"); }
+.island.decor-mountain { background-image: url("img/mountain.jpg"), url("img/mountain.svg"); }
+.island.decor-desert { background-image: url("img/desert.jpg"), url("img/desert.svg"); }
 /* Montagne : neige, pierre et vert sapin. */
 body[data-decor="mountain"] {
   --pop-bg: linear-gradient(180deg, #f7fbfe, #e3edf4); --pop-edge: #a9bccb; --pop-ink: #1f3a50;
   --pop-title: #2a4a63; --pop-muted: #4d7088; --pop-track: #d5e2ec; --pop-fill: #4f9a6a;
   --pop-btn: #3f7a55; --pop-btn-edge: #2a5a3c; --pop-ghost: #dfe9f1; --pop-ghost-ink: #2a4a63; --pop-ghost-edge: #a9bccb;
   --pop-gold: #ffcf5c; --pop-gold-edge: #d9982e; --pop-choice: #ffffff; --pop-choice-edge: #a9bccb;
-  --pop-hint: #fff3c4; --pop-veil: rgb(24 40 56 / 50%); --pop-banner: url("img/mountain.svg");
-  --pop-banner-place: 92% 14% / 150% auto; /* sommet enneigé et drapeau */
+  --pop-hint: #fff3c4; --pop-veil: rgb(24 40 56 / 50%); --pop-banner: url("img/mountain.jpg"), url("img/mountain.svg");
+  --pop-banner-pos: 92% 14%; --pop-banner-size: 150% auto; /* sommet enneigé et drapeau */
   --pop-quit: #c0573f; --pop-quit-edge: #8e3b28;
 }
 /* Désert : sable, ocre et eau du puits. */
@@ -301,8 +351,8 @@ body[data-decor="desert"] {
   --pop-title: #7a4a1c; --pop-muted: #a0672e; --pop-track: #f1dcb4; --pop-fill: #2f9fc0;
   --pop-btn: #c27a2c; --pop-btn-edge: #8f561c; --pop-ghost: #f3dfba; --pop-ghost-ink: #7a4a1c; --pop-ghost-edge: #d9b47a;
   --pop-gold: #ffd27a; --pop-gold-edge: #d99a3e; --pop-choice: #fffdf6; --pop-choice-edge: #e2bf86;
-  --pop-hint: #fff3c4; --pop-veil: rgb(70 40 10 / 45%); --pop-banner: url("img/desert.svg");
-  --pop-banner-place: 96% 16% / 150% auto; /* oasis et puits */
+  --pop-hint: #fff3c4; --pop-veil: rgb(70 40 10 / 45%); --pop-banner: url("img/desert.jpg"), url("img/desert.svg");
+  --pop-banner-pos: 96% 16%; --pop-banner-size: 150% auto; /* oasis et puits */
   --pop-quit: #2f8f9d; --pop-quit-edge: #1f6470; /* l'eau du puits */
 }
 
@@ -328,7 +378,144 @@ body[data-decor="desert"] {
   70% { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(160deg); }
 }
-.companion.shake { animation: head-shake 0.8s ease-in-out; }
-@keyframes head-shake {
-  0%, 100% { rotate: 0deg; } 20% { rotate: -9deg; } 40% { rotate: 8deg; } 60% { rotate: -6deg; } 80% { rotate: 4deg; }
+
+
+
+/* Scores en points : deux médailles en fraction dans l'en-tête de l'aventure (couronne dorée, reflet, étiquette). */
+.scores { display: inline-flex; gap: 18px; margin-left: auto; margin-right: 8px; padding-bottom: 14px; }
+.macaron { --c1: #2bd4a4; --c2: #0e8a6c; position: relative; display: inline-grid; place-items: center; align-content: center;
+  width: 54px; height: 54px; border-radius: 50%; color: #fff; font-weight: 900; line-height: 1; cursor: help;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 55%) 0 14%, transparent 34%),
+    radial-gradient(circle at 50% 50%, var(--c1), var(--c2) 72%) padding-box,
+    conic-gradient(from 210deg, #fff3b0, #f0b429, #fff3b0, #d98b14, #fff3b0) border-box;
+  border: 3px solid transparent;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 18%), 0 6px 14px rgb(0 0 0 / 22%), inset 0 -3px 6px rgb(0 0 0 / 22%);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 35%); animation: macaron-in 0.45s cubic-bezier(.2, 1.6, .5, 1) both; }
+.macaron.total { --c1: #6aa8ff; --c2: #2446b8; animation-delay: 0.08s; }
+.macaron .num { font-size: 1.05rem; padding: 0 5px 2px; border-bottom: 2px solid rgb(255 255 255 / 90%); }
+.macaron .den { font-size: 0.8rem; padding-top: 2px; opacity: 0.95; }
+/* Petite étiquette en ruban sous la médaille. */
+.macaron::after { content: attr(data-label); position: absolute; left: 50%; bottom: -13px; translate: -50% 0;
+  padding: 2px 8px; border-radius: 999px; background: #fff8e1; color: #7a4a1c; border: 1px solid #f0b429;
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; text-shadow: none;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%); white-space: nowrap; }
+.macaron:hover { transform: translateY(-2px) rotate(-4deg); transition: transform 0.2s; }
+@keyframes macaron-in { from { opacity: 0; transform: scale(0.4) rotate(-25deg); } }
+@media (prefers-reduced-motion: reduce) { .macaron { animation: none; } .macaron:hover { transform: none; } }
+
+/* Bilan : les boutons restent toujours visibles en bas de la fenêtre, seule la liste des réponses défile. */
+#view-result { display: flex; flex-direction: column; overflow-y: hidden; }
+#view-result > *, #view-result::before { flex-shrink: 0; }
+#view-result #result-review { flex: 1 1 auto; min-height: 90px; overflow-y: auto; overscroll-behavior: contain;
+  margin-bottom: 4px; padding-right: 2px; }
+#view-result > .row { padding-top: 12px; padding-bottom: 2px; }
+#view-result > .row button { margin-top: 0; }
+@media (max-width: 700px), (max-height: 600px) {
+  #view-result h2 { margin-bottom: 4px; }
+  #view-result .stars.big { font-size: 2.2rem; margin: 2px 0; }
+  #view-result #result-text { margin: 6px 0; font-size: 0.92rem; }
+  #view-result .review-title { margin: 8px 0 6px; }
 }
+/* Barre du joueur : pastille (compagnon, nom, XP) à gauche, bouton de sortie à droite, bien distinct. */
+.hud { background: none; padding: 0; gap: 10px; }
+.hud-player { display: inline-flex; align-items: center; gap: 10px; padding: 5px 6px 5px 14px; border-radius: 999px;
+  background: rgb(255 255 255 / 92%); box-shadow: 0 2px 8px rgb(0 0 0 / 18%); color: #123550; }
+.hud-player .xp { font-weight: 800; color: #7a4a1c; background: linear-gradient(180deg, #fff3b0, #ffd86b);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 10%); }
+#logout { margin: 0 0 0 auto; padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+  background: linear-gradient(180deg, #ff8a65, #e8613d); color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / 25%);
+  box-shadow: 0 3px 0 #b8492a, 0 4px 10px rgb(0 0 0 / 22%); }
+#logout::before { content: "🚪 "; }
+#logout:hover { filter: brightness(1.05); }
+#logout:active { box-shadow: 0 1px 0 #b8492a, 0 2px 6px rgb(0 0 0 / 22%); }
+@media (max-width: 700px) {
+  body.on-map .top .hud { width: 100%; pointer-events: none; box-shadow: none; }
+  body.on-map .hud > * { pointer-events: auto; }
+  body.on-map .hud-player { padding: 4px 5px 4px 12px; gap: 8px; font-size: 0.95rem; }
+  body.on-map #logout { padding: 8px 14px; font-size: 0.9rem; }
+}
+/* ----- Aventures empilées : une seule visible, les autres « de dos » derrière elle ----- */
+.worlds.deck { position: relative; isolation: isolate; }
+.worlds.deck::before, .worlds.deck::after { content: ""; position: absolute; z-index: -1; border-radius: var(--radius);
+  inset: 10px -10px -10px 10px; background: rgb(255 255 255 / 50%); box-shadow: 0 2px 6px rgb(0 0 0 / 14%); }
+.worlds.deck::after { inset: 20px -20px -20px 20px; background: rgb(255 255 255 / 28%); }
+.worlds.deck[data-behind="1"]::after { display: none; }
+.world.enter-next { animation: world-in-next 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.world.enter-prev { animation: world-in-prev 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes world-in-next { from { opacity: 0; transform: translateX(14%) rotate(2deg) scale(0.94); } }
+@keyframes world-in-prev { from { opacity: 0; transform: translateX(-14%) rotate(-2deg) scale(0.94); } }
+
+/* Flèches et points pour passer d'une aventure à l'autre. */
+.world-nav { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; margin: 0 auto 14px;
+  padding: 4px 6px; border-radius: 999px; background: rgb(255 255 255 / 90%); box-shadow: 0 2px 8px rgb(0 0 0 / 20%); }
+.world-nav > button { margin: 0; width: 36px; height: 36px; padding: 0 0 3px; border-radius: 50%; font-size: 1.6rem; line-height: 1;
+  background: #123550; box-shadow: 0 3px 0 #0a2236; }
+.world-dots { display: flex; align-items: center; gap: 6px; }
+.world-dot { margin: 0; width: 12px; height: 12px; padding: 0; border-radius: 999px; background: #c3cfdb; box-shadow: none;
+  transition: width 0.25s, background 0.25s; }
+.world-dot.locked { background: #7f8d9c; }
+.world-dot.active { width: 26px; background: #ffce52; box-shadow: inset 0 0 0 2px #e0a420; }
+.world-dot:active:not(:disabled) { transform: none; box-shadow: none; }
+
+@media (max-width: 700px) {
+  body.on-map .worlds.deck::before, body.on-map .worlds.deck::after { display: none; }
+  /* Navigation en bas à gauche, par-dessus la carte (« Changer de joueur » reste en bas à droite). */
+  body.on-map .world-nav { position: fixed; z-index: 5; margin: 0; left: max(10px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom)); }
+  body.on-map .world-nav > button { width: 34px; height: 34px; }
+  body.on-map .world-dot { width: 10px; height: 10px; }
+  body.on-map .world-dot.active { width: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .world.enter-next, .world.enter-prev { animation: none; } }
+/* Nom et XP du joueur toujours sur une ligne. */
+.hud-player > span { white-space: nowrap; }
+
+/* ----- Fenêtre d'une étape, avant de jouer : elle arrive avec un petit rebond ----- */
+#view-stage { width: min(420px, calc(100vw - 24px)); animation: stage-pop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes stage-pop { from { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; } }
+#view-stage .stage-number { display: inline-block; margin: 0 0 4px; padding: 4px 16px; border-radius: 999px;
+  background: var(--pop-gold, #ffce52); color: #392d29; font-weight: 800; box-shadow: 0 3px 0 var(--pop-gold-edge, #df8d26); }
+#view-stage h2 { margin: 6px 0 2px; }
+#view-stage .stars.big { margin: 6px 0; }
+#view-stage .meta { margin: 0 0 6px; }
+#view-stage #stage-play { min-width: 150px; font-size: 1.15rem; }
+body[data-decor] #stage-play { background: var(--pop-gold); color: #392d29; box-shadow: 0 4px 0 var(--pop-gold-edge); }
+
+/* Retour d'une partie : carte entière, puis zoom sur l'étape actuelle (pas de défilement ni de clic pendant ce temps). */
+.island-scroll.map-intro { overflow: hidden; pointer-events: none; background: #123550; }
+/* Téléphone : une aventure fermée montre toute sa carte (réduite à la largeur de l'écran, centrée), sans défilement. */
+@media (max-width: 700px) {
+  body.on-map .island-scroll.whole { display: flex; align-items: center; overflow: hidden; background: #123550; }
+  body.on-map .island-scroll.whole .island { width: 100%; height: auto; aspect-ratio: 1672 / 941; }
+  body.on-map .island-scroll.whole .pin { --pin: 28px; font-size: 13px; border-width: 2px; }
+  body.on-map .island-scroll.whole .pin-badge { font-size: 9px; transform: translate(-50%, 17px); padding: 1px 5px; }
+  body.on-map .island-scroll.whole .island-veil { inset: 2% 3% auto 3%; font-size: 11px; padding: 4px 8px; border-radius: 10px; }
+}
+/* Téléphone : l'aventure qui glisse en changeant de carte ne doit pas élargir la page (sinon le téléphone garde
+   cette largeur et le bouton de sortie, à droite, sort de l'écran). */
+@media (max-width: 700px) {
+  body.on-map .worlds { overflow-x: clip; }
+}
+
+/* Mode invité : partie sauvegardée sur l'appareil (ADR-0019). */
+.guest-saved { margin: 8px 0 0; font-weight: 700; color: #107971; }
+.guest-box button.link { margin: 2px 0 0; padding: 0; background: none; box-shadow: none; color: #6a7f93; font-size: 0.85rem;
+  text-decoration: underline; }
+
+/* L'avatar se tient exactement sur le repère de l'étape : ses pieds sur le bord haut du repère, centré. */
+.companion-anchor { --lift: calc(max(5.8cqw, 44px) / 2); transform: translateY(calc(-1 * var(--lift))); }
+@media (max-width: 700px) {
+  body.on-map .companion-anchor { --lift: 27px; }
+  body.on-map .island-scroll.whole .companion-anchor { --lift: 14px; }
+}
+
+/* ----- Effets du saut de l'avatar ----- */
+/* Traînée d'étincelles : posée à la hauteur du corps de l'avatar, elle descend un peu en s'éteignant. */
+.jump-trail { position: absolute; z-index: 3; pointer-events: none; font-size: max(1.9cqw, 15px); line-height: 1;
+  transform: translate(calc(-50% + var(--jx)), calc(-50% - var(--h) - max(5.2cqw, 40px)));
+  text-shadow: 0 0 6px currentColor; animation: trail-fade 0.75s ease-out forwards; }
+@keyframes trail-fade { from { opacity: 1; scale: 1.1; } to { opacity: 0; scale: 0.3; translate: 0 2cqw; } }
+/* Feux d'artifice (sans-faute) : simulés dans un canvas posé sur la carte, au-dessus des repères. */
+.fireworks-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .jump-trail, .fireworks-canvas { display: none; } }

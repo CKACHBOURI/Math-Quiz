@@ -24,6 +24,9 @@ public static class DependencyInjection
         services.AddScoped<ProgressService>();
         services.AddScoped<SubscriptionService>();
         services.AddScoped<StageService>();
+        services.AddOptions<GuestSessionOptions>();
+        services.AddSingleton<GuestSessionStore>();
+        services.AddScoped<GuestPlayService>();
         return services;
     }
 }

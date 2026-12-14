@@ -67,11 +67,32 @@ Un profil d'une autre famille répond 404.
 
 | Méthode | Route | Description |
 |---|---|---|
-| GET | `/children/{id}/worlds` | Carte : aventures de la classe dans l'ordre (`isRecommended`, étoiles gagnées / max, `locked` tant que la dernière étape de l'aventure précédente n'a pas d'étoile) et stages (`locked`, `lockReason` : `premium`, `previous-world` ou `previous-stage`, `bestStars`, `completedCount`) |
+| GET | `/children/{id}/worlds` | Carte : aventures de la classe dans l'ordre (`isRecommended`, étoiles gagnées / max, `locked` tant que la dernière étape de l'aventure précédente n'a pas d'étoile, score `earnedPoints` / `maxPoints` : 1 point par bonne réponse, meilleur résultat de chaque étape) et stages (`locked`, `lockReason` : `premium`, `previous-world` ou `previous-stage`, `bestStars`, `bestPoints` sur `questionCount`, `completedCount`) |
 | POST | `/children/{id}/stages/{code}/runs` | Lance une partie (201) : `{ runId, questions[] }` tirées par le serveur, sans les réponses ni les seeds (`seed: null`). 403 `premium-required`, 409 `stage-locked` |
 | POST | `/children/{id}/stage-runs/{runId}/answers` | `{ questionIndex, answer, hintUsed }`. Mode évaluation (ADR-0017) : une seule réponse par question, aucune correction avant la fin. Réponse : `result`, `attemptsUsed`, `questionFinished` et, à la dernière question, `completion` (`stars` sur `maxStars` = 5, `correctCount`, `scorePercent`, `newStars`, `bonusExperience`, `nextStageCode`, `nextStageUnlocked`, `review` : `{ questionIndex, isCorrect, feedback, correctAnswer, explanation }` par question). 409 si la question ou la partie est terminée |
 
 Barème : 1 point au 1er essai, ½ au 2e ; 50 % → ★, 70 % → ★★, 90 % → ★★★ ; +10 XP par nouvelle étoile.
+
+Dans `review`, une réponse fausse sans message ciblé (erreur fréquente, unité, fraction à simplifier) porte le message
+« Ce n'est pas la bonne réponse. Regarde la correction juste en dessous. » : la question est terminée, on ne peut plus réessayer.
+
+## Mode invité (ADR-0018)
+
+Jouer sans compte les stages **gratuits** d'une classe. Aucune donnée personnelle ; la progression n'existe qu'en mémoire
+du serveur, le temps de la session (2 h sans activité, 24 h au plus ; effacée au redémarrage). Toutes les routes sauf la
+création demandent l'en-tête `X-Guest-Session: <token>` ; session absente, inconnue ou expirée → 401 `guest-session-expired`.
+
+| Méthode | Route | Description |
+|---|---|---|
+| POST | `/guest/sessions` | `{ schoolLevel, save? }` → 201 `{ token, schoolLevel, totalExperience, idleTimeoutMinutes, restored }`. Le jeton (256 bits) est secret. `save` : sauvegarde renvoyée par `GET /guest/save` ; reprise si elle est intacte, de la même classe et de moins de 90 jours (`restored: true`), ignorée sinon. 400 si la classe est inconnue, 503 si le mode invité est fermé ou saturé. Limité comme l'authentification |
+| GET | `/guest/session` | Classe et XP de la session |
+| GET | `/guest/save` | `{ save, schoolLevel, savedAtUtc }` : progression de la session (étoiles, parties, XP), chiffrée et signée par le serveur, que le navigateur garde pour la reprendre plus tard (ADR-0019) |
+| DELETE | `/guest/session` | Termine la session et efface sa progression (204) |
+| GET | `/guest/worlds` | Même carte que `/children/{id}/worlds` ; les stages Premium sont verrouillés `premium` |
+| POST | `/guest/stages/{code}/runs` | Comme pour un enfant : 201, 403 `premium-required`, 409 `stage-locked`, 404 pour un stage d'une autre classe |
+| POST | `/guest/stage-runs/{runId}/answers` | Comme pour un enfant (mode évaluation, bilan à la fin). Une partie d'une autre session répond 404 |
+
+Réglages : section `GuestSessions` (`Enabled`, `MaxSessions` = 5000, `IdleTimeout`, `MaxLifetime`, `MaxOpenRuns` = 3, `SaveLifetime` = 90 jours).
 
 ## Abonnement 🔒
 

@@ -13,6 +13,8 @@ namespace MathQuest.IntegrationTests;
 /// <summary>Carte des mondes, parties de stages, étoiles, déverrouillage et progression enregistrée.</summary>
 public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixture<AccountsApiFactory>
 {
+    internal const string IncorrectReviewFeedback = "Ce n'est pas la bonne réponse. Regarde la correction juste en dessous.";
+
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     [Fact]
@@ -50,6 +52,8 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.True(ce2.IsRecommended);
         Assert.Equal("CE2", ce2.SchoolLevel);
         Assert.Equal(40, ce2.MaxStars); // 8 étapes × 5 étoiles
+        Assert.Equal(0, ce2.EarnedPoints);
+        Assert.True(ce2.MaxPoints > 40, $"{ce2.MaxPoints} points au total");
         Assert.Equal(0, ce2.EarnedStars);
 
         Assert.False(ce2.Stages[0].Locked);
@@ -170,9 +174,16 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.All(review, r => Assert.False(string.IsNullOrEmpty(r.CorrectAnswer)));
         Assert.All(review, r => Assert.False(string.IsNullOrEmpty(r.Feedback)));
         Assert.Equal(CorrectAnswer(run.Questions[0]), review[0].CorrectAnswer);
+        // Dans le bilan la question est terminée : pas de « réessaie », on renvoie à la correction affichée dessous.
+        Assert.Equal(IncorrectReviewFeedback, review[0].Feedback);
+        Assert.DoesNotContain(review, r => r.Feedback.Contains("réessaie", StringComparison.Ordinal));
 
         var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
         Assert.Equal(1, ce2.Stages[0].BestStars);
+        // Score en points : 1 bonne réponse sur les 5 questions de l'étape, rapporté au total des questions de l'aventure.
+        Assert.Equal(1, ce2.Stages[0].BestPoints);
+        Assert.Equal(1, ce2.EarnedPoints);
+        Assert.Equal(ce2.Stages.Sum(s => s.QuestionCount), ce2.MaxPoints);
         Assert.False(ce2.Stages[1].Locked);
 
         var again = await client.PostAsJsonAsync($"/api/v1/children/{child.Id}/stage-runs/{run.RunId}/answers", new StageAnswerRequest(4, "1"));
@@ -312,7 +323,7 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
     }
 
     /// <summary>Réponses du stage CE2-S1 : tables de multiplication (calculées) et « 2 heures = 120 minutes ».</summary>
-    private static string CorrectAnswer(PlayableExerciseDto question)
+    internal static string CorrectAnswer(PlayableExerciseDto question)
     {
         if (question.Code == "CE2-FIX-001") return "120";
         var match = MultiplicationRegex().Match(question.Question);

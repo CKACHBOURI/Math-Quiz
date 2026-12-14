@@ -31,6 +31,12 @@ public sealed class StageService(
     /// </summary>
     public const int AttemptsPerQuestion = 1;
 
+    /// <summary>
+    /// Message d'une réponse fausse dans le bilan. Le message générique du moteur (« Regarde l'indice et réessaie ! ») sert
+    /// là où l'on peut réessayer (banc d'essai) ; dans le bilan la question est terminée, la correction est affichée dessous.
+    /// </summary>
+    public const string IncorrectReviewFeedback = "Ce n'est pas la bonne réponse. Regarde la correction juste en dessous.";
+
     public const string LockedByPreviousStage = "previous-stage";
     public const string LockedByPremium = "premium";
     public const string LockedByPreviousWorld = "previous-world";
@@ -39,29 +45,52 @@ public sealed class StageService(
     {
         var child = await family.GetOwnedChildAsync(parentAccountId, childId, cancellationToken);
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
-        var map = await LoadMapAsync(child.SchoolLevelCode, cancellationToken);
         var stageProgress = await db.StageProgress.AsNoTracking()
             .Where(p => p.ChildProfileId == childId)
             .ToDictionaryAsync(p => p.StageCode, StringComparer.Ordinal, cancellationToken);
+        return await GetWorldsForAsync(child.SchoolLevelCode, stageProgress, access, cancellationToken);
+    }
 
+    /// <summary>Carte d'une classe pour une progression donnée (profil enfant ou session invité).</summary>
+    internal async Task<IReadOnlyList<WorldDto>> GetWorldsForAsync(
+        string schoolLevel, IReadOnlyDictionary<string, ChildStageProgress> stageProgress, AccessContext access, CancellationToken cancellationToken)
+    {
+        var map = await LoadMapAsync(schoolLevel, cancellationToken);
         return BuildWorlds(map, stageProgress, access).Select(w => new WorldDto(
             w.Map.World.Code, w.Map.World.Title, w.Map.World.Description, w.Map.World.SchoolLevelCode, w.Map.World.Theme, w.Map.World.Order,
-            string.Equals(w.Map.World.SchoolLevelCode, child.SchoolLevelCode, StringComparison.Ordinal),
+            string.Equals(w.Map.World.SchoolLevelCode, schoolLevel, StringComparison.Ordinal),
             w.Stages.Sum(s => s.BestStars),
             w.Stages.Count * StageScoring.MaxStars,
             w.Stages,
-            w.Locked)).ToList();
+            w.Locked,
+            w.Stages.Sum(s => s.BestPoints),
+            w.Stages.Sum(s => s.QuestionCount))).ToList();
     }
 
     public async Task<StageRunDto> StartRunAsync(Guid parentAccountId, Guid childId, string stageCode, CancellationToken cancellationToken)
     {
         var child = await family.GetOwnedChildAsync(parentAccountId, childId, cancellationToken);
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
-        var (_, stage) = await FindStageAsync(stageCode, child.SchoolLevelCode, cancellationToken);
         var stageProgress = await db.StageProgress.AsNoTracking()
             .Where(p => p.ChildProfileId == child.Id)
             .ToDictionaryAsync(p => p.StageCode, StringComparer.Ordinal, cancellationToken);
-        var map = await LoadMapAsync(child.SchoolLevelCode, cancellationToken);
+        var prepared = await PrepareRunAsync(child.SchoolLevelCode, stageProgress, access, stageCode, cancellationToken);
+
+        var run = StageRun.Start(child.Id, prepared.Stage.Code, Serialize(prepared.Questions), prepared.Questions.Count, Now());
+        db.StageRuns.Add(run);
+        await db.SaveChangesAsync(cancellationToken);
+        return new StageRunDto(run.Id, prepared.Stage.Code, prepared.Stage.Title, prepared.Questions.Count, prepared.Playable);
+    }
+
+    /// <summary>
+    /// Vérifie que le stage est jouable pour cette progression (verrous Premium, étape et aventure précédentes),
+    /// puis tire les questions côté serveur.
+    /// </summary>
+    internal async Task<PreparedRun> PrepareRunAsync(
+        string schoolLevel, IReadOnlyDictionary<string, ChildStageProgress> stageProgress, AccessContext access, string stageCode, CancellationToken cancellationToken)
+    {
+        var map = await LoadMapAsync(schoolLevel, cancellationToken);
+        var (_, stage) = FindStage(map, stageCode);
         var state = BuildWorlds(map, stageProgress, access).SelectMany(w => w.Stages).Single(s => s.Code == stage.Code);
         if (state.LockReason == LockedByPremium) throw new PremiumRequiredException($"Le stage '{stage.Code}' est réservé aux abonnés.");
         if (state.LockReason == LockedByPreviousWorld)
@@ -96,10 +125,7 @@ public sealed class StageService(
             }
         }
 
-        var run = StageRun.Start(child.Id, stage.Code, Serialize(questions), questions.Count, Now());
-        db.StageRuns.Add(run);
-        await db.SaveChangesAsync(cancellationToken);
-        return new StageRunDto(run.Id, stage.Code, stage.Title, questions.Count, playable);
+        return new PreparedRun(stage, questions, playable);
     }
 
     public async Task<StageAnswerResultDto> AnswerAsync(
@@ -110,28 +136,14 @@ public sealed class StageService(
             ?? throw new NotFoundException("Partie introuvable.");
         if (run.IsCompleted) throw new ConflictException("run-completed", "Cette partie est terminée : lance une nouvelle partie.");
 
-        var (world, _) = await FindStageAsync(run.StageCode, child.SchoolLevelCode, cancellationToken);
+        var (world, _) = FindStage(await LoadMapAsync(child.SchoolLevelCode, cancellationToken), run.StageCode);
         var questions = JsonSerializer.Deserialize<List<RunQuestion>>(run.QuestionsJson, ContentJson.Options) ?? [];
-        if (request.QuestionIndex < 0 || request.QuestionIndex >= questions.Count)
-        {
-            throw RequestValidationException.For("questionIndex", $"Doit être compris entre 0 et {questions.Count - 1}.");
-        }
-
-        var question = questions[request.QuestionIndex];
-        if (question.Finished) throw new ConflictException("question-finished", "Cette question est déjà terminée.");
+        var question = OpenQuestion(questions, request.QuestionIndex);
 
         var attempt = question.Attempts + 1;
         var (result, evaluated) = await progress.SubmitStageAnswerAsync(
             parentAccountId, child.Id, new ValidateAnswerRequest(question.Exercise, request.Answer, question.Seed, request.HintUsed), attempt, cancellationToken);
-
-        // La correction est gardée dans la partie (côté serveur) et ne sera révélée que dans le bilan final.
-        question.Attempts = attempt;
-        question.IsCorrect = result.Answer.IsCorrect;
-        question.Feedback = result.Answer.Feedback;
-        question.CorrectAnswer = evaluated.CorrectAnswer;
-        question.Explanation = evaluated.Explanation;
-        if (result.Answer.IsCorrect) question.SolvedOnAttempt = attempt;
-        question.Finished = result.Answer.IsCorrect || attempt >= AttemptsPerQuestion;
+        question.Record(attempt, evaluated);
 
         run.QuestionsJson = Serialize(questions);
         run.AddExperience(result.Answer.ExperienceEarned);
@@ -139,52 +151,65 @@ public sealed class StageService(
         StageCompletionDto? completion = null;
         if (questions.TrueForAll(q => q.Finished))
         {
-            completion = await CompleteAsync(parentAccountId, child, run, questions, world, cancellationToken);
+            var stageProgress = await db.StageProgress.FirstOrDefaultAsync(p => p.ChildProfileId == child.Id && p.StageCode == run.StageCode, cancellationToken);
+            if (stageProgress is null)
+            {
+                stageProgress = ChildStageProgress.Start(child.Id, run.StageCode);
+                db.StageProgress.Add(stageProgress);
+            }
+
+            var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
+            var outcome = Complete(questions, stageProgress, world, run.StageCode, access, Now());
+            child.AddExperience(outcome.BonusExperience);
+            run.AddExperience(outcome.BonusExperience);
+            run.Complete(outcome.Stars, outcome.ScorePercent, Now());
+            completion = outcome.ToDto(stageProgress.BestStars, run.ExperienceEarned, child.TotalExperience);
         }
 
         await db.SaveChangesAsync(cancellationToken);
-        if (completion is not null) completion = completion with { TotalExperience = child.TotalExperience };
         return new StageAnswerResultDto(
             result with { TotalExperience = child.TotalExperience }, request.QuestionIndex, attempt, question.Finished, completion);
     }
 
-    private async Task<StageCompletionDto> CompleteAsync(
-        Guid parentAccountId, Domain.Accounts.ChildProfile child, StageRun run, List<RunQuestion> questions, WorldMap world, CancellationToken cancellationToken)
+    /// <summary>Question de la partie à laquelle on peut encore répondre.</summary>
+    internal static RunQuestion OpenQuestion(List<RunQuestion> questions, int questionIndex)
     {
-        var now = Now();
+        if (questionIndex < 0 || questionIndex >= questions.Count)
+        {
+            throw RequestValidationException.For("questionIndex", $"Doit être compris entre 0 et {questions.Count - 1}.");
+        }
+
+        var question = questions[questionIndex];
+        if (question.Finished) throw new ConflictException("question-finished", "Cette question est déjà terminée.");
+        return question;
+    }
+
+    /// <summary>
+    /// Fin de partie : étoiles et score, meilleur résultat du stage, bonus des nouvelles étoiles, stage suivant et
+    /// correction question par question. Mêmes règles pour un profil enfant et une session invité.
+    /// </summary>
+    internal static RunOutcome Complete(
+        List<RunQuestion> questions, ChildStageProgress stageProgress, WorldMap world, string stageCode, AccessContext access, DateTime nowUtc)
+    {
         var correct = questions.Count(q => q.IsCorrect == true);
         var score = StageScoring.ScorePercent(correct, questions.Count);
         var stars = StageScoring.Stars(correct, questions.Count);
-
-        var stageProgress = await db.StageProgress.FirstOrDefaultAsync(p => p.ChildProfileId == child.Id && p.StageCode == run.StageCode, cancellationToken);
-        if (stageProgress is null)
-        {
-            stageProgress = ChildStageProgress.Start(child.Id, run.StageCode);
-            db.StageProgress.Add(stageProgress);
-        }
-
-        var newStars = stageProgress.RegisterCompletion(stars, score, now);
-        var bonus = newStars * StageScoring.ExperiencePerNewStar;
-        child.AddExperience(bonus);
-        run.AddExperience(bonus);
-        run.Complete(stars, score, now);
+        var newStars = stageProgress.RegisterCompletion(stars, score, nowUtc);
 
         // Stage suivant du même monde, et s'il devient jouable.
-        var next = world.Stages.Where(s => s.Order > world.Stages.Single(x => x.Code == run.StageCode).Order).OrderBy(s => s.Order).FirstOrDefault();
-        var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
+        var order = world.Stages.Single(x => x.Code == stageCode).Order;
+        var next = world.Stages.Where(s => s.Order > order).OrderBy(s => s.Order).FirstOrDefault();
         var nextUnlocked = next is not null && stageProgress.IsPassed && (next.AccessTier == AccessTier.Free || access.HasPremium);
 
         var review = questions.Select((q, i) => new StageReviewItemDto(i, q.IsCorrect == true, q.Feedback ?? string.Empty, q.CorrectAnswer ?? string.Empty, q.Explanation)).ToList();
-        return new StageCompletionDto(
-            stars, score, stageProgress.BestStars, newStars, bonus, run.ExperienceEarned, child.TotalExperience, next?.Code, nextUnlocked,
-            review, correct, StageScoring.MaxStars);
+        return new RunOutcome(stars, score, correct, newStars, newStars * StageScoring.ExperiencePerNewStar, next?.Code, nextUnlocked, review);
     }
 
     /// <summary>
     /// Mondes et stages jouables. Un stage n'apparaît que si tous ses exercices sont visibles
     /// (en production : publiés après validation humaine). Un monde sans stage visible n'apparaît pas.
     /// </summary>
-    private async Task<List<WorldMap>> LoadMapAsync(string schoolLevel, CancellationToken cancellationToken)
+    internal async Task<List<WorldMap>> LoadMapAsync(string schoolLevel, CancellationToken cancellationToken)
     {
         var statuses = contentOptions.Value.VisibleStatuses.ToArray();
         var visible = (await db.Exercises.AsNoTracking().Where(e => statuses.Contains(e.Status) && e.Skill!.Chapter!.SchoolLevel!.Code == schoolLevel).Select(e => e.Code).ToListAsync(cancellationToken))
@@ -201,10 +226,10 @@ public sealed class StageService(
             .ToList();
     }
 
-    private async Task<(WorldMap World, GameStage Stage)> FindStageAsync(string stageCode, string schoolLevel, CancellationToken cancellationToken)
+    internal static (WorldMap World, GameStage Stage) FindStage(List<WorldMap> map, string stageCode)
     {
         if (string.IsNullOrWhiteSpace(stageCode) || stageCode.Length > 64) throw new NotFoundException("Stage introuvable.");
-        foreach (var world in await LoadMapAsync(schoolLevel, cancellationToken))
+        foreach (var world in map)
         {
             var stage = world.Stages.FirstOrDefault(s => s.Code == stageCode);
             if (stage is not null) return (world, stage);
@@ -217,7 +242,7 @@ public sealed class StageService(
     /// Aventures d'une classe, dans l'ordre : chacune s'ouvre quand la dernière étape de la précédente a au moins une étoile.
     /// </summary>
     private static List<(WorldMap Map, List<StageDto> Stages, bool Locked)> BuildWorlds(
-        List<WorldMap> map, Dictionary<string, ChildStageProgress> progress, AccessContext access)
+        List<WorldMap> map, IReadOnlyDictionary<string, ChildStageProgress> progress, AccessContext access)
     {
         var result = new List<(WorldMap, List<StageDto>, bool)>(map.Count);
         var previousWorldDone = true;
@@ -238,7 +263,7 @@ public sealed class StageService(
     /// sont verrouillés « previous-world ».
     /// </summary>
     private static List<StageDto> BuildStages(
-        List<GameStage> stages, Dictionary<string, ChildStageProgress> progress, AccessContext access, bool worldLocked)
+        List<GameStage> stages, IReadOnlyDictionary<string, ChildStageProgress> progress, AccessContext access, bool worldLocked)
     {
         var result = new List<StageDto>(stages.Count);
         var previousPassed = true;
@@ -253,7 +278,8 @@ public sealed class StageService(
                 : null;
             result.Add(new StageDto(
                 stage.Code, stage.Order, stage.Title, stage.Description, stage.IsChallenge, stage.QuestionCount,
-                stage.AccessTier.ToString(), lockReason is not null, lockReason, p?.BestStars ?? 0, p?.CompletedCount ?? 0));
+                stage.AccessTier.ToString(), lockReason is not null, lockReason, p?.BestStars ?? 0, p?.CompletedCount ?? 0,
+                p is null ? 0 : StageScoring.Points(p.BestScorePercent, stage.QuestionCount)));
             previousPassed = p?.IsPassed ?? false;
         }
 
@@ -264,10 +290,23 @@ public sealed class StageService(
 
     private DateTime Now() => timeProvider.GetUtcNow().UtcDateTime;
 
-    private sealed record WorldMap(GameWorld World, List<GameStage> Stages);
+    internal sealed record WorldMap(GameWorld World, List<GameStage> Stages);
 
-    /// <summary>État d'une question dans une partie (stocké en JSON dans la partie).</summary>
-    private sealed class RunQuestion
+    /// <summary>Stage jouable et questions tirées : état serveur (avec les seeds) et version envoyée au client (sans).</summary>
+    internal sealed record PreparedRun(GameStage Stage, List<RunQuestion> Questions, List<PlayableExerciseDto> Playable);
+
+    /// <summary>Résultat d'une partie terminée, avant prise en compte des points d'expérience du joueur.</summary>
+    internal sealed record RunOutcome(
+        int Stars, int ScorePercent, int CorrectCount, int NewStars, int BonusExperience, string? NextStageCode, bool NextStageUnlocked,
+        IReadOnlyList<StageReviewItemDto> Review)
+    {
+        public StageCompletionDto ToDto(int bestStars, int runExperience, int totalExperience) => new(
+            Stars, ScorePercent, bestStars, NewStars, BonusExperience, runExperience, totalExperience, NextStageCode, NextStageUnlocked,
+            Review, CorrectCount, StageScoring.MaxStars);
+    }
+
+    /// <summary>État d'une question dans une partie (stocké en JSON dans la partie, ou en mémoire pour un invité).</summary>
+    internal sealed class RunQuestion
     {
         public required string Exercise { get; init; }
         public long? Seed { get; init; }
@@ -280,5 +319,22 @@ public sealed class StageService(
         public string? Feedback { get; set; }
         public string? CorrectAnswer { get; set; }
         public string? Explanation { get; set; }
+
+        /// <summary>Garde la correction dans la partie (côté serveur) : elle ne sera révélée que dans le bilan final.</summary>
+        internal void Record(int attempt, EvaluatedAnswer evaluated)
+        {
+            var isCorrect = evaluated.Result.IsCorrect;
+            Attempts = attempt;
+            IsCorrect = isCorrect;
+            Feedback = ReviewFeedback(evaluated.Result.Feedback);
+            CorrectAnswer = evaluated.CorrectAnswer;
+            Explanation = evaluated.Explanation;
+            if (isCorrect) SolvedOnAttempt = attempt;
+            Finished = isCorrect || attempt >= AttemptsPerQuestion;
+        }
+
+        /// <summary>Les messages ciblés (erreur fréquente, unité, fraction à simplifier) sont gardés tels quels.</summary>
+        private static string ReviewFeedback(string feedback) =>
+            feedback == ExerciseEngine.Answers.AnswerValidator.IncorrectFeedback ? IncorrectReviewFeedback : feedback;
     }
 }
