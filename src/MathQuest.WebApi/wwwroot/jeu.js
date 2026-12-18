@@ -4,8 +4,8 @@
 // Les jetons sont gardés en sessionStorage : ils disparaissent à la fermeture de l'onglet.
 const api = "/api/v1";
 const $ = (id) => document.getElementById(id);
-const views = ["view-auth", "view-children", "view-map", "view-stage", "view-play", "view-result"];
-const avatars = { renard: "🦊", hibou: "🦉", tortue: "🐢", dragon: "🐉" };
+const views = ["view-auth", "view-children", "view-map", "view-stage", "view-play", "view-result", "view-parent"];
+const avatars = { renard: "🦊", hibou: "🦉", tortue: "🐢", dragon: "🐉", invite: "🐧" };
 const documentsVersion = "2026-12";
 
 let tokens = JSON.parse(sessionStorage.getItem("mq-tokens") || "null");
@@ -22,7 +22,7 @@ let lastStageCode = null;
 let lastCompletion = null; // bilan de la dernière partie : fait sauter l'avatar au retour sur la carte
 
 // La fenêtre d'étape, la partie et le bilan s'ouvrent en popup par-dessus la carte, qui reste visible derrière (et inerte).
-const popups = ["view-stage", "view-play", "view-result"];
+const popups = ["view-stage", "view-play", "view-result", "view-parent"];
 
 function show(view) {
   const popup = popups.includes(view);
@@ -91,6 +91,8 @@ async function login(event) {
   try {
     saveTokens(await call("/account/login", { method: "POST", auth: false, body: { email: $("email").value, password: $("password").value } }));
     guest = null; // un parent qui se connecte quitte le mode invité de cet onglet
+    child = null;
+    updateHud(); // la barre du joueur ne garde pas l'invité
     sessionStorage.removeItem("mq-guest");
     $("password").value = "";
     await openChildren();
@@ -145,7 +147,8 @@ function playerPath() {
 }
 
 function guestProfile(g) {
-  return { id: null, displayName: "Invité", avatarCode: "renard", schoolLevel: g.schoolLevel, totalExperience: g.totalExperience };
+  // Avatar propre au mode invité (manchot à bonnet), différent des quatre compagnons qu'un enfant peut choisir.
+  return { id: null, displayName: "Invité", avatarCode: "invite", schoolLevel: g.schoolLevel, totalExperience: g.totalExperience };
 }
 
 function readGuestSave() {
@@ -209,6 +212,7 @@ function endGuest(notifyServer) {
   guest = null;
   child = null;
   sessionStorage.removeItem("mq-guest");
+  updateHud();
   if (notifyServer && ending) {
     fetch(`${api}/guest/session`, { method: "DELETE", headers: { "X-Guest-Session": ending.token } }).catch(() => { /* expirée de toute façon */ });
   }
@@ -234,6 +238,11 @@ async function openChildren() {
   setMessage("children-message", "");
   const [children, account, levels] = await Promise.all([call("/children"), call("/account"), call("/school-levels", { auth: false })]);
   $("child-level").replaceChildren(...levels.map((l) => new Option(l.name, l.code)));
+  // Partie invité sauvegardée sur cet appareil : sa classe est proposée pour le nouveau profil, qui la reprendra.
+  const saved = readGuestSave();
+  if (saved && levels.some((l) => l.code === saved.schoolLevel)) $("child-level").value = saved.schoolLevel;
+  $("child-import").checked = false; // un nouveau profil commence au début, sauf si le parent choisit de reprendre
+  updateImportBox();
   $("children").replaceChildren(...children.map((c) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -245,9 +254,46 @@ async function openChildren() {
     b.addEventListener("click", () => chooseChild(c));
     return b;
   }));
-  $("new-child").open = children.length === 0;
-  $("plan").textContent = `Offre ${account.plan === "Premium" ? "Premium : tous les stages sont ouverts" : "gratuite : les premiers stages de chaque monde sont ouverts"} · ${account.childProfileCount}/${account.maxChildProfiles} profils.`;
+  $("new-child").open = children.length === 0 || (Boolean(saved) && account.childProfileCount < account.maxChildProfiles);
+  $("plan").textContent = `Offre ${account.plan === "Premium" ? "Premium : tous les stages sont ouverts" : "gratuite : la première aventure de chaque classe est ouverte en entier"} · ${account.childProfileCount}/${account.maxChildProfiles} profils.`;
   $("simulate-purchase").hidden = account.plan === "Premium";
+  // Juste après l'inscription (et tant que le compte est gratuit) : choix de l'offre, Gratuit restant le choix par défaut.
+  $("plan-offer").hidden = account.plan === "Premium";
+  if (account.plan !== "Premium") renderWebPlans("children");
+}
+
+/** Case « Reprendre la partie invité » : visible avec une sauvegarde, utilisable seulement pour la même classe. */
+// Résumé de la partie invité sauvegardée (lu par le serveur, la sauvegarde étant chiffrée) : clé = sauvegarde.
+const guestPreviews = new Map();
+
+/**
+ * Case « Reprendre la partie invité » (ADR-0020) : visible avec une sauvegarde, décochée par défaut (le profil commence à
+ * l'étape 1 de la première aventure), avec le détail de ce qui serait repris. Utilisable seulement pour la même classe.
+ */
+async function updateImportBox() {
+  const saved = readGuestSave();
+  $("child-import-box").hidden = !saved;
+  if (!saved) return;
+  if (!guestPreviews.has(saved.save)) {
+    guestPreviews.set(saved.save, await call("/guest/save/preview", { method: "POST", auth: false, body: { save: saved.save } }).catch(() => null));
+  }
+
+  const preview = guestPreviews.get(saved.save);
+  if (!preview || readGuestSave()?.save !== saved.save) {
+    $("child-import-box").hidden = true;
+    $("child-import").checked = false;
+    return;
+  }
+
+  const level = [...$("child-level").options].find((o) => o.value === preview.schoolLevel)?.text || preview.schoolLevel;
+  const sameLevel = $("child-level").value === preview.schoolLevel;
+  $("child-import").disabled = !sameLevel;
+  if (!sameLevel) $("child-import").checked = false;
+  const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
+  const summary = `${plural(preview.stages, "étape")}, ${plural(preview.stars, "étoile")}, ${preview.totalExperience} XP`;
+  $("child-import-text").textContent = sameLevel
+    ? `Reprendre la partie invité trouvée sur cet appareil (${level} : ${summary}). Sans cette case, le profil commence au début.`
+    : `Une partie invité en ${level} est sauvegardée sur cet appareil (${summary}) : choisis cette classe pour pouvoir la reprendre.`;
 }
 
 async function createChild(event) {
@@ -258,11 +304,26 @@ async function createChild(event) {
       body: { displayName: $("child-name").value.trim(), schoolLevel: $("child-level").value, avatarCode: $("child-avatar").value },
     });
     $("child-name").value = "";
+    const saved = readGuestSave();
+    if (saved && saved.schoolLevel === c.schoolLevel && $("child-import").checked) {
+      try {
+        const imported = await call(`/children/${c.id}/guest-progress`, { method: "POST", body: { save: saved.save } });
+        c.totalExperience = imported.totalExperience;
+        forgetGuestSave(); // reprise faite une fois pour toutes : la sauvegarde invité n'est plus utile
+        alertAfterMap = `Partie invité reprise : ${imported.stagesImported} étape${imported.stagesImported > 1 ? "s" : ""}, `
+          + `${imported.starsImported} étoile${imported.starsImported > 1 ? "s" : ""} et ${imported.totalExperience} XP.`;
+      } catch (e) {
+        alertAfterMap = `La partie invité n'a pas pu être reprise : ${e.message}`;
+      }
+    }
     await chooseChild(c);
   } catch (e) {
     setMessage("children-message", e.message, true);
   }
 }
+
+// Message affiché sur la carte juste après la création d'un profil (reprise de la partie invité).
+let alertAfterMap = null;
 
 async function simulatePurchase() {
   try {
@@ -279,6 +340,10 @@ async function chooseChild(c) {
   child = c;
   sessionStorage.setItem("mq-child", c.id);
   await openMap(null, { whole: true });
+  if (alertAfterMap) {
+    setMessage("map-message", alertAfterMap);
+    alertAfterMap = null;
+  }
 }
 
 function updateHud() {
@@ -310,7 +375,7 @@ async function openMap(result = null, { openNext = false, whole = false } = {}) 
   if (child !== profile) return;
   const own = worlds.filter(w => w.schoolLevel === profile.schoolLevel);
   if (!own.length) setMessage("map-message", "Aucun parcours disponible pour cette classe. Recharge le profil.");
-  else if (guest) setMessage("map-message", "Mode invité : les étapes Premium sont fermées. Ta progression est gardée sur cet appareil seulement ; "
+  else if (guest) setMessage("map-message", "Mode invité : toute la première aventure est ouverte. Ta progression est gardée sur cet appareil seulement ; "
     + "un parent peut créer un compte pour la retrouver partout.");
   mapWorlds = own;
   const current = currentAdventure(own);
@@ -508,6 +573,17 @@ const pinX = [23, 34, 45, 55, 65, 54, 72, 82];
 const pinY = [73, 68, 64, 59, 52, 40, 37, 27];
 // Planche 2 × 2 des compagnons : renard, hibou / tortue, dragon.
 const avatarTiles = { renard: "0% 0%", hibou: "100% 0%", tortue: "0% 100%", dragon: "100% 100%" };
+
+/** Image de l'avatar du joueur : une case de la planche des compagnons, ou l'image à part du mode invité. */
+function paintAvatar(element, code) {
+  if (code === "invite") {
+    element.style.backgroundImage = 'url("img/guest.svg?v=1")';
+    element.style.backgroundSize = "contain";
+    element.style.backgroundPosition = "center bottom";
+  } else {
+    element.style.backgroundPosition = avatarTiles[code] || avatarTiles.renard;
+  }
+}
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /**
@@ -547,7 +623,7 @@ function renderHero() {
   hero.setAttribute("aria-hidden", "true");
   const sprite = document.createElement("div");
   sprite.className = "hero-sprite";
-  sprite.style.backgroundPosition = avatarTiles[child?.avatarCode] || avatarTiles.renard;
+  paintAvatar(sprite, child?.avatarCode);
   const name = document.createElement("div");
   name.className = "hero-name";
   name.textContent = child?.displayName || "";
@@ -834,7 +910,7 @@ function companion(from, to, jump, mood = null) {
   shadow.className = "landing-shadow";
   const hero = document.createElement("div");
   hero.className = "companion";
-  hero.style.backgroundPosition = avatarTiles[child?.avatarCode] || avatarTiles.renard;
+  paintAvatar(hero, child?.avatarCode);
   anchor.append(shadow, hero);
 
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -1145,13 +1221,134 @@ function showResult(completion) {
   const parts = [`${plural(completion.correctCount, "bonne")} ${completion.correctCount > 1 ? "réponses" : "réponse"} sur ${run.questions.length} (${completion.scorePercent} %).`];
   if (completion.newStars > 0) parts.push(`${plural(completion.newStars, "nouvelle")} ${completion.newStars > 1 ? "étoiles" : "étoile"} : +${completion.bonusExperience} XP de bonus !`);
   parts.push(`+${completion.experienceEarned} XP gagnés.`);
+  // Étape réussie et suite Premium fermée (fin de l'avant-goût de l'aventure) : l'offre d'abonnement est proposée,
+  // à l'adulte seulement (contrôle parental), jamais comme un achat présenté à l'enfant (ADR-0011, ADR-0022).
+  const next = stageAfter(lastStageCode);
+  const offer = completion.stars > 0 && !completion.nextStageUnlocked && next?.lockReason === "premium";
+  $("premium-offer").hidden = !offer;
+  if (offer) {
+    $("premium-offer-text").textContent = guest
+      ? `Bravo ! « ${next.title} » et les étapes suivantes font partie de MathQuest Premium. Demande à un adulte de regarder avec toi : tes étoiles seront gardées.`
+      : `Bravo ! « ${next.title} » et les étapes suivantes font partie de MathQuest Premium. Demande à un adulte de regarder avec toi.`;
+  }
   if (completion.stars === 0) parts.push("Il faut au moins 1 étoile pour ouvrir l'étape suivante. Tu peux rejouer autant que tu veux.");
-  else if (completion.nextStageCode && !completion.nextStageUnlocked) parts.push("L'étape suivante fait partie de l'abonnement Premium.");
+  else if (completion.nextStageCode && !completion.nextStageUnlocked && !offer) parts.push("L'étape suivante n'est pas encore ouverte.");
   $("result-text").textContent = parts.join(" ");
   $("result-review").replaceChildren(...(completion.review || []).map((item) => reviewItem(item, run.questions, given)));
   // « Continuer » : retour à la carte, l'avatar saute vers l'étape suivante, puis la fenêtre de celle-ci s'ouvre.
   $("next-stage").hidden = !completion.nextStageUnlocked;
   $("next-stage").onclick = () => openMap(completion, { openNext: true });
+}
+
+/** Étape qui suit « code » dans son aventure, avec son état sur la carte (null pour le défi final). */
+function stageAfter(code) {
+  const world = mapWorlds.find((w) => w.stages.some((s) => s.code === code));
+  return world?.stages[world.stages.findIndex((s) => s.code === code) + 1] ?? null;
+}
+
+// ----- Espace parent : contrôle parental et offre Premium -----
+
+/** « Je suis un adulte » : invité → création d'un compte ; parent connecté → mot de passe du compte, puis l'offre. */
+function openParentSpace() {
+  $("parent-gate").hidden = Boolean(guest);
+  $("parent-offer").hidden = true;
+  $("guest-offer").hidden = !guest;
+  $("gate-password").value = "";
+  setMessage("gate-message", "");
+  setMessage("offer-message", "");
+  show("view-parent");
+  if (!guest) $("gate-password").focus();
+}
+
+/** Contrôle parental : le mot de passe du compte parent est vérifié par le serveur (connexion). */
+async function checkParentGate(event) {
+  event.preventDefault();
+  try {
+    const account = await call("/account");
+    saveTokens(await call("/account/login", { method: "POST", auth: false, body: { email: account.email, password: $("gate-password").value } }));
+    $("gate-password").value = "";
+    $("parent-gate").hidden = true;
+    $("parent-offer").hidden = false;
+    await renderWebPlans("offer");
+  } catch (e) {
+    setMessage("gate-message", e.status === 401 ? "Mot de passe incorrect." : e.message, true);
+  }
+}
+
+// ----- Paiement sur le site (ADR-0023) -----
+
+let webPlans = null; // formules proposées sur le site (vide si le paiement web n'est pas disponible)
+
+/** Boutons des formules (« S'abonner : Mensuel »…) dans un bloc d'offre ; « prefix » désigne le bloc (children, offer). */
+async function renderWebPlans(prefix) {
+  try {
+    webPlans ??= await call("/billing/web/plans", { auth: false });
+  } catch {
+    webPlans = [];
+  }
+  $(`${prefix}-plans`).replaceChildren(...webPlans.map((plan) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = `S'abonner : ${plan.label}`;
+    b.addEventListener("click", () => startWebCheckout(prefix, plan.code));
+    return b;
+  }));
+  $(`${prefix}-waiver`).closest("label").hidden = webPlans.length === 0;
+  if (!webPlans.length) setMessage(`${prefix === "offer" ? "offer" : "children-plan"}-message`, "Le paiement sur le site n'est pas encore disponible : l'abonnement se prend dans l'application mobile.");
+}
+
+/** Paiement d'une formule : la renonciation au délai de rétractation est exigée, puis le parent part chez le prestataire. */
+async function startWebCheckout(prefix, plan) {
+  const messageId = prefix === "offer" ? "offer-message" : "children-plan-message";
+  if (!$(`${prefix}-waiver`).checked) {
+    setMessage(messageId, "Cochez la demande d'accès immédiat pour continuer vers le paiement.", true);
+    return;
+  }
+
+  try {
+    const checkout = await call("/billing/web/checkout", { method: "POST", body: { plan, acceptImmediateAccess: true } });
+    location.href = checkout.url; // page de paiement du prestataire (la carte ne passe jamais par MathQuest)
+  } catch (e) {
+    setMessage(messageId, e.message, true);
+  }
+}
+
+/**
+ * Retour du prestataire (?abonnement=ok ou annule). L'abonnement n'est activé que par la notification signée du
+ * prestataire : la page attend que le serveur le confirme, sans jamais se fier à l'adresse de retour.
+ */
+async function handleCheckoutReturn() {
+  const params = new URLSearchParams(location.search);
+  const outcome = params.get("abonnement");
+  if (!outcome) return;
+  history.replaceState(null, "", location.pathname);
+  const messageId = $("view-map").hidden ? "children-message" : "map-message";
+  if (outcome !== "ok") {
+    setMessage(messageId, "Paiement annulé : rien n'a été prélevé. Vous pouvez vous abonner quand vous voulez.");
+    return;
+  }
+
+  setMessage(messageId, "Paiement reçu : activation de l'abonnement…");
+  for (let i = 0; i < 8; i++) {
+    const account = await call("/account").catch(() => null);
+    if (account?.plan === "Premium") {
+      setMessage(messageId, "Abonnement Premium actif : toutes les aventures sont ouvertes !");
+      if (!$("view-map").hidden && child) await openMap();
+      else if (!$("view-children").hidden) await openChildren().then(() => setMessage("children-message", "Abonnement Premium actif : toutes les aventures sont ouvertes !"));
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+  }
+
+  setMessage(messageId, "Le paiement est en cours de confirmation : l'abonnement s'activera dans quelques minutes.", true);
+}
+
+/** Invité : l'adulte va créer son compte ; la partie reste sauvegardée sur l'appareil et sera reprise (ADR-0020). */
+function guestToAccount() {
+  endGuest(true);
+  setMessage("auth-message", "Créez votre compte parent : la partie de votre enfant sera reprise dans son profil.");
+  if ($("consents").hidden) $("consents").hidden = false;
+  $("email").focus();
 }
 
 function reviewItem(item, questions, answers) {
@@ -1188,11 +1385,18 @@ $("change-child").addEventListener("click", () => openChildren().catch((e) => se
 $("quit").addEventListener("click", () => openMap());
 $("back-map").addEventListener("click", () => openMap(lastCompletion));
 $("replay").addEventListener("click", () => startStage(lastStageCode));
+$("premium-adult").addEventListener("click", openParentSpace);
+$("gate-form").addEventListener("submit", checkParentGate);
+$("gate-cancel").addEventListener("click", () => show("view-result"));
+$("offer-later").addEventListener("click", () => show("view-result"));
+$("guest-offer-later").addEventListener("click", () => show("view-result"));
+$("guest-offer-account").addEventListener("click", guestToAccount);
 $("stage-later").addEventListener("click", () => show("view-map"));
 $("hint-button").addEventListener("click", () => { $("hint").hidden = false; hintUsed = true; });
 $("answer-form").addEventListener("submit", (event) => { event.preventDefault(); answer($("answer").value); });
 $("guest-button").addEventListener("click", startGuest);
 $("guest-level").addEventListener("change", updateGuestBox);
+$("child-level").addEventListener("change", updateImportBox);
 $("guest-forget").addEventListener("click", forgetGuestSave);
 $("world-prev").addEventListener("click", () => showWorld(mapIndex - 1));
 $("world-next").addEventListener("click", () => showWorld(mapIndex + 1));
@@ -1222,4 +1426,5 @@ loadGuestLevels();
   } catch {
     logout();
   }
+  await handleCheckoutReturn();
 })();

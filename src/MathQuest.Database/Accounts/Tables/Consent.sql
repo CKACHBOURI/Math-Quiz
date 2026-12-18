@@ -12,7 +12,7 @@ CREATE TABLE [Accounts].[Consent]
     [RowVersion] BIGINT NOT NULL,
     CONSTRAINT [PK_Consent] PRIMARY KEY CLUSTERED ([Id]),
     CONSTRAINT [FK_Consent_ParentAccount] FOREIGN KEY ([ParentAccountId]) REFERENCES [Accounts].[ParentAccount] ([Id]) ON DELETE CASCADE,
-    CONSTRAINT [CK_Consent_Type] CHECK ([Type] IN (N'TermsOfService', N'PrivacyPolicy', N'ChildDataProcessing', N'ParentalAuthority'))
+    CONSTRAINT [CK_Consent_Type] CHECK ([Type] IN (N'TermsOfService', N'PrivacyPolicy', N'ChildDataProcessing', N'ParentalAuthority', N'ImmediateAccessWaiver'))
 );
 GO
 CREATE NONCLUSTERED INDEX [IX_Consent_ParentAccountId_Type] ON [Accounts].[Consent] ([ParentAccountId], [Type]);

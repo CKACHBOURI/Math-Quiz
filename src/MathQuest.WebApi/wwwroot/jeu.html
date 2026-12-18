@@ -5,21 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2f6fde">
   <title>MathQuest – ma carte</title>
-  <link rel="stylesheet" href="jeu.css?v=53">
+  <link rel="icon" href="img/logo.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="jeu.css?v=59">
 </head>
 <body>
   <header class="top">
-    <h1>MathQuest</h1>
+    <h1 class="brand">
+      <img class="brand-logo" src="img/logo.svg?v=1" alt="" width="56" height="56">
+      <span class="brand-text"><span class="brand-name">Math<span>Quest</span></span><span class="brand-tag">Les maths en aventure</span></span>
+    </h1>
     <div id="hud" class="hud" hidden>
       <span class="hud-player"><span id="hud-child"></span><span id="hud-xp" class="xp"></span></span>
       <button id="logout" type="button" class="ghost">Se déconnecter</button>
     </div>
   </header>
-  <p class="notice">Prototype web du parcours en stages (le jeu final sera l'application mobile). Contenus de démonstration en attente de validation pédagogique.</p>
 
   <!-- Espace parent : connexion / inscription -->
   <section id="view-auth" class="card narrow" hidden>
     <div class="auth-companions" aria-hidden="true"><span class="renard"></span><span class="hibou"></span><span class="tortue"></span><span class="dragon"></span></div>
+    <!-- Identité MathQuest dans le cadre de la page d'accueil (l'en-tête du haut est alors masqué). -->
+    <div class="brand auth-brand" role="heading" aria-level="1">
+      <img class="brand-logo" src="img/logo.svg?v=1" alt="" width="64" height="64">
+      <span class="brand-text"><span class="brand-name">Math<span>Quest</span></span><span class="brand-tag">Les maths en aventure</span></span>
+    </div>
     <h2>Espace parent</h2>
     <form id="login-form">
       <label for="email">Adresse e-mail</label>
@@ -44,7 +52,7 @@
         <button type="button" id="guest-button">Jouer en invité</button>
       </div>
       <p id="guest-saved" class="guest-saved" hidden></p>
-      <p class="guest-note">Sans compte ni donnée personnelle : les premières étapes de chaque aventure. Ta progression est gardée sur cet appareil pour la retrouver la prochaine fois.</p>
+      <p class="guest-note">Sans compte ni donnée personnelle : toute la première aventure de ta classe. Ta progression est gardée sur cet appareil pour la retrouver la prochaine fois.</p>
       <button type="button" id="guest-forget" class="link" hidden>Effacer la partie sauvegardée</button>
     </div>
   </section>
@@ -67,10 +75,24 @@
           <option value="tortue">🐢 Tortue</option>
           <option value="dragon">🐉 Dragon</option>
         </select>
+        <!-- Partie invité sauvegardée sur cet appareil (ADR-0020) : reprise dans le nouveau profil. -->
+        <label id="child-import-box" class="check guest-import" hidden>
+          <input type="checkbox" id="child-import"> <span id="child-import-text"></span>
+        </label>
         <button type="submit">Créer le profil</button>
       </form>
     </details>
     <p id="plan" class="message"></p>
+    <!-- Choix de l'offre (ADR-0023) : gratuit par défaut, Premium payé sur le site (page du prestataire de paiement). -->
+    <div id="plan-offer" class="plan-offer" hidden>
+      <h3>Choisir une offre</h3>
+      <p><strong>Gratuit</strong> : la première aventure de chaque classe, 1 profil enfant. <strong>Premium</strong> : toutes
+        les aventures du CP à la 3ème, jusqu'à 4 profils enfants, sans engagement.</p>
+        <div id="children-plans" class="web-plans"></div>
+        <label class="check waiver"><input type="checkbox" id="children-waiver"> Je demande l'accès immédiat à MathQuest Premium
+          et je renonce à mon droit de rétractation de 14 jours.</label>
+      <p id="children-plan-message" class="message" role="status"></p>
+    </div>
     <button id="simulate-purchase" type="button" class="ghost" hidden>Simuler un abonnement Premium (développement)</button>
     <p id="children-message" class="message" role="status"></p>
   </section>
@@ -134,6 +156,12 @@
     <p id="result-text"></p>
     <h3 class="review-title">Tes réponses</h3>
     <ol id="result-review" class="review"></ol>
+    <!-- Fin de l'étape « avant-goût » (ADR-0021/0022) : côté enfant, un simple message ; l'offre est pour l'adulte. -->
+    <div id="premium-offer" class="premium-offer" hidden>
+      <p class="premium-offer-title">🔒 La suite de l'aventure t'attend !</p>
+      <p id="premium-offer-text"></p>
+      <button id="premium-adult" type="button">Je suis un adulte</button>
+    </div>
     <div class="row center">
       <button id="replay" type="button" class="ghost">Rejouer</button>
       <button id="next-stage" type="button" hidden>Continuer ▶</button>
@@ -141,7 +169,50 @@
     </div>
   </section>
 
-  <footer><a href="index.html">Banc d'essai des exercices</a> · <a href="/openapi/v1.json">OpenAPI</a></footer>
-  <script src="jeu.js?v=51"></script>
+  <!-- Espace parent : contrôle parental puis offre Premium (jamais présentée à l'enfant). -->
+  <section id="view-parent" class="card narrow center" hidden aria-live="polite">
+    <div id="parent-gate">
+      <h2>Espace parent</h2>
+      <p>Les abonnements sont réservés aux adultes. Saisis le mot de passe du compte parent pour continuer.</p>
+      <form id="gate-form">
+        <label for="gate-password">Mot de passe du compte parent</label>
+        <input id="gate-password" type="password" autocomplete="current-password" required maxlength="128">
+        <p id="gate-message" class="message" role="status"></p>
+        <div class="row center">
+          <button type="button" id="gate-cancel" class="ghost">Retour</button>
+          <button type="submit">Continuer</button>
+        </div>
+      </form>
+    </div>
+    <div id="parent-offer" hidden>
+      <h2>MathQuest Premium</h2>
+      <ul class="premium-benefits">
+        <li>⭐ Toutes les aventures de toutes les classes, du CP à la 3ème</li>
+        <li>👨‍👩‍👧 Jusqu'à 4 profils enfants</li>
+        <li>🔁 Mensuel ou annuel, sans engagement</li>
+      </ul>
+        <div id="offer-plans" class="web-plans"></div>
+        <label class="check waiver"><input type="checkbox" id="offer-waiver"> Je demande l'accès immédiat à MathQuest Premium
+          et je renonce à mon droit de rétractation de 14 jours.</label>
+      <p class="premium-store">Paiement sécurisé chez notre prestataire de paiement (MathQuest ne voit jamais votre carte). Aussi
+        disponible dans l'application mobile (App Store, Google Play).</p>
+      <p id="offer-message" class="message" role="status"></p>
+      <div class="row center">
+        <button type="button" id="offer-later" class="ghost">Plus tard</button>
+      </div>
+    </div>
+    <div id="guest-offer" hidden>
+      <h2>Continuer l'aventure</h2>
+      <p>Pour ouvrir la suite, créez d'abord un compte parent gratuit : la partie de votre enfant est gardée (étoiles et
+        points). Vous pourrez ensuite choisir l'abonnement Premium.</p>
+      <div class="row center">
+        <button type="button" id="guest-offer-later" class="ghost">Plus tard</button>
+        <button type="button" id="guest-offer-account">Créer un compte parent</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Prototype web · contenus de démonstration en attente de validation pédagogique · <a href="index.html">Banc d'essai des exercices</a> · <a href="/openapi/v1.json">OpenAPI</a></footer>
+  <script src="jeu.js?v=58"></script>
 </body>
 </html>

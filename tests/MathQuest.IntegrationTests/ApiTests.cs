@@ -4,6 +4,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using MathQuest.Application.Content;
 using MathQuest.Contracts;
+using MathQuest.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MathQuest.IntegrationTests;
@@ -69,6 +71,38 @@ public sealed partial class ApiTests(MathQuestApiFactory factory) : IClassFixtur
 
         var list = await _client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
         Assert.Equal(54, list!.TotalCount);
+
+        // Offre par aventure (ADR-0021) : 1re aventure de chaque classe gratuite (9 × 8 étapes), première étape gratuite
+        // dans les 27 autres aventures, le reste Premium.
+        var db = scope.ServiceProvider.GetRequiredService<MathQuestDbContext>();
+        Assert.Equal(72 + 27, await db.Stages.CountAsync(s => s.AccessTier == MathQuest.Domain.Education.AccessTier.Free));
+        Assert.Equal(288 - 99, await db.Stages.CountAsync(s => s.AccessTier == MathQuest.Domain.Education.AccessTier.Premium));
+    }
+
+    [Fact]
+    public async Task ContentImport_RejectsAnUnknownAdventureOffer()
+    {
+        var root = Path.Combine(Path.GetTempPath(), $"mq-content-{Guid.NewGuid():N}");
+        try
+        {
+            foreach (var file in Directory.GetFiles(TestPaths.ContentRoot, "*.json", SearchOption.AllDirectories))
+            {
+                var target = Path.Combine(root, Path.GetRelativePath(TestPaths.ContentRoot, file));
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.Copy(file, target);
+            }
+
+            var world = Path.Combine(root, "Worlds", "01-CP.json");
+            File.WriteAllText(world, File.ReadAllText(world).Replace("\"access\": \"Free\"", "\"access\": \"Gratuit\"", StringComparison.Ordinal));
+
+            using var scope = factory.Services.CreateScope();
+            var report = await scope.ServiceProvider.GetRequiredService<ContentImporter>().ImportAsync(root, CancellationToken.None);
+            Assert.Contains(report.Errors, e => e.Contains("01-CP.json", StringComparison.Ordinal) && e.Contains("Gratuit", StringComparison.Ordinal));
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
     }
 
     [Fact]

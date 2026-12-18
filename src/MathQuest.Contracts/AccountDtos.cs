@@ -67,6 +67,20 @@ public sealed record SubmitPurchaseRequest(string Store, string ProductId, strin
 
 public sealed record SubscriptionDto(string Store, string ProductId, string Status, DateTime ExpiresAtUtc, bool IsSandbox, bool GrantsAccess);
 
+// ----- Paiement sur le site web (ADR-0023) -----
+
+/// <summary>Formule proposée sur le site (le prix est affiché par le prestataire de paiement).</summary>
+public sealed record WebPlanDto(string Code, string Label);
+
+/// <summary>
+/// Lancement du paiement d'une formule. <see cref="AcceptImmediateAccess"/> : le parent demande l'accès immédiat et renonce
+/// au délai de rétractation de 14 jours (obligatoire pour un contenu numérique fourni tout de suite).
+/// </summary>
+public sealed record WebCheckoutStartRequest(string Plan, bool AcceptImmediateAccess);
+
+/// <summary>Adresse de la page de paiement hébergée par le prestataire.</summary>
+public sealed record WebCheckoutDto(string Url);
+
 // ----- Export RGPD -----
 
 public sealed record AttemptExportDto(

@@ -88,9 +88,10 @@ Si `correctAnswer` est numérique, la comparaison est exacte (`10/14` = `5/7`, `
 
 ```json
 {
-  "world": { "code": "W-CE2", "title": "Le Village des Tables", "description": "…", "schoolLevel": "CE2", "order": 3, "theme": "village" },
+  "world": { "code": "W-CE2", "title": "Le Village des Tables", "description": "…", "schoolLevel": "CE2", "order": 3, "theme": "village",
+             "access": "Free" },
   "stages": [
-    { "code": "CE2-S1", "order": 1, "title": "Tables de multiplication", "challenge": false,
+    { "code": "CE2-S1", "order": 1, "title": "Tables de multiplication", "challenge": false, "access": "Free",
       "rounds": [ { "exercise": "CE2-MUL-001", "count": 4 }, { "exercise": "CE2-FIX-001", "count": 1 } ] }
   ]
 }
@@ -98,4 +99,6 @@ Si `correctAnswer` est numérique, la comparaison est exacte (`10/14` = `5/7`, `
 
 Règles contrôlées à l'import : niveau connu ; thème en minuscules (`a-z`, `-`) ; ordres uniques à partir de 1 ;
 chaque exercice existe ; un exercice fixe au plus 1 fois par stage, un modèle de 1 à 10 fois ; 15 questions maximum.
-Le stage est Premium si un de ses exercices l'est.
+Offre (ADR-0021) : `access` de l'aventure (`Free` ou `Premium`, défaut `Premium`), sauf si l'étape déclare son propre
+`access` ; une valeur inconnue est une erreur d'import. Les exercices d'une étape ouverte sont jouables quelle que soit
+leur offre dans le catalogue.

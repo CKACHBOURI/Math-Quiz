@@ -5,7 +5,8 @@
     "description": "Les sommets sont découpés en morceaux : fractions et proportions t'aideront à grimper.",
     "schoolLevel": "CM2",
     "order": 5,
-    "theme": "mountain"
+    "theme": "mountain",
+    "access": "Free"
   },
   "stages": [
     {

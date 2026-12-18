@@ -5,7 +5,8 @@
     "description": "Au-dessus et au-dessous de zéro, les dunes cachent des nombres positifs et négatifs.",
     "schoolLevel": "5E",
     "order": 7,
-    "theme": "desert"
+    "theme": "desert",
+    "access": "Free"
   },
   "stages": [
     {

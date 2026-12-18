@@ -27,6 +27,8 @@ public sealed partial class AccountsApiFactory : MathQuestApiFactory
         builder.UseSetting("Email:PickupDirectory", MailDirectory);
         builder.UseSetting("Email:PublicBaseUrl", "http://localhost");
         builder.UseSetting("Billing:Verifier", "Simulated");
+        builder.UseSetting("Billing:Web:Provider", "Simulated");
+        builder.UseSetting("Billing:Web:PublicBaseUrl", "http://localhost");
         builder.UseSetting("Accounts:RequireConfirmedEmail", "true");
     }
 

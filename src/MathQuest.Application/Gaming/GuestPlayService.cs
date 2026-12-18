@@ -48,6 +48,17 @@ public sealed class GuestPlayService(
 
     public GuestSessionDto Describe(GuestSession session) => ToDto(session);
 
+    /// <summary>
+    /// Résumé d'une sauvegarde (déjà vérifiée par l'API) : ce qu'un profil reprendrait. Null si elle n'est plus reprenable
+    /// (trop ancienne, version inconnue).
+    /// </summary>
+    public async Task<GuestSavePreviewDto?> PreviewAsync(GuestProgressSnapshot? saved, CancellationToken cancellationToken)
+    {
+        if (saved is null || !IsUsable(saved, saved.SchoolLevel, timeProvider.GetUtcNow().UtcDateTime, options.Value.SaveLifetime)) return null;
+        var usable = await UsableStagesAsync(stages, saved, cancellationToken);
+        return new GuestSavePreviewDto(saved.SchoolLevel, usable.Count, usable.Sum(s => s.BestStars), RestorableExperience(saved), saved.SavedAtUtc);
+    }
+
     /// <summary>Progression de la session, à chiffrer par l'API avant de la confier au navigateur.</summary>
     public async Task<GuestProgressSnapshot> ExportAsync(GuestSession session, CancellationToken cancellationToken)
     {
@@ -74,29 +85,43 @@ public sealed class GuestPlayService(
     /// </summary>
     private async Task<bool> RestoreAsync(GuestSession session, GuestProgressSnapshot saved, CancellationToken cancellationToken)
     {
-        var now = timeProvider.GetUtcNow().UtcDateTime;
-        if (saved.Version != GuestProgressSnapshot.CurrentVersion
-            || !string.Equals(saved.SchoolLevel, session.SchoolLevelCode, StringComparison.Ordinal)
-            || saved.SavedAtUtc > now.AddMinutes(5)
-            || now - saved.SavedAtUtc > options.Value.SaveLifetime
-            || saved.Stages is null)
-        {
-            return false;
-        }
+        if (!IsUsable(saved, session.SchoolLevelCode, timeProvider.GetUtcNow().UtcDateTime, options.Value.SaveLifetime)) return false;
 
-        var known = (await stages.LoadMapAsync(session.SchoolLevelCode, cancellationToken))
-            .SelectMany(w => w.Stages).Select(s => s.Code).ToHashSet(StringComparer.Ordinal);
-        foreach (var stage in saved.Stages.Take(MaxRestoredStages))
+        foreach (var stage in await UsableStagesAsync(stages, saved, cancellationToken))
         {
-            if (stage is null || !known.Contains(stage.Code) || session.Stages.ContainsKey(stage.Code)) continue;
-            if (stage.BestStars is < 0 or > StageScoring.MaxStars || stage.BestScorePercent is < 0 or > 100 || stage.CompletedCount < 0) continue;
+            if (session.Stages.ContainsKey(stage.Code)) continue;
             session.Stages.Add(stage.Code, ChildStageProgress.Restore(
                 session.Id, stage.Code, stage.BestStars, stage.BestScorePercent, stage.CompletedCount, saved.SavedAtUtc));
         }
 
-        session.AddExperience(Math.Clamp(saved.TotalExperience, 0, MaxRestoredExperience));
+        session.AddExperience(RestorableExperience(saved));
         return true;
     }
+
+    /// <summary>Sauvegarde reprenable : version connue, même classe, ni datée du futur ni trop ancienne.</summary>
+    internal static bool IsUsable(GuestProgressSnapshot saved, string schoolLevel, DateTime nowUtc, TimeSpan lifetime) =>
+        saved.Version == GuestProgressSnapshot.CurrentVersion
+        && string.Equals(saved.SchoolLevel, schoolLevel, StringComparison.Ordinal)
+        && saved.SavedAtUtc <= nowUtc.AddMinutes(5)
+        && nowUtc - saved.SavedAtUtc <= lifetime
+        && saved.Stages is not null;
+
+    /// <summary>
+    /// Étapes reprenables d'une sauvegarde : celles qui existent encore dans la carte de la classe, avec des valeurs
+    /// valides, sans doublon et en nombre borné.
+    /// </summary>
+    internal static async Task<List<GuestStageSnapshot>> UsableStagesAsync(StageService stages, GuestProgressSnapshot saved, CancellationToken cancellationToken)
+    {
+        var known = (await stages.LoadMapAsync(saved.SchoolLevel, cancellationToken))
+            .SelectMany(w => w.Stages).Select(s => s.Code).ToHashSet(StringComparer.Ordinal);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        return saved.Stages.Take(MaxRestoredStages)
+            .Where(s => s is not null && known.Contains(s.Code) && seen.Add(s.Code)
+                && s.BestStars is >= 0 and <= StageScoring.MaxStars && s.BestScorePercent is >= 0 and <= 100 && s.CompletedCount >= 0)
+            .ToList();
+    }
+
+    internal static int RestorableExperience(GuestProgressSnapshot saved) => Math.Clamp(saved.TotalExperience, 0, MaxRestoredExperience);
 
     public async Task<IReadOnlyList<WorldDto>> GetWorldsAsync(GuestSession session, CancellationToken cancellationToken)
     {
@@ -150,7 +175,7 @@ public sealed class GuestPlayService(
             var evaluated = await exercises.EvaluateAsync(
                 new ValidateAnswerRequest(question.Exercise, request.Answer, question.Seed, request.HintUsed),
                 (_, _) => Task.FromResult(attempt),
-                AccessContext.Anonymous,
+                AccessContext.Anonymous.ForOpenStage(), // partie lancée sur une étape ouverte (ADR-0021)
                 session.SchoolLevelCode,
                 cancellationToken);
             question.Record(attempt, evaluated);

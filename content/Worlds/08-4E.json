@@ -5,7 +5,8 @@
     "description": "D'île en île, les puissances et les équations ouvrent les passages.",
     "schoolLevel": "4E",
     "order": 8,
-    "theme": "islands"
+    "theme": "islands",
+    "access": "Free"
   },
   "stages": [
     {

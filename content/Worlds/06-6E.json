@@ -5,7 +5,8 @@
     "description": "Les bateaux chargent leurs marchandises au centième près. Calcule les cargaisons !",
     "schoolLevel": "6E",
     "order": 6,
-    "theme": "harbor"
+    "theme": "harbor",
+    "access": "Free"
   },
   "stages": [
     {

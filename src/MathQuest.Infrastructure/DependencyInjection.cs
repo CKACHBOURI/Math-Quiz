@@ -137,5 +137,20 @@ public static class DependencyInjection
             default:
                 throw new InvalidOperationException($"Billing:Verifier non supporté : {verifier} (None ou Simulated).");
         }
+
+        // Paiement sur le site web (ADR-0023).
+        services.Configure<WebBillingOptions>(configuration.GetSection(WebBillingOptions.SectionName));
+        var webProvider = configuration.GetSection(WebBillingOptions.SectionName).Get<WebBillingOptions>()?.Provider ?? "None";
+        switch (webProvider)
+        {
+            case "None":
+                break;
+            case "Simulated":
+                services.AddSingleton<SimulatedWebPaymentProvider>();
+                services.AddSingleton<IWebPaymentProvider>(sp => sp.GetRequiredService<SimulatedWebPaymentProvider>());
+                break;
+            default:
+                throw new InvalidOperationException($"Billing:Web:Provider non supporté : {webProvider} (None ou Simulated).");
+        }
     }
 }

@@ -2,7 +2,10 @@
 
 ## Poste de développement (sans Docker)
 1. Installer le SDK .NET 10.
-2. `./scripts/test.ps1` puis `./scripts/run.ps1` → http://localhost:5080 (base SQLite `mathquest-dev.db` créée et alimentée au démarrage).
+2. SQL Server local (Developer ou Express, authentification Windows) : `./scripts/publish-localdb.ps1` crée ou met à jour la base
+   `MathQuestDev` sur `localhost` à partir du DACPAC (à relancer après chaque modification du schéma).
+3. `./scripts/test.ps1` puis `./scripts/run.ps1` → http://localhost:5080 (contenus importés au démarrage). Sans SQL Server :
+   `dotnet run --project src/MathQuest.WebApi --launch-profile "http - SQLite (fichier local)"` (base `mathquest-dev.db`).
 
 ## Pile Docker Compose (VPS ou poste avec Docker)
 1. Copier `.env.example` en `deployment/.env` et le compléter (mot de passe SA fort ; `MSSQL_ACCEPT_EULA=Y` seulement après lecture de la licence SQL Server).
@@ -21,6 +24,10 @@ Ordre de démarrage : `sqlserver` (sain) → `db-deploy` (publication du DACPAC)
   `MATHQUEST_DB_USER`/`MATHQUEST_DB_PASSWORD` ; `sa` ne doit servir qu'au déploiement du schéma.
 - Secrets uniquement dans `deployment/.env` (droits 600), jamais dans Git.
 - Sauvegardes chiffrées externalisées et tests de restauration : prévus au lot « Mise en production ».
+
+## Paiements
+Passage des paiements simulés aux paiements réels (Stripe sur le site, App Store et Google Play dans l'application) :
+comptes, adaptateurs, secrets, adresses de notification, recette et mise en ligne → [Paiements.md](Paiements.md).
 
 ## CI/CD
 `deployment/azure-pipelines.yml` : restore, build (avertissements = erreurs), tests + couverture, audit des vulnérabilités NuGet,

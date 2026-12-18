@@ -5,7 +5,8 @@
     "description": "Grimpe le sentier de montagne, lacet après lacet, pour planter ton drapeau au sommet.",
     "schoolLevel": "6E",
     "order": 26,
-    "theme": "mountain"
+    "theme": "mountain",
+    "access": "Premium"
   },
   "stages": [
     {
@@ -14,6 +15,7 @@
       "title": "Le pied de la montagne",
       "description": "Lace tes chaussures : la montée commence en douceur.",
       "challenge": false,
+      "access": "Free",
       "rounds": [
         {
           "count": 4,

@@ -17,11 +17,17 @@ En production seuls les contenus `Published` sont servis ; le jeu de données in
 En développement, `Content:IncludeUnpublished=true` (appsettings.Development.json).
 
 ## Repartir d'une base de développement vierge
-Arrêter l'API et supprimer `src/MathQuest.WebApi/mathquest-dev.db`.
+SQL Server : arrêter l'API, supprimer la base `MathQuestDev` (SSMS, ou `sqlcmd -S localhost -E -Q "DROP DATABASE MathQuestDev"`),
+puis `./scripts/publish-localdb.ps1`. SQLite (profil `http - SQLite (fichier local)`) : supprimer `src/MathQuest.WebApi/mathquest-dev.db`.
+
+## « Invalid object name » / erreur de connexion à SQL Server au démarrage
+Le développement utilise la base `MathQuestDev` du SQL Server local (`localhost`, authentification Windows). Vérifier que le
+service `MSSQLSERVER` est démarré, puis publier le schéma : `./scripts/publish-localdb.ps1` (aussi après chaque modification
+d'un script SQL). Sans SQL Server, utiliser le profil `http - SQLite (fichier local)`.
 
 ## « no such table » au démarrage en développement
 
-La base SQLite de développement (`src/MathQuest.WebApi/mathquest-dev.db`) est créée par `EnsureCreated`, qui n'ajoute pas les
+Avec le profil SQLite, la base de développement (`src/MathQuest.WebApi/mathquest-dev.db`) est créée par `EnsureCreated`, qui n'ajoute pas les
 tables d'un schéma modifié (erreur `no such table`). En développement, `Database:RecreateOutdatedSqlite` (activé dans
 `appsettings.Development.json`) détecte une base périmée au démarrage, la supprime et la recrée : les comptes de test sont perdus,
 le contenu est réimporté. Sans cette option : arrêter l'API, supprimer `mathquest-dev.db*` puis relancer.
@@ -35,9 +41,10 @@ ouvrir le dernier fichier `.eml` et suivre le lien. Les achats se simulent avec 
 
 | Profil | Usage |
 |---|---|
-| `http` / `https` | Développement courant : SQLite, contenus importés, e-mails dans `dev-mail/`, achats simulés |
+| `http` / `https` | Développement courant : SQL Server local (`localhost`, base `MathQuestDev`), contenus importés, e-mails dans `dev-mail/`, achats simulés |
+| `http - SQLite (fichier local)` | Comme `http`, sur une base SQLite (`mathquest-dev.db`) : sans SQL Server |
 | `http - sans confirmation d'e-mail` | Comme `http`, mais connexion possible juste après l'inscription (tests rapides) |
-| `http - SQL Server LocalDB` | Vrai SQL Server local (base `MathQuestDev`). Exécuter d'abord `./scripts/publish-localdb.ps1`, et à nouveau après chaque modification du schéma |
+| `http - SQL Server LocalDB` | SQL Server LocalDB (base `MathQuestDev`). Exécuter d'abord `./scripts/publish-localdb.ps1 -Instance '(localdb)\MSSQLLocalDB'`, et à nouveau après chaque modification du schéma |
 | `http - OpenAPI` | Ouvre la description OpenAPI de l'API (`/openapi/v1.json`) |
 
-Avec LocalDB, les tables se consultent dans l'Explorateur d'objets SQL Server de Visual Studio ou dans SSMS : serveur `(localdb)\MSSQLLocalDB`.
+Les tables se consultent dans l'Explorateur d'objets SQL Server de Visual Studio ou dans SSMS : serveur `localhost` (ou `(localdb)\MSSQLLocalDB` pour LocalDB).

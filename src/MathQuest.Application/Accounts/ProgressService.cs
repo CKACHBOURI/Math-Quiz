@@ -33,17 +33,20 @@ public sealed class ProgressService(
     /// </summary>
     internal Task<(ChildAnswerResultDto Result, EvaluatedAnswer Evaluated)> SubmitStageAnswerAsync(
         Guid parentAccountId, Guid childId, ValidateAnswerRequest request, int attemptNumber, CancellationToken cancellationToken) =>
-        RecordAnswerAsync(parentAccountId, childId, request, (_, _) => Task.FromResult(attemptNumber), cancellationToken);
+        // La partie n'a pu être lancée que sur une étape ouverte : ses exercices sont jouables (ADR-0021).
+        RecordAnswerAsync(parentAccountId, childId, request, (_, _) => Task.FromResult(attemptNumber), cancellationToken, unlockedByStage: true);
 
     private async Task<(ChildAnswerResultDto Result, EvaluatedAnswer Evaluated)> RecordAnswerAsync(
         Guid parentAccountId,
         Guid childId,
         ValidateAnswerRequest request,
         Func<ExerciseInstance, CancellationToken, Task<int>> attemptNumberFor,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool unlockedByStage = false)
     {
         var child = await family.GetOwnedChildAsync(parentAccountId, childId, cancellationToken);
         var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
+        if (unlockedByStage) access = access.ForOpenStage();
         var evaluated = await exercises.EvaluateAsync(request, attemptNumberFor, access, child.SchoolLevelCode, cancellationToken);
         var result = evaluated.Result;
 

@@ -5,7 +5,8 @@
     "description": "Les habitants du village comptent sur toi pour réciter les tables et partager les récoltes.",
     "schoolLevel": "CE2",
     "order": 3,
-    "theme": "village"
+    "theme": "village",
+    "access": "Free"
   },
   "stages": [
     {

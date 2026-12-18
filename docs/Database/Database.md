@@ -1,7 +1,8 @@
 # Base de données
 
 - Moteur cible : SQL Server 2025 (Express au démarrage) ; projet `src/MathQuest.Database` (DACPAC, ADR-0003).
-- Développement et tests : SQLite via EF Core (ADR-0004).
+- Développement : SQL Server local, base `MathQuestDev` sur `localhost`, schéma publié par `./scripts/publish-localdb.ps1`
+  (SQLite possible avec le profil `http - SQLite (fichier local)`). Tests d'intégration : SQLite en mémoire (ADR-0004).
 - Collation par défaut : `French_100_CI_AS_SC_UTF8`.
 
 ## Schéma `Education` (lot 1)
@@ -51,7 +52,7 @@ erDiagram
 ## Schéma `Gaming` et progression par stage (lot 3)
 
 - `Gaming.World` : monde (code, titre, niveau scolaire, ordre, thème). `Gaming.Stage` : stage d'un monde (ordre, manches
-  `RoundsJson` contrôlées par `ISJSON`, nombre de questions 1–15, `AccessTier`). Importés depuis `content/Worlds`.
+  `RoundsJson` contrôlées par `ISJSON`, nombre de questions 1–15, `AccessTier` déduit de l'offre de l'aventure, ADR-0021). Importés depuis `content/Worlds`.
 - `Progress.StageProgress` : meilleur résultat d'un enfant par stage (étoiles 0–5, score, parties, première réussite), unique par (enfant, stage).
 - `Progress.StageRun` : parties ; `QuestionsJson` conserve exercice, seed, essais et correction de chaque question (pour le bilan final, ADR-0017). Aucune réponse saisie n'est stockée.
 - Les deux tables `Progress` sont supprimées en cascade avec le profil enfant.

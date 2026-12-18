@@ -5,7 +5,8 @@
     "description": "Pour franchir la rivière, il faut diviser juste et mesurer chaque pont.",
     "schoolLevel": "CM1",
     "order": 4,
-    "theme": "river"
+    "theme": "river",
+    "access": "Free"
   },
   "stages": [
     {

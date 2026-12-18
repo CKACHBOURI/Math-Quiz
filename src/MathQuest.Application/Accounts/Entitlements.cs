@@ -29,6 +29,15 @@ public sealed record AccessContext(Guid? ParentAccountId, bool HasPremium)
 {
     public static AccessContext Anonymous { get; } = new(null, false);
 
+    /// <summary>
+    /// Accès donné par une étape ouverte (ADR-0021) : l'offre est décidée par l'étape, donc ses exercices se jouent même
+    /// s'ils sont marqués Premium dans le catalogue. Le serveur ne le pose qu'après avoir vérifié les verrous de l'étape.
+    /// </summary>
+    public bool UnlockedByStage { get; init; }
+
+    /// <summary>Droits pour jouer les exercices d'une étape dont l'ouverture vient d'être vérifiée.</summary>
+    internal AccessContext ForOpenStage() => this with { UnlockedByStage = true };
+
     public string PlanName => HasPremium ? "Premium" : "Free";
 }
 

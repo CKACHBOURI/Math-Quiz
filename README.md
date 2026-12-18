@@ -12,7 +12,8 @@ Prérequis : SDK .NET 10 (`global.json`).
 
 ```powershell
 ./scripts/test.ps1     # compile et exécute les ~250 tests
-./scripts/run.ps1      # API + page de test sur http://localhost:5080 (SQLite local)
+./scripts/publish-localdb.ps1  # crée / met à jour la base MathQuestDev sur le SQL Server local (DACPAC)
+./scripts/run.ps1      # API + page de test sur http://localhost:5080 (SQL Server local)
 ```
 
 Sous Linux/macOS : `./scripts/test.sh` puis `./scripts/run.sh`.

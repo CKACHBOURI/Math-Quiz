@@ -228,7 +228,7 @@ public sealed class ExerciseService(IApplicationDbContext db, IMemoryCache cache
                 e.Code, e.Kind, e.Version, e.RowVersion, e.DefinitionJson, e.Skill!.Code, e.Skill.Chapter!.SchoolLevel!.Code, e.AccessTier))
             .FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException($"Exercice '{code}' introuvable.");
-        if (row.AccessTier == AccessTier.Premium && !access.HasPremium)
+        if (row.AccessTier == AccessTier.Premium && !access.HasPremium && !access.UnlockedByStage)
         {
             throw new PremiumRequiredException($"L'exercice '{code}' est réservé aux abonnés.");
         }

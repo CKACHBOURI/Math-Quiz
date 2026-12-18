@@ -33,4 +33,5 @@ une progression gardée par le navigateur ne doit pas permettre d'ouvrir des ét
   pourrait rapporter de nouveau des points. Les seeds étant tirées au hasard, c'est rare et accepté.
 - Si les clés de protection des données changent (perte du dossier `DataProtection:KeysPath`), les sauvegardes existantes
   sont ignorées : l'invité repart de zéro.
-- Non fait : rattacher une sauvegarde invité à un profil enfant à la création du compte ; sauvegarde dans le client Unity.
+- Reprise dans un profil enfant à la création du compte : voir [ADR-0020](0020-reprise-partie-invite-compte.md).
+- Non fait : sauvegarde dans le client Unity.

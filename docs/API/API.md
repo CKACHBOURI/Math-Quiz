@@ -59,6 +59,7 @@ de mot de passe. Limite de débit dédiée (`RateLimiting:AuthenticationPermitPe
 | GET / POST | `/children` | Liste ; création `{ displayName, schoolLevel, avatarCode }` (409 `child-profile-limit-free` au-delà de l'offre) |
 | GET / PUT / DELETE | `/children/{id}` | Consultation, modification, suppression définitive |
 | GET | `/children/{id}/progress` | XP total, nombre de réponses, progression par compétence |
+| POST | `/children/{id}/guest-progress` | `{ save }` (sauvegarde de `GET /guest/save`) → `{ stagesImported, starsImported, totalExperience }` : reprend une partie invité dans un profil **qui n'a pas encore joué** (ADR-0020). 400 sauvegarde illisible ou modifiée, 409 `guest-save-level-mismatch` (autre classe), `guest-save-expired` (plus de 90 jours), `child-has-progress` |
 | POST | `/children/{id}/answers` | Même corps que `/exercises/validate` ; corrige et enregistre. Le numéro d'essai est compté par le serveur à partir de l'historique de l'enfant pour cette instance ; réponse attendue révélée après réussite ou au 2e essai. Une instance (code + seed) ne rapporte des XP qu'une fois (`alreadyRewarded`) |
 
 Un profil d'une autre famille répond 404.
@@ -86,6 +87,7 @@ création demandent l'en-tête `X-Guest-Session: <token>` ; session absente, inc
 |---|---|---|
 | POST | `/guest/sessions` | `{ schoolLevel, save? }` → 201 `{ token, schoolLevel, totalExperience, idleTimeoutMinutes, restored }`. Le jeton (256 bits) est secret. `save` : sauvegarde renvoyée par `GET /guest/save` ; reprise si elle est intacte, de la même classe et de moins de 90 jours (`restored: true`), ignorée sinon. 400 si la classe est inconnue, 503 si le mode invité est fermé ou saturé. Limité comme l'authentification |
 | GET | `/guest/session` | Classe et XP de la session |
+| POST | `/guest/save/preview` | `{ save }` → `{ schoolLevel, stages, stars, totalExperience, savedAtUtc }` : ce qu'un profil reprendrait (ADR-0020). 400 si la sauvegarde est illisible, modifiée ou trop ancienne |
 | GET | `/guest/save` | `{ save, schoolLevel, savedAtUtc }` : progression de la session (étoiles, parties, XP), chiffrée et signée par le serveur, que le navigateur garde pour la reprendre plus tard (ADR-0019) |
 | DELETE | `/guest/session` | Termine la session et efface sa progression (204) |
 | GET | `/guest/worlds` | Même carte que `/children/{id}/worlds` ; les stages Premium sont verrouillés `premium` |
@@ -103,3 +105,15 @@ Réglages : section `GuestSessions` (`Enabled`, `MaxSessions` = 5000, `IdleTimeo
 
 Non inclus : vérification réelle auprès de l'App Store et de Google Play (seul le vérificateur simulé de développement existe),
 synchronisation hors ligne, administration (routes du cahier des charges §17).
+
+## Paiement sur le site web (ADR-0023)
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/billing/web/plans` | Formules `[{ code, label }]` (sans prix : affichés par le prestataire) ; vide si le paiement web est désactivé |
+| POST | `/billing/web/checkout` 🔒 | `{ plan, acceptImmediateAccess }` → `{ url }` de la page de paiement du prestataire. `acceptImmediateAccess` obligatoire (renonciation au délai de rétractation, enregistrée comme consentement `ImmediateAccessWaiver`). 400 formule inconnue ou renonciation absente, 409 `already-premium`, 503 paiement web indisponible |
+| POST | `/billing/web/notifications` | Notification signée du prestataire (en-tête de signature propre au prestataire) : crée ou met à jour l'abonnement `Web`. 400 si la signature est invalide |
+
+Réglages : `Billing:Web:Provider` (`None` par défaut, `Simulated` en développement — interdit en production),
+`Billing:Web:PublicBaseUrl` (adresses de retour), `Billing:Web:Plans`. Avec le prestataire simulé, la page de paiement
+est servie par l'API (`/billing/web/simulated/{session}`, hors OpenAPI). `/subscription/purchases` refuse le canal `Web`.

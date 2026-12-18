@@ -24,6 +24,13 @@ internal static class GuestEndpoints
             .RequireRateLimiting(RateLimitPolicies.Authentication)
             .WithName("CreateGuestSession").WithSummary("Ouvre une session invité pour une classe, en reprenant éventuellement une sauvegarde (aucune donnée personnelle).");
 
+        group.MapPost("/save/preview", async (GuestSavePreviewRequest request, GuestPlayService guests, GuestSaveProtector saves, CancellationToken ct) =>
+                await guests.PreviewAsync(saves.TryUnprotect(request.Save), ct) is { } preview
+                    ? Results.Ok(preview)
+                    : Results.Problem(statusCode: StatusCodes.Status400BadRequest, title: "Sauvegarde invité illisible, modifiée ou trop ancienne."))
+            .RequireRateLimiting(RateLimitPolicies.Authentication)
+            .WithName("PreviewGuestSave").WithSummary("Résumé d'une sauvegarde invité : classe, étapes, étoiles et points qu'un profil reprendrait (ADR-0020).");
+
         group.MapGet("/save", (HttpRequest http, GuestSessionStore store, GuestPlayService guests, GuestSaveProtector saves, CancellationToken ct) =>
                 WithSessionAsync(http, store, async session =>
                 {

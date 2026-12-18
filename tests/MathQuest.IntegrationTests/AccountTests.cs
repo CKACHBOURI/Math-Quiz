@@ -236,12 +236,14 @@ public sealed partial class AccountTests(AccountsApiFactory factory) : IClassFix
         {
             ["Email:Mode"] = "PickupDirectory",
             ["Billing:Verifier"] = "Simulated",
+            ["Billing:Web:Provider"] = "Simulated",
             ["Accounts:RequireConfirmedEmail"] = "false",
             ["Content:IncludeUnpublished"] = "true",
         }).Build();
         var error = Assert.Throws<InvalidOperationException>(() => ProductionGuards.Check(unsafeConfig));
         Assert.Contains("Simulated", error.Message, StringComparison.Ordinal);
         Assert.Contains("KeysPath", error.Message, StringComparison.Ordinal);
+        Assert.Contains("Billing:Web:Provider", error.Message, StringComparison.Ordinal);
 
         var safeConfig = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {

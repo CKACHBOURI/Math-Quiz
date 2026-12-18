@@ -122,6 +122,8 @@ api.MapExerciseEndpoints();
 api.MapAccountEndpoints();
 api.MapChildEndpoints();
 api.MapSubscriptionEndpoints();
+api.MapWebBillingEndpoints();
+if (app.Configuration["Billing:Web:Provider"] == "Simulated") api.MapSimulatedCheckoutEndpoints();
 api.MapGuestEndpoints();
 
 using (var scope = app.Services.CreateScope())
@@ -142,6 +144,7 @@ internal static class ProductionGuards
         var errors = new List<string>();
         if (configuration["Email:Mode"] is not (null or "Smtp")) errors.Add("Email:Mode doit valoir Smtp en production.");
         if (configuration["Billing:Verifier"] == "Simulated") errors.Add("Billing:Verifier=Simulated est interdit en production.");
+        if (configuration["Billing:Web:Provider"] == "Simulated") errors.Add("Billing:Web:Provider=Simulated est interdit en production.");
         if (!configuration.GetValue("Accounts:RequireConfirmedEmail", true)) errors.Add("Accounts:RequireConfirmedEmail doit rester activé en production.");
         if (string.IsNullOrWhiteSpace(configuration["DataProtection:KeysPath"])) errors.Add("DataProtection:KeysPath est obligatoire en production.");
         if (configuration.GetValue<bool>("Content:IncludeUnpublished")) errors.Add("Content:IncludeUnpublished est interdit en production.");

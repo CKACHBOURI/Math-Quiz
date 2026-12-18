@@ -5,7 +5,8 @@
     "description": "Sur ces îles, le hasard a ses règles : apprends à les prévoir.",
     "schoolLevel": "3E",
     "order": 19,
-    "theme": "islands"
+    "theme": "islands",
+    "access": "Premium"
   },
   "stages": [
     {
@@ -14,6 +15,7 @@
       "title": "Le ponton du départ",
       "description": "Reprends des forces avec les calculs de ta première aventure.",
       "challenge": false,
+      "access": "Free",
       "rounds": [
         {
           "count": 5,

@@ -40,15 +40,18 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         });
         var ce2 = worlds[0];
         Assert.False(ce2.Locked);
-        Assert.All(ce2.Stages.Take(4), s => Assert.Equal("Free", s.AccessTier));
+        // Offre par aventure (ADR-0021) : la première aventure de la classe est entièrement gratuite, défi final compris.
+        Assert.All(ce2.Stages, s => Assert.Equal("Free", s.AccessTier));
         Assert.True(ce2.Stages[3].IsChallenge);
         Assert.Equal("CE2-S4", ce2.Stages[7].Code);
 
         var second = worlds[1];
         Assert.True(second.Locked);
-        Assert.All(second.Stages.Take(2), s => Assert.Equal("Free", s.AccessTier));
+        // Les aventures suivantes sont Premium, sauf leur première étape (avant-goût).
+        Assert.Equal("Free", second.Stages[0].AccessTier);
+        Assert.All(second.Stages.Skip(1), s => Assert.Equal("Premium", s.AccessTier));
         Assert.Equal("previous-world", second.Stages[0].LockReason);
-        Assert.Equal("premium", second.Stages[2].LockReason);
+        Assert.Equal("premium", second.Stages[1].LockReason);
         Assert.True(ce2.IsRecommended);
         Assert.Equal("CE2", ce2.SchoolLevel);
         Assert.Equal(40, ce2.MaxStars); // 8 étapes × 5 étoiles
@@ -59,8 +62,9 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.False(ce2.Stages[0].Locked);
         Assert.Equal("Free", ce2.Stages[0].AccessTier);
         Assert.Equal("previous-stage", ce2.Stages[1].LockReason);
-        Assert.Equal("Premium", ce2.Stages[4].AccessTier);
-        Assert.Equal("premium", ce2.Stages[4].LockReason);
+        Assert.Equal("Free", ce2.Stages[4].AccessTier);
+        Assert.Equal("previous-stage", ce2.Stages[4].LockReason);
+        Assert.DoesNotContain(ce2.Stages, s => s.LockReason == "premium");
         Assert.Equal("previous-stage", ce2.Stages[2].LockReason);
     }
 
@@ -123,7 +127,7 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.Equal(5, ce2.Stages[0].BestStars);
         Assert.Equal(1, ce2.Stages[0].CompletedCount);
         Assert.False(ce2.Stages[1].Locked);
-        Assert.Equal("premium", ce2.Stages[4].LockReason);
+        Assert.Equal("previous-stage", ce2.Stages[2].LockReason);
 
         // Progression enregistrée : profil (XP) et export RGPD.
         var profile = await client.GetFromJsonAsync<ChildProfileDto>($"/api/v1/children/{child.Id}", Json);
@@ -221,7 +225,8 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         var previous = await client.PostAsync(new Uri($"/api/v1/children/{child.Id}/stages/CE2-S2/runs", UriKind.Relative), null);
         Assert.Equal(HttpStatusCode.Conflict, previous.StatusCode);
 
-        var premium = await client.PostAsync(new Uri($"/api/v1/children/{child.Id}/stages/CE2-S3/runs", UriKind.Relative), null);
+        // Étape Premium (2e étape de la 2e aventure) : refusée sans abonnement, avant même le verrou de l'aventure.
+        var premium = await client.PostAsync(new Uri($"/api/v1/children/{child.Id}/stages/CE2-A2-S2/runs", UriKind.Relative), null);
         Assert.Equal(HttpStatusCode.Forbidden, premium.StatusCode);
 
         var unknown = await client.PostAsync(new Uri($"/api/v1/children/{child.Id}/stages/NOPE/runs", UriKind.Relative), null);
@@ -231,10 +236,44 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
             new SubmitPurchaseRequest("GooglePlay", "mathquest.premium.monthly", $"sim:{Guid.NewGuid():N}:30"));
         Assert.Equal(HttpStatusCode.OK, purchase.StatusCode);
 
-        // Premium ouvre l'accès au contenu, mais l'ordre des stages reste à respecter.
-        var ce2 = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
-        Assert.Equal("previous-stage", ce2.Stages[4].LockReason);
-        Assert.All(ce2.Stages, s => Assert.NotEqual("premium", s.LockReason));
+        // Premium ouvre l'accès au contenu, mais l'ordre des stages et des aventures reste à respecter.
+        var worlds = await GetWorldsAsync(client, child.Id);
+        Assert.Equal("previous-stage", worlds[0].Stages[4].LockReason);
+        Assert.All(worlds.SelectMany(w => w.Stages), s => Assert.NotEqual("premium", s.LockReason));
+        Assert.Equal("previous-world", worlds[1].Stages[1].LockReason);
+    }
+
+    [Fact]
+    public async Task FreeAccount_PlaysTheWholeFirstAdventure_EvenPremiumCatalogExercises_OnlyThroughItsStages()
+    {
+        var (client, _) = await factory.CreateParentAsync();
+        var child = await CreateChildAsync(client, "CE2");
+        var island = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2");
+
+        // Toutes les étapes avant le défi final sont réussies (enregistrées directement) : le défi s'ouvre.
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<MathQuestDbContext>();
+            foreach (var stage in island.Stages.Take(7))
+            {
+                var passed = ChildStageProgress.Start(child.Id, stage.Code);
+                passed.RegisterCompletion(3, 60, DateTime.UtcNow);
+                db.StageProgress.Add(passed);
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        // Le défi final (CE2-S4) contient CE2-MUL-T02, Premium dans le catalogue : l'étape gratuite donne l'accès (ADR-0021).
+        var challenge = island.Stages[7];
+        Assert.True(challenge.IsChallenge);
+        var run = await StartAsync(client, child.Id, challenge.Code);
+        Assert.Contains(run.Questions, q => q.Code == "CE2-MUL-T02");
+        for (var i = 0; i < run.QuestionCount; i++) await AnswerAsync(client, child.Id, run.RunId, new StageAnswerRequest(i, "999999"));
+
+        // Hors d'une étape, l'exercice garde son offre du catalogue : refusé sans abonnement.
+        var direct = await client.PostAsJsonAsync($"/api/v1/children/{child.Id}/answers", new ValidateAnswerRequest("CE2-MUL-T02", "1", 1));
+        Assert.Equal(HttpStatusCode.Forbidden, direct.StatusCode);
     }
 
     [Fact]
@@ -247,8 +286,8 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
         Assert.Equal(HttpStatusCode.Conflict, refused.StatusCode);
         Assert.Contains("aventure précédente", await refused.Content.ReadAsStringAsync(), StringComparison.Ordinal);
 
-        // Le défi final de la 1re aventure (CE2-S4) est Premium : sa réussite est enregistrée directement,
-        // pour ne tester ici que le verrou entre aventures.
+        // La réussite du défi final de la 1re aventure (CE2-S4) est enregistrée directement, pour ne tester ici que le
+        // verrou entre aventures.
         using (var scope = factory.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<MathQuestDbContext>();
@@ -260,8 +299,8 @@ public sealed partial class StageTests(AccountsApiFactory factory) : IClassFixtu
 
         var second = (await GetWorldsAsync(client, child.Id)).Single(w => w.Code == "W-CE2-2");
         Assert.False(second.Locked);
-        Assert.False(second.Stages[0].Locked);
-        Assert.Equal("previous-stage", second.Stages[1].LockReason);
+        Assert.False(second.Stages[0].Locked); // première étape gratuite (avant-goût)
+        Assert.Equal("premium", second.Stages[1].LockReason); // la suite demande l'abonnement
         await StartAsync(client, child.Id, "CE2-A2-S1");
 
         // Même chaîne pour la suite : la montagne s'ouvre après le défi de l'océan, le désert reste fermé.

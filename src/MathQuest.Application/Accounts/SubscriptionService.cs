@@ -48,7 +48,8 @@ public sealed class SubscriptionService(
 {
     public async Task<SubscriptionDto> SubmitPurchaseAsync(Guid parentAccountId, SubmitPurchaseRequest request, CancellationToken cancellationToken)
     {
-        if (!Enum.TryParse<StoreKind>(request.Store, ignoreCase: false, out var store) || !Enum.IsDefined(store))
+        // Les achats in-app viennent des boutiques ; un abonnement web n'arrive que par le prestataire de paiement (ADR-0023).
+        if (!Enum.TryParse<StoreKind>(request.Store, ignoreCase: false, out var store) || !Enum.IsDefined(store) || store == StoreKind.Web)
         {
             throw RequestValidationException.For("store", "Valeurs possibles : AppStore, GooglePlay.");
         }

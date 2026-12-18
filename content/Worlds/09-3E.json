@@ -5,7 +5,8 @@
     "description": "La dernière forteresse : fonctions, probabilités et Thalès gardent ses portes.",
     "schoolLevel": "3E",
     "order": 9,
-    "theme": "citadel"
+    "theme": "citadel",
+    "access": "Free"
   },
   "stages": [
     {

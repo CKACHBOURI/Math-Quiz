@@ -110,6 +110,12 @@ public sealed class WorldItem
     public required string SchoolLevel { get; init; }
     public int Order { get; init; }
     public required string Theme { get; init; }
+
+    /// <summary>
+    /// Offre de l'aventure (ADR-0021) : « Free » ou « Premium » (par défaut). Elle s'applique à toutes ses étapes, sauf
+    /// celles qui déclarent leur propre <see cref="StageItem.Access"/>.
+    /// </summary>
+    public string? Access { get; init; }
 }
 
 public sealed class StageItem
@@ -119,6 +125,10 @@ public sealed class StageItem
     public required string Title { get; init; }
     public string? Description { get; init; }
     public bool Challenge { get; init; }
+
+    /// <summary>Exception à l'offre de l'aventure pour cette étape (ex. première étape gratuite comme avant-goût).</summary>
+    public string? Access { get; init; }
+
     public List<RoundItem> Rounds { get; init; } = [];
 }
 

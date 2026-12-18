@@ -109,8 +109,15 @@ public sealed partial class ContentImporter(IApplicationDbContext db, ILogger<Co
         world.Order = item.Order;
         world.Theme = item.Theme;
 
+        // Offre de l'aventure (ADR-0021) : elle décide de l'accès aux étapes, pas les exercices qu'elles contiennent.
+        if (!TryParseAccess(item.Access, AccessTier.Premium, out var worldTier))
+        {
+            errors.Add($"{name} : offre '{item.Access}' inconnue (Free ou Premium).");
+            return (0, 0);
+        }
+
         var exercises = await db.Exercises.AsNoTracking()
-            .Select(e => new { e.Code, e.Kind, e.AccessTier })
+            .Select(e => new { e.Code, e.Kind })
             .ToDictionaryAsync(e => e.Code, StringComparer.Ordinal, cancellationToken);
         var orders = new HashSet<int>();
         var imported = 0;
@@ -123,7 +130,7 @@ public sealed partial class ContentImporter(IApplicationDbContext db, ILogger<Co
             if (stageItem.Rounds.Count == 0) stageErrors.Add("aucune manche");
 
             var questionCount = 0;
-            var tier = AccessTier.Free;
+            if (!TryParseAccess(stageItem.Access, worldTier, out var tier)) stageErrors.Add($"offre '{stageItem.Access}' inconnue (Free ou Premium)");
             foreach (var round in stageItem.Rounds)
             {
                 if (!exercises.TryGetValue(round.Exercise, out var exercise))
@@ -135,7 +142,6 @@ public sealed partial class ContentImporter(IApplicationDbContext db, ILogger<Co
                 var maxCount = exercise.Kind == ExerciseKind.Fixed ? 1 : 10;
                 if (round.Count < 1 || round.Count > maxCount) stageErrors.Add($"'{round.Exercise}' : nombre {round.Count} hors de 1–{maxCount}");
                 questionCount += round.Count;
-                if (exercise.AccessTier == AccessTier.Premium) tier = AccessTier.Premium;
             }
 
             if (questionCount > 15) stageErrors.Add($"{questionCount} questions (15 maximum)");
@@ -165,6 +171,13 @@ public sealed partial class ContentImporter(IApplicationDbContext db, ILogger<Co
         }
 
         return (1, imported);
+    }
+
+    /// <summary>Offre lue dans un fichier de contenu ; absente, elle vaut <paramref name="fallback"/>.</summary>
+    private static bool TryParseAccess(string? value, AccessTier fallback, out AccessTier tier)
+    {
+        tier = fallback;
+        return value is null || (Enum.TryParse(value, ignoreCase: false, out tier) && Enum.IsDefined(tier));
     }
 
     private static bool IsThemeKey(string theme) =>

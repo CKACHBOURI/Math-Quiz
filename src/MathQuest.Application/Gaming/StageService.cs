@@ -113,13 +113,13 @@ public sealed class StageService(
                     var seed = (long)RandomNumberGenerator.GetInt32(int.MaxValue);
                     // La seed reste côté serveur : la partie se joue par numéro de question. Envoyée au client, elle
                     // permettrait de recalculer la réponse ou de la faire corriger ailleurs avant de répondre.
-                    var generated = (await exercises.GenerateAsync(new GenerateExercisesRequest(round.Exercise, seed, 1), access, cancellationToken))[0];
+                    var generated = (await exercises.GenerateAsync(new GenerateExercisesRequest(round.Exercise, seed, 1), access.ForOpenStage(), cancellationToken))[0];
                     playable.Add(generated with { Seed = null });
                     questions.Add(new RunQuestion { Exercise = round.Exercise, Seed = seed });
                 }
                 else
                 {
-                    playable.Add(await exercises.GetFixedAsync(round.Exercise, access, cancellationToken));
+                    playable.Add(await exercises.GetFixedAsync(round.Exercise, access.ForOpenStage(), cancellationToken));
                     questions.Add(new RunQuestion { Exercise = round.Exercise });
                 }
             }

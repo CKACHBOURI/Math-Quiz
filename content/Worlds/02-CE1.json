@@ -5,7 +5,8 @@
     "description": "Sous les grands arbres, les dizaines se rangent par paquets. Trouve ton chemin entre les troncs.",
     "schoolLevel": "CE1",
     "order": 2,
-    "theme": "forest"
+    "theme": "forest",
+    "access": "Free"
   },
   "stages": [
     {

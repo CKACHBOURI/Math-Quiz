@@ -2,11 +2,17 @@ using MathQuest.Domain.Common;
 
 namespace MathQuest.Domain.Billing;
 
-/// <summary>Boutique d'applications ayant encaissé l'abonnement. MathQuest ne traite jamais de données bancaires.</summary>
+/// <summary>
+/// Canal ayant encaissé l'abonnement : boutique d'applications, ou paiement en ligne sur le site (prestataire de paiement,
+/// ADR-0023). MathQuest ne traite jamais de données bancaires.
+/// </summary>
 public enum StoreKind
 {
     AppStore,
     GooglePlay,
+
+    /// <summary>Paiement sur le site web, encaissé par le prestataire de paiement (page de paiement hébergée).</summary>
+    Web,
 }
 
 public enum SubscriptionStatus

@@ -27,6 +27,8 @@ public static class DependencyInjection
         services.AddOptions<GuestSessionOptions>();
         services.AddSingleton<GuestSessionStore>();
         services.AddScoped<GuestPlayService>();
+        services.AddScoped<GuestTransferService>();
+        services.AddScoped<WebBillingService>();
         return services;
     }
 }

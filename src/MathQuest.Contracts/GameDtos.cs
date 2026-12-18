@@ -98,5 +98,17 @@ public sealed record GuestSessionDto(string Token, string SchoolLevel, int Total
 /// </summary>
 public sealed record GuestSaveDto(string Save, string SchoolLevel, DateTime SavedAtUtc);
 
+/// <summary>Demande de résumé d'une sauvegarde invité (pour que le parent choisisse de la reprendre ou non).</summary>
+public sealed record GuestSavePreviewRequest(string Save);
+
+/// <summary>Résumé d'une sauvegarde invité : classe, étapes jouées, étoiles et points (aucune donnée personnelle).</summary>
+public sealed record GuestSavePreviewDto(string SchoolLevel, int Stages, int Stars, int TotalExperience, DateTime SavedAtUtc);
+
+/// <summary>Reprise d'une partie invité dans un profil enfant neuf : la sauvegarde renvoyée telle quelle (ADR-0020).</summary>
+public sealed record GuestProgressImportRequest(string Save);
+
+/// <summary>Résultat de la reprise : étapes reprises, étoiles et points d'expérience du profil.</summary>
+public sealed record GuestProgressImportDto(int StagesImported, int StarsImported, int TotalExperience);
+
 public sealed record StageProgressDto(
     string StageCode, int BestStars, int BestScorePercent, int CompletedCount, DateTime? FirstPassedAtUtc, DateTime LastPlayedAtUtc);

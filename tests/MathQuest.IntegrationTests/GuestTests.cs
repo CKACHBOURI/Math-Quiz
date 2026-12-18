@@ -27,7 +27,8 @@ public sealed class GuestTests(MathQuestApiFactory factory) : IClassFixture<Math
         var island = worlds[0];
         Assert.False(island.Stages[0].Locked);
         Assert.Equal("previous-stage", island.Stages[1].LockReason);
-        Assert.Equal("premium", island.Stages[4].LockReason);
+        Assert.Equal("previous-stage", island.Stages[4].LockReason); // 1re aventure entièrement gratuite (ADR-0021)
+        Assert.Equal("premium", worlds[1].Stages[1].LockReason);
 
         var run = await StartAsync(client, "CE2-S1");
         Assert.All(run.Questions, q => Assert.Null(q.Seed)); // les seeds restent sur le serveur, comme pour un enfant
@@ -87,8 +88,9 @@ public sealed class GuestTests(MathQuestApiFactory factory) : IClassFixture<Math
     public async Task Guest_CannotOpenPremiumOrLockedStages()
     {
         var (client, _) = await StartGuestAsync("CE2");
-        var stages = (await GetWorldsAsync(client))[0].Stages;
-        var premiumCode = stages.First(s => s.LockReason == "premium").Code;
+        var worlds = await GetWorldsAsync(client);
+        var stages = worlds[0].Stages;
+        var premiumCode = worlds.SelectMany(w => w.Stages).First(s => s.LockReason == "premium").Code;
         var premium = await client.PostAsync(new Uri($"/api/v1/guest/stages/{premiumCode}/runs", UriKind.Relative), null);
         Assert.Equal(HttpStatusCode.Forbidden, premium.StatusCode);
         var locked = await client.PostAsync(new Uri($"/api/v1/guest/stages/{stages[1].Code}/runs", UriKind.Relative), null);
@@ -162,7 +164,7 @@ public sealed class GuestTests(MathQuestApiFactory factory) : IClassFixture<Math
         var island = (await GetWorldsAsync(restored))[0];
         Assert.Equal(5, island.Stages[0].BestStars);
         Assert.False(island.Stages[1].Locked);
-        Assert.Equal("premium", island.Stages[4].LockReason); // les verrous restent décidés par le serveur
+        Assert.Equal("previous-stage", island.Stages[2].LockReason); // les verrous restent décidés par le serveur
         await StartAsync(restored, "CE2-S2");
     }
 

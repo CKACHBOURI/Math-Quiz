@@ -64,6 +64,9 @@ services:
       Email__SmtpPassword: ${MATHQUEST_SMTP_PASSWORD}
       # « None » tant que les vérificateurs App Store / Google Play ne sont pas implémentés (Simulated est refusé en production).
       Billing__Verifier: ${MATHQUEST_BILLING_VERIFIER:-None}
+      # Paiement sur le site (ADR-0023) : « None » tant que l'adaptateur Stripe n'est pas livré (voir docs/Deployment/Paiements.md).
+      Billing__Web__Provider: ${MATHQUEST_BILLING_WEB_PROVIDER:-None}
+      Billing__Web__PublicBaseUrl: ${MATHQUEST_SITE_BASE_URL:-}
     volumes:
       - ../content:/content:ro
       - dpkeys:/keys

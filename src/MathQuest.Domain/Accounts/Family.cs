@@ -109,6 +109,12 @@ public enum ConsentType
 
     /// <summary>Attestation d'être majeur et titulaire de l'autorité parentale (ou représentant légal).</summary>
     ParentalAuthority,
+
+    /// <summary>
+    /// Demande d'accès immédiat au contenu Premium acheté sur le site, avec renonciation au délai de rétractation de
+    /// 14 jours (contenu numérique fourni immédiatement) ; recueillie à chaque paiement web (ADR-0023).
+    /// </summary>
+    ImmediateAccessWaiver,
 }
 
 /// <summary>

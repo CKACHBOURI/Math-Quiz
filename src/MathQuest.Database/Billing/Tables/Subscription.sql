@@ -1,5 +1,5 @@
--- Abonnements achetés dans les boutiques (App Store, Google Play) et vérifiés côté serveur.
--- Aucune donnée bancaire : le paiement est entièrement traité par la boutique.
+-- Abonnements achetés dans les boutiques (App Store, Google Play) ou sur le site (Web, prestataire de paiement, ADR-0023),
+-- vérifiés côté serveur. Aucune donnée bancaire : le paiement est entièrement traité par la boutique ou le prestataire.
 CREATE TABLE [Billing].[Subscription]
 (
     [Id] UNIQUEIDENTIFIER NOT NULL,
@@ -17,7 +17,7 @@ CREATE TABLE [Billing].[Subscription]
     CONSTRAINT [PK_Subscription] PRIMARY KEY CLUSTERED ([Id]),
     CONSTRAINT [UQ_Subscription_Store_Transaction] UNIQUE ([Store], [OriginalTransactionId]),
     CONSTRAINT [FK_Subscription_ParentAccount] FOREIGN KEY ([ParentAccountId]) REFERENCES [Accounts].[ParentAccount] ([Id]) ON DELETE CASCADE,
-    CONSTRAINT [CK_Subscription_Store] CHECK ([Store] IN (N'AppStore', N'GooglePlay')),
+    CONSTRAINT [CK_Subscription_Store] CHECK ([Store] IN (N'AppStore', N'GooglePlay', N'Web')),
     CONSTRAINT [CK_Subscription_Status] CHECK ([Status] IN (N'Active', N'GracePeriod', N'Expired', N'Revoked'))
 );
 GO

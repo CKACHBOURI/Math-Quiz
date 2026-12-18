@@ -5,7 +5,8 @@
     "description": "Sur le lagon, les nombres sautent d'île en île : suis-les jusqu'au phare.",
     "schoolLevel": "CP",
     "order": 11,
-    "theme": "islands"
+    "theme": "islands",
+    "access": "Premium"
   },
   "stages": [
     {
@@ -14,6 +15,7 @@
       "title": "Le ponton du départ",
       "description": "Reprends des forces avec les calculs de ta première aventure.",
       "challenge": false,
+      "access": "Free",
       "rounds": [
         {
           "count": 5,

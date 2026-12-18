@@ -307,6 +307,10 @@ internal static class ChildEndpoints
                 return Results.NoContent();
             })
             .WithName("DeleteChild").WithSummary("Supprime définitivement le profil et toute sa progression.");
+        group.MapPost("/{childId:guid}/guest-progress", (Guid childId, GuestProgressImportRequest request, ClaimsPrincipal user,
+                GuestTransferService transfer, GuestSaveProtector saves, CancellationToken ct) =>
+                transfer.ImportAsync(user.ParentId(), childId, saves.TryUnprotect(request.Save), ct))
+            .WithName("ImportGuestProgress").WithSummary("Reprend une partie invité (sauvegarde du navigateur) dans un profil enfant qui n'a pas encore joué (ADR-0020).");
         group.MapGet("/{childId:guid}/progress", (Guid childId, ClaimsPrincipal user, ProgressService progress, CancellationToken ct) =>
                 progress.GetProgressAsync(user.ParentId(), childId, ct))
             .WithName("GetChildProgress").WithSummary("Progression par compétence.");

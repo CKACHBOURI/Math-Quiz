@@ -25,6 +25,18 @@
         "Accounts__RequireConfirmedEmail": "false"
       }
     },
+    "http - SQLite (fichier local)": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "jeu.html",
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Database__Provider": "Sqlite",
+        "Database__EnsureCreated": "true",
+        "ConnectionStrings__MathQuest": "Data Source=mathquest-dev.db"
+      }
+    },
     "http - SQL Server LocalDB": {
       "commandName": "Project",
       "launchBrowser": true,
