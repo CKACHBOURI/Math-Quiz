@@ -12,7 +12,7 @@ une progression gardée par le navigateur ne doit pas permettre d'ouvrir des ét
 ## Décision
 - **Sauvegarde chiffrée et signée par le serveur** (`GET /guest/save`) : classe, XP, et pour chaque étape jouée les
   meilleures étoiles, le meilleur score et le nombre de parties. Elle est protégée par la protection des données
-  d'ASP.NET Core (`GuestSaveProtector`, usage `MathQuest.GuestSave.v1`, mêmes clés que les jetons) : le navigateur ne peut
+  d'ASP.NET Core (`GuestSaveProtector`, usage `MathQuiz.GuestSave.v1`, mêmes clés que les jetons) : le navigateur ne peut
   ni la lire ni la modifier.
 - **Gardée par le navigateur** en `localStorage` (clé `mq-guest-save`), mise à jour après chaque étape terminée. Le jeton
   de session, lui, reste en `sessionStorage`.

@@ -13,5 +13,5 @@ et des schémas SQL distincts dans la même base.
 
 ## Conséquences
 - Déploiement simple (Docker Compose sur un VPS), coûts maîtrisés.
-- Les règles de dépendance sont testées (`MathQuest.ArchitectureTests`) pour éviter l'érosion.
+- Les règles de dépendance sont testées (`MathQuiz.ArchitectureTests`) pour éviter l'érosion.
 - Une extraction ultérieure d'un module reste possible grâce aux frontières explicites.

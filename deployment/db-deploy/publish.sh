@@ -7,7 +7,7 @@ set -eu
 : "${SQL_PASSWORD:?SQL_PASSWORD manquant}"
 
 sqlpackage /Action:Publish \
-  /SourceFile:/dacpac/MathQuest.Database.dacpac \
+  /SourceFile:/dacpac/MathQuiz.Database.dacpac \
   /TargetServerName:"$SQL_SERVER" \
   /TargetDatabaseName:"$SQL_DATABASE" \
   /TargetUser:"$SQL_USER" \

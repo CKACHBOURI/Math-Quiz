@@ -29,11 +29,11 @@
   ],
   "sources": [
     {
-      "code": "MATHQUEST-ORIGINAL",
-      "title": "Contenus originaux MathQuest (rédaction interne)",
+      "code": "MATHQUIZ-ORIGINAL",
+      "title": "Contenus originaux MathQuiz (rédaction interne)",
       "license": "Propriétaire – A4SCONSULTING",
       "commercialUseAllowed": true,
-      "notes": "Exercices rédigés pour MathQuest, sans reprise de manuels ni de ressources tierces. Statut PendingValidation : relecture pédagogique requise."
+      "notes": "Exercices rédigés pour MathQuiz, sans reprise de manuels ni de ressources tierces. Statut PendingValidation : relecture pédagogique requise."
     }
   ]
 }

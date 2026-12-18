@@ -23,6 +23,6 @@ enfants, et celles du projet, interdisent de présenter un achat à l'enfant ou 
 
 ## Conséquences
 - Le moment de l'offre suit le contenu : changer l'avant-goût dans `content/Worlds` déplace l'offre, sans code.
-- Aucun prix n'est affiché par MathQuest : il viendra de la boutique (l'application Unity devra lire les prix des produits).
+- Aucun prix n'est affiché par MathQuiz : il viendra de la boutique (l'application Unity devra lire les prix des produits).
 - À faire dans le client Unity : même encart, contrôle parental natif et achat in-app réel (avec la vérification réelle
   des achats, toujours à faire, ADR-0011).

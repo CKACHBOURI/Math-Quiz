@@ -1,4 +1,4 @@
-# MathQuest.ExerciseEngine
+# MathQuiz.ExerciseEngine
 
 Bibliothèque `netstandard2.1` (C# 9), sans dépendance, utilisée par le backend et destinée au client Unity (ADR-0002).
 

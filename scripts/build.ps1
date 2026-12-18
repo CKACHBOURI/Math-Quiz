@@ -1,5 +1,5 @@
 # Build concis : affiche uniquement erreurs et avertissements (chemins relatifs).
-param([string]$Target = "MathQuest.sln")
+param([string]$Target = "MathQuiz.sln")
 $root = Split-Path $PSScriptRoot -Parent
 $out = dotnet build (Join-Path $root $Target) -v:q -clp:NoSummary 2>&1 | Out-String -Width 600
 $lines = $out -split "`n" | Where-Object { $_ -match ': (error|warning) ' } | ForEach-Object { ($_ -replace [regex]::Escape($root + '\'), '') -replace '\s+\[.*\]\s*$', '' } | Sort-Object -Unique

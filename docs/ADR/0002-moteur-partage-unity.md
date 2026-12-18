@@ -7,7 +7,7 @@ Le jeu doit fonctionner hors ligne et le serveur doit pouvoir re-vérifier les r
 sans System.Text.Json ni packages NuGet du backend.
 
 ## Décision
-- `MathQuest.ExerciseEngine` cible `netstandard2.1`, `LangVersion 9.0`, **aucune dépendance**.
+- `MathQuiz.ExerciseEngine` cible `netstandard2.1`, `LangVersion 9.0`, **aucune dépendance**.
 - Calculs exacts avec un type `Rational` (BigInteger) : aucune réponse calculée en `double`.
 - Générateur pseudo-aléatoire **SplitMix64** maison (et non `System.Random`, dont l'algorithme n'est pas garanti identique entre runtimes) :
   un couple (modèle, seed) produit le même exercice partout. Valeur de référence testée.

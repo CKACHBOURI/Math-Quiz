@@ -1,14 +1,14 @@
-﻿# Publie le schéma (DACPAC) sur le SQL Server local, base « MathQuestDev » (authentification Windows).
+﻿# Publie le schéma (DACPAC) sur le SQL Server local, base « MathQuizDev » (authentification Windows).
 # Par défaut : instance « localhost » (profil « http », développement courant). LocalDB : -Instance '(localdb)\MSSQLLocalDB'
 # (profil « http - SQL Server LocalDB »). À exécuter à nouveau après chaque modification du schéma.
 # Les contenus pédagogiques sont importés par l'API au démarrage (Content:ImportOnStartup en développement).
 param(
     [string]$Instance = 'localhost',
-    [string]$Database = 'MathQuestDev'
+    [string]$Database = 'MathQuizDev'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$project = Join-Path $root 'src/MathQuest.Database/MathQuest.Database.sqlproj'
+$project = Join-Path $root 'src/MathQuiz.Database/MathQuiz.Database.sqlproj'
 
 # SqlPackage : celui du PATH, sinon celui installé avec Visual Studio (outils SQL Server Data Tools).
 $sqlPackage = (Get-Command sqlpackage -ErrorAction SilentlyContinue).Source
@@ -28,7 +28,7 @@ if ($Instance -like '(localdb)\*') { sqllocaldb start ($Instance -replace '^\(lo
 Write-Host "Compilation du DACPAC..."
 dotnet build $project -c Debug --nologo -v q
 if ($LASTEXITCODE -ne 0) { throw "La compilation du DACPAC a échoué." }
-$dacpac = Join-Path $root 'src/MathQuest.Database/bin/Debug/MathQuest.Database.dacpac'
+$dacpac = Join-Path $root 'src/MathQuiz.Database/bin/Debug/MathQuiz.Database.dacpac'
 
 Write-Host "Publication sur $Instance / $Database ..."
 & $sqlPackage /Action:Publish /SourceFile:$dacpac `

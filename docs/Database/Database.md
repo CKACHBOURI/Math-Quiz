@@ -1,7 +1,7 @@
 # Base de données
 
-- Moteur cible : SQL Server 2025 (Express au démarrage) ; projet `src/MathQuest.Database` (DACPAC, ADR-0003).
-- Développement : SQL Server local, base `MathQuestDev` sur `localhost`, schéma publié par `./scripts/publish-localdb.ps1`
+- Moteur cible : SQL Server 2025 (Express au démarrage) ; projet `src/MathQuiz.Database` (DACPAC, ADR-0003).
+- Développement : SQL Server local, base `MathQuizDev` sur `localhost`, schéma publié par `./scripts/publish-localdb.ps1`
   (SQLite possible avec le profil `http - SQLite (fichier local)`). Tests d'intégration : SQLite en mémoire (ADR-0004).
 - Collation par défaut : `French_100_CI_AS_SC_UTF8`.
 
@@ -59,7 +59,7 @@ erDiagram
 
 Schéma prévu aux lots suivants : `Administration` (cf. cahier des charges §16).
 
-## Projet MathQuest.Database dans Visual Studio
+## Projet MathQuiz.Database dans Visual Studio
 Visual Studio ouvre ce projet avec le système SSDT classique (type de projet `{00D1A9C2-…}` dans la solution), qui
 n'affiche et ne compile que les scripts **listés dans le .sqlproj**. L'inclusion automatique du SDK Microsoft.Build.Sql est
 donc désactivée (`EnableDefaultSqlItems=false`) et chaque script est déclaré par un élément `<Build Include="…" />`.
@@ -68,7 +68,7 @@ Le test `SqlProjectTests` échoue si un script du dossier n'est pas déclaré (o
 
 ## Commandes
 ```powershell
-dotnet build src/MathQuest.Database/MathQuest.Database.sqlproj -c Release   # produit MathQuest.Database.dacpac
+dotnet build src/MathQuiz.Database/MathQuiz.Database.sqlproj -c Release   # produit MathQuiz.Database.dacpac
 sqlpackage /Action:DeployReport /SourceFile:<dacpac> /TargetConnectionString:"<cible>" /OutputPath:report.xml
 sqlpackage /Action:Publish /SourceFile:<dacpac> /TargetConnectionString:"<cible>" /p:BlockOnPossibleDataLoss=True
 ```

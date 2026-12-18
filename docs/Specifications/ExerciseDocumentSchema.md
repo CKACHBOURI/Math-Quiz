@@ -38,7 +38,7 @@ L'import (`ContentImporter`) est idempotent (clé : `code`/`id`) et valide chaqu
   "distractors": [ { "expression": "a + b", "errorCode": "AddedInsteadOfMultiplied", "feedback": "Il faut multiplier." } ],
   "hint": "Récite la table de {a}.",
   "explanation": "{a} × {b} = {answer}.",
-  "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL"
+  "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL"
 }
 ```
 
@@ -70,7 +70,7 @@ Tout autre symbole est refusé. Aucune exécution de code.
   "acceptedAnswers": [], "requireSimplifiedFraction": false, "unit": null,
   "commonErrors": [ { "answer": "5/14", "errorCode": "AddedDenominators", "feedback": "On garde le dénominateur." } ],
   "hint": "Les dénominateurs sont identiques.", "explanation": "On additionne les numérateurs.",
-  "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUEST-ORIGINAL"
+  "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL"
 }
 ```
 

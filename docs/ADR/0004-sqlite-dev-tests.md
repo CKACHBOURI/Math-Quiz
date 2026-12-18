@@ -13,7 +13,7 @@ et la CI. Le poste de développement du lot 1 ne dispose pas de Docker.
 
 ## Mise à jour — 2026-12-15
 - Le poste de développement dispose d'un SQL Server 2022 Developer local : le développement courant (profils `http` /
-  `https`, `scripts/run.ps1`) utilise désormais SQL Server, base `MathQuestDev` sur `localhost` (authentification Windows),
+  `https`, `scripts/run.ps1`) utilise désormais SQL Server, base `MathQuizDev` sur `localhost` (authentification Windows),
   schéma publié depuis le DACPAC par `scripts/publish-localdb.ps1`. Les écarts avec SQLite apparaissent donc dès le développement.
 - SQLite reste disponible (profil `http - SQLite (fichier local)`) et reste le moteur des tests d'intégration.
 

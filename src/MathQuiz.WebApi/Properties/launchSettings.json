@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "jeu.html",
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    },
+    "https": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "jeu.html",
+      "applicationUrl": "https://localhost:7080;http://localhost:5080",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    },
+    "http - sans confirmation d'e-mail": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "jeu.html",
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Accounts__RequireConfirmedEmail": "false"
+      }
+    },
+    "http - SQLite (fichier local)": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "jeu.html",
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Database__Provider": "Sqlite",
+        "Database__EnsureCreated": "true",
+        "ConnectionStrings__MathQuiz": "Data Source=mathquiz-dev.db"
+      }
+    },
+    "http - SQL Server LocalDB": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "jeu.html",
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Database__Provider": "SqlServer",
+        "Database__EnsureCreated": "false",
+        "ConnectionStrings__MathQuiz": "Server=(localdb)\\MSSQLLocalDB;Database=MathQuizDev;Trusted_Connection=True;TrustServerCertificate=True"
+      }
+    },
+    "http - OpenAPI": {
+      "commandName": "Project",
+      "launchBrowser": true,
+     "launchUrl": "jeu.html",
+      "launchUrl": "openapi/v1.json",
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

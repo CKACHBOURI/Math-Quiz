@@ -1,6 +1,6 @@
-# MathQuest – socle Docker Compose (VPS unique). Les secrets viennent du fichier .env (voir .env.example).
+# MathQuiz – socle Docker Compose (VPS unique). Les secrets viennent du fichier .env (voir .env.example).
 # SQL Server n'est exposé sur aucun port de l'hôte : seul Nginx est joignable depuis l'extérieur.
-name: mathquest
+name: mathquiz
 
 services:
   sqlserver:
@@ -32,7 +32,7 @@ services:
       dockerfile: deployment/db-deploy/Dockerfile
     environment:
       SQL_SERVER: sqlserver
-      SQL_DATABASE: ${MATHQUEST_DB_NAME:-MathQuest}
+      SQL_DATABASE: ${MATHQUIZ_DB_NAME:-MathQuiz}
       SQL_USER: sa
       SQL_PASSWORD: ${MSSQL_SA_PASSWORD}
     depends_on:
@@ -44,10 +44,10 @@ services:
   api:
     build:
       context: ..
-      dockerfile: src/MathQuest.WebApi/Dockerfile
+      dockerfile: src/MathQuiz.WebApi/Dockerfile
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
-      ConnectionStrings__MathQuest: "Server=sqlserver;Database=${MATHQUEST_DB_NAME:-MathQuest};User Id=${MATHQUEST_DB_USER:-sa};Password=${MATHQUEST_DB_PASSWORD:-${MSSQL_SA_PASSWORD}};TrustServerCertificate=True;Encrypt=True"
+      ConnectionStrings__MathQuiz: "Server=sqlserver;Database=${MATHQUIZ_DB_NAME:-MathQuiz};User Id=${MATHQUIZ_DB_USER:-sa};Password=${MATHQUIZ_DB_PASSWORD:-${MSSQL_SA_PASSWORD}};TrustServerCertificate=True;Encrypt=True"
       Database__Provider: SqlServer
       Database__EnsureCreated: "false"
       Content__ImportOnStartup: ${CONTENT_IMPORT_ON_STARTUP:-false}
@@ -56,17 +56,17 @@ services:
       # Clés Data Protection (jetons de connexion) : volume persistant, sinon tout redémarrage déconnecte les parents.
       DataProtection__KeysPath: /keys
       Email__Mode: Smtp
-      Email__From: ${MATHQUEST_EMAIL_FROM}
-      Email__PublicBaseUrl: ${MATHQUEST_PUBLIC_BASE_URL}
-      Email__SmtpHost: ${MATHQUEST_SMTP_HOST}
-      Email__SmtpPort: ${MATHQUEST_SMTP_PORT:-587}
-      Email__SmtpUserName: ${MATHQUEST_SMTP_USER}
-      Email__SmtpPassword: ${MATHQUEST_SMTP_PASSWORD}
+      Email__From: ${MATHQUIZ_EMAIL_FROM}
+      Email__PublicBaseUrl: ${MATHQUIZ_PUBLIC_BASE_URL}
+      Email__SmtpHost: ${MATHQUIZ_SMTP_HOST}
+      Email__SmtpPort: ${MATHQUIZ_SMTP_PORT:-587}
+      Email__SmtpUserName: ${MATHQUIZ_SMTP_USER}
+      Email__SmtpPassword: ${MATHQUIZ_SMTP_PASSWORD}
       # « None » tant que les vérificateurs App Store / Google Play ne sont pas implémentés (Simulated est refusé en production).
-      Billing__Verifier: ${MATHQUEST_BILLING_VERIFIER:-None}
+      Billing__Verifier: ${MATHQUIZ_BILLING_VERIFIER:-None}
       # Paiement sur le site (ADR-0023) : « None » tant que l'adaptateur Stripe n'est pas livré (voir docs/Deployment/Paiements.md).
-      Billing__Web__Provider: ${MATHQUEST_BILLING_WEB_PROVIDER:-None}
-      Billing__Web__PublicBaseUrl: ${MATHQUEST_SITE_BASE_URL:-}
+      Billing__Web__Provider: ${MATHQUIZ_BILLING_WEB_PROVIDER:-None}
+      Billing__Web__PublicBaseUrl: ${MATHQUIZ_SITE_BASE_URL:-}
     volumes:
       - ../content:/content:ro
       - dpkeys:/keys

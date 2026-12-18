@@ -27,13 +27,13 @@ Le serveur ne parle aux prestataires de paiement qu'à travers des **adaptateurs
 
 | Prestataire | À faire | Ce qu'il faut transmettre à l'équipe (jamais par e-mail ni dans Git) |
 |---|---|---|
-| **Stripe** (site web) | Créer le compte, compléter l'activation du mode *live* (entreprise, compte bancaire, TVA), créer le produit « MathQuest Premium » avec un prix mensuel et un prix annuel récurrents | Clés de **test** d'abord : clé secrète `sk_test_…`, identifiants de prix `price_…` ; plus tard les équivalents *live* |
+| **Stripe** (site web) | Créer le compte, compléter l'activation du mode *live* (entreprise, compte bancaire, TVA), créer le produit « MathQuiz Premium » avec un prix mensuel et un prix annuel récurrents | Clés de **test** d'abord : clé secrète `sk_test_…`, identifiants de prix `price_…` ; plus tard les équivalents *live* |
 | **Apple** (iPhone, iPad) | Apple Developer Program, accord « Paid Apps » signé, informations bancaires et fiscales, abonnements auto-renouvelables dans App Store Connect (groupe d'abonnement, prix) | Identifiant de l'application (bundle id), clé d'API App Store Server (fichier `.p8`, identifiant de clé, identifiant d'émetteur) |
 | **Google** (Android) | Google Play Console, profil de paiements (compte marchand), abonnements et offres de base | Nom du paquet de l'application, compte de service Google Cloud autorisé sur la Play Console (fichier JSON) |
 
-Les **identifiants produits** doivent correspondre à la configuration : boutiques `mathquest.premium.monthly` et
-`mathquest.premium.yearly` (`Billing:PremiumProductIds`) ; site web `mathquest.premium.web.monthly` et
-`mathquest.premium.web.yearly` (`Billing:Web:Plans`). Les prix ne sont jamais dans le code.
+Les **identifiants produits** doivent correspondre à la configuration : boutiques `mathquiz.premium.monthly` et
+`mathquiz.premium.yearly` (`Billing:PremiumProductIds`) ; site web `mathquiz.premium.web.monthly` et
+`mathquiz.premium.web.yearly` (`Billing:Web:Plans`). Les prix ne sont jamais dans le code.
 
 ## 3. Adaptateurs à développer (équipe)
 
@@ -57,9 +57,9 @@ Réglages existants :
 
 | Variable `.env` | Réglage de l'API | Valeur en production |
 |---|---|---|
-| `MATHQUEST_BILLING_VERIFIER` | `Billing:Verifier` | `None` jusqu'à la livraison des vérificateurs des boutiques |
-| `MATHQUEST_BILLING_WEB_PROVIDER` | `Billing:Web:Provider` | `None`, puis `Stripe` une fois l'adaptateur livré |
-| `MATHQUEST_SITE_BASE_URL` | `Billing:Web:PublicBaseUrl` | Adresse publique du site, ex. `https://mathquest.fr` (pages de retour après paiement) |
+| `MATHQUIZ_BILLING_VERIFIER` | `Billing:Verifier` | `None` jusqu'à la livraison des vérificateurs des boutiques |
+| `MATHQUIZ_BILLING_WEB_PROVIDER` | `Billing:Web:Provider` | `None`, puis `Stripe` une fois l'adaptateur livré |
+| `MATHQUIZ_SITE_BASE_URL` | `Billing:Web:PublicBaseUrl` | Adresse publique du site, ex. `https://mathquiz.fr` (pages de retour après paiement) |
 
 Identifiants de prix (après création chez Stripe), en variables d'environnement de l'API :
 `Billing__Web__Plans__0__ProviderPriceId=price_…` (mensuel) et `Billing__Web__Plans__1__ProviderPriceId=price_…` (annuel),
@@ -99,7 +99,7 @@ Sur un environnement de préproduction (`ASPNETCORE_ENVIRONMENT=Staging`), avec 
 
 1. Déployer la version qui contient les adaptateurs, encore avec `None` (vente fermée) : vérifier que tout démarre.
 2. Renseigner les clés **live** et les identifiants de prix *live*, déclarer les adresses de notification *live*.
-3. Passer `MATHQUEST_BILLING_WEB_PROVIDER=Stripe` (et le réglage des boutiques une fois livré), redémarrer l'API.
+3. Passer `MATHQUIZ_BILLING_WEB_PROVIDER=Stripe` (et le réglage des boutiques une fois livré), redémarrer l'API.
 4. Faire un achat réel de contrôle, puis le rembourser ; vérifier l'état de l'abonnement à chaque étape.
 5. Surveiller les premiers jours : notifications reçues et échouées (tableaux de bord des prestataires), erreurs de l'API.
 

@@ -1,10 +1,10 @@
-# AGENTS.md — règles du projet MathQuest
+# AGENTS.md — règles du projet MathQuiz
 
 Ce fichier s'adresse à tout agent (humain ou IA) qui modifie ce dépôt. Il est normatif.
 
 ## Contexte
 
-MathQuest est une plateforme éducative de mathématiques (CP → 3ème) dont le premier produit est un RPG mobile.
+MathQuiz est une plateforme éducative de mathématiques (CP → 3ème) dont le premier produit est un RPG mobile.
 Le dépôt contient le backend .NET 10, le moteur mathématique partagé avec Unity, la base documentaire d'exercices
 et la documentation. Public : enfants mineurs → sécurité et RGPD sont des exigences de premier rang.
 
@@ -17,7 +17,7 @@ et la documentation. Public : enfants mineurs → sécurité et RGPD sont des ex
 | Lancer l'API + page de test | `./scripts/run.ps1` → http://localhost:5080 | `./scripts/run.sh` |
 | Pile Docker | `deployment/scripts/compose-up.ps1` | `deployment/scripts/compose-up.sh` |
 
-Chemins Windows longs (erreur MSB3030) : définir `MATHQUEST_ARTIFACTS_PATH=C:\mq-artifacts` (voir Troubleshooting).
+Chemins Windows longs (erreur MSB3030) : définir `MATHQUIZ_ARTIFACTS_PATH=C:\mq-artifacts` (voir Troubleshooting).
 
 ## Règles de développement
 
@@ -36,13 +36,13 @@ Chemins Windows longs (erreur MSB3030) : définir `MATHQUEST_ARTIFACTS_PATH=C:\m
 13. Commits Git cohérents, par fonctionnalité.
 14. Aucun déploiement en production, achat ou engagement de dépense sans autorisation explicite du porteur de projet.
 
-## Règles d'architecture (vérifiées par `tests/MathQuest.ArchitectureTests`)
+## Règles d'architecture (vérifiées par `tests/MathQuiz.ArchitectureTests`)
 
-- `MathQuest.Domain` : aucune dépendance technique.
-- `MathQuest.ExerciseEngine` : `netstandard2.1`, C# 9, **aucune dépendance** (compatibilité Unity). Calculs exacts (`Rational`), jamais de `double` pour une réponse.
-- `MathQuest.Contracts` : DTO seulement ; aucune entité EF Core exposée par l'API.
-- `MathQuest.Application` : pas de fournisseur de base de données, pas d'ASP.NET Core.
-- Schéma SQL : **le DACPAC (`src/MathQuest.Database`) est la source de vérité** ; toute modification d'entité EF Core
+- `MathQuiz.Domain` : aucune dépendance technique.
+- `MathQuiz.ExerciseEngine` : `netstandard2.1`, C# 9, **aucune dépendance** (compatibilité Unity). Calculs exacts (`Rational`), jamais de `double` pour une réponse.
+- `MathQuiz.Contracts` : DTO seulement ; aucune entité EF Core exposée par l'API.
+- `MathQuiz.Application` : pas de fournisseur de base de données, pas d'ASP.NET Core.
+- Schéma SQL : **le DACPAC (`src/MathQuiz.Database`) est la source de vérité** ; toute modification d'entité EF Core
   doit être reportée dans les scripts SQL (test `SchemaAlignmentTests`). Pas de migrations EF Core.
 
 ## Règles pédagogiques et de contenu

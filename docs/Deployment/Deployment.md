@@ -3,9 +3,9 @@
 ## Poste de développement (sans Docker)
 1. Installer le SDK .NET 10.
 2. SQL Server local (Developer ou Express, authentification Windows) : `./scripts/publish-localdb.ps1` crée ou met à jour la base
-   `MathQuestDev` sur `localhost` à partir du DACPAC (à relancer après chaque modification du schéma).
+   `MathQuizDev` sur `localhost` à partir du DACPAC (à relancer après chaque modification du schéma).
 3. `./scripts/test.ps1` puis `./scripts/run.ps1` → http://localhost:5080 (contenus importés au démarrage). Sans SQL Server :
-   `dotnet run --project src/MathQuest.WebApi --launch-profile "http - SQLite (fichier local)"` (base `mathquest-dev.db`).
+   `dotnet run --project src/MathQuiz.WebApi --launch-profile "http - SQLite (fichier local)"` (base `mathquiz-dev.db`).
 
 ## Pile Docker Compose (VPS ou poste avec Docker)
 1. Copier `.env.example` en `deployment/.env` et le compléter (mot de passe SA fort ; `MSSQL_ACCEPT_EULA=Y` seulement après lecture de la licence SQL Server).
@@ -21,7 +21,7 @@ Ordre de démarrage : `sqlserver` (sain) → `db-deploy` (publication du DACPAC)
 ## Sécurité du déploiement
 - SQL Server attaché uniquement au réseau Docker interne `backend` (aucun port publié en production).
 - Créer un compte SQL applicatif à privilèges réduits (`db_datareader`, `db_datawriter`) et le renseigner dans
-  `MATHQUEST_DB_USER`/`MATHQUEST_DB_PASSWORD` ; `sa` ne doit servir qu'au déploiement du schéma.
+  `MATHQUIZ_DB_USER`/`MATHQUIZ_DB_PASSWORD` ; `sa` ne doit servir qu'au déploiement du schéma.
 - Secrets uniquement dans `deployment/.env` (droits 600), jamais dans Git.
 - Sauvegardes chiffrées externalisées et tests de restauration : prévus au lot « Mise en production ».
 

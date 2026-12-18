@@ -1,4 +1,4 @@
-# MathQuest — L'aventure des nombres
+# MathQuiz — L'aventure des nombres
 
 Plateforme éducative de mathématiques du CP à la 3ème. Premier produit : un RPG 2D mobile (Unity) où les
 mathématiques sont le mécanisme central de progression. Ce dépôt contient le socle technique (lot 1) et les comptes parents, profils enfants, progression et offre gratuite / Premium (lot 2), et le parcours en mondes et stages (lot 3).
@@ -12,7 +12,7 @@ Prérequis : SDK .NET 10 (`global.json`).
 
 ```powershell
 ./scripts/test.ps1     # compile et exécute les ~250 tests
-./scripts/publish-localdb.ps1  # crée / met à jour la base MathQuestDev sur le SQL Server local (DACPAC)
+./scripts/publish-localdb.ps1  # crée / met à jour la base MathQuizDev sur le SQL Server local (DACPAC)
 ./scripts/run.ps1      # API + page de test sur http://localhost:5080 (SQL Server local)
 ```
 
@@ -28,13 +28,13 @@ Spécification OpenAPI : http://localhost:5080/openapi/v1.json.
 
 | Dossier | Rôle |
 |---|---|
-| `src/MathQuest.ExerciseEngine` | Moteur mathématique partagé backend/Unity (netstandard2.1, sans dépendance) |
-| `src/MathQuest.Domain` | Entités métier (référentiel pédagogique, exercices, workflow éditorial) |
-| `src/MathQuest.Contracts` | DTO de l'API |
-| `src/MathQuest.Application` | Cas d'utilisation (consultation, génération, correction, import de contenu) |
-| `src/MathQuest.Infrastructure` | EF Core 10 (SQL Server, SQLite pour dev/tests), health checks |
-| `src/MathQuest.WebApi` | API REST `/api/v1` + page de test |
-| `src/MathQuest.Database` | Projet SQL (DACPAC) — source de vérité du schéma |
+| `src/MathQuiz.ExerciseEngine` | Moteur mathématique partagé backend/Unity (netstandard2.1, sans dépendance) |
+| `src/MathQuiz.Domain` | Entités métier (référentiel pédagogique, exercices, workflow éditorial) |
+| `src/MathQuiz.Contracts` | DTO de l'API |
+| `src/MathQuiz.Application` | Cas d'utilisation (consultation, génération, correction, import de contenu) |
+| `src/MathQuiz.Infrastructure` | EF Core 10 (SQL Server, SQLite pour dev/tests), health checks |
+| `src/MathQuiz.WebApi` | API REST `/api/v1` + page de test |
+| `src/MathQuiz.Database` | Projet SQL (DACPAC) — source de vérité du schéma |
 | `content/` | Base documentaire JSON : référentiel, compétences, modèles dynamiques, exercices fixes |
 | `tests/` | Tests moteur, unitaires, intégration (API complète), architecture/schéma |
 | `deployment/` | Docker Compose, Nginx, déploiement DACPAC, pipeline Azure DevOps |

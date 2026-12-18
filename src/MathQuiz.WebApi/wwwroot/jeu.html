@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6fde">
+  <title>MathQuiz – ma carte</title>
+  <link rel="icon" href="img/logo.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="jeu.css?v=59">
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand">
+      <img class="brand-logo" src="img/logo.svg?v=1" alt="" width="56" height="56">
+      <span class="brand-text"><span class="brand-name">Math<span>Quiz</span></span><span class="brand-tag">Les maths en aventure</span></span>
+    </h1>
+    <div id="hud" class="hud" hidden>
+      <span class="hud-player"><span id="hud-child"></span><span id="hud-xp" class="xp"></span></span>
+      <button id="logout" type="button" class="ghost">Se déconnecter</button>
+    </div>
+  </header>
+
+  <!-- Espace parent : connexion / inscription -->
+  <section id="view-auth" class="card narrow" hidden>
+    <div class="auth-companions" aria-hidden="true"><span class="renard"></span><span class="hibou"></span><span class="tortue"></span><span class="dragon"></span></div>
+    <!-- Identité MathQuiz dans le cadre de la page d'accueil (l'en-tête du haut est alors masqué). -->
+    <div class="brand auth-brand" role="heading" aria-level="1">
+      <img class="brand-logo" src="img/logo.svg?v=1" alt="" width="64" height="64">
+      <span class="brand-text"><span class="brand-name">Math<span>Quiz</span></span><span class="brand-tag">Les maths en aventure</span></span>
+    </div>
+    <h2>Espace parent</h2>
+    <form id="login-form">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" autocomplete="username" required maxlength="256">
+      <label for="password">Mot de passe (10 caractères minimum, dont un chiffre)</label>
+      <input id="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
+      <fieldset id="consents" hidden>
+        <legend>Pour créer le compte</legend>
+        <label class="check"><input type="checkbox" id="c-all"> J'accepte les conditions d'utilisation et la politique de confidentialité, je suis titulaire de l'autorité parentale et j'autorise le traitement des données de progression de mon enfant.</label>
+      </fieldset>
+      <div class="row">
+        <button type="submit" id="login-button">Se connecter</button>
+        <button type="button" id="register-button" class="ghost">Créer un compte</button>
+      </div>
+    </form>
+    <p id="auth-message" class="message" role="status"></p>
+    <!-- Mode invité : sans compte, seulement la classe ; rien n'est gardé après la session. -->
+    <div class="guest-box">
+      <h3>Pas de compte ?</h3>
+      <div class="row">
+        <select id="guest-level" aria-label="Classe"></select>
+        <button type="button" id="guest-button">Jouer en invité</button>
+      </div>
+      <p id="guest-saved" class="guest-saved" hidden></p>
+      <p class="guest-note">Sans compte ni donnée personnelle : toute la première aventure de ta classe. Ta progression est gardée sur cet appareil pour la retrouver la prochaine fois.</p>
+      <button type="button" id="guest-forget" class="link" hidden>Effacer la partie sauvegardée</button>
+    </div>
+  </section>
+
+  <!-- Choix du profil enfant -->
+  <section id="view-children" class="card narrow" hidden>
+    <h2>Qui joue ?</h2>
+    <div id="children" class="children"></div>
+    <details id="new-child">
+      <summary>Ajouter un profil enfant</summary>
+      <form id="child-form">
+        <label for="child-name">Prénom ou pseudo (pas de nom de famille)</label>
+        <input id="child-name" required minlength="2" maxlength="20" autocomplete="off">
+        <label for="child-level">Classe</label>
+        <select id="child-level"></select>
+        <label for="child-avatar">Compagnon</label>
+        <select id="child-avatar">
+          <option value="renard">🦊 Renard</option>
+          <option value="hibou">🦉 Hibou</option>
+          <option value="tortue">🐢 Tortue</option>
+          <option value="dragon">🐉 Dragon</option>
+        </select>
+        <!-- Partie invité sauvegardée sur cet appareil (ADR-0020) : reprise dans le nouveau profil. -->
+        <label id="child-import-box" class="check guest-import" hidden>
+          <input type="checkbox" id="child-import"> <span id="child-import-text"></span>
+        </label>
+        <button type="submit">Créer le profil</button>
+      </form>
+    </details>
+    <p id="plan" class="message"></p>
+    <!-- Choix de l'offre (ADR-0023) : gratuit par défaut, Premium payé sur le site (page du prestataire de paiement). -->
+    <div id="plan-offer" class="plan-offer" hidden>
+      <h3>Choisir une offre</h3>
+      <p><strong>Gratuit</strong> : la première aventure de chaque classe, 1 profil enfant. <strong>Premium</strong> : toutes
+        les aventures du CP à la 3ème, jusqu'à 4 profils enfants, sans engagement.</p>
+        <div id="children-plans" class="web-plans"></div>
+        <label class="check waiver"><input type="checkbox" id="children-waiver"> Je demande l'accès immédiat à MathQuiz Premium
+          et je renonce à mon droit de rétractation de 14 jours.</label>
+      <p id="children-plan-message" class="message" role="status"></p>
+    </div>
+    <button id="simulate-purchase" type="button" class="ghost" hidden>Simuler un abonnement Premium (développement)</button>
+    <p id="children-message" class="message" role="status"></p>
+  </section>
+
+  <!-- Ma carte -->
+  <section id="view-map" hidden>
+    <div class="row between">
+      <h2>Ma carte</h2>
+      <button id="change-child" type="button" class="ghost">Changer de joueur</button>
+    </div>
+    <!-- Aventures empilées : une seule visible, les autres derrière ; flèches et points pour passer de l'une à l'autre. -->
+    <nav id="world-nav" class="world-nav" aria-label="Aventures" hidden>
+      <button id="world-prev" type="button" aria-label="Aventure précédente">‹</button>
+      <span id="world-dots" class="world-dots"></span>
+      <button id="world-next" type="button" aria-label="Aventure suivante">›</button>
+    </nav>
+    <div id="worlds" class="worlds"></div>
+    <p id="map-message" class="message" role="status"></p>
+  </section>
+
+  <!-- Fenêtre d'une étape (comme un niveau de jeu de carte) : numéro, titre, meilleures étoiles, bouton Jouer. -->
+  <section id="view-stage" class="card narrow center" hidden aria-live="polite">
+    <p id="stage-number" class="stage-number"></p>
+    <h2 id="stage-name"></h2>
+    <p id="stage-stars" class="stars big" aria-hidden="true"></p>
+    <p id="stage-info" class="meta"></p>
+    <p id="stage-message" class="message" role="status"></p>
+    <div class="row center">
+      <button id="stage-later" type="button" class="ghost">Plus tard</button>
+      <button id="stage-play" type="button">▶ Jouer</button>
+    </div>
+  </section>
+
+  <!-- Partie en cours -->
+  <section id="view-play" class="card" hidden aria-live="polite">
+    <h2 id="stage-title"></h2>
+    <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+    <p id="progress-text" class="meta"></p>
+    <p id="question" class="question"></p>
+    <div id="choices" class="choices" role="group" aria-label="Réponses proposées"></div>
+    <form id="answer-form" hidden>
+      <label for="answer">Ta réponse</label>
+      <div class="row">
+        <input id="answer" autocomplete="off" maxlength="64">
+        <button type="submit">Valider</button>
+      </div>
+    </form>
+    <button id="hint-button" type="button" class="ghost" hidden>Un indice ?</button>
+    <p id="hint" class="hint" hidden></p>
+    <div id="feedback" class="feedback" hidden></div>
+    <!-- Pied de la fenêtre : « Retour à la carte » en bas à droite (pas de « Question suivante » : on enchaîne). -->
+    <div class="row play-footer">
+      <button id="quit" type="button" class="ghost">Retour à la carte</button>
+    </div>
+  </section>
+
+  <!-- Bilan du stage -->
+  <section id="view-result" class="card narrow center" hidden aria-live="polite">
+    <h2 id="result-title"></h2>
+    <p id="result-stars" class="stars big" aria-hidden="true"></p>
+    <p id="result-text"></p>
+    <h3 class="review-title">Tes réponses</h3>
+    <ol id="result-review" class="review"></ol>
+    <!-- Fin de l'étape « avant-goût » (ADR-0021/0022) : côté enfant, un simple message ; l'offre est pour l'adulte. -->
+    <div id="premium-offer" class="premium-offer" hidden>
+      <p class="premium-offer-title">🔒 La suite de l'aventure t'attend !</p>
+      <p id="premium-offer-text"></p>
+      <button id="premium-adult" type="button">Je suis un adulte</button>
+    </div>
+    <div class="row center">
+      <button id="replay" type="button" class="ghost">Rejouer</button>
+      <button id="next-stage" type="button" hidden>Continuer ▶</button>
+      <button id="back-map" type="button" class="ghost">Ma carte</button>
+    </div>
+  </section>
+
+  <!-- Espace parent : contrôle parental puis offre Premium (jamais présentée à l'enfant). -->
+  <section id="view-parent" class="card narrow center" hidden aria-live="polite">
+    <div id="parent-gate">
+      <h2>Espace parent</h2>
+      <p>Les abonnements sont réservés aux adultes. Saisis le mot de passe du compte parent pour continuer.</p>
+      <form id="gate-form">
+        <label for="gate-password">Mot de passe du compte parent</label>
+        <input id="gate-password" type="password" autocomplete="current-password" required maxlength="128">
+        <p id="gate-message" class="message" role="status"></p>
+        <div class="row center">
+          <button type="button" id="gate-cancel" class="ghost">Retour</button>
+          <button type="submit">Continuer</button>
+        </div>
+      </form>
+    </div>
+    <div id="parent-offer" hidden>
+      <h2>MathQuiz Premium</h2>
+      <ul class="premium-benefits">
+        <li>⭐ Toutes les aventures de toutes les classes, du CP à la 3ème</li>
+        <li>👨‍👩‍👧 Jusqu'à 4 profils enfants</li>
+        <li>🔁 Mensuel ou annuel, sans engagement</li>
+      </ul>
+        <div id="offer-plans" class="web-plans"></div>
+        <label class="check waiver"><input type="checkbox" id="offer-waiver"> Je demande l'accès immédiat à MathQuiz Premium
+          et je renonce à mon droit de rétractation de 14 jours.</label>
+      <p class="premium-store">Paiement sécurisé chez notre prestataire de paiement (MathQuiz ne voit jamais votre carte). Aussi
+        disponible dans l'application mobile (App Store, Google Play).</p>
+      <p id="offer-message" class="message" role="status"></p>
+      <div class="row center">
+        <button type="button" id="offer-later" class="ghost">Plus tard</button>
+      </div>
+    </div>
+    <div id="guest-offer" hidden>
+      <h2>Continuer l'aventure</h2>
+      <p>Pour ouvrir la suite, créez d'abord un compte parent gratuit : la partie de votre enfant est gardée (étoiles et
+        points). Vous pourrez ensuite choisir l'abonnement Premium.</p>
+      <div class="row center">
+        <button type="button" id="guest-offer-later" class="ghost">Plus tard</button>
+        <button type="button" id="guest-offer-account">Créer un compte parent</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Prototype web · contenus de démonstration en attente de validation pédagogique · <a href="index.html">Banc d'essai des exercices</a> · <a href="/openapi/v1.json">OpenAPI</a></footer>
+  <script src="jeu.js?v=58"></script>
+</body>
+</html>

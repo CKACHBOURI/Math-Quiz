@@ -6,7 +6,7 @@
 
 ## Contexte
 Décision du porteur de projet : l'application mobile vend l'abonnement ; une partie des exercices est gratuite et
-l'application incite à s'abonner. MathQuest ne doit jamais stocker de données bancaires.
+l'application incite à s'abonner. MathQuiz ne doit jamais stocker de données bancaires.
 
 ## Décision
 - **Offre par contenu** : chaque exercice porte `accessTier` (`Free` ou `Premium`, défaut `Premium` : un contenu n'est
@@ -17,7 +17,7 @@ l'application incite à s'abonner. MathQuest ne doit jamais stocker de données 
   Le catalogue liste quand même les contenus Premium avec `locked: true`, pour que l'application montre ce que débloque l'abonnement.
 - **Paiement par la boutique** (App Store / Google Play) : l'application transmet le jeton d'achat, le serveur le vérifie
   auprès de la boutique (`IStorePurchaseVerifier`) puis rattache l'abonnement au compte parent. Un achat
-  (`Store` + `OriginalTransactionId`) ne peut débloquer qu'un seul compte. Aucune donnée bancaire ne transite par MathQuest.
+  (`Store` + `OriginalTransactionId`) ne peut débloquer qu'un seul compte. Aucune donnée bancaire ne transite par MathQuiz.
 - **Vérificateur simulé** (`Billing:Verifier=Simulated`) pour le développement et les tests uniquement : jetons
   `sim:{transaction}:{jours}` / `sim:{transaction}:expired`, achats marqués sandbox. Refusé au démarrage en production.
 

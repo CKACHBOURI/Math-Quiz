@@ -3,4 +3,4 @@
 # Linux/macOS). Ouvrir ensuite http://localhost:5080
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-dotnet run --project "$root/src/MathQuest.WebApi/MathQuest.WebApi.csproj" --launch-profile "http - SQLite (fichier local)"
+dotnet run --project "$root/src/MathQuiz.WebApi/MathQuiz.WebApi.csproj" --launch-profile "http - SQLite (fichier local)"

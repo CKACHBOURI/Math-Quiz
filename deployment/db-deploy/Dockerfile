@@ -5,8 +5,8 @@ RUN dotnet tool install --global microsoft.sqlpackage
 ENV PATH="${PATH}:/root/.dotnet/tools"
 WORKDIR /src
 COPY nuget.config global.json ./
-COPY src/MathQuest.Database/ src/MathQuest.Database/
-RUN dotnet build src/MathQuest.Database/MathQuest.Database.sqlproj -c Release -o /dacpac
+COPY src/MathQuiz.Database/ src/MathQuiz.Database/
+RUN dotnet build src/MathQuiz.Database/MathQuiz.Database.sqlproj -c Release -o /dacpac
 COPY deployment/db-deploy/publish.sh /publish.sh
 RUN chmod +x /publish.sh
 ENTRYPOINT ["/publish.sh"]

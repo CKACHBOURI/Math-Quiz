@@ -5,7 +5,7 @@ Pour ces trois derniers, il utilise **en priorité** une image peinte réaliste 
 fournie en attendant (`img/ocean.svg`, `img/mountain.svg`, `img/desert.svg`). Aucune modification de code n'est
 nécessaire : il suffit de déposer les fichiers ci-dessous.
 
-| Aventure | Fichier à déposer dans `src/MathQuest.WebApi/wwwroot/img/` | Objectif de l'étape 8 |
+| Aventure | Fichier à déposer dans `src/MathQuiz.WebApi/wwwroot/img/` | Objectif de l'étape 8 |
 |---|---|---|
 | 2 — Océan | `ocean.jpg` | un phare sur le dernier îlot |
 | 3 — Montagne | `mountain.jpg` | un drapeau au sommet enneigé |

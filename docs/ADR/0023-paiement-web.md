@@ -6,14 +6,14 @@
 
 ## Contexte
 Décision du porteur de projet : l'abonnement Premium se vend dans les boutiques (application mobile) **et** sur le site web.
-Sur le web, aucune boutique n'encaisse : il faut un prestataire de paiement. MathQuest ne doit jamais voir de données
+Sur le web, aucune boutique n'encaisse : il faut un prestataire de paiement. MathQuiz ne doit jamais voir de données
 bancaires, et le client n'est jamais une source de confiance (l'adresse de retour après paiement ne prouve rien).
 
 ## Décision
 - **Nouveau canal `Web`** pour les abonnements (`StoreKind.Web`, contrainte SQL `CK_Subscription_Store`). L'identifiant
   de transaction est l'identifiant d'abonnement du prestataire. La route d'achat in-app refuse ce canal.
 - **Page de paiement hébergée** : `POST /billing/web/checkout { plan, acceptImmediateAccess }` renvoie l'adresse de la page
-  du prestataire ; la carte bancaire ne passe jamais par MathQuest. Retour vers `jeu.html?abonnement=ok` ou `=annule`.
+  du prestataire ; la carte bancaire ne passe jamais par MathQuiz. Retour vers `jeu.html?abonnement=ok` ou `=annule`.
 - **Seule source de vérité : les notifications signées du prestataire** (`POST /billing/web/notifications`) : paiement,
   renouvellement, impayé, résiliation. Signature vérifiée (400 sinon), traitement idempotent, un abonnement n'est jamais
   déplacé vers un autre compte, produit inconnu ou compte supprimé ignorés (journalisés sans donnée personnelle). La page,
@@ -21,7 +21,7 @@ bancaires, et le client n'est jamais une source de confiance (l'adresse de retou
 - **Renonciation au délai de rétractation** : pour un contenu numérique fourni immédiatement, le parent doit demander
   l'accès immédiat et renoncer au délai de 14 jours (case à cocher obligatoire). Elle est enregistrée à chaque paiement
   comme consentement `ImmediateAccessWaiver` (version des documents, date), visible dans l'export RGPD.
-- **Formules en configuration** (`Billing:Web:Plans` : code, libellé, produit MathQuest, identifiant de prix chez le
+- **Formules en configuration** (`Billing:Web:Plans` : code, libellé, produit MathQuiz, identifiant de prix chez le
   prestataire). Les prix ne sont jamais dans le code : ils sont fixés et affichés par le prestataire.
 - **Prestataire simulé** (`Billing:Web:Provider=Simulated`) pour le développement et les tests : page de paiement servie par
   l'API, notification signée HMAC-SHA256 traitée comme une vraie, abonnements marqués sandbox. Refusé au démarrage en

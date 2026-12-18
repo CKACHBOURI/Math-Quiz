@@ -31,7 +31,7 @@ Priorités : **P1** MVP jouable, **P2** commercialisation, **P3** évolutions. S
 | E3.5 | Packs de contenu hors ligne (manifeste, checksum, signature, téléchargement incrémental) | P1 | 🔜 |
 | E3.6 | Montée en volume vers 2 700 modèles / 13 500 exercices | P2 | ⏳ |
 
-## E4 — Génération IA (MathQuest.ExerciseGenerator.AI)
+## E4 — Génération IA (MathQuiz.ExerciseGenerator.AI)
 | ID | Élément | Prio | Statut |
 |---|---|---|---|
 | E4.1 | Abstraction Microsoft.Extensions.AI (Azure OpenAI, OpenAI, Ollama), prompts versionnés, sorties JSON structurées | P2 | ⏳ |

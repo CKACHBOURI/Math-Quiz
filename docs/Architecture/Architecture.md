@@ -1,4 +1,4 @@
-# Architecture MathQuest
+# Architecture MathQuiz
 
 ## Principes
 
@@ -22,8 +22,8 @@ flowchart LR
   end
   subgraph VPS["VPS OVHcloud (Docker Compose)"]
     N[Nginx<br/>TLS, rate limit]
-    API[MathQuest.WebApi<br/>/api/v1]
-    W[MathQuest.Worker<br/>lots futurs]
+    API[MathQuiz.WebApi<br/>/api/v1]
+    W[MathQuiz.Worker<br/>lots futurs]
     DB[(SQL Server<br/>Express 2025)]
   end
   AI[Fournisseurs IA<br/>Azure OpenAI / Ollama]
@@ -44,17 +44,17 @@ Lot 1 : seuls `WebApi`, la base, la page de test et le moteur existent. Portails
 
 ```mermaid
 flowchart TB
-  WebApi[MathQuest.WebApi] --> Application
+  WebApi[MathQuiz.WebApi] --> Application
   WebApi --> Infrastructure
-  Infrastructure[MathQuest.Infrastructure<br/>EF Core SqlServer/Sqlite] --> Application
-  Application[MathQuest.Application] --> Domain[MathQuest.Domain]
-  Application --> Contracts[MathQuest.Contracts]
-  Application --> Engine[MathQuest.ExerciseEngine<br/>netstandard2.1]
-  Unity[Unity MathQuest.Game] -.-> Engine
-  Database[MathQuest.Database<br/>DACPAC] -. schéma de référence .- Infrastructure
+  Infrastructure[MathQuiz.Infrastructure<br/>EF Core SqlServer/Sqlite] --> Application
+  Application[MathQuiz.Application] --> Domain[MathQuiz.Domain]
+  Application --> Contracts[MathQuiz.Contracts]
+  Application --> Engine[MathQuiz.ExerciseEngine<br/>netstandard2.1]
+  Unity[Unity MathQuiz.Game] -.-> Engine
+  Database[MathQuiz.Database<br/>DACPAC] -. schéma de référence .- Infrastructure
 ```
 
-Règles vérifiées automatiquement par `tests/MathQuest.ArchitectureTests` (références d'assemblies, DTO sans entités,
+Règles vérifiées automatiquement par `tests/MathQuiz.ArchitectureTests` (références d'assemblies, DTO sans entités,
 alignement EF Core ↔ DACPAC).
 
 ## Moteur d'exercices

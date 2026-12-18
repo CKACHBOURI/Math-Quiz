@@ -11,7 +11,7 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <InvariantGlobalization>false</InvariantGlobalization>
     <Authors>A4SCONSULTING</Authors>
-    <Product>MathQuest</Product>
+    <Product>MathQuiz</Product>
     <Copyright>© A4SCONSULTING</Copyright>
     <!-- Avertissements d'analyse jugés non pertinents pour ce projet (voir docs/ADR). -->
     <NoWarn>$(NoWarn);CA1848;CA1716;CA1720;CA1724;CA1062;CA1515;CA1031;CA2007;CA1819;CA1002;CA2227;CA1056;CA1054;CA1055;CA1307;CA1309;CA1305;CA1304;CA1311;CA1308;CA1310;CA1822</NoWarn>
@@ -19,10 +19,10 @@
 
   <!--
     Windows sans LongPathsEnabled : si le dépôt est cloné dans un dossier profond, les chemins obj/bin
-    peuvent dépasser 260 caractères (erreur MSB3030). Définir MATHQUEST_ARTIFACTS_PATH vers un dossier court
+    peuvent dépasser 260 caractères (erreur MSB3030). Définir MATHQUIZ_ARTIFACTS_PATH vers un dossier court
     (ex. C:\mq-artifacts) redirige toutes les sorties de build (layout "artifacts" du SDK .NET).
   -->
-  <PropertyGroup Condition="'$(MATHQUEST_ARTIFACTS_PATH)' != ''">
-    <ArtifactsPath>$(MATHQUEST_ARTIFACTS_PATH)</ArtifactsPath>
+  <PropertyGroup Condition="'$(MATHQUIZ_ARTIFACTS_PATH)' != ''">
+    <ArtifactsPath>$(MATHQUIZ_ARTIFACTS_PATH)</ArtifactsPath>
   </PropertyGroup>
 </Project>
