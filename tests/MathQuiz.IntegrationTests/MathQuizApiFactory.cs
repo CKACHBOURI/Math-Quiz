@@ -51,6 +51,12 @@ public class MathQuizApiFactory : WebApplicationFactory<Program>
     }
 }
 
+/// <summary>Outils de développement activés (comme en environnement Development) : banc d'essai servi (ADR-0024).</summary>
+public sealed class DevToolsApiFactory : MathQuizApiFactory
+{
+    protected override void ConfigureSettings(IWebHostBuilder builder) => builder.UseSetting("DevTools:Enabled", "true");
+}
+
 /// <summary>Configuration « production » : seuls les contenus publiés sont visibles.</summary>
 public sealed class PublishedOnlyApiFactory : MathQuizApiFactory
 {

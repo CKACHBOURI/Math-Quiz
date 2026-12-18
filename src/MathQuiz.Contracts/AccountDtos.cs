@@ -67,6 +67,9 @@ public sealed record SubmitPurchaseRequest(string Store, string ProductId, strin
 
 public sealed record SubscriptionDto(string Store, string ProductId, string Status, DateTime ExpiresAtUtc, bool IsSandbox, bool GrantsAccess);
 
+/// <summary>Réglages publics de la page web : outils de développement visibles ou non (ADR-0024).</summary>
+public sealed record ClientConfigDto(bool DevTools);
+
 // ----- Paiement sur le site web (ADR-0023) -----
 
 /// <summary>Formule proposée sur le site (le prix est affiché par le prestataire de paiement).</summary>

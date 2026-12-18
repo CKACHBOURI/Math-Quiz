@@ -583,3 +583,6 @@ body.on-auth #view-auth h2 { font-size: 1.3rem; }
 @media (max-width: 700px) {
   body.on-map #change-child { padding: 7px 14px 7px 9px; font-size: 0.9rem; box-shadow: 0 3px 0 #0a2236, 0 4px 10px rgb(0 0 0 / 28%); }
 }
+
+/* Outils de développement (ADR-0024) : masqués tant que le serveur ne les active pas (production, préproduction). */
+body:not(.dev-tools) .dev-only { display: none !important; }

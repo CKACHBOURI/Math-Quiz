@@ -101,7 +101,16 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseMiddleware<SecurityHeadersMiddleware>();
-app.UseDefaultFiles();
+
+// Outils de développement (banc d'essai des exercices, achats simulés…) : jamais en production (ADR-0024).
+var devTools = app.Configuration.GetValue<bool>(ClientConfigEndpoints.DevToolsSetting);
+if (!devTools) app.Use(ClientConfigEndpoints.HideDevOnlyFiles);
+
+// Page d'accueil du site : le jeu (le banc d'essai reste accessible en développement sur /index.html).
+var defaultFiles = new DefaultFilesOptions();
+defaultFiles.DefaultFileNames.Clear();
+defaultFiles.DefaultFileNames.Add("jeu.html");
+app.UseDefaultFiles(defaultFiles);
 app.UseStaticFiles();
 app.UseCors();
 app.UseAuthentication();
@@ -125,6 +134,7 @@ api.MapSubscriptionEndpoints();
 api.MapWebBillingEndpoints();
 if (app.Configuration["Billing:Web:Provider"] == "Simulated") api.MapSimulatedCheckoutEndpoints();
 api.MapGuestEndpoints();
+api.MapClientConfigEndpoints(devTools);
 
 using (var scope = app.Services.CreateScope())
 {
@@ -145,6 +155,7 @@ internal static class ProductionGuards
         if (configuration["Email:Mode"] is not (null or "Smtp")) errors.Add("Email:Mode doit valoir Smtp en production.");
         if (configuration["Billing:Verifier"] == "Simulated") errors.Add("Billing:Verifier=Simulated est interdit en production.");
         if (configuration["Billing:Web:Provider"] == "Simulated") errors.Add("Billing:Web:Provider=Simulated est interdit en production.");
+        if (configuration.GetValue<bool>(ClientConfigEndpoints.DevToolsSetting)) errors.Add("DevTools:Enabled est interdit en production.");
         if (!configuration.GetValue("Accounts:RequireConfirmedEmail", true)) errors.Add("Accounts:RequireConfirmedEmail doit rester activé en production.");
         if (string.IsNullOrWhiteSpace(configuration["DataProtection:KeysPath"])) errors.Add("DataProtection:KeysPath est obligatoire en production.");
         if (configuration.GetValue<bool>("Content:IncludeUnpublished")) errors.Add("Content:IncludeUnpublished est interdit en production.");

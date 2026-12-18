@@ -219,10 +219,16 @@ public sealed partial class ApiTests(MathQuizApiFactory factory) : IClassFixture
     }
 
     [Fact]
-    public async Task TestPage_IsServed()
+    public async Task HomePage_IsTheGame_AndDevToolsAreOffByDefault()
     {
         var html = await _client.GetStringAsync("/");
-        Assert.Contains("MathQuiz", html, StringComparison.Ordinal);
+        Assert.Contains("<title>MathQuiz – ma carte</title>", html, StringComparison.Ordinal);
+
+        // Sans DevTools:Enabled (cas de la production) : banc d'essai introuvable, outils de la page désactivés (ADR-0024).
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync(new Uri("/index.html", UriKind.Relative))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync(new Uri("/APP.JS", UriKind.Relative))).StatusCode);
+        var config = await _client.GetFromJsonAsync<ClientConfigDto>("/api/v1/client-config", Json);
+        Assert.False(config!.DevTools);
     }
 
     private async Task<PlayableExerciseDto> GenerateAsync(string code, long seed)

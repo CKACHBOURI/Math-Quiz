@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#2f6fde">
   <title>MathQuiz – ma carte</title>
   <link rel="icon" href="img/logo.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="jeu.css?v=59">
+  <link rel="stylesheet" href="jeu.css?v=60">
 </head>
 <body>
   <header class="top">
@@ -93,7 +93,7 @@
           et je renonce à mon droit de rétractation de 14 jours.</label>
       <p id="children-plan-message" class="message" role="status"></p>
     </div>
-    <button id="simulate-purchase" type="button" class="ghost" hidden>Simuler un abonnement Premium (développement)</button>
+    <button id="simulate-purchase" type="button" class="ghost dev-only" hidden>Simuler un abonnement Premium (développement)</button>
     <p id="children-message" class="message" role="status"></p>
   </section>
 
@@ -212,7 +212,9 @@
     </div>
   </section>
 
-  <footer>Prototype web · contenus de démonstration en attente de validation pédagogique · <a href="index.html">Banc d'essai des exercices</a> · <a href="/openapi/v1.json">OpenAPI</a></footer>
-  <script src="jeu.js?v=58"></script>
+  <!-- Outils de développement : affichés seulement quand le serveur les active (ADR-0024). -->
+  <footer><span class="dev-only">Prototype web · contenus de démonstration en attente de validation pédagogique ·
+    <a href="index.html">Banc d'essai des exercices</a> · <a href="/openapi/v1.json">OpenAPI</a></span></footer>
+  <script src="jeu.js?v=59"></script>
 </body>
 </html>

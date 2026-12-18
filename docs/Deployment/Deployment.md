@@ -30,5 +30,9 @@ Passage des paiements simulés aux paiements réels (Stripe sur le site, App Sto
 comptes, adaptateurs, secrets, adresses de notification, recette et mise en ligne → [Paiements.md](Paiements.md).
 
 ## CI/CD
-`deployment/azure-pipelines.yml` : restore, build (avertissements = erreurs), tests + couverture, audit des vulnérabilités NuGet,
+**GitHub** : `.github/workflows/ci.yml` à chaque push et pull request sur `main` (et à la demande) : compilation Release
+(avertissements = erreurs), tous les tests, audit des dépendances (échec si vulnérabilité haute ou critique), DACPAC en artefact.
+Aucun secret, aucun déploiement.
+
+**Azure DevOps** (historique) : `deployment/azure-pipelines.yml` : restore, build (avertissements = erreurs), tests + couverture, audit des vulnérabilités NuGet,
 DACPAC en artefact, images Docker. Les déploiements DEV/INT/REC/PRD avec approbations sont à ajouter.

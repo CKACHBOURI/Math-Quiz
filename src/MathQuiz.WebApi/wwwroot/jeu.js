@@ -1402,7 +1402,14 @@ $("world-prev").addEventListener("click", () => showWorld(mapIndex - 1));
 $("world-next").addEventListener("click", () => showWorld(mapIndex + 1));
 loadGuestLevels();
 
+/** Outils de développement (achat simulé, banc d'essai, mention « prototype ») : seulement si le serveur les active. */
+async function loadClientConfig() {
+  const config = await call("/client-config", { auth: false }).catch(() => ({ devTools: false }));
+  document.body.classList.toggle("dev-tools", Boolean(config.devTools));
+}
+
 (async () => {
+  await loadClientConfig();
   if (guest) {
     // Onglet rechargé pendant une partie invité : la session est retrouvée si elle n'a pas expiré.
     try {
