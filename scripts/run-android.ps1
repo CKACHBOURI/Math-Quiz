@@ -5,18 +5,17 @@ param([int]$ApiPort = 5080)
 
 $ErrorActionPreference = 'Stop'
 $mobile = Join-Path $PSScriptRoot '..\mobile'
-$sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $env:LOCALAPPDATA 'Android\Sdk' }
-$adb = Join-Path $sdk 'platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { throw "SDK Android introuvable ($sdk) : installez Android Studio." }
-if (-not $env:JAVA_HOME) { $env:JAVA_HOME = Join-Path $env:ProgramFiles 'Android\Android Studio\jbr' }
-$env:ANDROID_HOME = $sdk
+. (Join-Path $PSScriptRoot 'android-tools.ps1')
+$adb = Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe'
 
 function Invoke-Step([string]$Name, [scriptblock]$Command) {
     & $Command
     if ($LASTEXITCODE -ne 0) { throw "Échec : $Name (code $LASTEXITCODE)." }
 }
 
-$devices = @(& $adb devices | Select-String -Pattern "`tdevice$")
+$listed = @(& $adb devices)
+$devices = @($listed | Select-String -Pattern "`tdevice$")
+if ($listed -match "`tunauthorized$") { throw 'Téléphone branché mais pas autorisé : déverrouillez-le et acceptez « Autoriser le débogage USB », puis relancez.' }
 if ($devices.Count -eq 0) { throw "Aucun téléphone : lancez l'émulateur depuis Android Studio (Device Manager) ou branchez un téléphone." }
 if ($devices.Count -gt 1) { throw 'Plusieurs téléphones branchés : gardez-en un seul.' }
 

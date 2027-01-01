@@ -1,3 +1,10 @@
 node_modules/
 # Copie de la page du jeu, refaite par « npm run sync »
 www/
+
+# Packages construits par scripts/package-android.ps1
+packages/
+# Clé de signature : jamais dans Git
+*.jks
+*.keystore
+keystore.properties
