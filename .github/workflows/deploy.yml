@@ -1,0 +1,272 @@
+# Déploiement MathQuiz, lancé à la main (Actions > Déploiement > Run workflow). Voir docs/Deployment/Pipeline.md.
+#
+#   preparer ──> tests ──┬──> images ──> serveur (base SQL Server, API et page du jeu)
+#                        └──> android (APK et AAB)
+#
+# Les serveurs ci-dessous sont FICTIFS : « .example » est un domaine réservé qui n'existe pas. En simulation (par défaut),
+# tout est testé et construit, mais rien n'est envoyé : les commandes de déploiement sont seulement affichées.
+name: Déploiement
+
+on:
+  workflow_dispatch:
+    inputs:
+      environnement:
+        description: Environnement cible
+        type: choice
+        options: [test, recette, production]
+        default: test
+      projets:
+        description: Projets à déployer
+        type: choice
+        options: [tout, serveur, android]
+        default: tout
+      version:
+        description: Version affichée (ex. 1.0.3)
+        default: "1.0.0"
+      simulation:
+        description: Simulation (rien n'est envoyé)
+        type: boolean
+        default: true
+      confirmation:
+        description: Pour un vrai déploiement en production, écrire PRODUCTION
+        default: ""
+
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois par environnement, jamais interrompu en cours de route.
+concurrency:
+  group: deploiement-${{ inputs.environnement }}
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    name: Préparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      domaine: ${{ steps.cible.outputs.domaine }}
+      ssh: ${{ steps.cible.outputs.ssh }}
+      compose: ${{ steps.cible.outputs.compose }}
+      env_file: ${{ steps.cible.outputs.env_file }}
+      image_api: ${{ steps.cible.outputs.image_api }}
+      image_db: ${{ steps.cible.outputs.image_db }}
+    steps:
+      - name: Choisir le serveur et vérifier la demande
+        id: cible
+        env:
+          ENVIRONNEMENT: ${{ inputs.environnement }}
+          VERSION: ${{ inputs.version }}
+          SIMULATION: ${{ inputs.simulation }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          # ---- Serveurs fictifs : à remplacer par les vrais le moment venu ----
+          case "$ENVIRONNEMENT" in
+            test)
+              domaine=test.mathquiz.example
+              ssh=deploy@srv-test.mathquiz.example
+              compose="docker-compose.yml docker-compose.test.yml docker-compose.images.yml"
+              env_file=.env.test ;;
+            recette)
+              domaine=recette.mathquiz.example
+              ssh=deploy@srv-recette.mathquiz.example
+              compose="docker-compose.yml docker-compose.images.yml"
+              env_file=.env ;;
+            production)
+              domaine=www.mathquiz.example
+              ssh=deploy@srv-production.mathquiz.example
+              compose="docker-compose.yml docker-compose.images.yml"
+              env_file=.env ;;
+            *) echo "::error::Environnement inconnu"; exit 1 ;;
+          esac
+
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "::error::Version attendue : 1.0 ou 1.0.3"; exit 1; }
+          if [ "$SIMULATION" != true ]; then
+            if [[ "$domaine" == *.example || "$ssh" == *.example ]]; then
+              echo "::error::Serveur fictif : remplacez les adresses de deploy.yml avant un vrai déploiement."; exit 1
+            fi
+            if [ "$ENVIRONNEMENT" = production ]; then
+              [ "$CONFIRMATION" = PRODUCTION ] || { echo "::error::Confirmation manquante : écrire PRODUCTION."; exit 1; }
+              [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::La production se déploie depuis main."; exit 1; }
+            fi
+          fi
+
+          depot="ghcr.io/${GITHUB_REPOSITORY,,}"
+          {
+            echo "domaine=$domaine"
+            echo "ssh=$ssh"
+            echo "compose=$compose"
+            echo "env_file=$env_file"
+            echo "image_api=$depot/api:$GITHUB_SHA"
+            echo "image_db=$depot/db-deploy:$GITHUB_SHA"
+          } >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: Tests
+    needs: preparer
+    uses: ./.github/workflows/ci.yml
+
+  images:
+    name: Image ${{ matrix.projet }}
+    needs: [preparer, tests]
+    if: inputs.projets != 'android'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - projet: API et page du jeu
+            dockerfile: src/MathQuiz.WebApi/Dockerfile
+            sortie: image_api
+          - projet: base de données
+            dockerfile: deployment/db-deploy/Dockerfile
+            sortie: image_db
+    env:
+      IMAGE: ${{ needs.preparer.outputs[matrix.sortie] }}
+      DOCKERFILE: ${{ matrix.dockerfile }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construire l'image
+        run: docker build -f "$DOCKERFILE" -t "$IMAGE" .
+
+      - name: Envoyer l'image au registre GitHub
+        if: ${{ !inputs.simulation }}
+        env:
+          JETON: ${{ github.token }}
+        run: |
+          printf '%s' "$JETON" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+
+  serveur:
+    name: Serveur (${{ inputs.environnement }})
+    needs: [preparer, images]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    # Les secrets et les approbateurs se règlent par environnement dans GitHub (Settings > Environments).
+    environment:
+      name: ${{ inputs.simulation && 'simulation' || inputs.environnement }}
+      url: https://${{ needs.preparer.outputs.domaine }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clé SSH du serveur
+        if: ${{ !inputs.simulation }}
+        env:
+          CLE: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVEURS_CONNUS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          [ -n "$CLE" ] && [ -n "$SERVEURS_CONNUS" ] || { echo "::error::Secrets SSH_PRIVATE_KEY et SSH_KNOWN_HOSTS manquants"; exit 1; }
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$CLE" > ~/.ssh/id_deploy; printf '%s\n' "$SERVEURS_CONNUS" > ~/.ssh/known_hosts)
+          printf 'Host *\n  IdentityFile ~/.ssh/id_deploy\n  BatchMode yes\n  StrictHostKeyChecking yes\n' > ~/.ssh/config
+
+      - name: Déployer la base, l'API et la page du jeu
+        env:
+          SIMULATION: ${{ inputs.simulation }}
+          SERVEUR: ${{ needs.preparer.outputs.ssh }}
+          DOMAINE: ${{ needs.preparer.outputs.domaine }}
+          COMPOSE_FICHIERS: ${{ needs.preparer.outputs.compose }}
+          FICHIER_ENV: ${{ needs.preparer.outputs.env_file }}
+          IMAGE_API: ${{ needs.preparer.outputs.image_api }}
+          IMAGE_DB: ${{ needs.preparer.outputs.image_db }}
+          REGISTRE_UTILISATEUR: ${{ github.actor }}
+          REGISTRE_JETON: ${{ github.token }}
+        run: bash deployment/scripts/pipeline-deploy.sh
+
+  android:
+    name: Application Android
+    needs: [preparer, tests]
+    if: inputs.projets != 'serveur'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: ${{ inputs.simulation && 'simulation' || inputs.environnement }}
+    env:
+      MATHQUIZ_SERVER_URL: https://${{ needs.preparer.outputs.domaine }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Clé de signature
+        if: ${{ !inputs.simulation }}
+        env:
+          CLE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          MOT_DE_PASSE: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          MOT_DE_PASSE_CLE: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          [ -n "$CLE_BASE64" ] || { echo "::error::Secrets ANDROID_* manquants"; exit 1; }
+          umask 077
+          printf '%s' "$CLE_BASE64" | base64 -d > "$RUNNER_TEMP/mathquiz.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/mathquiz.jks" "$MOT_DE_PASSE" "$ALIAS" "$MOT_DE_PASSE_CLE" > mobile/android/keystore.properties
+
+      - name: Copier la page du jeu dans l'application
+        working-directory: mobile
+        run: |
+          npm ci
+          npm run sync
+
+      - name: Construire l'APK et l'AAB
+        working-directory: mobile/android
+        run: |
+          bash ./gradlew assembleRelease bundleRelease --console=plain \
+            "-PmathquizVersionCode=$GITHUB_RUN_NUMBER" "-PmathquizVersionName=$VERSION"
+
+      - name: Effacer la clé de signature
+        if: always()
+        run: rm -f "$RUNNER_TEMP/mathquiz.jks" mobile/android/keystore.properties
+
+      # L'envoi à Google Play reste manuel : Play Console > Tests internes > déposer l'AAB.
+      - name: Package Android
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ inputs.environnement }}-${{ inputs.version }}${{ inputs.simulation && '-simulation-non-signe' || '' }}
+          path: |
+            mobile/android/app/build/outputs/apk/release/*.apk
+            mobile/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+  bilan:
+    name: Bilan
+    needs: [preparer, tests, images, serveur, android]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Résumé
+        env:
+          TITRE: ${{ inputs.simulation && 'Simulation' || 'Déploiement' }} ${{ inputs.environnement }} ${{ inputs.version }}
+          DOMAINE: ${{ needs.preparer.outputs.domaine }}
+          TESTS: ${{ needs.tests.result }}
+          IMAGES: ${{ needs.images.result }}
+          SERVEUR: ${{ needs.serveur.result }}
+          ANDROID: ${{ needs.android.result }}
+        run: |
+          {
+            echo "## $TITRE"
+            echo "Adresse : https://$DOMAINE"
+            echo
+            echo "| Étape | Résultat |"
+            echo "|---|---|"
+            echo "| Tests | $TESTS |"
+            echo "| Images Docker | $IMAGES |"
+            echo "| Base, API et page du jeu | $SERVEUR |"
+            echo "| Application Android | $ANDROID |"
+          } >> "$GITHUB_STEP_SUMMARY"

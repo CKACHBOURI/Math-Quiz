@@ -1,0 +1,10 @@
+# Images construites par le pipeline (.github/workflows/deploy.yml) : le serveur les télécharge au lieu de compiler.
+services:
+  db-deploy:
+    image: ${MATHQUIZ_IMAGE_DB:?MATHQUIZ_IMAGE_DB manquant}
+
+  api:
+    image: ${MATHQUIZ_IMAGE_API:?MATHQUIZ_IMAGE_API manquant}
+    environment:
+      # Origine de l'application Android (ADR-0026).
+      Cors__AllowedOrigins__0: https://localhost

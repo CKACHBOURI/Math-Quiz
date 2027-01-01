@@ -18,6 +18,9 @@ Ordre de démarrage : `sqlserver` (sain) → `db-deploy` (publication du DACPAC)
 > Points à vérifier au premier lancement : présence de `sqlcmd` dans l'image `mssql/server:2025-latest`, publication du DACPAC,
 > santé de l'API, configuration TLS.
 
+## Serveur de test privé
+Pour faire essayer le jeu à quelques familles : [Serveur-de-test.md](Serveur-de-test.md).
+
 ## Sécurité du déploiement
 - SQL Server attaché uniquement au réseau Docker interne `backend` (aucun port publié en production).
 - Créer un compte SQL applicatif à privilèges réduits (`db_datareader`, `db_datawriter`) et le renseigner dans
@@ -33,6 +36,8 @@ comptes, adaptateurs, secrets, adresses de notification, recette et mise en lign
 **GitHub** : `.github/workflows/ci.yml` à chaque push et pull request sur `main` (et à la demande) : compilation Release
 (avertissements = erreurs), tous les tests, audit des dépendances (échec si vulnérabilité haute ou critique), DACPAC en artefact.
 Aucun secret, aucun déploiement.
+
+**Déploiement** : `.github/workflows/deploy.yml`, lancé à la main, en simulation vers des serveurs fictifs → [Pipeline.md](Pipeline.md).
 
 **Azure DevOps** (historique) : `deployment/azure-pipelines.yml` : restore, build (avertissements = erreurs), tests + couverture, audit des vulnérabilités NuGet,
 DACPAC en artefact, images Docker. Les déploiements DEV/INT/REC/PRD avec approbations sont à ajouter.
