@@ -490,6 +490,7 @@ $RECYCLE.BIN/
 
 deployment/nginx/certs/*.pem
 deployment/.env
+deployment/.env.test
 
 # E-mails de développement (Email:Mode=PickupDirectory)
 dev-mail/

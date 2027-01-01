@@ -1,0 +1,13 @@
+# Contexte des images Docker : seulement les sources. Les dossiers obj/ d'un poste Windows feraient échouer la compilation.
+**/bin/
+**/obj/
+.git/
+.vs/
+.env
+**/.env
+**/.env.*
+deployment/nginx/certs/
+docs/
+mobile/
+tests/
+Unity/

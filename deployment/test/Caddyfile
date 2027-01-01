@@ -1,0 +1,18 @@
+# Serveur de test : certificat HTTPS obtenu et renouvelé automatiquement (Let's Encrypt).
+{$MATHQUIZ_TEST_DOMAIN} {
+	encode gzip
+	header X-Robots-Tag "noindex, nofollow"
+
+	request_body {
+		max_size 1MB
+	}
+
+	# Mot de passe commun devant les pages. L'API n'est pas derrière : l'application Android et les comptes parents
+	# utilisent déjà l'en-tête Authorization. Elle garde sa limitation de débit et ses propres contrôles d'accès.
+	@pages not path /api/*
+	basic_auth @pages {
+		{$MATHQUIZ_TEST_USER} {$MATHQUIZ_TEST_PASSWORD_HASH}
+	}
+
+	reverse_proxy api:8080
+}

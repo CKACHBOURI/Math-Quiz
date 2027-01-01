@@ -1,0 +1,75 @@
+# Serveur de test privé (ADR-0028) : s'ajoute à docker-compose.yml. Lancement : deployment/scripts/test-server.sh.
+#  - HTTPS automatique (Caddy) et mot de passe commun devant les pages ;
+#  - contenus « à valider » visibles, publicité fictive, aucun paiement ;
+#  - l'API utilise un compte SQL à privilèges réduits.
+services:
+  # Compte SQL de l'API : lecture et écriture des données seulement.
+  db-user:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd", "-C", "-b", "-S", "sqlserver", "-U", "sa", "-i", "/create-app-user.sql"]
+    environment:
+      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD}
+      APP_DB: ${MATHQUIZ_DB_NAME:-MathQuiz}
+      APP_USER: ${MATHQUIZ_DB_USER:?MATHQUIZ_DB_USER manquant}
+      APP_PASSWORD: ${MATHQUIZ_DB_PASSWORD:?MATHQUIZ_DB_PASSWORD manquant}
+    volumes:
+      - ./test/create-app-user.sql:/create-app-user.sql:ro
+    depends_on:
+      db-deploy: { condition: service_completed_successfully }
+    networks: [backend]
+    restart: "no"
+
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Staging
+      Content__ImportOnStartup: "true"
+      Content__IncludeUnpublished: "true"
+      # Origine de l'application Android (ADR-0026).
+      Cors__AllowedOrigins__0: https://localhost
+      Billing__Verifier: None
+      Billing__Web__Provider: None
+      Ads__Enabled: "true"
+      Ads__Items__0__Advertiser: "Musée des Nombres (annonce fictive)"
+      Ads__Items__0__Title: "Viens compter les étoiles au musée !"
+      Ads__Items__0__Text: "Une exposition imaginaire pour découvrir les maths en famille."
+      Ads__Items__0__ImageUrl: img/school.jpg
+      Ads__Items__1__Advertiser: "Éditions du Hibou (annonce fictive)"
+      Ads__Items__1__Title: "Le grand livre des voyages"
+      Ads__Items__1__Text: "Un livre imaginaire pour faire le tour du monde depuis ton canapé."
+      Ads__Items__1__ImageUrl: img/monuments.jpg
+    depends_on:
+      db-user: { condition: service_completed_successfully }
+    # Le premier démarrage importe tous les exercices.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 300s
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      MATHQUIZ_TEST_DOMAIN: ${MATHQUIZ_TEST_DOMAIN:?MATHQUIZ_TEST_DOMAIN manquant}
+      MATHQUIZ_TEST_USER: ${MATHQUIZ_TEST_USER:?MATHQUIZ_TEST_USER manquant}
+      MATHQUIZ_TEST_PASSWORD_HASH: ${MATHQUIZ_TEST_PASSWORD_HASH:?MATHQUIZ_TEST_PASSWORD_HASH manquant}
+    volumes:
+      - ./test/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [frontend]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  # Remplacé par Caddy sur le serveur de test.
+  nginx:
+    profiles: ["nginx"]
+
+volumes:
+  caddydata:

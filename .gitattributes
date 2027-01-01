@@ -3,3 +3,5 @@
 *.ps1 text eol=crlf
 *.png binary
 *.dacpac binary
+
+Caddyfile text eol=lf
