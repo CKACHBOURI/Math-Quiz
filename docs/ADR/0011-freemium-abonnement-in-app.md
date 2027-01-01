@@ -3,6 +3,7 @@
 - Statut : accepté — 2026-12-12 (règles chiffrées provisoires, à confirmer par le porteur de projet)
 - Modifié par [ADR-0021](0021-offre-par-aventure.md) : l'offre des étapes du jeu se décide par aventure.
 - Complété par [ADR-0023](0023-paiement-web.md) : l'abonnement se vend aussi sur le site web (prestataire de paiement).
+- Formules et contenu gratuit remplacés par [ADR-0025](0025-gratuit-avec-publicite-solo-famille.md) : jeu ouvert avec publicité, abonnements Solo et Famille.
 
 ## Contexte
 Décision du porteur de projet : l'application mobile vend l'abonnement ; une partie des exercices est gratuite et

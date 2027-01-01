@@ -17,8 +17,12 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-PUIS-T02"
         },
         {
           "count": 1,
@@ -34,8 +38,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-PUIS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-004"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-PUIS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-001"
         }
       ]
     },
@@ -60,33 +80,45 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "4E-PUIS-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-001"
+          "exercise": "4E-PUIS-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "4E-FIX-004"
+        },
+        {
+          "count": 1,
           "exercise": "4E-PUIS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-PUIS-T02"
         }
       ]
     },
     {
       "code": "4E-S3",
       "order": 5,
-      "title": "Équation ax + b = c",
+      "title": "Équations ax + b = c",
       "description": "Une nouvelle compétence à découvrir.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "4E-EQ-T01"
         },
         {
+          "count": 2,
+          "exercise": "4E-EQ-T02"
+        },
+        {
           "count": 1,
-          "exercise": "4E-FIX-002"
+          "exercise": "4E-FIX-005"
         }
       ]
     },
@@ -98,12 +130,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "4E-PUIS-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "4E-PUIS-T02"
+        },
+        {
+          "count": 1,
           "exercise": "4E-EQ-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-EQ-T02"
         },
         {
           "count": 1,
@@ -123,8 +163,12 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "4E-PYTH-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-PYTH-T02"
         },
         {
           "count": 1,
@@ -144,20 +188,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "4E-PUIS-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "4E-PUIS-T02"
+        },
+        {
+          "count": 1,
           "exercise": "4E-EQ-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "4E-EQ-T02"
+        },
+        {
+          "count": 1,
           "exercise": "4E-PYTH-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-003"
+          "exercise": "4E-PYTH-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-007"
         }
       ]
     }

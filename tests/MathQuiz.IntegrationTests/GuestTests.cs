@@ -27,8 +27,8 @@ public sealed class GuestTests(MathQuizApiFactory factory) : IClassFixture<MathQ
         var island = worlds[0];
         Assert.False(island.Stages[0].Locked);
         Assert.Equal("previous-stage", island.Stages[1].LockReason);
-        Assert.Equal("previous-stage", island.Stages[4].LockReason); // 1re aventure entièrement gratuite (ADR-0021)
-        Assert.Equal("premium", worlds[1].Stages[1].LockReason);
+        Assert.Equal("previous-stage", island.Stages[4].LockReason); // tout le jeu est ouvert à l'invité (ADR-0025)
+        Assert.DoesNotContain(worlds.SelectMany(w => w.Stages), s => s.LockReason == "premium");
 
         var run = await StartAsync(client, "CE2-S1");
         Assert.All(run.Questions, q => Assert.Null(q.Seed)); // les seeds restent sur le serveur, comme pour un enfant
@@ -85,18 +85,33 @@ public sealed class GuestTests(MathQuizApiFactory factory) : IClassFixture<MathQ
     }
 
     [Fact]
-    public async Task Guest_CannotOpenPremiumOrLockedStages()
+    public async Task Guest_CannotOpenLockedStages()
     {
         var (client, _) = await StartGuestAsync("CE2");
         var worlds = await GetWorldsAsync(client);
         var stages = worlds[0].Stages;
-        var premiumCode = worlds.SelectMany(w => w.Stages).First(s => s.LockReason == "premium").Code;
-        var premium = await client.PostAsync(new Uri($"/api/v1/guest/stages/{premiumCode}/runs", UriKind.Relative), null);
-        Assert.Equal(HttpStatusCode.Forbidden, premium.StatusCode);
+        var nextWorld = await client.PostAsync(new Uri($"/api/v1/guest/stages/{worlds[1].Stages[0].Code}/runs", UriKind.Relative), null);
+        Assert.Equal(HttpStatusCode.Conflict, nextWorld.StatusCode);
         var locked = await client.PostAsync(new Uri($"/api/v1/guest/stages/{stages[1].Code}/runs", UriKind.Relative), null);
         Assert.Equal(HttpStatusCode.Conflict, locked.StatusCode);
         var otherLevel = await client.PostAsync(new Uri("/api/v1/guest/stages/CP-S1/runs", UriKind.Relative), null);
         Assert.Equal(HttpStatusCode.NotFound, otherLevel.StatusCode);
+    }
+
+    [Fact]
+    public async Task Guest_SeesAnAd_EveryTwoPassedStages()
+    {
+        var (client, _) = await StartGuestAsync("CE2");
+        var ads = new List<AdDto?>();
+        foreach (var code in new[] { "CE2-S1", "CE2-S2", "CE2-S1", "CE2-S2" })
+        {
+            var run = await StartAsync(client, code);
+            StageAnswerResultDto? last = null;
+            for (var i = 0; i < run.QuestionCount; i++) last = await AnswerAsync(client, run.RunId, new StageAnswerRequest(i, StageTests.CorrectAnswer(run.Questions[i])));
+            ads.Add(last!.Completion!.Ad);
+        }
+
+        Assert.Equal([null, "Annonceur A", null, "Annonceur B"], ads.Select(a => a?.Advertiser));
     }
 
     [Fact]
@@ -165,7 +180,10 @@ public sealed class GuestTests(MathQuizApiFactory factory) : IClassFixture<MathQ
         Assert.Equal(5, island.Stages[0].BestStars);
         Assert.False(island.Stages[1].Locked);
         Assert.Equal("previous-stage", island.Stages[2].LockReason); // les verrous restent décidés par le serveur
-        await StartAsync(restored, "CE2-S2");
+        var next = await StartAsync(restored, "CE2-S2");
+        StageAnswerResultDto? last = null;
+        for (var i = 0; i < next.QuestionCount; i++) last = await AnswerAsync(restored, next.RunId, new StageAnswerRequest(i, StageTests.CorrectAnswer(next.Questions[i])));
+        Assert.NotNull(last!.Completion!.Ad); // 2e étape réussie, la première venant de la sauvegarde (ADR-0025)
     }
 
     [Fact]

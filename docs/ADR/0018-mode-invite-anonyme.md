@@ -2,6 +2,7 @@
 
 - Statut : accepté — 2026-12-13
 - Complète [ADR-0010](0010-comptes-parents-profils-enfants.md), qui listait le mode invité parmi les fonctions non faites.
+- Modifié par [ADR-0025](0025-gratuit-avec-publicite-solo-famille.md) : l'invité accède à toutes les aventures de sa classe, avec publicité.
 
 ## Contexte
 Pour essayer le jeu, un enfant (ou un parent) doit pouvoir jouer sans créer de compte. Le public est mineur : sans compte

@@ -6,24 +6,27 @@
     "schoolLevel": "5E",
     "order": 27,
     "theme": "mountain",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "5E-A3-S1",
       "order": 1,
       "title": "Le pied de la montagne",
-      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "description": "Première notion de l'aventure : soustraire des nombres relatifs.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 4,
-          "exercise": "5E-REL-T01"
+          "count": 2,
+          "exercise": "5E-RES-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-RES-T02"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-001"
+          "exercise": "5E-FIX-013"
         }
       ]
     },
@@ -35,25 +38,37 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 6,
-          "exercise": "5E-REL-T01"
+          "count": 3,
+          "exercise": "5E-RES-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-RES-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-014"
         }
       ]
     },
     {
       "code": "5E-A3-S3",
       "order": 3,
-      "title": "Atelier : Priorités opératoires",
+      "title": "Atelier : Nombres premiers, carrés et cubes",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "5E-PRIO-T01"
+          "count": 2,
+          "exercise": "5E-DVS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-DVS-T02"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-002"
+          "exercise": "5E-FIX-015"
         }
       ]
     },
@@ -65,29 +80,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "5E-PRIO-T01"
+          "count": 1,
+          "exercise": "5E-DVS-T01"
         },
         {
-          "count": 3,
-          "exercise": "5E-REL-T01"
+          "count": 1,
+          "exercise": "5E-DVS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-RES-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-RES-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-013"
         }
       ]
     },
     {
       "code": "5E-A3-S5",
       "order": 5,
-      "title": "Atelier : Additionner des fractions",
+      "title": "Atelier : Aires et volumes",
       "description": "Encore une notion : reprends ton souffle.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "5E-FRA-T01"
+          "count": 2,
+          "exercise": "5E-AIR-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-AIR-T02"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-003"
+          "exercise": "5E-FIX-018"
         }
       ]
     },
@@ -99,12 +130,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "5E-FRA-T01"
+          "count": 1,
+          "exercise": "5E-AIR-T01"
         },
         {
-          "count": 3,
-          "exercise": "5E-PRIO-T01"
+          "count": 1,
+          "exercise": "5E-AIR-T03"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-019"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-DVS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-DVS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-016"
         }
       ]
     },
@@ -116,16 +163,32 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "5E-REL-T01"
+          "count": 1,
+          "exercise": "5E-RES-T01"
         },
         {
-          "count": 2,
-          "exercise": "5E-PRIO-T01"
+          "count": 1,
+          "exercise": "5E-RES-T02"
         },
         {
-          "count": 3,
-          "exercise": "5E-FRA-T01"
+          "count": 1,
+          "exercise": "5E-DVS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-DVS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-AIR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-AIR-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-018"
         }
       ]
     },
@@ -137,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "5E-REL-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "5E-PRIO-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "5E-FRA-T01"
+          "count": 1,
+          "exercise": "5E-RES-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-001"
+          "exercise": "5E-RES-T02"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-002"
+          "exercise": "5E-DVS-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-003"
+          "exercise": "5E-DVS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-AIR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-AIR-T03"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-014"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-017"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-019"
         }
       ]
     }

@@ -6,20 +6,27 @@
     "schoolLevel": "5E",
     "order": 37,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "5E-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : proportionnalité et pourcentages.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "5E-REL-T01"
+          "count": 2,
+          "exercise": "5E-PRO-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-020"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "5E-REL-T01"
+          "count": 2,
+          "exercise": "5E-PRO-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-001"
+          "exercise": "5E-PRO-T02"
         },
         {
-          "count": 2,
-          "exercise": "5E-REL-T01"
+          "count": 1,
+          "exercise": "5E-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-PRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-PRO-T02"
         }
       ]
     },
     {
       "code": "5E-A4-S3",
       "order": 3,
-      "title": "Atelier : Priorités opératoires",
+      "title": "Atelier : Angles, triangles et parallélogrammes",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "5E-PRIO-T01"
+          "count": 2,
+          "exercise": "5E-ANG-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-ANG-T02"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-002"
+          "exercise": "5E-FIX-022"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "5E-REL-T01"
+          "count": 1,
+          "exercise": "5E-PRO-T01"
         },
         {
-          "count": 3,
-          "exercise": "5E-PRIO-T01"
+          "count": 1,
+          "exercise": "5E-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-023"
         }
       ]
     },
     {
       "code": "5E-A4-S5",
       "order": 5,
-      "title": "Atelier : Additionner des fractions",
+      "title": "Atelier : Statistiques et probabilités",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "5E-FRA-T01"
+          "count": 2,
+          "exercise": "5E-STA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-STA-T02"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-003"
+          "exercise": "5E-FIX-025"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "5E-PRIO-T01"
+          "count": 1,
+          "exercise": "5E-ANG-T01"
         },
         {
-          "count": 3,
-          "exercise": "5E-FRA-T01"
+          "count": 1,
+          "exercise": "5E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-STA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-STA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-026"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "5E-REL-T01"
+          "count": 1,
+          "exercise": "5E-PRO-T01"
         },
         {
-          "count": 2,
-          "exercise": "5E-PRIO-T01"
+          "count": 1,
+          "exercise": "5E-PRO-T02"
         },
         {
-          "count": 2,
-          "exercise": "5E-FRA-T01"
+          "count": 1,
+          "exercise": "5E-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-STA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-STA-T02"
         }
       ]
     },
@@ -141,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "5E-REL-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "5E-PRIO-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "5E-FRA-T01"
+          "count": 1,
+          "exercise": "5E-PRO-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-001"
+          "exercise": "5E-PRO-T02"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-002"
+          "exercise": "5E-ANG-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-003"
+          "exercise": "5E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-STA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-STA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-024"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-025"
         }
       ]
     }

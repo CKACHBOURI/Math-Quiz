@@ -1,9 +1,154 @@
-{ "schoolLevel": "CE1", "chapters": [
-  { "code": "CE1-NC-NUM", "name": "Les nombres jusqu'à 1 000", "domain": "NC", "order": 1, "skills": [
-    { "code": "CE1-NC-NUM1000", "name": "Lire, écrire et décomposer les nombres jusqu'à 1 000", "officialReference": "Cycle 2 – Nombres et calculs (repère CE1 à vérifier)", "prerequisites": [ "CP-NC-NUM100" ] } ] },
-  { "code": "CE1-NC-CALC", "name": "Additionner et multiplier", "domain": "NC", "order": 2, "skills": [
-    { "code": "CE1-NC-ADD3", "name": "Additionner un nombre à trois chiffres et un nombre à deux chiffres", "officialReference": "Cycle 2 – Calcul (repère CE1 à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] },
-    { "code": "CE1-NC-TAB25", "name": "Connaître les tables de multiplication par 2 et par 5", "officialReference": "Cycle 2 – Calcul mental (repère CE1 à vérifier)" },
-    { "code": "CE1-NC-DOUBLE", "name": "Calculer le double d'un nombre", "officialReference": "Cycle 2 – Calcul mental (repère CE1 à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] } ] },
-  { "code": "CE1-GM-LONG", "name": "Mesurer des longueurs", "domain": "GM", "order": 3, "skills": [
-    { "code": "CE1-GM-METRE", "name": "Connaître la relation entre le mètre et le centimètre", "officialReference": "Cycle 2 – Grandeurs et mesures (repère CE1 à vérifier)" } ] } ] }
+{
+  "schoolLevel": "CE1",
+  "chapters": [
+    {
+      "code": "CE1-NC-NUM",
+      "name": "Les nombres jusqu'à 1 000",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "CE1-NC-NUM1000",
+          "name": "Lire, écrire, décomposer et comparer les nombres jusqu'à 1 000",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CP-NC-NUM100"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CE1-NC-CALC",
+      "name": "Additionner et multiplier",
+      "domain": "NC",
+      "order": 2,
+      "skills": [
+        {
+          "code": "CE1-NC-ADD3",
+          "name": "Additionner des nombres jusqu'à 1 000",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CP-NC-ADD20"
+          ]
+        },
+        {
+          "code": "CE1-NC-TAB25",
+          "name": "Connaître les tables de multiplication",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        },
+        {
+          "code": "CE1-NC-DOUBLE",
+          "name": "Calculer le double d'un nombre",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CP-NC-ADD20"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CE1-GM-LONG",
+      "name": "Mesurer des longueurs",
+      "domain": "GM",
+      "order": 3,
+      "skills": [
+        {
+          "code": "CE1-GM-METRE",
+          "name": "Utiliser le centimètre, le mètre, le kilomètre, le gramme et le kilogramme",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE1-CH-SUB3",
+      "name": "Soustractions",
+      "domain": "NC",
+      "order": 4,
+      "skills": [
+        {
+          "code": "CE1-NC-SUB3",
+          "name": "Soustraire des nombres jusqu'à 1 000",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE1-CH-EUROH",
+      "name": "La monnaie et l'heure",
+      "domain": "GM",
+      "order": 5,
+      "skills": [
+        {
+          "code": "CE1-GM-EUROH",
+          "name": "Utiliser les euros et les centimes, lire l'heure et la demi-heure",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE1-CH-CENT",
+      "name": "Calculer avec dizaines et centaines",
+      "domain": "NC",
+      "order": 6,
+      "skills": [
+        {
+          "code": "CE1-NC-CENT",
+          "name": "Ajouter ou enlever des dizaines et des centaines entières, multiplier par 10",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE1-CH-PROB",
+      "name": "Problèmes en deux étapes",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "CE1-NC-PROB",
+          "name": "Résoudre des problèmes additifs et multiplicatifs en une ou deux étapes",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE1-CH-MOITIE",
+      "name": "Les moitiés",
+      "domain": "NC",
+      "order": 8,
+      "skills": [
+        {
+          "code": "CE1-NC-MOITIE",
+          "name": "Calculer la moitié d'un nombre pair",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE1-CH-FRAC",
+      "name": "Premières fractions",
+      "domain": "NC",
+      "order": 9,
+      "skills": [
+        {
+          "code": "CE1-NC-FRAC",
+          "name": "Lire, comparer et additionner des fractions simples inférieures ou égales à 1",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE1-CH-FORMES",
+      "name": "Solides, figures et angle droit",
+      "domain": "EG",
+      "order": 10,
+      "skills": [
+        {
+          "code": "CE1-EG-FORMES",
+          "name": "Reconnaître des solides et des figures, utiliser l'angle droit",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

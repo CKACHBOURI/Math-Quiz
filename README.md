@@ -28,6 +28,7 @@ Spécification OpenAPI : http://localhost:5080/openapi/v1.json.
 
 | Dossier | Rôle |
 |---|---|
+| `mobile/` | Application Android (Capacitor) qui embarque la page du jeu ; voir [Android](docs/Deployment/Android.md) |
 | `src/MathQuiz.ExerciseEngine` | Moteur mathématique partagé backend/Unity (netstandard2.1, sans dépendance) |
 | `src/MathQuiz.Domain` | Entités métier (référentiel pédagogique, exercices, workflow éditorial) |
 | `src/MathQuiz.Contracts` | DTO de l'API |

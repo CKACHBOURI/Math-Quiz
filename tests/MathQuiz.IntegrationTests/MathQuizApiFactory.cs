@@ -30,6 +30,13 @@ public class MathQuizApiFactory : WebApplicationFactory<Program>
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:MathQuiz", _connectionString);
         builder.UseSetting("Database:Provider", "Sqlite");
+        builder.UseSetting("Ads:Enabled", "true");
+        builder.UseSetting("Ads:Items:0:Advertiser", "Annonceur A");
+        builder.UseSetting("Ads:Items:0:Title", "Annonce A");
+        builder.UseSetting("Ads:Items:0:ImageUrl", "img/school.jpg");
+        builder.UseSetting("Ads:Items:1:Advertiser", "Annonceur B");
+        builder.UseSetting("Ads:Items:1:Title", "Annonce B");
+        builder.UseSetting("Ads:Items:1:ImageUrl", "img/ocean.jpg");
         builder.UseSetting("Database:EnsureCreated", "true");
         builder.UseSetting("Content:ImportOnStartup", "true");
         builder.UseSetting("Content:RootPath", TestPaths.ContentRoot);

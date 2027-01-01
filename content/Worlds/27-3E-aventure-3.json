@@ -6,24 +6,27 @@
     "schoolLevel": "3E",
     "order": 29,
     "theme": "mountain",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "3E-A3-S1",
       "order": 1,
       "title": "Le pied de la montagne",
-      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "description": "Première notion de l'aventure : images et antécédents.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 4,
-          "exercise": "3E-AFF-T01"
+          "count": 2,
+          "exercise": "3E-LIN-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-LIN-T02"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-001"
+          "exercise": "3E-FIX-015"
         }
       ]
     },
@@ -35,25 +38,37 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 6,
-          "exercise": "3E-AFF-T01"
+          "count": 3,
+          "exercise": "3E-LIN-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-LIN-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-016"
         }
       ]
     },
     {
       "code": "3E-A3-S3",
       "order": 3,
-      "title": "Atelier : Probabilité dans une urne",
+      "title": "Atelier : Équations produits et carrés",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "3E-PROBA-T01"
+          "count": 2,
+          "exercise": "3E-EQP-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-EQP-T02"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-002"
+          "exercise": "3E-FIX-017"
         }
       ]
     },
@@ -65,29 +80,49 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "3E-PROBA-T01"
+          "count": 1,
+          "exercise": "3E-EQP-T01"
         },
         {
-          "count": 3,
-          "exercise": "3E-AFF-T01"
+          "count": 1,
+          "exercise": "3E-EQP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-LIN-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-LIN-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-015"
         }
       ]
     },
     {
       "code": "3E-A3-S5",
       "order": 5,
-      "title": "Atelier : Théorème de Thalès",
+      "title": "Atelier : Arithmétique",
       "description": "Encore une notion : reprends ton souffle.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "3E-THAL-T01"
+          "count": 1,
+          "exercise": "3E-FIX-019"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-PRE-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-003"
+          "exercise": "3E-FIX-001"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-020"
         }
       ]
     },
@@ -99,12 +134,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "3E-THAL-T01"
+          "count": 2,
+          "exercise": "3E-PRE-T01"
         },
         {
-          "count": 3,
-          "exercise": "3E-PROBA-T01"
+          "count": 1,
+          "exercise": "3E-FIX-001"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-EQP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-EQP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-018"
         }
       ]
     },
@@ -116,16 +163,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "3E-AFF-T01"
+          "count": 1,
+          "exercise": "3E-LIN-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-LIN-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-EQP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-EQP-T02"
         },
         {
           "count": 2,
-          "exercise": "3E-PROBA-T01"
+          "exercise": "3E-PRE-T01"
         },
         {
-          "count": 3,
-          "exercise": "3E-THAL-T01"
+          "count": 1,
+          "exercise": "3E-FIX-019"
         }
       ]
     },
@@ -137,28 +196,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "3E-AFF-T01"
+          "count": 1,
+          "exercise": "3E-LIN-T01"
         },
         {
-          "count": 2,
-          "exercise": "3E-PROBA-T01"
+          "count": 1,
+          "exercise": "3E-LIN-T02"
         },
         {
-          "count": 2,
-          "exercise": "3E-THAL-T01"
+          "count": 1,
+          "exercise": "3E-EQP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-EQP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-PRE-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-016"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-017"
         },
         {
           "count": 1,
           "exercise": "3E-FIX-001"
-        },
-        {
-          "count": 1,
-          "exercise": "3E-FIX-002"
-        },
-        {
-          "count": 1,
-          "exercise": "3E-FIX-003"
         }
       ]
     }

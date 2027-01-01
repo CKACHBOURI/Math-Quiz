@@ -22,6 +22,7 @@ public sealed class StageService(
     EntitlementService entitlements,
     ExerciseService exercises,
     ProgressService progress,
+    AdService ads,
     TimeProvider timeProvider,
     IOptions<ContentOptions> contentOptions)
 {
@@ -33,9 +34,9 @@ public sealed class StageService(
 
     /// <summary>
     /// Message d'une réponse fausse dans le bilan. Le message générique du moteur (« Regarde l'indice et réessaie ! ») sert
-    /// là où l'on peut réessayer (banc d'essai) ; dans le bilan la question est terminée, la correction est affichée dessous.
+    /// là où l'on peut réessayer (banc d'essai) ; dans le bilan la correction suffit : pas de message générique.
     /// </summary>
-    public const string IncorrectReviewFeedback = "Ce n'est pas la bonne réponse. Regarde la correction juste en dessous.";
+    public const string IncorrectReviewFeedback = "";
 
     public const string LockedByPreviousStage = "previous-stage";
     public const string LockedByPremium = "premium";
@@ -82,6 +83,9 @@ public sealed class StageService(
         return new StageRunDto(run.Id, prepared.Stage.Code, prepared.Stage.Title, prepared.Questions.Count, prepared.Playable);
     }
 
+    /// <summary>Nombre maximal de tirages pour éviter deux fois la même question dans une partie.</summary>
+    private const int MaxDrawsPerQuestion = 10;
+
     /// <summary>
     /// Vérifie que le stage est jouable pour cette progression (verrous Premium, étape et aventure précédentes),
     /// puis tire les questions côté serveur.
@@ -110,10 +114,19 @@ public sealed class StageService(
             {
                 if (kinds[round.Exercise] == ExerciseKind.Template)
                 {
-                    var seed = (long)RandomNumberGenerator.GetInt32(int.MaxValue);
                     // La seed reste côté serveur : la partie se joue par numéro de question. Envoyée au client, elle
                     // permettrait de recalculer la réponse ou de la faire corriger ailleurs avant de répondre.
-                    var generated = (await exercises.GenerateAsync(new GenerateExercisesRequest(round.Exercise, seed, 1), access.ForOpenStage(), cancellationToken))[0];
+                    // Un modèle à peu de variantes peut redonner une question déjà tirée : on en tire alors une autre.
+                    long seed;
+                    PlayableExerciseDto generated;
+                    var draw = 0;
+                    do
+                    {
+                        seed = RandomNumberGenerator.GetInt32(int.MaxValue);
+                        generated = (await exercises.GenerateAsync(new GenerateExercisesRequest(round.Exercise, seed, 1), access.ForOpenStage(), cancellationToken))[0];
+                    }
+                    while (++draw < MaxDrawsPerQuestion && playable.Exists(p => IsSameQuestion(p, generated)));
+
                     playable.Add(generated with { Seed = null });
                     questions.Add(new RunQuestion { Exercise = round.Exercise, Seed = seed });
                 }
@@ -163,7 +176,10 @@ public sealed class StageService(
             child.AddExperience(outcome.BonusExperience);
             run.AddExperience(outcome.BonusExperience);
             run.Complete(outcome.Stars, outcome.ScorePercent, Now());
-            completion = outcome.ToDto(stageProgress.BestStars, run.ExperienceEarned, child.TotalExperience);
+            // Une étape ratée ne compte pas : la rejouer n'amène pas de publicité (ADR-0025).
+            var ad = outcome.Stars == 0 ? null : ads.Next(access, 1 + await db.StageRuns.CountAsync(
+                r => r.ChildProfileId == child.Id && r.Id != run.Id && r.CompletedAtUtc != null && r.Stars > 0, cancellationToken));
+            completion = outcome.ToDto(stageProgress.BestStars, run.ExperienceEarned, child.TotalExperience) with { Ad = ad };
         }
 
         await db.SaveChangesAsync(cancellationToken);
@@ -285,6 +301,10 @@ public sealed class StageService(
 
         return result;
     }
+
+    /// <summary>« Quel est le plus grand de ces nombres ? » : même énoncé, mais d'autres choix font une autre question.</summary>
+    private static bool IsSameQuestion(PlayableExerciseDto a, PlayableExerciseDto b) =>
+        a.Question == b.Question && a.Choices.ToHashSet(StringComparer.Ordinal).SetEquals(b.Choices);
 
     private static string Serialize(List<RunQuestion> questions) => JsonSerializer.Serialize(questions, ContentJson.Options);
 

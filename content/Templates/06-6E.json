@@ -1,16 +1,1236 @@
-{ "templates": [
-  { "id": "6E-DEC-T01", "accessTier": "Free", "skillCode": "6E-NC-DECMUL", "schoolLevel": "6E", "title": "Décimal × décimal", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
-    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 0.2, "max": 3, "step": 0.1 }, { "name": "b", "min": 0.2, "max": 3, "step": 0.1 } ],
-    "constraints": [ "a != floor(a)", "b != floor(b)" ], "solution": "a * b", "answerFormat": "Decimal",
-    "distractors": [ { "expression": "a * b * 10", "errorCode": "DecimalPlacesCount", "feedback": "Compte le nombre total de chiffres après la virgule dans les deux facteurs." } ],
-    "hint": "Calcule {=a * 10} × {=b * 10}, puis divise par 100.", "explanation": "{=a * 10} × {=b * 10} = {=a * b * 100} ; il y a deux chiffres après la virgule au total, donc {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "6E-POURC-T01", "skillCode": "6E-OGD-POURC", "schoolLevel": "6E", "title": "Appliquer un pourcentage", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
-    "question": "Combien font {p} % de {n} ?", "variables": [ { "name": "p", "values": [ 10, 20, 25, 50, 75 ] }, { "name": "n", "values": [ 20, 40, 60, 80, 100, 120, 200, 400 ] } ],
-    "solution": "p * n / 100", "answerFormat": "Auto",
-    "distractors": [ { "expression": "n - p", "errorCode": "SubtractedPercent", "feedback": "{p} % de {n}, c'est {p} centièmes de {n}." } ],
-    "hint": "{p} % de {n}, c'est {n} × {p} ÷ 100.", "explanation": "{n} × {p} ÷ 100 = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "6E-AIRE-T01", "skillCode": "6E-GM-AIREREC", "schoolLevel": "6E", "title": "Aire du rectangle", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 40,
-    "question": "Quelle est l'aire d'un rectangle de {L} cm sur {l} cm ?", "variables": [ { "name": "L", "min": 3, "max": 15 }, { "name": "l", "min": 2, "max": 10 } ],
-    "constraints": [ "L > l" ], "solution": "L * l", "answerFormat": "Integer", "unit": "cm²",
-    "distractors": [ { "expression": "2 * (L + l)", "errorCode": "PerimeterInsteadOfArea", "feedback": "Tu as calculé le périmètre. L'aire est la surface : longueur × largeur." } ],
-    "hint": "Aire du rectangle = longueur × largeur.", "explanation": "{L} × {l} = {answer} cm².", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "6E-DEC-T01",
+      "accessTier": "Free",
+      "skillCode": "6E-NC-DECMUL",
+      "schoolLevel": "6E",
+      "title": "Multiplier des décimaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "a != floor(a)",
+        "b != floor(b)"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b * 10",
+          "feedback": "Combien de chiffres après la virgule dans le résultat ?"
+        },
+        {
+          "expression": "a * b / 10",
+          "feedback": "Combien de chiffres après la virgule dans le résultat ?"
+        },
+        {
+          "expression": "a + b",
+          "feedback": "Le signe × veut dire « fois »."
+        }
+      ],
+      "hint": "Calcule sans les virgules, puis place la virgule.",
+      "explanation": "{=10 * a} × {=10 * b} = {=100 * a * b}, donc {a} × {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-DEC-T02",
+      "skillCode": "6E-NC-DECMUL",
+      "schoolLevel": "6E",
+      "title": "Multiplier des décimaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × 0,1 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 950
+        }
+      ],
+      "constraints": [
+        "a % 10 != 0"
+      ],
+      "solution": "a / 10",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * 10",
+          "feedback": "Multiplier par 0,1 revient à diviser par 10."
+        },
+        {
+          "expression": "a / 100",
+          "feedback": "C'est le résultat de {a} × 0,01."
+        },
+        {
+          "expression": "a",
+          "feedback": "Multiplier par 0,1 revient à diviser par 10."
+        }
+      ],
+      "hint": "Multiplier par 0,1, c'est prendre un dixième.",
+      "explanation": "{a} ÷ 10 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-POURC-T01",
+      "skillCode": "6E-OGD-POURC",
+      "schoolLevel": "6E",
+      "title": "Pourcentages",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien font {p} % de {n} ?",
+      "variables": [
+        {
+          "name": "p",
+          "values": [
+            10,
+            20,
+            25,
+            50,
+            75
+          ]
+        },
+        {
+          "name": "n",
+          "values": [
+            20,
+            40,
+            60,
+            80,
+            100,
+            120,
+            200,
+            400
+          ]
+        }
+      ],
+      "constraints": [
+        "n != 100"
+      ],
+      "solution": "p * n / 100",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "p",
+          "feedback": "{p} %, ce n'est pas {p}."
+        },
+        {
+          "expression": "n * (100 - p) / 100",
+          "feedback": "C'est ce qui reste."
+        },
+        {
+          "expression": "p * n / 10",
+          "feedback": "Divise bien par 100."
+        },
+        {
+          "expression": "p * n / 50",
+          "feedback": "C'est le double : divise bien par 100."
+        }
+      ],
+      "hint": "{p} % veut dire {p} pour 100.",
+      "explanation": "{p} × {n} ÷ 100 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-POURC-T02",
+      "skillCode": "6E-OGD-POURC",
+      "schoolLevel": "6E",
+      "title": "Pourcentages",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans une classe de {n} élèves, {k} portent des lunettes. Quel pourcentage cela fait-il ?",
+      "variables": [
+        {
+          "name": "n",
+          "values": [
+            20,
+            25
+          ]
+        },
+        {
+          "name": "k",
+          "min": 3,
+          "max": 12
+        }
+      ],
+      "solution": "100 * k / n",
+      "answerFormat": "Integer",
+      "unit": "%",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "k",
+          "feedback": "Il faut ramener à 100 élèves."
+        },
+        {
+          "expression": "100 * k / n + 5",
+          "feedback": "Vérifie ton calcul."
+        },
+        {
+          "expression": "100 - 100 * k / n",
+          "feedback": "C'est le pourcentage sans lunettes."
+        }
+      ],
+      "hint": "Ramène à 100 élèves.",
+      "explanation": "{k}/{n} = {answer}/100, soit {answer} %.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-AIRE-T01",
+      "skillCode": "6E-GM-AIREREC",
+      "schoolLevel": "6E",
+      "title": "Aire du rectangle et du carré",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quelle est l'aire d'un rectangle de {L} cm sur {l} cm ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 4,
+          "max": 15
+        },
+        {
+          "name": "l",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "constraints": [
+        "L > l"
+      ],
+      "solution": "L * l",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * (L + l)",
+          "feedback": "C'est le périmètre."
+        },
+        {
+          "expression": "L + l",
+          "feedback": "Multiplie la longueur par la largeur."
+        },
+        {
+          "expression": "2 * L * l",
+          "feedback": "C'est l'aire de deux rectangles."
+        }
+      ],
+      "hint": "Aire = longueur × largeur.",
+      "explanation": "{L} × {l} = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-AIRE-T02",
+      "skillCode": "6E-GM-AIREREC",
+      "schoolLevel": "6E",
+      "title": "Aire du rectangle et du carré",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un rectangle a une aire de {A} cm² et une longueur de {L} cm. Quelle est sa largeur ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 6,
+          "max": 15
+        },
+        {
+          "name": "l",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "A",
+          "expression": "L*l"
+        }
+      ],
+      "constraints": [
+        "L > l"
+      ],
+      "solution": "l",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "A - L",
+          "feedback": "Aire = longueur × largeur."
+        },
+        {
+          "expression": "l + 1",
+          "feedback": "Vérifie avec une multiplication."
+        },
+        {
+          "expression": "A - 2 * L",
+          "feedback": "C'est une multiplication à trou."
+        }
+      ],
+      "hint": "{L} × … = {A}",
+      "explanation": "{A} ÷ {L} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-FRC-T01",
+      "skillCode": "6E-NC-FRACOMP",
+      "schoolLevel": "6E",
+      "title": "Fractions : quotient et comparaison",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre décimal est égal à {a}/{b} ?",
+      "variables": [
+        {
+          "name": "b",
+          "values": [
+            2,
+            4,
+            5,
+            8
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 19
+        }
+      ],
+      "constraints": [
+        "a % b != 0"
+      ],
+      "solution": "a / b",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b / 10",
+          "feedback": "La barre de fraction est une division."
+        },
+        {
+          "expression": "a / 10",
+          "feedback": "Calcule {a} ÷ {b}."
+        },
+        {
+          "expression": "a / b + 1",
+          "feedback": "Vérifie avec une multiplication."
+        }
+      ],
+      "hint": "La fraction {a}/{b} est le résultat de {a} ÷ {b}.",
+      "explanation": "{a} ÷ {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-FRC-T02",
+      "skillCode": "6E-NC-FRACOMP",
+      "schoolLevel": "6E",
+      "title": "Fractions : quotient et comparaison",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre manque ? {a}/{b} = …/{=b * k}",
+      "variables": [
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 8
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "a < b"
+      ],
+      "solution": "a * k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b * k - b",
+          "feedback": "On multiplie en haut et en bas par le même nombre."
+        },
+        {
+          "expression": "a * k + 1",
+          "feedback": "Vérifie ta multiplication."
+        },
+        {
+          "expression": "b * k",
+          "feedback": "C'est le nouveau dénominateur."
+        }
+      ],
+      "hint": "Par combien a-t-on multiplié {b} ?",
+      "explanation": "On multiplie en haut et en bas par {k} : {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-FRO-T01",
+      "skillCode": "6E-NC-FRAOP",
+      "schoolLevel": "6E",
+      "title": "Calculer avec des fractions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien font {a}/{d} − {b}/{e} ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "k",
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 7
+        },
+        {
+          "name": "e",
+          "expression": "d*k"
+        }
+      ],
+      "constraints": [
+        "a < d",
+        "a * k > b",
+        "gcd(a, d) == 1",
+        "gcd(b, e) == 1",
+        "gcd(a * k - b, e) == 1"
+      ],
+      "solution": "(a * k - b) / e",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a * k + b) / e",
+          "feedback": "Il faut soustraire."
+        },
+        {
+          "expression": "(a * k - b + 1) / e",
+          "feedback": "Vérifie ta soustraction."
+        },
+        {
+          "expression": "(a * k - b + 2) / e",
+          "feedback": "Vérifie ta soustraction."
+        }
+      ],
+      "hint": "{a}/{d} = {=a * k}/{e}.",
+      "explanation": "{=a * k}/{e} − {b}/{e} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-FRO-T02",
+      "skillCode": "6E-NC-FRAOP",
+      "schoolLevel": "6E",
+      "title": "Calculer avec des fractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien font {n} × {a}/{d} ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "gcd(n * a, d) == 1",
+        "gcd(n * a + 1, d) == 1",
+        "gcd(n + a, d) == 1",
+        "n * a != n + a"
+      ],
+      "solution": "n * a / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a / (n * d)",
+          "feedback": "On multiplie seulement le numérateur."
+        },
+        {
+          "expression": "(n + a) / d",
+          "feedback": "Il faut multiplier."
+        },
+        {
+          "expression": "(n * a + 1) / d",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "On multiplie le numérateur par {n}.",
+      "explanation": "{n} × {a} = {=n * a}, donc {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-PRO-T01",
+      "skillCode": "6E-OGD-PROP",
+      "schoolLevel": "6E",
+      "title": "Proportionnalité",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} kg de tomates coûtent {=a * p} €. Combien coûtent {b} kg ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "p",
+          "min": 1.5,
+          "max": 4.5,
+          "step": 0.5
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "b * p",
+      "answerFormat": "Decimal",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * p + b - a",
+          "feedback": "On n'ajoute pas les kilos aux euros."
+        },
+        {
+          "expression": "a * p * b",
+          "feedback": "Cherche d'abord le prix d'un kilo."
+        },
+        {
+          "expression": "b * p + p",
+          "feedback": "Un kilo de trop !"
+        }
+      ],
+      "hint": "Cherche d'abord le prix de 1 kg.",
+      "explanation": "1 kg coûte {p} €, donc {b} kg coûtent {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-PRO-T02",
+      "skillCode": "6E-OGD-PROP",
+      "schoolLevel": "6E",
+      "title": "Proportionnalité",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Sur un plan, 1 cm représente {e} m. Quelle distance réelle représentent {c} cm ?",
+      "variables": [
+        {
+          "name": "e",
+          "min": 5,
+          "max": 50,
+          "step": 5
+        },
+        {
+          "name": "c",
+          "min": 3,
+          "max": 12
+        }
+      ],
+      "solution": "e * c",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "e + c",
+          "feedback": "Chaque centimètre représente {e} m."
+        },
+        {
+          "expression": "e * c + e",
+          "feedback": "Un centimètre de trop !"
+        },
+        {
+          "expression": "e * (c - 1)",
+          "feedback": "Il manque un centimètre."
+        }
+      ],
+      "hint": "Chaque centimètre représente {e} m.",
+      "explanation": "{c} × {e} = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-DCM-T01",
+      "skillCode": "6E-NC-DECIM",
+      "schoolLevel": "6E",
+      "title": "Nombres décimaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel est l'arrondi au dixième de {n} ?",
+      "variables": [
+        {
+          "name": "u",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "f",
+          "min": 11,
+          "max": 98
+        },
+        {
+          "name": "n",
+          "expression": "u+f/100"
+        }
+      ],
+      "constraints": [
+        "f % 10 != 5",
+        "f % 10 != 0"
+      ],
+      "solution": "round(n, 1)",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "round(n, 1) + 0.1",
+          "feedback": "Regarde le chiffre des centièmes."
+        },
+        {
+          "expression": "round(n, 1) - 0.1",
+          "feedback": "Regarde le chiffre des centièmes."
+        },
+        {
+          "expression": "round(n)",
+          "feedback": "C'est l'arrondi à l'unité."
+        },
+        {
+          "expression": "n",
+          "feedback": "Garde un seul chiffre après la virgule."
+        }
+      ],
+      "hint": "Regarde le chiffre des centièmes.",
+      "explanation": "{n} est plus proche de {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-DCM-T02",
+      "skillCode": "6E-NC-DECIM",
+      "schoolLevel": "6E",
+      "title": "Nombres décimaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est égal à {u} + {d}/10 + {m}/1000 ?",
+      "variables": [
+        {
+          "name": "u",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "d",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "m",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "d != m"
+      ],
+      "solution": "u + d / 10 + m / 1000",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "u + d / 10 + m / 100",
+          "feedback": "{m}/1000, ce sont des millièmes."
+        },
+        {
+          "expression": "u + d / 100 + m / 1000",
+          "feedback": "{d}/10, ce sont des dixièmes."
+        },
+        {
+          "expression": "u + m / 10 + d / 1000",
+          "feedback": "Tu as échangé les dixièmes et les millièmes."
+        }
+      ],
+      "hint": "Il n'y a aucun centième.",
+      "explanation": "{answer} : {d} dixièmes, 0 centième, {m} millièmes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-DIV-T01",
+      "skillCode": "6E-NC-DIVIS",
+      "schoolLevel": "6E",
+      "title": "Divisions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} ÷ {b} = ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "q",
+          "min": 1.1,
+          "max": 9.9,
+          "step": 0.1
+        },
+        {
+          "name": "a",
+          "expression": "b*q"
+        }
+      ],
+      "constraints": [
+        "q != floor(q)"
+      ],
+      "solution": "q",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "q * 10",
+          "feedback": "Attention à la place de la virgule."
+        },
+        {
+          "expression": "q / 10",
+          "feedback": "Attention à la place de la virgule."
+        },
+        {
+          "expression": "q + 1",
+          "feedback": "Vérifie avec une multiplication."
+        }
+      ],
+      "hint": "Cherche … × {b} = {a}.",
+      "explanation": "{b} × {answer} = {a}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-DIV-T02",
+      "skillCode": "6E-NC-DIVIS",
+      "schoolLevel": "6E",
+      "title": "Divisions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans la division euclidienne de {a} par {b}, quel est le reste ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 11,
+          "max": 25
+        },
+        {
+          "name": "q",
+          "min": 4,
+          "max": 9
+        },
+        {
+          "name": "r",
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "a",
+          "expression": "b*q+r"
+        }
+      ],
+      "constraints": [
+        "r < b",
+        "r != q"
+      ],
+      "solution": "r",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "q",
+          "feedback": "C'est le quotient."
+        },
+        {
+          "expression": "r + b",
+          "feedback": "Le reste doit être plus petit que {b}."
+        },
+        {
+          "expression": "r + 1",
+          "feedback": "Vérifie ta soustraction."
+        }
+      ],
+      "hint": "Cherche le multiple de {b} juste avant {a}.",
+      "explanation": "{a} = {b} × {q} + {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-ALG-T01",
+      "skillCode": "6E-AP-PREALG",
+      "schoolLevel": "6E",
+      "title": "Nombre inconnu et suites",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Je pense à un nombre. Je le multiplie par {a}, puis j'ajoute {b}. Je trouve {r}. Quel est ce nombre ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 15
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 12
+        },
+        {
+          "name": "r",
+          "expression": "a*n+b"
+        }
+      ],
+      "solution": "n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + 1",
+          "feedback": "Vérifie en refaisant le programme."
+        },
+        {
+          "expression": "r - b",
+          "feedback": "Il faut encore diviser par {a}."
+        },
+        {
+          "expression": "r - b - a",
+          "feedback": "Pour défaire une multiplication, il faut diviser."
+        },
+        {
+          "expression": "n - 1",
+          "feedback": "Vérifie en refaisant le programme."
+        }
+      ],
+      "hint": "Remonte le programme : enlève {b}, puis divise par {a}.",
+      "explanation": "({r} − {b}) ÷ {a} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-ALG-T02",
+      "skillCode": "6E-AP-PREALG",
+      "schoolLevel": "6E",
+      "title": "Nombre inconnu et suites",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Un motif a {a} carrés à l'étape 1, et {k} carrés de plus à chaque étape. Combien de carrés à l'étape {n} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "n",
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "constraints": [
+        "a != k"
+      ],
+      "solution": "a + (n - 1) * k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + n * k",
+          "feedback": "À l'étape 1, on n'a encore rien ajouté."
+        },
+        {
+          "expression": "a * n",
+          "feedback": "On ajoute {k} carrés à chaque étape."
+        },
+        {
+          "expression": "a + k",
+          "feedback": "C'est l'étape 2."
+        }
+      ],
+      "hint": "De l'étape 1 à l'étape {n}, on ajoute {=n - 1} fois {k}.",
+      "explanation": "{a} + {=n - 1} × {k} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-PRB-T01",
+      "skillCode": "6E-OGD-PROBA",
+      "schoolLevel": "6E",
+      "title": "Probabilités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un sac contient {r} billes rouges et {b} billes vertes. Quelle est la probabilité de tirer une rouge ?",
+      "variables": [
+        {
+          "name": "r",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "r != b",
+        "r > 1",
+        "gcd(r, b) == 1",
+        "r < b or b > 1"
+      ],
+      "solution": "r / (r + b)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "r / b",
+          "feedback": "Compte toutes les billes, pas seulement les vertes."
+        },
+        {
+          "expression": "b / (r + b)",
+          "feedback": "C'est la probabilité de tirer une verte."
+        },
+        {
+          "expression": "1 / (r + b)",
+          "feedback": "Il y a {r} billes rouges."
+        }
+      ],
+      "hint": "Combien de rouges ? Combien de billes en tout ?",
+      "explanation": "{r} rouges sur {=r + b} billes : {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-ANG-T01",
+      "skillCode": "6E-GM-ANGLE",
+      "schoolLevel": "6E",
+      "title": "Angles et triangles",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un triangle a des angles de {a}° et {b}°. Combien mesure le troisième ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 30,
+          "max": 80
+        },
+        {
+          "name": "b",
+          "min": 25,
+          "max": 75
+        }
+      ],
+      "constraints": [
+        "a + b != 90"
+      ],
+      "solution": "180 - a - b",
+      "answerFormat": "Integer",
+      "unit": "°",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "La somme des trois angles est 180°."
+        },
+        {
+          "expression": "360 - a - b",
+          "feedback": "La somme des angles d'un triangle est 180°."
+        },
+        {
+          "expression": "190 - a - b",
+          "feedback": "Vérifie ta soustraction."
+        }
+      ],
+      "hint": "Les trois angles font 180° en tout.",
+      "explanation": "180 − {a} − {b} = {answer}°.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-ANG-T02",
+      "skillCode": "6E-GM-ANGLE",
+      "schoolLevel": "6E",
+      "title": "Angles et triangles",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "La bissectrice d'un angle de {d}° le partage en deux angles égaux. Combien mesure chacun ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 15,
+          "max": 80
+        },
+        {
+          "name": "d",
+          "expression": "2*a"
+        }
+      ],
+      "solution": "a",
+      "answerFormat": "Integer",
+      "unit": "°",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * d",
+          "feedback": "Chaque angle est plus petit que l'angle de départ."
+        },
+        {
+          "expression": "180 - a",
+          "feedback": "On partage l'angle de {d}° en deux."
+        },
+        {
+          "expression": "a + 5",
+          "feedback": "Vérifie : deux fois ce nombre."
+        }
+      ],
+      "hint": "La bissectrice coupe l'angle en deux parties égales.",
+      "explanation": "{d} ÷ 2 = {answer}°.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-CER-T01",
+      "skillCode": "6E-GM-CERCLE",
+      "schoolLevel": "6E",
+      "title": "Périmètre du cercle, volumes et durées",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un cercle a un diamètre de {d} cm. Quel est son périmètre ? Prends π ≈ 3,14.",
+      "variables": [
+        {
+          "name": "d",
+          "min": 2,
+          "max": 20
+        }
+      ],
+      "solution": "3.14 * d",
+      "answerFormat": "Decimal",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "3.14 * d * 2",
+          "feedback": "Utilise le diamètre, pas le double du diamètre."
+        },
+        {
+          "expression": "3.14 * d / 2",
+          "feedback": "Utilise le diamètre, pas le rayon."
+        },
+        {
+          "expression": "3.14 + d",
+          "feedback": "Il faut multiplier."
+        }
+      ],
+      "hint": "Périmètre = π × diamètre.",
+      "explanation": "3,14 × {d} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-CER-T02",
+      "skillCode": "6E-GM-CERCLE",
+      "schoolLevel": "6E",
+      "title": "Périmètre du cercle, volumes et durées",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Une boîte est remplie de {c} couches de {n} cubes de 1 cm³. Quel est son volume ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "n",
+          "min": 6,
+          "max": 20
+        }
+      ],
+      "solution": "c * n",
+      "answerFormat": "Integer",
+      "unit": "cm³",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c + n",
+          "feedback": "Chaque couche contient {n} cubes."
+        },
+        {
+          "expression": "c * n + n",
+          "feedback": "Une couche de trop !"
+        },
+        {
+          "expression": "c * n - n",
+          "feedback": "Tu as oublié une couche."
+        }
+      ],
+      "hint": "Compte tous les cubes.",
+      "explanation": "{c} × {n} = {answer} cm³.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

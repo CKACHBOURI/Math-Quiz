@@ -6,24 +6,27 @@
     "schoolLevel": "CE1",
     "order": 22,
     "theme": "mountain",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CE1-A3-S1",
       "order": 1,
       "title": "Le pied de la montagne",
-      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "description": "Première notion de l'aventure : calculer avec dizaines et centaines.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE1-ADD-T01"
+          "count": 2,
+          "exercise": "CE1-CEN-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-CEN-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-001"
+          "exercise": "CE1-FIX-016"
         }
       ]
     },
@@ -35,21 +38,33 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 6,
-          "exercise": "CE1-ADD-T01"
+          "count": 3,
+          "exercise": "CE1-CEN-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-CEN-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-017"
         }
       ]
     },
     {
       "code": "CE1-A3-S3",
       "order": 3,
-      "title": "Atelier : Tables de 2 et de 5",
+      "title": "Atelier : Longueurs et masses",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE1-TAB-T01"
+          "count": 2,
+          "exercise": "CE1-LON-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-LON-T02"
         },
         {
           "count": 1,
@@ -65,29 +80,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE1-TAB-T01"
+          "count": 1,
+          "exercise": "CE1-LON-T01"
         },
         {
-          "count": 3,
-          "exercise": "CE1-ADD-T01"
+          "count": 1,
+          "exercise": "CE1-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-CEN-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-CEN-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-016"
         }
       ]
     },
     {
       "code": "CE1-A3-S5",
       "order": 5,
-      "title": "Atelier : Le double",
+      "title": "Atelier : Problèmes en deux étapes",
       "description": "Encore une notion : reprends ton souffle.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE1-DBL-T01"
+          "count": 2,
+          "exercise": "CE1-PRB-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-PRB-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-003"
+          "exercise": "CE1-FIX-020"
         }
       ]
     },
@@ -99,12 +130,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE1-DBL-T01"
+          "count": 1,
+          "exercise": "CE1-PRB-T01"
         },
         {
-          "count": 3,
-          "exercise": "CE1-TAB-T01"
+          "count": 1,
+          "exercise": "CE1-PRB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-LON-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-018"
         }
       ]
     },
@@ -116,16 +163,32 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE1-ADD-T01"
+          "count": 1,
+          "exercise": "CE1-CEN-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE1-TAB-T01"
+          "count": 1,
+          "exercise": "CE1-CEN-T02"
         },
         {
-          "count": 3,
-          "exercise": "CE1-DBL-T01"
+          "count": 1,
+          "exercise": "CE1-LON-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-PRB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-020"
         }
       ]
     },
@@ -137,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE1-ADD-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CE1-TAB-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CE1-DBL-T01"
+          "count": 1,
+          "exercise": "CE1-CEN-T01"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-001"
+          "exercise": "CE1-CEN-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-002"
+          "exercise": "CE1-LON-T01"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-003"
+          "exercise": "CE1-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-PRB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-017"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-019"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-021"
         }
       ]
     }

@@ -12,30 +12,42 @@
     {
       "code": "CM1-S1",
       "order": 1,
-      "title": "Quotient d'une division euclidienne",
+      "title": "Division euclidienne",
       "description": "Premiers pas : prends le temps, deux essais par question.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CM1-DIV-T01"
         },
         {
+          "count": 2,
+          "exercise": "CM1-DIV-T02"
+        },
+        {
           "count": 1,
-          "exercise": "CM1-FIX-001"
+          "exercise": "CM1-FIX-004"
         }
       ]
     },
     {
       "code": "CM1-S2",
       "order": 2,
-      "title": "Entraînement : quotient d'une division euclidienne",
+      "title": "Entraînement : division euclidienne",
       "description": "Encore un peu de pratique pour devenir rapide et sûr.",
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-005"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-004"
         }
       ]
     },
@@ -60,33 +80,45 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "CM1-DIV-T01"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-001"
+          "exercise": "CM1-DIV-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM1-FIX-005"
+        },
+        {
+          "count": 1,
           "exercise": "CM1-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-DIV-T02"
         }
       ]
     },
     {
       "code": "CM1-S3",
       "order": 5,
-      "title": "Périmètre du rectangle",
+      "title": "Périmètres et aires",
       "description": "Une nouvelle compétence à découvrir.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CM1-PER-T01"
         },
         {
+          "count": 2,
+          "exercise": "CM1-AIR-T01"
+        },
+        {
           "count": 1,
-          "exercise": "CM1-FIX-002"
+          "exercise": "CM1-FIX-006"
         }
       ]
     },
@@ -98,12 +130,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CM1-DIV-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM1-DIV-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CM1-PER-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-AIR-T01"
         },
         {
           "count": 1,
@@ -123,8 +163,12 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "CM1-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-DEC-T02"
         },
         {
           "count": 1,
@@ -144,20 +188,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CM1-DIV-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM1-DIV-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CM1-PER-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM1-AIR-T01"
+        },
+        {
+          "count": 1,
           "exercise": "CM1-DEC-T01"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-003"
+          "exercise": "CM1-DEC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-008"
         }
       ]
     }

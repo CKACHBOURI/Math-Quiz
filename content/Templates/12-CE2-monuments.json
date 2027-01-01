@@ -1,0 +1,385 @@
+{
+  "templates": [
+    {
+      "id": "CE2-MON-ROM",
+      "skillCode": "CE2-NC-MUL21",
+      "schoolLevel": "CE2",
+      "title": "Les arches du Colisée",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Une maquette du Colisée a {b} étages. Chaque étage a {a} arches. Combien d'arches y a-t-il en tout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 48
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "Il y a {b} étages de {a} arches : on multiplie."
+        },
+        {
+          "expression": "a * b + b",
+          "feedback": "Presque ! Vérifie ton calcul."
+        },
+        {
+          "expression": "a * b - 10",
+          "feedback": "As-tu oublié une retenue ?"
+        }
+      ],
+      "hint": "Décompose : {=a - a % 10} × {b}, puis {=a % 10} × {b}.",
+      "explanation": "{a} × {b} = {answer} arches.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MON-PAR",
+      "skillCode": "CE2-GM-HMIN",
+      "schoolLevel": "CE2",
+      "title": "La visite de la tour Eiffel",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "La visite de la tour Eiffel dure {h} h {m} min. Combien de minutes dure-t-elle ?",
+      "variables": [
+        {
+          "name": "h",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "name": "m",
+          "min": 10,
+          "max": 55,
+          "step": 5
+        }
+      ],
+      "solution": "60 * h + m",
+      "answerFormat": "Integer",
+      "unit": "min",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * h + m",
+          "errorCode": "HundredMinutesPerHour",
+          "feedback": "Une heure dure 60 minutes, pas 100."
+        },
+        {
+          "expression": "60 * h",
+          "feedback": "N'oublie pas les {m} minutes."
+        },
+        {
+          "expression": "h + m",
+          "feedback": "Une heure dure 60 minutes."
+        }
+      ],
+      "hint": "1 h = 60 min.",
+      "explanation": "{h} × 60 = {=60 * h}, puis {=60 * h} + {m} = {answer} minutes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MON-LON",
+      "skillCode": "CE2-NC-TABLES",
+      "schoolLevel": "CE2",
+      "title": "Les cadrans de Big Ben",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 25,
+      "question": "La tour de Big Ben a 4 cadrans. Tu fabriques {n} maquettes de la tour. Combien de cadrans dois-tu dessiner ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "solution": "4 * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "4 + n",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "Chaque maquette a 4 cadrans : on multiplie."
+        },
+        {
+          "expression": "4 * n + 4",
+          "feedback": "Une tour de trop !"
+        },
+        {
+          "expression": "4 * n - 4",
+          "feedback": "Il manque une tour."
+        }
+      ],
+      "hint": "Récite la table de 4.",
+      "explanation": "{n} × 4 = {answer} cadrans.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MON-CAI",
+      "skillCode": "CE2-NC-PARTAGE",
+      "schoolLevel": "CE2",
+      "title": "Les bateaux du Nil",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Après la visite des pyramides, {n} voyageurs se répartissent équitablement dans {b} bateaux sur le Nil. Combien y a-t-il de voyageurs par bateau ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "q",
+          "min": 3,
+          "max": 10
+        },
+        {
+          "name": "n",
+          "expression": "b * q"
+        }
+      ],
+      "solution": "q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - b",
+          "errorCode": "SubtractedInsteadOfShared",
+          "feedback": "On partage entre {b} bateaux : cherche combien de fois {b} dans {n}."
+        },
+        {
+          "expression": "q + 1",
+          "feedback": "Vérifie avec une multiplication."
+        },
+        {
+          "expression": "q - 1",
+          "feedback": "Vérifie avec une multiplication."
+        }
+      ],
+      "hint": "Cherche le nombre qui, multiplié par {b}, donne {n}.",
+      "explanation": "{b} × {answer} = {n}, donc il y a {answer} voyageurs par bateau.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MON-AGR",
+      "skillCode": "CE2-NC-TABLES",
+      "schoolLevel": "CE2",
+      "title": "Les allées du Taj Mahal",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 25,
+      "question": "Dans un jardin comme celui du Taj Mahal, il y a {a} allées de {b} cyprès. Combien y a-t-il de cyprès ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 10
+        }
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "Il y a {a} allées de {b} cyprès : on multiplie."
+        },
+        {
+          "expression": "a * b + a",
+          "feedback": "Une fois de trop !"
+        },
+        {
+          "expression": "a * b - a",
+          "feedback": "Il manque une fois."
+        }
+      ],
+      "hint": "Récite la table de {a}.",
+      "explanation": "{a} × {b} = {answer} cyprès.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MON-PEK",
+      "skillCode": "CE2-NC-MUL21",
+      "schoolLevel": "CE2",
+      "title": "Les escaliers de la Grande Muraille",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Sur la Grande Muraille, tu montes {b} escaliers de {a} marches. Combien de marches montes-tu en tout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 59
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 8
+        }
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a - a % 10) * b + a % 10",
+          "errorCode": "MultipliedOnlyTens",
+          "feedback": "N'oublie pas de multiplier aussi les unités."
+        },
+        {
+          "expression": "a * b + b",
+          "feedback": "Presque ! Vérifie ton calcul."
+        },
+        {
+          "expression": "a * b - 10",
+          "feedback": "As-tu oublié une retenue ?"
+        }
+      ],
+      "hint": "Décompose : {=a - a % 10} × {b}, puis {=a % 10} × {b}.",
+      "explanation": "{a} × {b} = {answer} marches.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MON-NYC",
+      "skillCode": "CE2-NC-PARTAGE",
+      "schoolLevel": "CE2",
+      "title": "Les billets de la statue de la Liberté",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "On partage équitablement {n} billets de bateau pour la statue de la Liberté entre {b} familles. Combien de billets reçoit chaque famille ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "q",
+          "min": 3,
+          "max": 10
+        },
+        {
+          "name": "n",
+          "expression": "b * q"
+        }
+      ],
+      "solution": "q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - b",
+          "errorCode": "SubtractedInsteadOfShared",
+          "feedback": "On partage entre {b} familles : cherche combien de fois {b} dans {n}."
+        },
+        {
+          "expression": "q + 1",
+          "feedback": "Vérifie avec une multiplication."
+        },
+        {
+          "expression": "q - 1",
+          "feedback": "Vérifie avec une multiplication."
+        }
+      ],
+      "hint": "Cherche le nombre qui, multiplié par {b}, donne {n}.",
+      "explanation": "{b} × {answer} = {n}, donc chaque famille reçoit {answer} billets.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MON-IST",
+      "skillCode": "CE2-NC-MUL21",
+      "schoolLevel": "CE2",
+      "title": "Les lampes de Sainte-Sophie",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Sainte-Sophie est éclairée par de grands lustres. Tu dessines {b} lustres avec {a} lampes chacun. Combien de lampes dessines-tu ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 36
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 8
+        }
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "Il y a {b} lustres de {a} lampes : on multiplie."
+        },
+        {
+          "expression": "a * b + b",
+          "feedback": "Presque ! Vérifie ton calcul."
+        },
+        {
+          "expression": "a * b - 10",
+          "feedback": "As-tu oublié une retenue ?"
+        }
+      ],
+      "hint": "Décompose : {=a - a % 10} × {b}, puis {=a % 10} × {b}.",
+      "explanation": "{a} × {b} = {answer} lampes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

@@ -6,20 +6,27 @@
     "schoolLevel": "CP",
     "order": 11,
     "theme": "islands",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CP-A2-S1",
       "order": 1,
       "title": "Le ponton du départ",
-      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "description": "Première notion de l'aventure : compléments à 10.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CP-ADD-T01"
+          "count": 2,
+          "exercise": "CP-COMP-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-COMP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-009"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CP-ADD-T01"
+          "count": 2,
+          "exercise": "CP-COMP-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-001"
+          "exercise": "CP-COMP-T02"
         },
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
+          "count": 1,
+          "exercise": "CP-FIX-010"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-COMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-COMP-T02"
         }
       ]
     },
     {
       "code": "CP-A2-S3",
       "order": 3,
-      "title": "Atelier : Soustractions jusqu'à 20",
+      "title": "Atelier : Additions jusqu'à 100",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CP-SUB-T01"
+          "count": 2,
+          "exercise": "CP-ADDC-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-ADDC-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-002"
+          "exercise": "CP-FIX-011"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-ADDC-T01"
         },
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
+          "count": 1,
+          "exercise": "CP-ADDC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-012"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-COMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-COMP-T02"
         }
       ]
     },
     {
       "code": "CP-A2-S5",
       "order": 5,
-      "title": "Atelier : Compléments à 10",
+      "title": "Atelier : Comparer et ranger les nombres",
       "description": "Encore une notion : prends ton temps.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CP-COMP-T01"
+          "count": 2,
+          "exercise": "CP-CMP-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-CMP-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-003"
+          "exercise": "CP-FIX-002"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-CMP-T01"
         },
         {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-CMP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-013"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-ADDC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-ADDC-T02"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
-        },
-        {
-          "count": 2,
+          "count": 1,
           "exercise": "CP-COMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-COMP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-ADDC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-ADDC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-CMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-CMP-T02"
         }
       ]
     },
@@ -141,24 +200,36 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
-        },
-        {
-          "count": 2,
+          "count": 1,
           "exercise": "CP-COMP-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-002"
+          "exercise": "CP-COMP-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-003"
+          "exercise": "CP-ADDC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-ADDC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-CMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-CMP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-011"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-002"
         }
       ]
     }

@@ -1,16 +1,1170 @@
-{ "templates": [
-  { "id": "CM1-DIV-T01", "accessTier": "Free", "skillCode": "CM1-NC-DIVEUC", "schoolLevel": "CM1", "title": "Quotient d'une division euclidienne", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
-    "question": "Dans la division euclidienne de {a} par {b}, quel est le quotient ?", "variables": [ { "name": "a", "min": 20, "max": 99 }, { "name": "b", "min": 3, "max": 9 } ],
-    "constraints": [ "a % b != 0" ], "solution": "floor(a / b)", "answerFormat": "Integer",
-    "distractors": [ { "expression": "a % b", "errorCode": "GaveRemainder", "feedback": "Ça, c'est le reste. Le quotient est le nombre de fois que {b} entre dans {a}." }, { "expression": "floor(a / b) + 1", "errorCode": "QuotientTooBig", "feedback": "Vérifie : {b} × ce nombre ne doit pas dépasser {a}." } ],
-    "hint": "Cherche le plus grand multiple de {b} inférieur à {a}.", "explanation": "{a} = {b} × {answer} + {=a % b}, avec un reste {=a % b} inférieur à {b}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CM1-PER-T01", "skillCode": "CM1-GM-PERIREC", "schoolLevel": "CM1", "title": "Périmètre du rectangle", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
-    "question": "Un rectangle mesure {L} cm de long et {l} cm de large. Quel est son périmètre ?", "variables": [ { "name": "L", "min": 3, "max": 20 }, { "name": "l", "min": 2, "max": 15 } ],
-    "constraints": [ "L > l" ], "solution": "2 * (L + l)", "answerFormat": "Integer", "unit": "cm",
-    "distractors": [ { "expression": "L + l", "errorCode": "HalfPerimeter", "feedback": "Un rectangle a quatre côtés : deux longueurs et deux largeurs." }, { "expression": "L * l", "errorCode": "AreaInsteadOfPerimeter", "feedback": "Tu as calculé l'aire. Le périmètre est le tour de la figure." } ],
-    "hint": "Le périmètre est le tour : longueur + largeur + longueur + largeur.", "explanation": "{L} + {l} + {L} + {l} = {answer} cm.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CM1-DEC-T01", "skillCode": "CM1-NC-DECADD", "schoolLevel": "CM1", "title": "Additionner des dixièmes", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 40,
-    "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 1.1, "max": 9.9, "step": 0.1 }, { "name": "b", "min": 0.1, "max": 0.9, "step": 0.1 } ],
-    "constraints": [ "a != floor(a)" ], "solution": "a + b", "answerFormat": "Decimal",
-    "distractors": [ { "expression": "floor(a) + (a - floor(a) + b) / 10", "errorCode": "DecimalAlignment", "feedback": "Aligne bien les dixièmes : 0,9 + 0,2 = 1,1." } ],
-    "hint": "Additionne les dixièmes ensemble : 10 dixièmes font 1 unité.", "explanation": "{a} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "CM1-DIV-T01",
+      "accessTier": "Free",
+      "skillCode": "CM1-NC-DIVEUC",
+      "schoolLevel": "CM1",
+      "title": "Division euclidienne",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Dans la division euclidienne de {a} par {b}, quel est le quotient ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 20,
+          "max": 99
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a % b != 0",
+        "a % b != floor(a / b)"
+      ],
+      "solution": "floor(a / b)",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "floor(a / b) + 1",
+          "feedback": "C'est trop grand : vérifie avec une multiplication."
+        },
+        {
+          "expression": "floor(a / b) - 1",
+          "feedback": "On peut encore mettre {b} une fois."
+        },
+        {
+          "expression": "a % b",
+          "feedback": "C'est le reste."
+        }
+      ],
+      "hint": "Combien de fois {b} dans {a} ?",
+      "explanation": "{a} = {b} × {answer} + {=a % b}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-DIV-T02",
+      "skillCode": "CM1-NC-DIVEUC",
+      "schoolLevel": "CM1",
+      "title": "Division euclidienne",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans la division euclidienne de {a} par {b}, quel est le reste ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 20,
+          "max": 99
+        },
+        {
+          "name": "b",
+          "min": 4,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a % b != floor(a / b)"
+      ],
+      "solution": "a % b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "floor(a / b)",
+          "feedback": "C'est le quotient."
+        },
+        {
+          "expression": "a % b + 1",
+          "feedback": "Vérifie ta soustraction."
+        },
+        {
+          "expression": "b",
+          "feedback": "Le reste est toujours plus petit que {b}."
+        },
+        {
+          "expression": "b - a % b",
+          "feedback": "C'est ce qui manque pour aller au multiple suivant."
+        }
+      ],
+      "hint": "Cherche le multiple de {b} juste avant {a}.",
+      "explanation": "{a} = {b} × {=floor(a / b)} + {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-PER-T01",
+      "skillCode": "CM1-GM-PERIREC",
+      "schoolLevel": "CM1",
+      "title": "Périmètres et aires",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un rectangle mesure {L} cm de long et {l} cm de large. Quel est son périmètre ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "name": "l",
+          "min": 2,
+          "max": 15
+        }
+      ],
+      "constraints": [
+        "L > l"
+      ],
+      "solution": "2 * (L + l)",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "L + l",
+          "feedback": "Il faut compter les 4 côtés."
+        },
+        {
+          "expression": "L * l",
+          "feedback": "Ce n'est pas le tour du rectangle."
+        },
+        {
+          "expression": "2 * L + l",
+          "feedback": "Il manque un côté."
+        }
+      ],
+      "hint": "Le périmètre est la longueur du tour.",
+      "explanation": "{L} + {l} + {L} + {l} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-AIR-T01",
+      "skillCode": "CM1-GM-PERIREC",
+      "schoolLevel": "CM1",
+      "title": "Périmètres et aires",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un rectangle est formé de {n} rangées de {k} carreaux de 1 cm². Quelle est son aire ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "k",
+          "min": 4,
+          "max": 12
+        }
+      ],
+      "constraints": [
+        "n != k"
+      ],
+      "solution": "n * k",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * (n + k)",
+          "feedback": "C'est le périmètre."
+        },
+        {
+          "expression": "n + k",
+          "feedback": "Compte tous les carreaux."
+        },
+        {
+          "expression": "n * k - k",
+          "feedback": "Tu as oublié une rangée."
+        }
+      ],
+      "hint": "Compte tous les carreaux.",
+      "explanation": "{n} × {k} = {answer} carreaux de 1 cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-DEC-T01",
+      "skillCode": "CM1-NC-DECADD",
+      "schoolLevel": "CM1",
+      "title": "Additionner des décimaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 9.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 0.2,
+          "max": 0.9,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b / 10",
+          "feedback": "Ce sont des dixièmes, pas des centièmes."
+        },
+        {
+          "expression": "a + b - 1",
+          "feedback": "As-tu oublié la retenue ?"
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Une unité de trop !"
+        }
+      ],
+      "hint": "Ajoute les dixièmes ensemble ; 10 dixièmes font 1 unité.",
+      "explanation": "{a} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-DEC-T02",
+      "skillCode": "CM1-NC-DECADD",
+      "schoolLevel": "CM1",
+      "title": "Additionner des décimaux",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "{a} − {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3.1,
+          "max": 9.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 0.2,
+          "max": 2.9,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "a != floor(a)",
+        "b != floor(b)"
+      ],
+      "solution": "a - b",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - b + 1",
+          "feedback": "Attention à la retenue."
+        },
+        {
+          "expression": "a + b",
+          "feedback": "Le signe − veut dire enlever."
+        },
+        {
+          "expression": "a - b + 0.1",
+          "feedback": "Vérifie les dixièmes."
+        }
+      ],
+      "hint": "Aligne bien les virgules.",
+      "explanation": "{a} − {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-CON-T01",
+      "skillCode": "CM1-GM-CONV",
+      "schoolLevel": "CM1",
+      "title": "Convertir des mesures",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de mètres y a-t-il dans {k} km {m} m ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "m",
+          "min": 50,
+          "max": 950,
+          "step": 50
+        }
+      ],
+      "solution": "1000 * k + m",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * k + m",
+          "feedback": "1 km vaut 1 000 m."
+        },
+        {
+          "expression": "10 * k + m",
+          "feedback": "1 km vaut 1 000 m."
+        },
+        {
+          "expression": "1000 * k",
+          "feedback": "N'oublie pas les {m} m."
+        }
+      ],
+      "hint": "1 km = 1 000 m.",
+      "explanation": "{=1000 * k} + {m} = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-CON-T02",
+      "skillCode": "CM1-GM-CONV",
+      "schoolLevel": "CM1",
+      "title": "Convertir des mesures",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de millilitres y a-t-il dans {c} cL ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 5,
+          "max": 95,
+          "step": 5
+        }
+      ],
+      "solution": "10 * c",
+      "answerFormat": "Integer",
+      "unit": "mL",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * c",
+          "feedback": "1 cL vaut 10 mL."
+        },
+        {
+          "expression": "1000 * c",
+          "feedback": "1 cL vaut 10 mL."
+        },
+        {
+          "expression": "c + 10",
+          "feedback": "Il faut multiplier."
+        }
+      ],
+      "hint": "1 cL = 10 mL.",
+      "explanation": "{c} × 10 = {answer} mL.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-DUR-T01",
+      "skillCode": "CM1-GM-DUREE",
+      "schoolLevel": "CM1",
+      "title": "Calculer des durées",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un train part à {h} h {m} et arrive à {=h + 1} h {f}. Combien de minutes dure le trajet ?",
+      "variables": [
+        {
+          "name": "h",
+          "min": 8,
+          "max": 17
+        },
+        {
+          "name": "m",
+          "min": 35,
+          "max": 55,
+          "step": 5
+        },
+        {
+          "name": "f",
+          "min": 10,
+          "max": 30,
+          "step": 5
+        }
+      ],
+      "constraints": [
+        "m > f"
+      ],
+      "solution": "60 - m + f",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "60 + f - m + 10",
+          "feedback": "Recompte jusqu'à l'heure pile, puis après."
+        },
+        {
+          "expression": "m - f",
+          "feedback": "Passe d'abord par l'heure pile."
+        },
+        {
+          "expression": "60 + f",
+          "feedback": "Le train ne part pas à l'heure pile."
+        },
+        {
+          "expression": "65 - m + f",
+          "feedback": "Recompte de 5 en 5."
+        }
+      ],
+      "hint": "Va jusqu'à {=h + 1} h, puis ajoute {f} minutes.",
+      "explanation": "{=60 - m} min jusqu'à {=h + 1} h, puis {f} min : {answer} minutes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-DUR-T02",
+      "skillCode": "CM1-GM-DUREE",
+      "schoolLevel": "CM1",
+      "title": "Calculer des durées",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de minutes y a-t-il dans {h} heures et demie ?",
+      "variables": [
+        {
+          "name": "h",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "solution": "60 * h + 30",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "60 * h + 50",
+          "feedback": "Une demi-heure dure 30 minutes."
+        },
+        {
+          "expression": "60 * h",
+          "feedback": "N'oublie pas la demi-heure."
+        },
+        {
+          "expression": "100 * h + 30",
+          "feedback": "Une heure dure 60 minutes."
+        }
+      ],
+      "hint": "Une demi-heure dure 30 minutes.",
+      "explanation": "{=60 * h} + 30 = {answer} minutes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-NUM-T01",
+      "skillCode": "CM1-NC-GRANDS",
+      "schoolLevel": "CM1",
+      "title": "Les nombres jusqu'à 999 999",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est égal à {a} milliers et {b} unités ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 98
+        },
+        {
+          "name": "b",
+          "min": 11,
+          "max": 99
+        }
+      ],
+      "solution": "1000 * a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * a + b",
+          "feedback": "Un millier, c'est 1 000."
+        },
+        {
+          "expression": "1000 * a + 10 * b",
+          "feedback": "{b}, ce sont des unités."
+        },
+        {
+          "expression": "10000 * a + b",
+          "feedback": "Un millier, c'est 1 000, pas 10 000."
+        }
+      ],
+      "hint": "{a} milliers, c'est {=1000 * a}.",
+      "explanation": "{=1000 * a} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-NUM-T02",
+      "skillCode": "CM1-NC-GRANDS",
+      "schoolLevel": "CM1",
+      "title": "Les nombres jusqu'à 999 999",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre vient juste après {n} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 98
+        },
+        {
+          "name": "c",
+          "min": 1,
+          "max": 8
+        },
+        {
+          "name": "n",
+          "expression": "1000*a+100*c+99"
+        }
+      ],
+      "solution": "n + 1",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + 10",
+          "feedback": "On ajoute seulement 1."
+        },
+        {
+          "expression": "n - 1",
+          "feedback": "C'est le nombre juste avant."
+        },
+        {
+          "expression": "n + 101",
+          "feedback": "Une centaine de trop !"
+        }
+      ],
+      "hint": "99 + 1 = 100.",
+      "explanation": "{n} + 1 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MDI-T01",
+      "skillCode": "CM1-NC-MULTDIV",
+      "schoolLevel": "CM1",
+      "title": "Multiples et diviseurs",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est un multiple de 5 ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 12,
+          "max": 99
+        }
+      ],
+      "solution": "5 * k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "5 * k + 1",
+          "feedback": "Un multiple de 5 se termine par 0 ou 5."
+        },
+        {
+          "expression": "5 * k + 2",
+          "feedback": "Un multiple de 5 se termine par 0 ou 5."
+        },
+        {
+          "expression": "5 * k - 1",
+          "feedback": "Un multiple de 5 se termine par 0 ou 5."
+        }
+      ],
+      "hint": "Regarde le chiffre des unités.",
+      "explanation": "{answer} se termine par 0 ou 5.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MDI-T02",
+      "skillCode": "CM1-NC-MULTDIV",
+      "schoolLevel": "CM1",
+      "title": "Multiples et diviseurs",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Quel nombre est un diviseur de {n} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "n",
+          "expression": "a*b"
+        }
+      ],
+      "solution": "a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + a",
+          "feedback": "Un diviseur de {n} n'est pas plus grand que {n}."
+        },
+        {
+          "expression": "n - 1",
+          "feedback": "Cherche dans les tables de multiplication."
+        },
+        {
+          "expression": "2 * n",
+          "feedback": "C'est un multiple de {n}."
+        }
+      ],
+      "hint": "Cherche {n} dans les tables de multiplication.",
+      "explanation": "{answer} × {b} = {n}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MUL-T01",
+      "skillCode": "CM1-NC-MULENT",
+      "schoolLevel": "CM1",
+      "title": "Multiplications et calcul réfléchi",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "{a} × {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 49
+        },
+        {
+          "name": "b",
+          "min": 11,
+          "max": 25
+        }
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * (b - 10)",
+          "feedback": "N'oublie pas la dizaine de {b}."
+        },
+        {
+          "expression": "a * b - a",
+          "feedback": "Il manque une fois {a}."
+        },
+        {
+          "expression": "a * b + 10",
+          "feedback": "Vérifie tes retenues."
+        }
+      ],
+      "hint": "Décompose {b} en 10 + {=b - 10}.",
+      "explanation": "{a} × 10 + {a} × {=b - 10} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MUL-T02",
+      "skillCode": "CM1-NC-MULENT",
+      "schoolLevel": "CM1",
+      "title": "Multiplications et calcul réfléchi",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × 5 = ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 11,
+          "max": 49
+        },
+        {
+          "name": "a",
+          "expression": "2*k"
+        }
+      ],
+      "solution": "5 * a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * a",
+          "feedback": "Multiplier par 5, c'est multiplier par 10 puis prendre la moitié."
+        },
+        {
+          "expression": "5 * a + 5",
+          "feedback": "Une fois de trop !"
+        },
+        {
+          "expression": "a + 5",
+          "feedback": "Le signe × veut dire « fois »."
+        }
+      ],
+      "hint": "Multiplie par 10, puis prends la moitié.",
+      "explanation": "{a} × 10 = {=10 * a}, et la moitié est {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-FRA-T01",
+      "skillCode": "CM1-NC-FRAC",
+      "schoolLevel": "CM1",
+      "title": "Les fractions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien font {k}/{d} de {n} ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            3,
+            4,
+            5,
+            10
+          ]
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "q",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "n",
+          "expression": "d*q"
+        }
+      ],
+      "constraints": [
+        "k < d"
+      ],
+      "solution": "k * q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "q",
+          "feedback": "C'est seulement 1/{d} de {n}."
+        },
+        {
+          "expression": "n - k",
+          "feedback": "Prendre une fraction, ce n'est pas soustraire."
+        },
+        {
+          "expression": "(k + 1) * q",
+          "feedback": "Une part de trop !"
+        }
+      ],
+      "hint": "Cherche d'abord 1/{d} de {n}.",
+      "explanation": "1/{d} de {n}, c'est {q} ; {k} parts font {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-FRA-T02",
+      "skillCode": "CM1-NC-FRAC",
+      "schoolLevel": "CM1",
+      "title": "Les fractions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Entre quels nombres entiers se trouve {a}/{d} ? Choisis le plus petit des deux.",
+      "variables": [
+        {
+          "name": "d",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "name": "q",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "r",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "name": "a",
+          "expression": "d*q+r"
+        }
+      ],
+      "constraints": [
+        "r < d"
+      ],
+      "solution": "q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "q + 1",
+          "feedback": "C'est l'entier juste après."
+        },
+        {
+          "expression": "q - 1",
+          "feedback": "Vérifie : combien de fois {d} dans {a} ?"
+        },
+        {
+          "expression": "a - d",
+          "feedback": "Cherche combien de fois {d} dans {a}."
+        }
+      ],
+      "hint": "Combien d'unités entières dans {a}/{d} ?",
+      "explanation": "{=d * q}/{d} = {q} et {=d * q + d}/{d} = {=q + 1} : la fraction est entre {q} et {=q + 1}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-DCM-T01",
+      "skillCode": "CM1-NC-DECIM",
+      "schoolLevel": "CM1",
+      "title": "Les nombres décimaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre décimal est égal à {n}/100 ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 101,
+          "max": 989
+        }
+      ],
+      "constraints": [
+        "n % 10 != 0"
+      ],
+      "solution": "n / 100",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n / 10",
+          "feedback": "{n}/10, ce sont des dixièmes."
+        },
+        {
+          "expression": "n / 1000",
+          "feedback": "100 centièmes font 1 unité."
+        },
+        {
+          "expression": "n",
+          "feedback": "100 centièmes font 1 unité."
+        }
+      ],
+      "hint": "100 centièmes font 1 unité.",
+      "explanation": "{n} centièmes = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-DCM-T02",
+      "skillCode": "CM1-NC-DECIM",
+      "schoolLevel": "CM1",
+      "title": "Les nombres décimaux",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Quel est le plus grand de ces nombres ?",
+      "variables": [
+        {
+          "name": "u",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "p",
+          "expression": "u+a/10"
+        },
+        {
+          "name": "q",
+          "expression": "u+(a-1)/10+b/100"
+        },
+        {
+          "name": "r",
+          "expression": "u+b/100"
+        },
+        {
+          "name": "s",
+          "expression": "u"
+        }
+      ],
+      "solution": "p",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "q",
+          "feedback": "Compare d'abord les dixièmes."
+        },
+        {
+          "expression": "r",
+          "feedback": "Compare d'abord les dixièmes."
+        },
+        {
+          "expression": "s",
+          "feedback": "Compare les dixièmes."
+        }
+      ],
+      "hint": "Compare les unités, puis les dixièmes, puis les centièmes.",
+      "explanation": "{answer} a {a} dixièmes : c'est le plus grand.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-PRO-T01",
+      "skillCode": "CM1-NC-PROB",
+      "schoolLevel": "CM1",
+      "title": "Problèmes et proportionnalité",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} cahiers coûtent {p} €. Combien coûtent {b} cahiers identiques ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "p",
+          "min": 5,
+          "max": 15
+        },
+        {
+          "name": "b",
+          "expression": "a*k"
+        }
+      ],
+      "constraints": [
+        "p != k"
+      ],
+      "solution": "p * k",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "p + b - a",
+          "feedback": "{b} cahiers, c'est {k} fois plus que {a} cahiers."
+        },
+        {
+          "expression": "p * b",
+          "feedback": "{p} €, c'est le prix de {a} cahiers, pas d'un seul."
+        },
+        {
+          "expression": "p + k",
+          "feedback": "C'est {k} fois plus cher."
+        }
+      ],
+      "hint": "{b}, c'est {k} fois {a}.",
+      "explanation": "{k} fois plus de cahiers : {k} × {p} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-PRO-T02",
+      "skillCode": "CM1-NC-PROB",
+      "schoolLevel": "CM1",
+      "title": "Problèmes et proportionnalité",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Une classe de {n} élèves va au musée. L'entrée coûte {p} € par élève et le bus coûte {b} €. Combien paie la classe ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 20,
+          "max": 28
+        },
+        {
+          "name": "p",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 80,
+          "max": 200,
+          "step": 10
+        }
+      ],
+      "solution": "n * p + b",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n * p",
+          "feedback": "N'oublie pas le prix du bus."
+        },
+        {
+          "expression": "n + p + b",
+          "feedback": "Chaque élève paie {p} €."
+        },
+        {
+          "expression": "n * (p + 1) + b",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "Calcule d'abord le prix de toutes les entrées.",
+      "explanation": "{n} × {p} + {b} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-GEO-T01",
+      "skillCode": "CM1-EG-GEOPROB",
+      "schoolLevel": "CM1",
+      "title": "Géométrie et hasard",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un triangle équilatéral a un périmètre de {p} cm. Combien mesure un côté ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 4,
+          "max": 25
+        },
+        {
+          "name": "p",
+          "expression": "3*c"
+        }
+      ],
+      "solution": "c",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "p - 3",
+          "feedback": "Les 3 côtés sont égaux : il faut partager."
+        },
+        {
+          "expression": "3 * p",
+          "feedback": "Un côté est plus court que le tour."
+        },
+        {
+          "expression": "c + 1",
+          "feedback": "Vérifie : 3 fois ce nombre."
+        }
+      ],
+      "hint": "Les trois côtés ont la même longueur.",
+      "explanation": "{p} ÷ 3 = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

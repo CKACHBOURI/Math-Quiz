@@ -1,0 +1,419 @@
+{
+  "templates": [
+    {
+      "id": "3E-MON-ROM",
+      "skillCode": "3E-OGD-AFFINE",
+      "schoolLevel": "3E",
+      "title": "Le guide du Colisée",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Un guide du Colisée demande {b} €, plus {a} € par personne. Le prix pour x personnes est f(x) = {a}x + {b}. Combien paie un groupe de {x} personnes ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 4,
+          "max": 12
+        },
+        {
+          "name": "b",
+          "min": 20,
+          "max": 60,
+          "step": 5
+        },
+        {
+          "name": "x",
+          "min": 4,
+          "max": 15
+        }
+      ],
+      "solution": "a * x + b",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * (x + b)",
+          "errorCode": "IgnoredPriority",
+          "feedback": "Seul le nombre de personnes est multiplié par {a}."
+        },
+        {
+          "expression": "a * x",
+          "feedback": "N'oublie pas la partie fixe."
+        },
+        {
+          "expression": "a + x + b",
+          "feedback": "Il faut multiplier {a} par {x}."
+        }
+      ],
+      "hint": "Calcule f({x}).",
+      "explanation": "f({x}) = {a} × {x} + {b} = {=a * x} + {b} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-MON-PAR",
+      "skillCode": "3E-EG-THALES",
+      "schoolLevel": "3E",
+      "title": "L'ombre de la tour Eiffel",
+      "difficulty": 4,
+      "experiencePoints": 30,
+      "estimatedDurationSeconds": 120,
+      "question": "Une maquette verticale de la tour Eiffel a une ombre de {=k * n} cm. Au même moment, à côté, un bâton vertical de {m} cm a une ombre de {n} cm. Quelle est la hauteur de la maquette ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "name": "m",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "name": "n",
+          "min": 12,
+          "max": 40,
+          "step": 4
+        }
+      ],
+      "constraints": [
+        "m != n"
+      ],
+      "solution": "k * m",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "m + (k * n - n)",
+          "errorCode": "AdditiveReasoning",
+          "feedback": "Les longueurs sont proportionnelles : on ne les ajoute pas."
+        },
+        {
+          "expression": "k * n",
+          "feedback": "C'est la longueur de l'ombre."
+        },
+        {
+          "expression": "k * m + m",
+          "feedback": "Vérifie le rapport des ombres."
+        }
+      ],
+      "hint": "Les rayons du soleil sont parallèles : hauteur et ombre sont proportionnelles.",
+      "explanation": "{=k * n} ÷ {n} = {k}, donc la maquette mesure {k} × {m} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-MON-LON",
+      "skillCode": "3E-OGD-PROBA",
+      "schoolLevel": "3E",
+      "title": "Les porte-clés de Big Ben",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 45,
+      "question": "Dans une boutique près de Big Ben, un sac contient {r} porte-clés en forme de bus et {b} en forme de cloche. On en tire un au hasard. Quelle est la probabilité de tirer un bus ?",
+      "variables": [
+        {
+          "name": "r",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "r / (r + b)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "r / b",
+          "errorCode": "FavourableOverUnfavourable",
+          "feedback": "Divise par le nombre total de porte-clés."
+        },
+        {
+          "expression": "b / (r + b)",
+          "feedback": "C'est la probabilité de tirer une cloche."
+        },
+        {
+          "expression": "1 / (r + b)",
+          "feedback": "Il y a {r} bus dans le sac."
+        }
+      ],
+      "hint": "Nombre de bus ÷ nombre total de porte-clés.",
+      "explanation": "Il y a {r} bus sur {=r + b} porte-clés : la probabilité est {r}/{=r + b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-MON-CAI",
+      "skillCode": "3E-EG-THALES",
+      "schoolLevel": "3E",
+      "title": "La pyramide de Thalès",
+      "difficulty": 4,
+      "experiencePoints": 30,
+      "estimatedDurationSeconds": 120,
+      "question": "Selon la légende, Thalès a mesuré une pyramide grâce à son ombre. Un bâton vertical de {m} m a une ombre de {n} m. Au même moment, l'ombre d'une pyramide, mesurée depuis le centre de sa base, est de {=k * n} m. Quelle est la hauteur de la pyramide ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 15,
+          "max": 40,
+          "step": 5
+        },
+        {
+          "name": "m",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "m != n"
+      ],
+      "solution": "k * m",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "m + (k * n - n)",
+          "errorCode": "AdditiveReasoning",
+          "feedback": "Les longueurs sont proportionnelles : on ne les ajoute pas."
+        },
+        {
+          "expression": "k * n",
+          "feedback": "C'est la longueur de l'ombre."
+        },
+        {
+          "expression": "k * m + m",
+          "feedback": "Vérifie le rapport des ombres."
+        }
+      ],
+      "hint": "Les rayons du soleil sont parallèles : hauteur et ombre sont proportionnelles.",
+      "explanation": "{=k * n} ÷ {n} = {k}, donc la pyramide mesure {k} × {m} = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-MON-AGR",
+      "skillCode": "3E-NC-IDREM",
+      "schoolLevel": "3E",
+      "title": "Le jardin et son bassin",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Un jardin carré, inspiré du Taj Mahal, a {a} m de côté. Il contient un bassin carré de {b} m de côté. Quelle est l'aire du jardin sans le bassin ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 20,
+          "max": 60,
+          "step": 5
+        },
+        {
+          "name": "b",
+          "min": 5,
+          "max": 15
+        }
+      ],
+      "solution": "a ^ 2 - b ^ 2",
+      "answerFormat": "Integer",
+      "unit": "m²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a - b) ^ 2",
+          "errorCode": "SquareOfDifference",
+          "feedback": "a² − b² n'est pas égal à (a − b)²."
+        },
+        {
+          "expression": "a ^ 2 + b ^ 2",
+          "errorCode": "AddedInsteadOfSubtracted",
+          "feedback": "On enlève l'aire du bassin."
+        },
+        {
+          "expression": "2 * (a - b)",
+          "feedback": "L'aire d'un carré, c'est côté × côté."
+        }
+      ],
+      "hint": "Utilise a² − b² = (a + b)(a − b).",
+      "explanation": "{a}² − {b}² = ({a} + {b}) × ({a} − {b}) = {=a + b} × {=a - b} = {answer} m².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-MON-PEK",
+      "skillCode": "3E-OGD-AFFINE",
+      "schoolLevel": "3E",
+      "title": "Grimper sur la Grande Muraille",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Sur la Grande Muraille, un marcheur part de {b} m d'altitude et monte de {a} m par minute. Après x minutes, son altitude est f(x) = {a}x + {b}. Quelle est son altitude après {x} minutes ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 400,
+          "max": 700,
+          "step": 10
+        },
+        {
+          "name": "x",
+          "min": 5,
+          "max": 20
+        }
+      ],
+      "solution": "a * x + b",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * (x + b)",
+          "errorCode": "IgnoredPriority",
+          "feedback": "Seul le nombre de minutes est multiplié par {a}."
+        },
+        {
+          "expression": "a * x",
+          "feedback": "N'oublie pas la partie fixe."
+        },
+        {
+          "expression": "a + x + b",
+          "feedback": "Il faut multiplier {a} par {x}."
+        }
+      ],
+      "hint": "Calcule f({x}).",
+      "explanation": "f({x}) = {a} × {x} + {b} = {=a * x} + {b} = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-MON-NYC",
+      "skillCode": "3E-OGD-PROBA",
+      "schoolLevel": "3E",
+      "title": "Les fenêtres de la couronne",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 45,
+      "question": "La couronne de la statue de la Liberté a 25 fenêtres. Sur une maquette, tu en colories {r}. On choisit une fenêtre au hasard. Quelle est la probabilité qu'elle soit coloriée ?",
+      "variables": [
+        {
+          "name": "r",
+          "min": 2,
+          "max": 23
+        }
+      ],
+      "solution": "r / 25",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "r / (25 - r)",
+          "errorCode": "FavourableOverUnfavourable",
+          "feedback": "Divise par le nombre total de fenêtres."
+        },
+        {
+          "expression": "(25 - r) / 25",
+          "feedback": "C'est la probabilité du contraire."
+        },
+        {
+          "expression": "1 / 25",
+          "feedback": "Plusieurs fenêtres sont coloriées."
+        }
+      ],
+      "hint": "Nombre de fenêtres coloriées ÷ nombre total de fenêtres.",
+      "explanation": "Il y a {r} fenêtres coloriées sur 25 : la probabilité est {r}/25 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-MON-IST",
+      "skillCode": "3E-NC-IDREM",
+      "schoolLevel": "3E",
+      "title": "Le cadre de la mosaïque",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Une mosaïque carrée de {b} cm de côté, inspirée de Sainte-Sophie, est entourée d'un cadre. L'ensemble forme un carré de {a} cm de côté. Quelle est l'aire du cadre ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 30,
+          "max": 60,
+          "step": 5
+        },
+        {
+          "name": "e",
+          "min": 2,
+          "max": 10,
+          "step": 2
+        },
+        {
+          "name": "a",
+          "expression": "b + e"
+        }
+      ],
+      "solution": "a ^ 2 - b ^ 2",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a - b) ^ 2",
+          "errorCode": "SquareOfDifference",
+          "feedback": "a² − b² n'est pas égal à (a − b)²."
+        },
+        {
+          "expression": "a ^ 2",
+          "feedback": "Il faut enlever le carré intérieur."
+        },
+        {
+          "expression": "2 * (a - b)",
+          "feedback": "L'aire d'un carré, c'est côté × côté."
+        }
+      ],
+      "hint": "Utilise a² − b² = (a + b)(a − b).",
+      "explanation": "{a}² − {b}² = ({a} + {b}) × ({a} − {b}) = {=a + b} × {=a - b} = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

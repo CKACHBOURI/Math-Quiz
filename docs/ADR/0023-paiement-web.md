@@ -3,6 +3,7 @@
 - Statut : accepté — 2026-12-15 (prestataire réel à brancher : Stripe pressenti, clés de test à fournir par le porteur de projet)
 - Complète [ADR-0011](0011-freemium-abonnement-in-app.md) (abonnement vendu dans les boutiques) et
   [ADR-0022](0022-offre-premium-fin-avant-gout.md) (offre à la fin de l'avant-goût).
+- Formules remplacées par [ADR-0025](0025-gratuit-avec-publicite-solo-famille.md) : Solo et Famille, au mois.
 
 ## Contexte
 Décision du porteur de projet : l'abonnement Premium se vend dans les boutiques (application mobile) **et** sur le site web.

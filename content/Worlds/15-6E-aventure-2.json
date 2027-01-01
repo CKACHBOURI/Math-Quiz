@@ -6,20 +6,27 @@
     "schoolLevel": "6E",
     "order": 16,
     "theme": "islands",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "6E-A2-S1",
       "order": 1,
       "title": "Le ponton du départ",
-      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "description": "Première notion de l'aventure : fractions : quotient et comparaison.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "6E-DEC-T01"
+          "count": 2,
+          "exercise": "6E-FRC-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-FRC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-009"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "6E-DEC-T01"
+          "count": 2,
+          "exercise": "6E-FRC-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-001"
+          "exercise": "6E-FRC-T02"
         },
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-FIX-010"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T02"
         }
       ]
     },
     {
       "code": "6E-A2-S3",
       "order": 3,
-      "title": "Atelier : Appliquer un pourcentage",
+      "title": "Atelier : Calculer avec des fractions",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "6E-POURC-T01"
+          "count": 2,
+          "exercise": "6E-FRO-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-FRO-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-002"
+          "exercise": "6E-FIX-011"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-FRO-T01"
         },
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-FRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-012"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T02"
         }
       ]
     },
     {
       "code": "6E-A2-S5",
       "order": 5,
-      "title": "Atelier : Aire du rectangle",
+      "title": "Atelier : Proportionnalité",
       "description": "Encore une notion : prends ton temps.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "6E-AIRE-T01"
+          "count": 2,
+          "exercise": "6E-PRO-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-PRO-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-003"
+          "exercise": "6E-FIX-013"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-PRO-T01"
         },
         {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-014"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T02"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-FRC-T01"
         },
         {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-FRC-T02"
         },
         {
-          "count": 2,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-FRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-PRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-PRO-T02"
         }
       ]
     },
@@ -141,24 +200,36 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-FRC-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-002"
+          "exercise": "6E-FRC-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-003"
+          "exercise": "6E-FRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-PRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-011"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-013"
         }
       ]
     }

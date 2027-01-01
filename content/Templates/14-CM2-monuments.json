@@ -1,0 +1,434 @@
+{
+  "templates": [
+    {
+      "id": "CM2-MON-ROM",
+      "skillCode": "CM2-OGD-PROP",
+      "schoolLevel": "CM2",
+      "title": "Les audioguides du Colisée",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 60,
+      "question": "Au Colisée, {n1} audioguides coûtent {=n1 * p} €. Combien coûtent {n2} audioguides ?",
+      "variables": [
+        {
+          "name": "p",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "n1",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "n2",
+          "min": 6,
+          "max": 10
+        }
+      ],
+      "solution": "n2 * p",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n1 * p + (n2 - n1)",
+          "errorCode": "AdditiveReasoning",
+          "feedback": "Cherche d'abord le prix d'un seul audioguide."
+        },
+        {
+          "expression": "(n2 - 1) * p",
+          "feedback": "Il en manque un."
+        },
+        {
+          "expression": "(n2 + 1) * p",
+          "feedback": "Un de trop !"
+        }
+      ],
+      "hint": "Calcule d'abord le prix d'un seul audioguide.",
+      "explanation": "Un audioguide coûte {=n1 * p} ÷ {n1} = {p} €, donc {n2} audioguides coûtent {n2} × {p} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-MON-PAR",
+      "skillCode": "CM2-GM-KM",
+      "schoolLevel": "CM2",
+      "title": "Autour de la tour Eiffel",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 30,
+      "question": "Tu fais une promenade de {a} km autour de la tour Eiffel. Quelle est cette distance en mètres ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.2,
+          "max": 9.8,
+          "step": 0.1
+        }
+      ],
+      "solution": "1000 * a",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * a",
+          "errorCode": "HundredMetresPerKilometre",
+          "feedback": "Dans 1 kilomètre, il y a 1 000 mètres."
+        },
+        {
+          "expression": "10 * a",
+          "feedback": "1 km vaut 1 000 m."
+        },
+        {
+          "expression": "10000 * a",
+          "feedback": "1 km vaut 1 000 m."
+        }
+      ],
+      "hint": "1 km = 1 000 m.",
+      "explanation": "{a} × 1 000 = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-MON-LON",
+      "skillCode": "CM2-NC-DECMUL",
+      "schoolLevel": "CM2",
+      "title": "Les maquettes de Big Ben",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Une maquette de Big Ben pèse {a} kg. Combien pèsent {b} maquettes identiques ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 4.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Decimal",
+      "unit": "kg",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b * 10",
+          "errorCode": "ForgotDecimalPoint",
+          "feedback": "N'oublie pas la virgule dans le résultat."
+        },
+        {
+          "expression": "a * b / 10",
+          "feedback": "Où faut-il placer la virgule ?"
+        },
+        {
+          "expression": "a * b + 1",
+          "feedback": "Vérifie tes retenues."
+        }
+      ],
+      "hint": "Calcule {=a * 10} × {b}, puis replace la virgule.",
+      "explanation": "{=a * 10} × {b} = {=a * 10 * b}, donc {a} × {b} = {answer} kg.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-MON-CAI",
+      "skillCode": "CM2-NC-FRAADD",
+      "schoolLevel": "CM2",
+      "title": "La maquette de la pyramide",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 40,
+      "question": "Une classe construit une maquette de pyramide : {a}/{d} le matin et {b}/{d} l'après-midi. Quelle fraction de la maquette est construite ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a + b < d"
+      ],
+      "solution": "(a + b) / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (2 * d)",
+          "errorCode": "AddedDenominators",
+          "feedback": "On additionne les numérateurs et on garde le dénominateur."
+        },
+        {
+          "expression": "(a * b) / d",
+          "errorCode": "MultipliedNumerators",
+          "feedback": "On additionne les numérateurs, on ne les multiplie pas."
+        },
+        {
+          "expression": "(a + b + 1) / d",
+          "feedback": "Recompte les numérateurs."
+        }
+      ],
+      "hint": "Les dénominateurs sont identiques.",
+      "explanation": "{a} + {b} = {=a + b} et on garde le dénominateur {d} : {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-MON-AGR",
+      "skillCode": "CM2-NC-DECMUL",
+      "schoolLevel": "CM2",
+      "title": "Les massifs du Taj Mahal",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans un jardin comme celui du Taj Mahal, {b} massifs de fleurs de {a} m de long sont placés bout à bout. Quelle longueur forment-ils ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2.1,
+          "max": 9.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Decimal",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b * 10",
+          "errorCode": "ForgotDecimalPoint",
+          "feedback": "N'oublie pas la virgule dans le résultat."
+        },
+        {
+          "expression": "a * b / 10",
+          "feedback": "Où faut-il placer la virgule ?"
+        },
+        {
+          "expression": "a * b + 1",
+          "feedback": "Vérifie tes retenues."
+        }
+      ],
+      "hint": "Calcule {=a * 10} × {b}, puis replace la virgule.",
+      "explanation": "{=a * 10} × {b} = {=a * 10 * b}, donc {a} × {b} = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-MON-PEK",
+      "skillCode": "CM2-OGD-PROP",
+      "schoolLevel": "CM2",
+      "title": "À pied sur la Grande Muraille",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 60,
+      "question": "Sur la Grande Muraille, tu parcours {=n1 * p} km en {n1} heures. À la même vitesse, quelle distance parcours-tu en {n2} heures ?",
+      "variables": [
+        {
+          "name": "p",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "n1",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "name": "n2",
+          "min": 4,
+          "max": 7
+        }
+      ],
+      "solution": "n2 * p",
+      "answerFormat": "Integer",
+      "unit": "km",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n1 * p + (n2 - n1)",
+          "errorCode": "AdditiveReasoning",
+          "feedback": "Cherche d'abord la distance parcourue en 1 heure."
+        },
+        {
+          "expression": "(n2 - 1) * p",
+          "feedback": "Il en manque un."
+        },
+        {
+          "expression": "(n2 + 1) * p",
+          "feedback": "Un de trop !"
+        }
+      ],
+      "hint": "Calcule d'abord la distance parcourue en 1 heure.",
+      "explanation": "En 1 heure : {=n1 * p} ÷ {n1} = {p} km. En {n2} heures : {n2} × {p} = {answer} km.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-MON-NYC",
+      "skillCode": "CM2-NC-DECCOMP",
+      "schoolLevel": "CM2",
+      "title": "Les bateaux de la statue de la Liberté",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 30,
+      "question": "Autour de la statue de la Liberté, un bateau a parcouru {a} km et un autre {b} km. Quelle est la plus grande distance ?",
+      "variables": [
+        {
+          "name": "u",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "x",
+          "min": 11,
+          "max": 89
+        },
+        {
+          "name": "y",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "expression": "u + x / 100"
+        },
+        {
+          "name": "b",
+          "expression": "u + y / 10"
+        }
+      ],
+      "constraints": [
+        "x % 10 != 0"
+      ],
+      "solution": "max(a, b)",
+      "answerFormat": "Decimal",
+      "unit": "km",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "min(a, b)",
+          "errorCode": "ComparedDecimalsAsIntegers",
+          "feedback": "Compare d'abord les dixièmes : plus de chiffres ne veut pas dire plus grand."
+        },
+        {
+          "expression": "a + b",
+          "feedback": "On cherche la plus grande distance, pas le total."
+        },
+        {
+          "expression": "abs(a - b)",
+          "feedback": "On cherche la plus grande distance, pas l'écart."
+        }
+      ],
+      "hint": "Les unités sont égales : compare les dixièmes.",
+      "explanation": "On compare les dixièmes, puis les centièmes : la plus grande distance est {answer} km.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-MON-IST",
+      "skillCode": "CM2-NC-FRAADD",
+      "schoolLevel": "CM2",
+      "title": "La visite de Sainte-Sophie",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 40,
+      "question": "À Sainte-Sophie, tu as fait {a}/{d} de la visite avant la pause, puis {b}/{d} après. Quelle fraction de la visite as-tu faite ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a + b < d"
+      ],
+      "solution": "(a + b) / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (2 * d)",
+          "errorCode": "AddedDenominators",
+          "feedback": "On additionne les numérateurs et on garde le dénominateur."
+        },
+        {
+          "expression": "(a * b) / d",
+          "errorCode": "MultipliedNumerators",
+          "feedback": "On additionne les numérateurs, on ne les multiplie pas."
+        },
+        {
+          "expression": "(a + b + 1) / d",
+          "feedback": "Recompte les numérateurs."
+        }
+      ],
+      "hint": "Les dénominateurs sont identiques.",
+      "explanation": "{a} + {b} = {=a + b} et on garde le dénominateur {d} : {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

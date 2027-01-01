@@ -17,12 +17,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CP-ADD-T01"
         },
         {
+          "count": 2,
+          "exercise": "CP-ADD-T02"
+        },
+        {
           "count": 1,
-          "exercise": "CP-FIX-001"
+          "exercise": "CP-FIX-004"
         }
       ]
     },
@@ -34,8 +38,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "CP-ADD-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-ADD-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-005"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "CP-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-ADD-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-004"
         }
       ]
     },
@@ -60,16 +80,24 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "CP-ADD-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-001"
+          "exercise": "CP-ADD-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CP-FIX-005"
+        },
+        {
+          "count": 1,
           "exercise": "CP-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-ADD-T02"
         }
       ]
     },
@@ -81,12 +109,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CP-SUB-T01"
         },
         {
+          "count": 2,
+          "exercise": "CP-SUB-T02"
+        },
+        {
           "count": 1,
-          "exercise": "CP-FIX-002"
+          "exercise": "CP-FIX-006"
         }
       ]
     },
@@ -98,12 +130,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CP-ADD-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CP-ADD-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CP-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-SUB-T02"
         },
         {
           "count": 1,
@@ -123,16 +163,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CP-COMP-T01"
+          "count": 2,
+          "exercise": "CP-NUM-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-003"
+          "exercise": "CP-NUM-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-COMP-T01"
+          "exercise": "CP-FIX-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-NUM-T01"
         }
       ]
     },
@@ -144,16 +188,28 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CP-ADD-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CP-ADD-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CP-SUB-T01"
         },
         {
-          "count": 2,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-SUB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-NUM-T02"
         },
         {
           "count": 1,

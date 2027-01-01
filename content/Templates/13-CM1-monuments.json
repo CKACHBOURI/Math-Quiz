@@ -1,0 +1,428 @@
+{
+  "templates": [
+    {
+      "id": "CM1-MON-ROM",
+      "skillCode": "CM1-NC-DIVEUC",
+      "schoolLevel": "CM1",
+      "title": "Les groupes du Colisée",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "{a} visiteurs attendent devant le Colisée. Le guide forme des groupes de {b}. Combien de groupes complets peut-il former ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 40,
+          "max": 99
+        },
+        {
+          "name": "b",
+          "min": 4,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a % b != 0"
+      ],
+      "solution": "floor(a / b)",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "floor(a / b) + 1",
+          "errorCode": "CountedIncompleteGroup",
+          "feedback": "Le dernier groupe n'est pas complet : ne le compte pas."
+        },
+        {
+          "expression": "floor(a / b) - 1",
+          "feedback": "On peut former encore un groupe."
+        },
+        {
+          "expression": "a % b",
+          "feedback": "C'est ce qui reste."
+        }
+      ],
+      "hint": "Combien de fois {b} dans {a} ?",
+      "explanation": "{a} = {b} × {answer} + {=a % b} : on forme {answer} groupes complets.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MON-PAR",
+      "skillCode": "CM1-NC-DECADD",
+      "schoolLevel": "CM1",
+      "title": "Une promenade à la tour Eiffel",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Tu marches {a} km jusqu'à la tour Eiffel, puis {b} km le long de la Seine. Quelle distance as-tu parcourue ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 6.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 0.2,
+          "max": 3.9,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "a != floor(a)",
+        "b != floor(b)"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Decimal",
+      "unit": "km",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 1",
+          "errorCode": "ForgotCarry",
+          "feedback": "Vérifie la retenue des dixièmes."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Une unité de trop !"
+        },
+        {
+          "expression": "a + b / 10",
+          "feedback": "Ce sont des dixièmes, pas des centièmes."
+        }
+      ],
+      "hint": "Ajoute les dixièmes, puis les unités.",
+      "explanation": "{a} + {b} = {answer} km.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MON-LON",
+      "skillCode": "CM1-GM-PERIREC",
+      "schoolLevel": "CM1",
+      "title": "La carte postale de Big Ben",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Une carte postale de Big Ben est un rectangle de {L} cm de long et {l} cm de large. Quel est son périmètre ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 12,
+          "max": 20
+        },
+        {
+          "name": "l",
+          "min": 7,
+          "max": 11
+        }
+      ],
+      "solution": "2 * (L + l)",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "L + l",
+          "errorCode": "HalfPerimeter",
+          "feedback": "Un rectangle a quatre côtés : il faut les compter tous."
+        },
+        {
+          "expression": "L * l",
+          "errorCode": "AreaInsteadOfPerimeter",
+          "feedback": "Ça, c'est l'aire. Le périmètre est la longueur du tour."
+        },
+        {
+          "expression": "2 * L + l",
+          "feedback": "Il manque un côté."
+        }
+      ],
+      "hint": "Ajoute les quatre côtés.",
+      "explanation": "2 × ({L} + {l}) = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MON-CAI",
+      "skillCode": "CM1-NC-FRAC",
+      "schoolLevel": "CM1",
+      "title": "Les dromadaires des pyramides",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Près des pyramides, il y a {n} dromadaires. 1/{d} des dromadaires boivent. Combien de dromadaires boivent ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "q",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "n",
+          "expression": "d * q"
+        }
+      ],
+      "solution": "q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - d",
+          "errorCode": "SubtractedDenominator",
+          "feedback": "Partage les {n} dromadaires en {d} parts égales."
+        },
+        {
+          "expression": "q + 1",
+          "feedback": "Vérifie avec une multiplication."
+        },
+        {
+          "expression": "n - q",
+          "feedback": "Ce sont ceux qui ne boivent pas."
+        },
+        {
+          "expression": "q - 1",
+          "feedback": "Vérifie avec une multiplication."
+        }
+      ],
+      "hint": "Partage {n} en {d} parts égales.",
+      "explanation": "{n} ÷ {d} = {answer} dromadaires.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MON-AGR",
+      "skillCode": "CM1-GM-PERIREC",
+      "schoolLevel": "CM1",
+      "title": "Le tour du bassin",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Dans un jardin comme celui du Taj Mahal, un bassin rectangulaire mesure {L} m de long et {l} m de large. Quelle distance parcours-tu en faisant le tour ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 15,
+          "max": 40
+        },
+        {
+          "name": "l",
+          "min": 4,
+          "max": 12
+        }
+      ],
+      "solution": "2 * (L + l)",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "L + l",
+          "errorCode": "HalfPerimeter",
+          "feedback": "Un rectangle a quatre côtés : il faut les compter tous."
+        },
+        {
+          "expression": "L * l",
+          "errorCode": "AreaInsteadOfPerimeter",
+          "feedback": "Ça, c'est l'aire. Le périmètre est la longueur du tour."
+        },
+        {
+          "expression": "2 * L + l",
+          "feedback": "Il manque un côté."
+        }
+      ],
+      "hint": "Ajoute les quatre côtés.",
+      "explanation": "2 × ({L} + {l}) = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MON-PEK",
+      "skillCode": "CM1-NC-DECADD",
+      "schoolLevel": "CM1",
+      "title": "Une journée sur la Grande Muraille",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Sur la Grande Muraille, tu parcours {a} km le matin et {b} km l'après-midi. Quelle distance parcours-tu dans la journée ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2.1,
+          "max": 7.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 1.1,
+          "max": 4.9,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "a != floor(a)",
+        "b != floor(b)"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Decimal",
+      "unit": "km",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 1",
+          "errorCode": "ForgotCarry",
+          "feedback": "Vérifie la retenue des dixièmes."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Une unité de trop !"
+        },
+        {
+          "expression": "a + b / 10",
+          "feedback": "Ce sont des dixièmes, pas des centièmes."
+        }
+      ],
+      "hint": "Ajoute les dixièmes, puis les unités.",
+      "explanation": "{a} + {b} = {answer} km.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MON-NYC",
+      "skillCode": "CM1-NC-DIVEUC",
+      "schoolLevel": "CM1",
+      "title": "Les bancs du bateau",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "{a} passagers prennent le bateau pour la statue de la Liberté. Ils remplissent des bancs de {b} places, l'un après l'autre. Combien de bancs sont entièrement remplis ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 40,
+          "max": 99
+        },
+        {
+          "name": "b",
+          "min": 4,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a % b != 0"
+      ],
+      "solution": "floor(a / b)",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "floor(a / b) + 1",
+          "errorCode": "CountedIncompleteGroup",
+          "feedback": "Le dernier banc n'est pas plein : ne le compte pas."
+        },
+        {
+          "expression": "floor(a / b) - 1",
+          "feedback": "On peut former encore un groupe."
+        },
+        {
+          "expression": "a % b",
+          "feedback": "C'est ce qui reste."
+        }
+      ],
+      "hint": "Combien de fois {b} dans {a} ?",
+      "explanation": "{a} = {b} × {answer} + {=a % b} : {answer} bancs sont entièrement remplis.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM1-MON-IST",
+      "skillCode": "CM1-NC-FRAC",
+      "schoolLevel": "CM1",
+      "title": "Les fenêtres de Sainte-Sophie",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "La grande coupole de Sainte-Sophie a 40 fenêtres à sa base. Le soleil éclaire {k}/{d} de ces fenêtres. Combien de fenêtres sont éclairées ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            4,
+            5,
+            8,
+            10
+          ]
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "k < d",
+        "gcd(k, d) == 1"
+      ],
+      "solution": "40 * k / d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "40 / d",
+          "errorCode": "IgnoredNumerator",
+          "feedback": "C'est une seule part : il en faut {k}."
+        },
+        {
+          "expression": "40 - 40 * k / d",
+          "feedback": "Ce sont les fenêtres qui ne sont pas éclairées."
+        },
+        {
+          "expression": "40 - k",
+          "feedback": "Prendre une fraction, ce n'est pas soustraire."
+        },
+        {
+          "expression": "40 * (k - 1) / d",
+          "feedback": "Il manque une part."
+        }
+      ],
+      "hint": "Partage 40 en {d} parts égales, puis prends {k} parts.",
+      "explanation": "40 ÷ {d} = {=40 / d}, puis {=40 / d} × {k} = {answer} fenêtres.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

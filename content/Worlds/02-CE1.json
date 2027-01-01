@@ -12,30 +12,42 @@
     {
       "code": "CE1-S1",
       "order": 1,
-      "title": "Additions à trois chiffres",
+      "title": "Additions avec des centaines",
       "description": "Premiers pas : prends le temps, deux essais par question.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CE1-ADD-T01"
         },
         {
+          "count": 2,
+          "exercise": "CE1-ADD-T02"
+        },
+        {
           "count": 1,
-          "exercise": "CE1-FIX-001"
+          "exercise": "CE1-FIX-004"
         }
       ]
     },
     {
       "code": "CE1-S2",
       "order": 2,
-      "title": "Entraînement : additions à trois chiffres",
+      "title": "Entraînement : additions avec des centaines",
       "description": "Encore un peu de pratique pour devenir rapide et sûr.",
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "CE1-ADD-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-ADD-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-005"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "CE1-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-ADD-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-004"
         }
       ]
     },
@@ -60,33 +80,45 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "CE1-ADD-T01"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-001"
+          "exercise": "CE1-ADD-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CE1-FIX-005"
+        },
+        {
+          "count": 1,
           "exercise": "CE1-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-ADD-T02"
         }
       ]
     },
     {
       "code": "CE1-S3",
       "order": 5,
-      "title": "Tables de 2 et de 5",
+      "title": "Tables de multiplication",
       "description": "Une nouvelle compétence à découvrir.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CE1-TAB-T01"
         },
         {
+          "count": 2,
+          "exercise": "CE1-TAB-T02"
+        },
+        {
           "count": 1,
-          "exercise": "CE1-FIX-002"
+          "exercise": "CE1-FIX-003"
         }
       ]
     },
@@ -98,12 +130,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CE1-ADD-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CE1-ADD-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CE1-TAB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-TAB-T02"
         },
         {
           "count": 1,
@@ -123,16 +163,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE1-DBL-T01"
+          "count": 2,
+          "exercise": "CE1-NUM-T01"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-003"
+          "exercise": "CE1-NUM-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-DBL-T01"
+          "exercise": "CE1-FIX-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-NUM-T01"
         }
       ]
     },
@@ -144,20 +188,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CE1-ADD-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE1-TAB-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CE1-DBL-T01"
+          "count": 1,
+          "exercise": "CE1-ADD-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-003"
+          "exercise": "CE1-TAB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-TAB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-NUM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-007"
         }
       ]
     }

@@ -26,7 +26,7 @@ Priorités : **P1** MVP jouable, **P2** commercialisation, **P3** évolutions. S
 |---|---|---|---|
 | E3.1 | Rationnels exacts, expressions sûres, génération déterministe, QCM, distracteurs, erreurs fréquentes | P1 | ✅ |
 | E3.2 | Validation mathématique automatique des contenus | P1 | ✅ |
-| E3.3 | 9 niveaux : 36 compétences, 27 modèles, 27 exercices fixes (démonstration) | P1 | ✅ |
+| E3.3 | 9 niveaux, tout en QCM (ADR-0027) : 108 compétences, 280 modèles (dont 72 problèmes sur les monuments), 239 exercices fixes ; relecture pédagogique à faire | P1 | ✅ |
 | E3.4 | Types : réponses multiples, texte à trous, association, classement, droite graduée, expressions littérales | P1 | 🔜 |
 | E3.5 | Packs de contenu hors ligne (manifeste, checksum, signature, téléchargement incrémental) | P1 | 🔜 |
 | E3.6 | Montée en volume vers 2 700 modèles / 13 500 exercices | P2 | ⏳ |
@@ -61,7 +61,7 @@ Maîtrise par compétence (NotStarted → Mastered / NeedsReview), répétition 
 Admin pédagogique (validation, publication, audit) P1 ⏳ ; espace parental (progression, temps de jeu, appareils, consentements) P1 ⏳.
 
 ## E9 — Monétisation
-Freemium, Google Play Billing, validation serveur des achats, droits Premium hors ligne, webhooks idempotents. P2 🟡 lot 2 : offre gratuite/Premium, droits côté serveur, rattachement d'achat (vérificateur simulé) ; vérificateurs App Store / Google Play, notifications serveur des boutiques et droits hors ligne à faire
+Freemium, Google Play Billing, validation serveur des achats, droits Premium hors ligne, webhooks idempotents. P2 🟡 lot 2 : offre gratuite/Premium, droits côté serveur, rattachement d'achat (vérificateur simulé) ; vérificateurs App Store / Google Play, notifications serveur des boutiques et droits hors ligne à faire. Jeu ouvert avec publicité sans traceur, formules Solo et Famille : fait (ADR-0025) ; annonceurs réels, validation juridique et régie Android à faire
 
 ## E10 — Mise en production
-Audit sécurité et RGPD, tests de charge, sauvegardes chiffrées et restauration, supervision, publication Android. P2 ⏳
+Audit sécurité et RGPD, tests de charge, sauvegardes chiffrées et restauration, supervision, publication Android. P2 🟡 application Android de développement faite (Capacitor, ADR-0026) ; achats Google Play, connexion gardée, signature et publication à faire

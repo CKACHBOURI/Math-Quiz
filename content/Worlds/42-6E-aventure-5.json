@@ -1,0 +1,261 @@
+{
+  "world": {
+    "code": "W-6E-5",
+    "title": "La Banquise des Aires",
+    "description": "Traverse le pays des glaces jusqu'à la grotte où brille une lumière bleue.",
+    "schoolLevel": "6E",
+    "order": 46,
+    "theme": "glacier",
+    "access": "Free"
+  },
+  "stages": [
+    {
+      "code": "6E-A5-S1",
+      "order": 1,
+      "title": "Les premiers pas sur la glace",
+      "description": "Avance doucement : on commence par une notion que tu connais bien.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "6E-DEC-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-DEC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-004"
+        }
+      ]
+    },
+    {
+      "code": "6E-A5-S2",
+      "order": 2,
+      "title": "Le pont de givre",
+      "description": "Traverse le pont en six questions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "6E-POURC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-POURC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-007"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-AIRE-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-AIRE-T02"
+        }
+      ]
+    },
+    {
+      "code": "6E-A5-S3",
+      "order": 3,
+      "title": "Les cristaux bleus",
+      "description": "Deux notions se reflètent dans les cristaux.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-012"
+        }
+      ]
+    },
+    {
+      "code": "6E-A5-S4",
+      "order": 4,
+      "title": "La cascade gelée",
+      "description": "L'eau s'est arrêtée : prends ton temps toi aussi.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "6E-PRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-014"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DCM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DCM-T02"
+        }
+      ]
+    },
+    {
+      "code": "6E-A5-S5",
+      "order": 5,
+      "title": "Le lac silencieux",
+      "description": "Tout est calme : concentre-toi sur chaque calcul.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "6E-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-018"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ALG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ALG-T02"
+        }
+      ]
+    },
+    {
+      "code": "6E-A5-S6",
+      "order": 6,
+      "title": "Le sentier des stalactites",
+      "description": "Les trois notions se mélangent : lis bien chaque question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "6E-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T02"
+        }
+      ]
+    },
+    {
+      "code": "6E-A5-S7",
+      "order": 7,
+      "title": "Le souffle du blizzard",
+      "description": "Le vent se lève : encore six questions avant l'abri.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "6E-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DEC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-005"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-POURC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-POURC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-006"
+        }
+      ]
+    },
+    {
+      "code": "6E-A5-S8",
+      "order": 8,
+      "title": "Le défi de la grotte de glace",
+      "description": "Le dernier défi : atteins la lumière de la grotte avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "6E-AIRE-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-AIRE-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-009"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-011"
+        }
+      ]
+    }
+  ]
+}

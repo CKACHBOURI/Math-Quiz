@@ -1,0 +1,434 @@
+{
+  "templates": [
+    {
+      "id": "6E-MON-ROM",
+      "skillCode": "6E-OGD-POURC",
+      "schoolLevel": "6E",
+      "title": "Les enfants au Colisée",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 45,
+      "question": "Ce matin, {n} personnes visitent le Colisée. {p} % sont des enfants. Combien y a-t-il d'enfants ?",
+      "variables": [
+        {
+          "name": "p",
+          "values": [
+            10,
+            20,
+            25,
+            50,
+            75
+          ]
+        },
+        {
+          "name": "n",
+          "values": [
+            40,
+            60,
+            80,
+            120,
+            200,
+            400
+          ]
+        }
+      ],
+      "solution": "p * n / 100",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "p",
+          "feedback": "{p} %, ce n'est pas {p}."
+        },
+        {
+          "expression": "n * (100 - p) / 100",
+          "feedback": "C'est ce qui reste."
+        },
+        {
+          "expression": "p * n / 10",
+          "feedback": "Divise bien par 100."
+        },
+        {
+          "expression": "p * n / 50",
+          "feedback": "C'est le double : divise bien par 100."
+        }
+      ],
+      "hint": "{p} % de {n}, c'est {n} × {p} ÷ 100.",
+      "explanation": "{n} × {p} ÷ 100 = {answer} enfants.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-MON-PAR",
+      "skillCode": "6E-NC-DECMUL",
+      "schoolLevel": "6E",
+      "title": "L'affiche de la tour Eiffel",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Une affiche rectangulaire de la tour Eiffel mesure {a} m sur {b} m. Quelle est son aire ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 2.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 0.4,
+          "max": 0.9,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Decimal",
+      "unit": "m²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b * 10",
+          "errorCode": "ForgotDecimalPoint",
+          "feedback": "N'oublie pas la virgule dans le résultat."
+        },
+        {
+          "expression": "a * b / 10",
+          "feedback": "Où faut-il placer la virgule ?"
+        },
+        {
+          "expression": "2 * (a + b)",
+          "feedback": "C'est le périmètre."
+        }
+      ],
+      "hint": "Calcule {=a * 10} × {=b * 10}, puis replace la virgule.",
+      "explanation": "{=a * 10} × {=b * 10} = {=a * b * 100}, donc {a} × {b} = {answer} m².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-MON-LON",
+      "skillCode": "6E-GM-AIREREC",
+      "schoolLevel": "6E",
+      "title": "Une fenêtre près de Big Ben",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Une fenêtre rectangulaire, près de Big Ben, mesure {L} dm sur {l} dm. Quelle est son aire ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 12,
+          "max": 25
+        },
+        {
+          "name": "l",
+          "min": 5,
+          "max": 11
+        }
+      ],
+      "solution": "L * l",
+      "answerFormat": "Integer",
+      "unit": "dm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * (L + l)",
+          "errorCode": "PerimeterInsteadOfArea",
+          "feedback": "Ça, c'est le périmètre. Pour l'aire, on multiplie."
+        },
+        {
+          "expression": "L + l",
+          "feedback": "Multiplie la longueur par la largeur."
+        },
+        {
+          "expression": "L * l + L",
+          "feedback": "Presque ! Vérifie ton calcul."
+        }
+      ],
+      "hint": "Aire = longueur × largeur.",
+      "explanation": "{L} × {l} = {answer} dm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-MON-CAI",
+      "skillCode": "6E-GM-AIREREC",
+      "schoolLevel": "6E",
+      "title": "La base de la pyramide",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "La base d'une maquette de pyramide est un carré de {c} cm de côté. Quelle est l'aire de cette base ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 6,
+          "max": 25
+        }
+      ],
+      "solution": "c * c",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "4 * c",
+          "errorCode": "PerimeterInsteadOfArea",
+          "feedback": "Ça, c'est le périmètre. Pour l'aire, on multiplie le côté par lui-même."
+        },
+        {
+          "expression": "2 * c",
+          "feedback": "Aire du carré = côté × côté."
+        },
+        {
+          "expression": "c * c + c",
+          "feedback": "Presque ! Vérifie ton calcul."
+        }
+      ],
+      "hint": "Aire du carré = côté × côté.",
+      "explanation": "{c} × {c} = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-MON-AGR",
+      "skillCode": "6E-OGD-POURC",
+      "schoolLevel": "6E",
+      "title": "Les cyprès du Taj Mahal",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 45,
+      "question": "Un jardin comme celui du Taj Mahal compte {n} arbres. {p} % sont des cyprès. Combien y a-t-il de cyprès ?",
+      "variables": [
+        {
+          "name": "p",
+          "values": [
+            10,
+            20,
+            25,
+            50,
+            75
+          ]
+        },
+        {
+          "name": "n",
+          "values": [
+            40,
+            60,
+            80,
+            120,
+            200,
+            400
+          ]
+        }
+      ],
+      "solution": "p * n / 100",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "p",
+          "feedback": "{p} %, ce n'est pas {p}."
+        },
+        {
+          "expression": "n * (100 - p) / 100",
+          "feedback": "C'est ce qui reste."
+        },
+        {
+          "expression": "p * n / 10",
+          "feedback": "Divise bien par 100."
+        },
+        {
+          "expression": "p * n / 50",
+          "feedback": "C'est le double : divise bien par 100."
+        }
+      ],
+      "hint": "{p} % de {n}, c'est {n} × {p} ÷ 100.",
+      "explanation": "{n} × {p} ÷ 100 = {answer} cyprès.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-MON-PEK",
+      "skillCode": "6E-NC-DECMUL",
+      "schoolLevel": "6E",
+      "title": "Marcher sur la Grande Muraille",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Sur la Grande Muraille, tu parcours {a} km chaque heure. Quelle distance parcours-tu en {b} heures ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2.2,
+          "max": 4.8,
+          "step": 0.2
+        },
+        {
+          "name": "b",
+          "values": [
+            2.5,
+            3.5,
+            4.5
+          ]
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Decimal",
+      "unit": "km",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b * 10",
+          "errorCode": "ForgotDecimalPoint",
+          "feedback": "N'oublie pas la virgule dans le résultat."
+        },
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "Chaque heure, tu parcours {a} km : on multiplie."
+        },
+        {
+          "expression": "a * b / 10",
+          "feedback": "Où faut-il placer la virgule ?"
+        }
+      ],
+      "hint": "Calcule {=a * 10} × {=b * 10}, puis replace la virgule.",
+      "explanation": "{=a * 10} × {=b * 10} = {=a * b * 100}, donc {a} × {b} = {answer} km.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-MON-NYC",
+      "skillCode": "6E-OGD-POURC",
+      "schoolLevel": "6E",
+      "title": "La boutique de New York",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 45,
+      "question": "Une miniature de la statue de la Liberté coûte {n} €. Elle est en promotion avec {p} % de réduction. De combien d'euros est la réduction ?",
+      "variables": [
+        {
+          "name": "p",
+          "values": [
+            10,
+            20,
+            25,
+            50
+          ]
+        },
+        {
+          "name": "n",
+          "values": [
+            20,
+            40,
+            60,
+            80
+          ]
+        }
+      ],
+      "solution": "p * n / 100",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - p * n / 100",
+          "errorCode": "GaveReducedPrice",
+          "feedback": "Ça, c'est le nouveau prix. On demande le montant de la réduction."
+        },
+        {
+          "expression": "p",
+          "feedback": "{p} %, ce n'est pas {p} €."
+        },
+        {
+          "expression": "p * n / 10",
+          "feedback": "Divise bien par 100."
+        },
+        {
+          "expression": "p * n / 50",
+          "feedback": "C'est le double : divise bien par 100."
+        }
+      ],
+      "hint": "{p} % de {n}, c'est {n} × {p} ÷ 100.",
+      "explanation": "{n} × {p} ÷ 100 = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "6E-MON-IST",
+      "skillCode": "6E-GM-AIREREC",
+      "schoolLevel": "6E",
+      "title": "La mosaïque de Sainte-Sophie",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Tu dessines une mosaïque rectangulaire comme à Sainte-Sophie : {L} cm sur {l} cm. Quelle est son aire ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "name": "l",
+          "min": 6,
+          "max": 14
+        }
+      ],
+      "solution": "L * l",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * (L + l)",
+          "errorCode": "PerimeterInsteadOfArea",
+          "feedback": "Ça, c'est le périmètre. Pour l'aire, on multiplie."
+        },
+        {
+          "expression": "L + l",
+          "feedback": "Multiplie la longueur par la largeur."
+        },
+        {
+          "expression": "L * l + L",
+          "feedback": "Presque ! Vérifie ton calcul."
+        }
+      ],
+      "hint": "Aire = longueur × largeur.",
+      "explanation": "{L} × {l} = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

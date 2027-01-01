@@ -69,6 +69,9 @@ public sealed class GuestSession
 
     internal List<GuestRun> Runs { get; } = [];
 
+    /// <summary>Étapes réussies pendant la session, pour la fréquence de la publicité (ADR-0025).</summary>
+    internal int PassedRuns { get; set; }
+
     /// <summary>Instances d'exercice (code + seed) ayant déjà rapporté des points dans cette session.</summary>
     internal HashSet<string> RewardedInstances { get; } = new(StringComparer.Ordinal);
 

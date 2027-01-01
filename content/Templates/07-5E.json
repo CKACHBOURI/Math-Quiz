@@ -1,17 +1,1284 @@
-{ "templates": [
-  { "id": "5E-REL-T01", "accessTier": "Free", "skillCode": "5E-NC-RELADD", "schoolLevel": "5E", "title": "Addition de relatifs", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
-    "question": "Calcule ({a}) + ({b}).", "variables": [ { "name": "a", "min": -20, "max": 20, "exclude": [ 0 ] }, { "name": "b", "min": -20, "max": 20, "exclude": [ 0 ] } ],
-    "constraints": [ "a < 0 or b < 0" ], "solution": "a + b", "answerFormat": "Integer",
-    "distractors": [ { "expression": "abs(a) + abs(b)", "errorCode": "IgnoredSigns", "feedback": "Attention aux signes : les distances à zéro ne s'ajoutent que si les nombres ont le même signe." }, { "expression": "-(a + b)", "errorCode": "WrongSign" } ],
-    "hint": "Représente les deux nombres sur une droite graduée.", "explanation": "({a}) + ({b}) = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "5E-PRIO-T01", "skillCode": "5E-NC-PRIO", "schoolLevel": "5E", "title": "Priorités opératoires", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
-    "question": "Calcule {a} + {b} × {c}.", "variables": [ { "name": "a", "min": 2, "max": 20 }, { "name": "b", "min": 2, "max": 9 }, { "name": "c", "min": 2, "max": 9 } ],
-    "solution": "a + b * c", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 4,
-    "distractors": [ { "expression": "(a + b) * c", "errorCode": "PriorityIgnored", "feedback": "La multiplication est prioritaire sur l'addition." } ],
-    "hint": "Effectue d'abord la multiplication.", "explanation": "{b} × {c} = {=b * c}, puis {a} + {=b * c} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "5E-FRA-T01", "skillCode": "5E-NC-FRAADD", "schoolLevel": "5E", "title": "Additionner des fractions", "difficulty": 3, "experiencePoints": 25, "estimatedDurationSeconds": 90,
-    "question": "Calcule {a}/{d} + {b}/{=k * d} et donne le résultat sous forme de fraction irréductible.",
-    "variables": [ { "name": "d", "min": 2, "max": 6 }, { "name": "k", "values": [ 2, 3 ] }, { "name": "a", "min": 1, "max": 9 }, { "name": "b", "min": 1, "max": 9 } ],
-    "constraints": [ "a % d != 0", "b % (k * d) != 0" ], "solution": "a / d + b / (k * d)", "answerFormat": "Fraction", "requireSimplifiedFraction": true,
-    "distractors": [ { "expression": "(a + b) / (d + k * d)", "errorCode": "AddedDenominators", "feedback": "On ne peut additionner que des fractions de même dénominateur : mets-les au même dénominateur {=k * d}." } ],
-    "hint": "{a}/{d} = {=a * k}/{=k * d}.", "explanation": "{a}/{d} + {b}/{=k * d} = {=a * k}/{=k * d} + {b}/{=k * d} = {=a * k + b}/{=k * d} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "5E-REL-T01",
+      "accessTier": "Free",
+      "skillCode": "5E-NC-RELADD",
+      "schoolLevel": "5E",
+      "title": "Additionner des nombres relatifs",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule ({a}) + ({b}).",
+      "variables": [
+        {
+          "name": "a",
+          "min": -20,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": -20,
+          "max": 20
+        }
+      ],
+      "constraints": [
+        "a < 0 or b < 0",
+        "a != 0",
+        "b != 0",
+        "a + b != 0"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "abs(a) + abs(b)",
+          "feedback": "Attention aux signes."
+        },
+        {
+          "expression": "-(a + b)",
+          "feedback": "Vérifie le signe du résultat."
+        },
+        {
+          "expression": "a - b",
+          "feedback": "Il faut ajouter, pas soustraire."
+        },
+        {
+          "expression": "-abs(a) - abs(b)",
+          "feedback": "Attention aux signes."
+        },
+        {
+          "expression": "b - a",
+          "feedback": "Il faut ajouter, pas soustraire."
+        }
+      ],
+      "hint": "Aide-toi d'une droite graduée.",
+      "explanation": "({a}) + ({b}) = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-REL-T02",
+      "skillCode": "5E-NC-RELADD",
+      "schoolLevel": "5E",
+      "title": "Additionner des nombres relatifs",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel est l'opposé de {a} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": -50,
+          "max": 50
+        }
+      ],
+      "constraints": [
+        "a < -1 or a > 1"
+      ],
+      "solution": "-a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a",
+          "feedback": "L'opposé a un signe différent."
+        },
+        {
+          "expression": "-a + 1",
+          "feedback": "L'opposé est à la même distance de 0."
+        },
+        {
+          "expression": "0",
+          "feedback": "La somme d'un nombre et de son opposé est 0."
+        }
+      ],
+      "hint": "Il est à la même distance de 0, de l'autre côté.",
+      "explanation": "{a} et {answer} sont opposés : leur somme est 0.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-PRIO-T01",
+      "skillCode": "5E-NC-PRIO",
+      "schoolLevel": "5E",
+      "title": "Priorités opératoires",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule {a} + {b} × {c}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "a + b * c",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) * c",
+          "feedback": "La multiplication est prioritaire."
+        },
+        {
+          "expression": "a + b + c",
+          "feedback": "Le signe × veut dire multiplier."
+        },
+        {
+          "expression": "a * b + c",
+          "feedback": "Relis bien les signes."
+        }
+      ],
+      "hint": "On commence par la multiplication.",
+      "explanation": "{b} × {c} = {=b * c}, puis {a} + {=b * c} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-PRIO-T02",
+      "skillCode": "5E-NC-PRIO",
+      "schoolLevel": "5E",
+      "title": "Priorités opératoires",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Calcule {a} × ({b} − {c}) + {d}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 7,
+          "max": 15
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "d",
+          "min": 2,
+          "max": 12
+        }
+      ],
+      "solution": "a * (b - c) + d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b - c + d",
+          "feedback": "Commence par les parenthèses."
+        },
+        {
+          "expression": "a * (b - c + d)",
+          "feedback": "{d} n'est pas dans les parenthèses."
+        },
+        {
+          "expression": "a * (b - c) - d",
+          "feedback": "À la fin, il faut ajouter {d}."
+        }
+      ],
+      "hint": "Commence par les parenthèses.",
+      "explanation": "{b} − {c} = {=b - c} ; {a} × {=b - c} = {=a * (b - c)} ; + {d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-FRA-T01",
+      "skillCode": "5E-NC-FRAADD",
+      "schoolLevel": "5E",
+      "title": "Additionner des fractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule {a}/{d} + {b}/{=k * d}.",
+      "variables": [
+        {
+          "name": "d",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "k",
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a % d != 0",
+        "b % (k * d) != 0",
+        "gcd(a, d) == 1",
+        "gcd(b, k * d) == 1"
+      ],
+      "solution": "a / d + b / (k * d)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (d + k * d)",
+          "feedback": "On n'ajoute pas les dénominateurs."
+        },
+        {
+          "expression": "(a + b) / (k * d)",
+          "feedback": "Mets {a}/{d} au même dénominateur avant d'ajouter."
+        },
+        {
+          "expression": "a / d + (b + 1) / (k * d)",
+          "feedback": "Vérifie ton addition."
+        }
+      ],
+      "hint": "{a}/{d} = {=a * k}/{=k * d}.",
+      "explanation": "{=a * k}/{=k * d} + {b}/{=k * d} = {=a * k + b}/{=k * d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-FRA-T02",
+      "skillCode": "5E-NC-FRAADD",
+      "schoolLevel": "5E",
+      "title": "Additionner des fractions",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Calcule {a}/{d} − {b}/{e}.",
+      "variables": [
+        {
+          "name": "d",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "e",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 7
+        }
+      ],
+      "constraints": [
+        "a < d",
+        "b < e",
+        "gcd(d, e) == 1",
+        "gcd(a, d) == 1",
+        "gcd(b, e) == 1",
+        "a * e > b * d"
+      ],
+      "solution": "a / d - b / e",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a * e + b * d) / (d * e)",
+          "feedback": "Il faut soustraire."
+        },
+        {
+          "expression": "(a * e - b * d + 1) / (d * e)",
+          "feedback": "Vérifie ta soustraction."
+        },
+        {
+          "expression": "(a * e - b * d + 2) / (d * e)",
+          "feedback": "Vérifie ta soustraction."
+        }
+      ],
+      "hint": "Un dénominateur commun est {=d * e}.",
+      "explanation": "{=a * e}/{=d * e} − {=b * d}/{=d * e} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-SUB-T01",
+      "skillCode": "5E-NC-SUBST",
+      "schoolLevel": "5E",
+      "title": "Expressions littérales",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule {a}x + {b} pour x = {x}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 15
+        },
+        {
+          "name": "x",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "solution": "a * x + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * (x + b)",
+          "feedback": "Seul x est multiplié par {a}."
+        },
+        {
+          "expression": "10 * a + x + b",
+          "feedback": "{a}x veut dire {a} × x."
+        },
+        {
+          "expression": "a + x + b",
+          "feedback": "{a}x veut dire {a} × x."
+        }
+      ],
+      "hint": "{a}x veut dire {a} × x.",
+      "explanation": "{a} × {x} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-SUB-T02",
+      "skillCode": "5E-NC-SUBST",
+      "schoolLevel": "5E",
+      "title": "Expressions littérales",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Calcule x² + {b} pour x = {x}.",
+      "variables": [
+        {
+          "name": "b",
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "x",
+          "min": 3,
+          "max": 12
+        }
+      ],
+      "solution": "x ^ 2 + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * x + b",
+          "feedback": "x² veut dire x × x, pas 2 × x."
+        },
+        {
+          "expression": "(x + b) ^ 2",
+          "feedback": "Seul x est au carré."
+        },
+        {
+          "expression": "x ^ 2 - b",
+          "feedback": "Il faut ajouter {b}."
+        }
+      ],
+      "hint": "x² veut dire x × x.",
+      "explanation": "{x} × {x} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-DIS-T01",
+      "skillCode": "5E-NC-DISTRIB",
+      "schoolLevel": "5E",
+      "title": "Distributivité et réduction",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "On réduit {a}x + {b}x. Par quel nombre x est-il multiplié dans le résultat ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 12
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 12
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b",
+          "feedback": "On ajoute les nombres de x."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Vérifie ton addition."
+        },
+        {
+          "expression": "abs(a - b)",
+          "feedback": "Il faut ajouter."
+        }
+      ],
+      "hint": "{a} x et encore {b} x.",
+      "explanation": "{a}x + {b}x = {answer}x.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-DIS-T02",
+      "skillCode": "5E-NC-DISTRIB",
+      "schoolLevel": "5E",
+      "title": "Distributivité et réduction",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "{k} × (x + {b}) = {k}x + … Quel nombre manque ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "k * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "b",
+          "feedback": "Il faut aussi multiplier {b} par {k}."
+        },
+        {
+          "expression": "k + b",
+          "feedback": "Multiplie {k} par {b}."
+        },
+        {
+          "expression": "k * b + k",
+          "feedback": "Une fois de trop !"
+        }
+      ],
+      "hint": "On multiplie chaque terme par {k}.",
+      "explanation": "{k} × {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-EQU-T01",
+      "skillCode": "5E-NC-EQUA",
+      "schoolLevel": "5E",
+      "title": "Équations simples",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quelle est la solution de l'équation x + {a} = {c} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 30
+        },
+        {
+          "name": "x",
+          "min": 2,
+          "max": 40
+        },
+        {
+          "name": "c",
+          "expression": "a+x"
+        }
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c + a",
+          "feedback": "Fais l'opération inverse de l'addition."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie en remplaçant x."
+        },
+        {
+          "expression": "x - 1",
+          "feedback": "Vérifie en remplaçant x."
+        }
+      ],
+      "hint": "Enlève {a} de chaque côté.",
+      "explanation": "{c} − {a} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-EQU-T02",
+      "skillCode": "5E-NC-EQUA",
+      "schoolLevel": "5E",
+      "title": "Équations simples",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Quelle est la solution de l'équation {a}x = {c} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "x",
+          "min": 3,
+          "max": 15
+        },
+        {
+          "name": "c",
+          "expression": "a*x"
+        }
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c - a",
+          "feedback": "{a}x veut dire {a} × x : il faut diviser."
+        },
+        {
+          "expression": "c * a",
+          "feedback": "Fais l'opération inverse de la multiplication."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie en remplaçant x."
+        }
+      ],
+      "hint": "Divise les deux côtés par {a}.",
+      "explanation": "{c} ÷ {a} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-RES-T01",
+      "skillCode": "5E-NC-RELSUB",
+      "schoolLevel": "5E",
+      "title": "Soustraire des nombres relatifs",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Calcule ({a}) − ({b}).",
+      "variables": [
+        {
+          "name": "a",
+          "min": -15,
+          "max": 15
+        },
+        {
+          "name": "b",
+          "min": -15,
+          "max": 15
+        }
+      ],
+      "constraints": [
+        "b < 0",
+        "a != 0",
+        "a != b",
+        "a + b != 0"
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Soustraire, c'est ajouter l'opposé."
+        },
+        {
+          "expression": "b - a",
+          "feedback": "Vérifie l'ordre des nombres."
+        },
+        {
+          "expression": "-a - b",
+          "feedback": "Attention au signe de {a}."
+        }
+      ],
+      "hint": "Soustraire un nombre, c'est ajouter son opposé.",
+      "explanation": "({a}) + ({=-b}) = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-RES-T02",
+      "skillCode": "5E-NC-RELSUB",
+      "schoolLevel": "5E",
+      "title": "Soustraire des nombres relatifs",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Calcule {a} − {b} + {c}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 12
+        },
+        {
+          "name": "b",
+          "min": 13,
+          "max": 25
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "a - b + c",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - b - c",
+          "feedback": "À la fin, il faut ajouter {c}."
+        },
+        {
+          "expression": "b - a + c",
+          "feedback": "{a} − {b} est négatif."
+        },
+        {
+          "expression": "a + b + c",
+          "feedback": "Attention aux signes."
+        }
+      ],
+      "hint": "Calcule de gauche à droite.",
+      "explanation": "{a} − {b} = {=a - b}, puis + {c} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-DVS-T01",
+      "skillCode": "5E-NC-DIVIS",
+      "schoolLevel": "5E",
+      "title": "Nombres premiers, carrés et cubes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien vaut {a}² ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 12
+        }
+      ],
+      "solution": "a ^ 2",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * a",
+          "feedback": "{a}² veut dire {a} × {a}."
+        },
+        {
+          "expression": "a ^ 2 + a",
+          "feedback": "Vérifie dans la table de {a}."
+        },
+        {
+          "expression": "a ^ 2 - a",
+          "feedback": "Vérifie dans la table de {a}."
+        }
+      ],
+      "hint": "{a}² = {a} × {a}.",
+      "explanation": "{a} × {a} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-DVS-T02",
+      "skillCode": "5E-NC-DIVIS",
+      "schoolLevel": "5E",
+      "title": "Nombres premiers, carrés et cubes",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Quel nombre est divisible par 9 ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 12,
+          "max": 98
+        }
+      ],
+      "solution": "9 * k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "9 * k + 1",
+          "feedback": "Ajoute les chiffres : la somme doit être un multiple de 9."
+        },
+        {
+          "expression": "9 * k + 3",
+          "feedback": "Ajoute les chiffres : la somme doit être un multiple de 9."
+        },
+        {
+          "expression": "9 * k - 2",
+          "feedback": "Ajoute les chiffres : la somme doit être un multiple de 9."
+        }
+      ],
+      "hint": "La somme des chiffres doit être un multiple de 9.",
+      "explanation": "9 × {k} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-AIR-T01",
+      "skillCode": "5E-GM-AIRES",
+      "schoolLevel": "5E",
+      "title": "Aires et volumes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un triangle a une base de {b} cm et une hauteur de {h} cm. Quelle est son aire ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "h",
+          "min": 3,
+          "max": 12
+        },
+        {
+          "name": "b",
+          "expression": "2*k"
+        }
+      ],
+      "solution": "b * h / 2",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "b * h",
+          "feedback": "C'est l'aire du rectangle : il faut en prendre la moitié."
+        },
+        {
+          "expression": "b + h",
+          "feedback": "Aire = base × hauteur ÷ 2."
+        },
+        {
+          "expression": "b * h / 2 + h",
+          "feedback": "Vérifie ton calcul."
+        }
+      ],
+      "hint": "Aire = base × hauteur ÷ 2.",
+      "explanation": "{b} × {h} ÷ 2 = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-AIR-T02",
+      "skillCode": "5E-GM-AIRES",
+      "schoolLevel": "5E",
+      "title": "Aires et volumes",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un pavé droit mesure {a} cm, {b} cm et {c} cm. Quel est son volume ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "a * b * c",
+      "answerFormat": "Integer",
+      "unit": "cm³",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b + c",
+          "feedback": "Il faut multiplier les trois dimensions."
+        },
+        {
+          "expression": "a * b",
+          "feedback": "N'oublie pas la hauteur."
+        },
+        {
+          "expression": "2 * (a + b) * c",
+          "feedback": "C'est l'aire des faces latérales."
+        }
+      ],
+      "hint": "Volume = longueur × largeur × hauteur.",
+      "explanation": "{a} × {b} × {c} = {answer} cm³.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-AIR-T03",
+      "skillCode": "5E-GM-AIRES",
+      "schoolLevel": "5E",
+      "title": "Aires et volumes",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un disque a un rayon de {r} cm. Quelle est son aire ? Prends π ≈ 3,14.",
+      "variables": [
+        {
+          "name": "r",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "constraints": [
+        "r != 2"
+      ],
+      "solution": "3.14 * r ^ 2",
+      "answerFormat": "Decimal",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "3.14 * 2 * r",
+          "feedback": "C'est le périmètre du cercle."
+        },
+        {
+          "expression": "3.14 * r",
+          "feedback": "Il faut multiplier par r × r."
+        },
+        {
+          "expression": "3.14 * 4 * r ^ 2",
+          "feedback": "Utilise le rayon, pas le diamètre."
+        }
+      ],
+      "hint": "Aire = π × r × r.",
+      "explanation": "3,14 × {r} × {r} = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-PRO-T01",
+      "skillCode": "5E-OGD-PROP",
+      "schoolLevel": "5E",
+      "title": "Proportionnalité et pourcentages",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Une voiture consomme {c} L d'essence pour 100 km. Combien consomme-t-elle pour {d} km ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 4,
+          "max": 9
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "d",
+          "expression": "50*k"
+        }
+      ],
+      "constraints": [
+        "k != 2"
+      ],
+      "solution": "c * k / 2",
+      "answerFormat": "Decimal",
+      "unit": "L",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c * k",
+          "feedback": "Vérifie : combien de fois 100 km ?"
+        },
+        {
+          "expression": "c + k",
+          "feedback": "Il faut multiplier."
+        },
+        {
+          "expression": "c * k / 2 + c",
+          "feedback": "100 km de trop !"
+        }
+      ],
+      "hint": "Combien de fois 100 km dans {d} km ?",
+      "explanation": "{d} ÷ 100 = {=k / 2}, et {c} × {=k / 2} = {answer} L.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-PRO-T02",
+      "skillCode": "5E-OGD-PROP",
+      "schoolLevel": "5E",
+      "title": "Proportionnalité et pourcentages",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un jeu coûte {n} €. Son prix baisse de {p} %. De combien d'euros baisse-t-il ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 20,
+          "max": 120,
+          "step": 20
+        },
+        {
+          "name": "p",
+          "values": [
+            10,
+            20,
+            25,
+            50
+          ]
+        }
+      ],
+      "constraints": [
+        "n != 100",
+        "p != 50"
+      ],
+      "solution": "n * p / 100",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - n * p / 100",
+          "feedback": "C'est le nouveau prix. On demande la baisse."
+        },
+        {
+          "expression": "p",
+          "feedback": "{p} %, ce n'est pas {p} €."
+        },
+        {
+          "expression": "n * p / 10",
+          "feedback": "Divise par 100."
+        }
+      ],
+      "hint": "Calcule {p} % de {n}.",
+      "explanation": "{p} × {n} ÷ 100 = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-ANG-T01",
+      "skillCode": "5E-EG-ANGLES",
+      "schoolLevel": "5E",
+      "title": "Angles, triangles et parallélogrammes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un triangle isocèle a deux angles égaux de {a}° chacun. Combien mesure le troisième ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 25,
+          "max": 80
+        }
+      ],
+      "constraints": [
+        "a != 45",
+        "a != 60",
+        "a % 2 == 0"
+      ],
+      "solution": "180 - 2 * a",
+      "answerFormat": "Integer",
+      "unit": "°",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "180 - a",
+          "feedback": "Il y a deux angles de {a}°."
+        },
+        {
+          "expression": "2 * a",
+          "feedback": "La somme des trois angles est 180°."
+        },
+        {
+          "expression": "90 - a / 2",
+          "feedback": "La somme des trois angles est 180°."
+        }
+      ],
+      "hint": "Les trois angles font 180° en tout.",
+      "explanation": "180 − 2 × {a} = {answer}°.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-ANG-T02",
+      "skillCode": "5E-EG-ANGLES",
+      "schoolLevel": "5E",
+      "title": "Angles, triangles et parallélogrammes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un parallélogramme a un côté de {a} cm et un autre de {b} cm. Quel est son périmètre ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 4,
+          "max": 15
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 12
+        }
+      ],
+      "constraints": [
+        "a > b"
+      ],
+      "solution": "2 * (a + b)",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Il y a 4 côtés."
+        },
+        {
+          "expression": "a * b",
+          "feedback": "Le périmètre est la longueur du tour."
+        },
+        {
+          "expression": "2 * a + b",
+          "feedback": "Les côtés opposés sont égaux deux à deux."
+        }
+      ],
+      "hint": "Les côtés opposés ont la même longueur.",
+      "explanation": "2 × ({a} + {b}) = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-STA-T01",
+      "skillCode": "5E-OGD-STATS",
+      "schoolLevel": "5E",
+      "title": "Statistiques et probabilités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quelle est la moyenne de {a}, {b} et {c} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 5,
+          "max": 18
+        },
+        {
+          "name": "b",
+          "min": 5,
+          "max": 18
+        },
+        {
+          "name": "c",
+          "min": 5,
+          "max": 18
+        }
+      ],
+      "constraints": [
+        "(a + b + c) % 3 == 0",
+        "a != b"
+      ],
+      "solution": "(a + b + c) / 3",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b + c",
+          "feedback": "Il faut encore diviser par 3."
+        },
+        {
+          "expression": "(a + b + c) / 3 + 1",
+          "feedback": "Vérifie ton addition."
+        },
+        {
+          "expression": "(a + b + c) / 3 - 1",
+          "feedback": "Vérifie ton addition."
+        }
+      ],
+      "hint": "Ajoute les trois nombres, puis divise par 3.",
+      "explanation": "({a} + {b} + {c}) ÷ 3 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-STA-T02",
+      "skillCode": "5E-OGD-STATS",
+      "schoolLevel": "5E",
+      "title": "Statistiques et probabilités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Une roue a {n} secteurs égaux, dont {k} sont gagnants. Quelle est la probabilité de gagner ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 7
+        }
+      ],
+      "constraints": [
+        "k < n",
+        "gcd(k, n) == 1"
+      ],
+      "solution": "k / n",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(n - k) / n",
+          "feedback": "C'est la probabilité de perdre."
+        },
+        {
+          "expression": "1 / n",
+          "feedback": "Il y a {k} secteurs gagnants."
+        },
+        {
+          "expression": "k / (n + k)",
+          "feedback": "Les secteurs gagnants sont déjà comptés dans les {n}."
+        }
+      ],
+      "hint": "Combien de secteurs gagnants sur combien en tout ?",
+      "explanation": "{k} secteurs sur {n} : {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

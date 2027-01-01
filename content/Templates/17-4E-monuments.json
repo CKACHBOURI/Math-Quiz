@@ -1,0 +1,440 @@
+{
+  "templates": [
+    {
+      "id": "4E-MON-ROM",
+      "skillCode": "4E-NC-EQ1",
+      "schoolLevel": "4E",
+      "title": "Le prix d'un billet au Colisée",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Un groupe achète {a} billets au même prix pour le Colisée, plus un plan à {b} €. Il paie {c} € en tout. Quel est le prix d'un billet ?",
+      "variables": [
+        {
+          "name": "x",
+          "min": 6,
+          "max": 20
+        },
+        {
+          "name": "a",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "c",
+          "expression": "a * x + b"
+        }
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c - b",
+          "errorCode": "ForgotToDivide",
+          "feedback": "C'est le prix des {a} billets : il reste à diviser."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie avec le prix total."
+        },
+        {
+          "expression": "x - 1",
+          "feedback": "Vérifie avec le prix total."
+        }
+      ],
+      "hint": "Résous {a}x + {b} = {c}.",
+      "explanation": "{a}x = {c} − {b} = {=c - b}, donc x = {=c - b} ÷ {a} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-MON-PAR",
+      "skillCode": "4E-NC-PUISS",
+      "schoolLevel": "4E",
+      "title": "La photo de la tour Eiffel",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Une photo de la tour Eiffel est envoyée à {a} personnes : c'est l'étape 1. À chaque étape suivante, chaque personne qui vient de la recevoir l'envoie à {a} nouvelles personnes. Combien de personnes la reçoivent à l'étape {n} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 4
+        }
+      ],
+      "solution": "a ^ n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * n",
+          "errorCode": "MultipliedByExponent",
+          "feedback": "À chaque étape, on multiplie de nouveau par {a}."
+        },
+        {
+          "expression": "a ^ (n - 1)",
+          "feedback": "Il manque une étape."
+        },
+        {
+          "expression": "a ^ (n + 1)",
+          "feedback": "Une étape de trop !"
+        }
+      ],
+      "hint": "Calcule {a} puissance {n}.",
+      "explanation": "{a} puissance {n} = {answer} personnes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-MON-LON",
+      "skillCode": "4E-EG-PYTH",
+      "schoolLevel": "4E",
+      "title": "Le câble de Big Ben",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Une maquette de Big Ben, bien verticale, mesure {v} dm de haut. On tend un câble entre son sommet et un point du sol horizontal situé à {u} dm de son pied. Quelle est la longueur du câble ?",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "name": "u",
+          "expression": "k * if(t == 0, 3, if(t == 1, 5, 8))"
+        },
+        {
+          "name": "v",
+          "expression": "k * if(t == 0, 4, if(t == 1, 12, 15))"
+        }
+      ],
+      "solution": "sqrt(u ^ 2 + v ^ 2)",
+      "answerFormat": "Integer",
+      "unit": "dm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "u + v",
+          "errorCode": "AddedSides",
+          "feedback": "On n'additionne pas les longueurs : on additionne leurs carrés."
+        },
+        {
+          "expression": "u ^ 2 + v ^ 2",
+          "errorCode": "ForgotSquareRoot",
+          "feedback": "C'est le carré de la longueur : il reste à prendre la racine carrée."
+        },
+        {
+          "expression": "v + u - k",
+          "feedback": "On ajoute les carrés, pas les longueurs."
+        }
+      ],
+      "hint": "Le câble est l'hypoténuse d'un triangle rectangle.",
+      "explanation": "Longueur² = {u}² + {v}² = {=u ^ 2} + {=v ^ 2} = {=u ^ 2 + v ^ 2}, donc la longueur est {answer} dm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-MON-CAI",
+      "skillCode": "4E-EG-PYTH",
+      "schoolLevel": "4E",
+      "title": "La pente de la pyramide",
+      "difficulty": 4,
+      "experiencePoints": 30,
+      "estimatedDurationSeconds": 90,
+      "question": "Une maquette de pyramide régulière à base carrée a une hauteur de {v} cm. Le centre de sa base est à {u} cm du milieu d'un côté. Quelle est la distance entre le sommet et le milieu de ce côté ?",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "name": "u",
+          "expression": "k * if(t == 0, 3, if(t == 1, 5, 8))"
+        },
+        {
+          "name": "v",
+          "expression": "k * if(t == 0, 4, if(t == 1, 12, 15))"
+        }
+      ],
+      "solution": "sqrt(u ^ 2 + v ^ 2)",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "u + v",
+          "errorCode": "AddedSides",
+          "feedback": "On n'additionne pas les longueurs : on additionne leurs carrés."
+        },
+        {
+          "expression": "u ^ 2 + v ^ 2",
+          "errorCode": "ForgotSquareRoot",
+          "feedback": "C'est le carré de la longueur : il reste à prendre la racine carrée."
+        },
+        {
+          "expression": "v + u - k",
+          "feedback": "On ajoute les carrés, pas les longueurs."
+        }
+      ],
+      "hint": "La hauteur est perpendiculaire à la base : cherche le triangle rectangle.",
+      "explanation": "Longueur² = {u}² + {v}² = {=u ^ 2} + {=v ^ 2} = {=u ^ 2 + v ^ 2}, donc la longueur est {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-MON-AGR",
+      "skillCode": "4E-NC-PUISS",
+      "schoolLevel": "4E",
+      "title": "Les fleurs de marbre du Taj Mahal",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Un artisan décore {a} panneaux comme au Taj Mahal. Chaque panneau a {a} fleurs, et chaque fleur a {a} pétales. Combien de pétales y a-t-il en tout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 8
+        }
+      ],
+      "solution": "a ^ 3",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "3 * a",
+          "errorCode": "MultipliedByExponent",
+          "feedback": "On multiplie {a} par {a}, puis encore par {a}."
+        },
+        {
+          "expression": "a ^ 2",
+          "errorCode": "WrongExponent",
+          "feedback": "C'est le nombre de fleurs : il reste à compter les pétales."
+        },
+        {
+          "expression": "a ^ 2 + a",
+          "feedback": "Compte les panneaux, les fleurs et les pétales."
+        },
+        {
+          "expression": "a ^ 4",
+          "feedback": "Il n'y a que trois facteurs."
+        }
+      ],
+      "hint": "Calcule {a} puissance 3.",
+      "explanation": "{a} × {a} × {a} = {answer} pétales.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-MON-PEK",
+      "skillCode": "4E-NC-RELMUL",
+      "schoolLevel": "4E",
+      "title": "Descendre la Grande Muraille",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 45,
+      "question": "Sur la Grande Muraille, un marcheur descend : son altitude varie de −{a} m chaque minute. De combien de mètres son altitude varie-t-elle en {n} minutes ? Donne un nombre relatif.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "n",
+          "min": 4,
+          "max": 12
+        }
+      ],
+      "solution": "-a * n",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * n",
+          "errorCode": "ForgotSign",
+          "feedback": "Le marcheur descend : la variation est négative."
+        },
+        {
+          "expression": "n - a",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "La variation se répète {n} fois : on multiplie."
+        },
+        {
+          "expression": "-a * n + a",
+          "feedback": "Il manque une minute."
+        }
+      ],
+      "hint": "Calcule (−{a}) × {n}.",
+      "explanation": "(−{a}) × {n} = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-MON-NYC",
+      "skillCode": "4E-NC-EQ1",
+      "schoolLevel": "4E",
+      "title": "Les passagers du bateau",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Un bateau part vers la statue de la Liberté avec {b} passagers. À chacune des {a} escales, le même nombre de passagers monte et personne ne descend. Ils sont {c} à l'arrivée. Combien de passagers montent à chaque escale ?",
+      "variables": [
+        {
+          "name": "x",
+          "min": 4,
+          "max": 15
+        },
+        {
+          "name": "a",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "name": "c",
+          "expression": "a * x + b"
+        }
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c - b",
+          "errorCode": "ForgotToDivide",
+          "feedback": "C'est le total des passagers montés : il reste à diviser par {a}."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie en remplaçant x dans l'équation."
+        },
+        {
+          "expression": "x - 1",
+          "feedback": "Vérifie en remplaçant x dans l'équation."
+        }
+      ],
+      "hint": "Résous {a}x + {b} = {c}.",
+      "explanation": "{a}x = {c} − {b} = {=c - b}, donc x = {=c - b} ÷ {a} = {answer} passagers.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-MON-IST",
+      "skillCode": "4E-EG-PYTH",
+      "schoolLevel": "4E",
+      "title": "La diagonale de la mosaïque",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Une mosaïque rectangulaire, comme à Sainte-Sophie, mesure {v} dm sur {u} dm. Quelle est la longueur de sa diagonale ?",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "name": "u",
+          "expression": "k * if(t == 0, 3, if(t == 1, 5, 8))"
+        },
+        {
+          "name": "v",
+          "expression": "k * if(t == 0, 4, if(t == 1, 12, 15))"
+        }
+      ],
+      "solution": "sqrt(u ^ 2 + v ^ 2)",
+      "answerFormat": "Integer",
+      "unit": "dm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "u + v",
+          "errorCode": "AddedSides",
+          "feedback": "On n'additionne pas les longueurs : on additionne leurs carrés."
+        },
+        {
+          "expression": "u ^ 2 + v ^ 2",
+          "errorCode": "ForgotSquareRoot",
+          "feedback": "C'est le carré de la longueur : il reste à prendre la racine carrée."
+        },
+        {
+          "expression": "v + u - k",
+          "feedback": "On ajoute les carrés, pas les longueurs."
+        }
+      ],
+      "hint": "La diagonale partage le rectangle en deux triangles rectangles.",
+      "explanation": "Longueur² = {u}² + {v}² = {=u ^ 2} + {=v ^ 2} = {=u ^ 2 + v ^ 2}, donc la longueur est {answer} dm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

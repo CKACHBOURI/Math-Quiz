@@ -6,20 +6,27 @@
     "schoolLevel": "CM2",
     "order": 35,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CM2-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : hasard et données.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CM2-FRA-T01"
+          "count": 2,
+          "exercise": "CM2-HAS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-HAS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-019"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CM2-FRA-T01"
+          "count": 2,
+          "exercise": "CM2-HAS-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FRA-001"
+          "exercise": "CM2-HAS-T02"
         },
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
+          "count": 1,
+          "exercise": "CM2-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-HAS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-HAS-T02"
         }
       ]
     },
     {
       "code": "CM2-A4-S3",
       "order": 3,
-      "title": "Atelier : Décimal × entier",
+      "title": "Atelier : Diviseurs et multiples communs",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM2-DEC-T01"
+          "count": 2,
+          "exercise": "CM2-DVS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-DVS-T02"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-002"
+          "exercise": "CM2-FIX-021"
         }
       ]
     },
@@ -69,29 +88,49 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
+          "count": 1,
+          "exercise": "CM2-HAS-T01"
         },
         {
-          "count": 3,
-          "exercise": "CM2-DEC-T01"
+          "count": 1,
+          "exercise": "CM2-HAS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DVS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DVS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-022"
         }
       ]
     },
     {
       "code": "CM2-A4-S5",
       "order": 5,
-      "title": "Atelier : Proportionnalité : le prix des cahiers",
+      "title": "Atelier : Angles, figures et solides",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM2-PROP-T01"
+          "count": 1,
+          "exercise": "CM2-FIX-024"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-ANG-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-003"
+          "exercise": "CM2-FIX-023"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-025"
         }
       ]
     },
@@ -103,12 +142,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM2-DEC-T01"
+          "count": 1,
+          "exercise": "CM2-DVS-T01"
         },
         {
-          "count": 3,
-          "exercise": "CM2-PROP-T01"
+          "count": 1,
+          "exercise": "CM2-DVS-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-026"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
+          "count": 1,
+          "exercise": "CM2-HAS-T01"
         },
         {
-          "count": 2,
-          "exercise": "CM2-DEC-T01"
+          "count": 1,
+          "exercise": "CM2-HAS-T02"
         },
         {
-          "count": 2,
-          "exercise": "CM2-PROP-T01"
+          "count": 1,
+          "exercise": "CM2-DVS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DVS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-023"
         }
       ]
     },
@@ -141,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CM2-DEC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CM2-PROP-T01"
+          "count": 1,
+          "exercise": "CM2-HAS-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FRA-001"
+          "exercise": "CM2-HAS-T02"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-002"
+          "exercise": "CM2-DVS-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-003"
+          "exercise": "CM2-DVS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-024"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-019"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-025"
         }
       ]
     }

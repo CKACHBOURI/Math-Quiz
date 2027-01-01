@@ -1,7 +1,152 @@
-{ "schoolLevel": "CP", "chapters": [
-  { "code": "CP-NC-NUM", "name": "Les nombres jusqu'à 100", "domain": "NC", "order": 1, "skills": [
-    { "code": "CP-NC-NUM100", "name": "Lire, écrire, comparer et décomposer les nombres jusqu'à 100", "description": "Unités et dizaines, nombre suivant/précédent, comparaison.", "officialReference": "Cycle 2 – Nombres et calculs (repère CP à vérifier)" } ] },
-  { "code": "CP-NC-CALC", "name": "Calculer avec des petits nombres", "domain": "NC", "order": 2, "skills": [
-    { "code": "CP-NC-ADD20", "name": "Additionner deux nombres (somme jusqu'à 20)", "officialReference": "Cycle 2 – Calcul mental (repère CP à vérifier)" },
-    { "code": "CP-NC-SUB20", "name": "Soustraire dans les nombres jusqu'à 20", "officialReference": "Cycle 2 – Calcul mental (repère CP à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] },
-    { "code": "CP-NC-COMP10", "name": "Connaître les compléments à 10", "officialReference": "Cycle 2 – Calcul mental (repère CP à vérifier)", "prerequisites": [ "CP-NC-ADD20" ] } ] } ] }
+{
+  "schoolLevel": "CP",
+  "chapters": [
+    {
+      "code": "CP-NC-NUM",
+      "name": "Les nombres jusqu'à 100",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "CP-NC-NUM100",
+          "name": "Lire, écrire et décomposer les nombres jusqu'à 100",
+          "description": "Unités et dizaines, nombre suivant/précédent, comparaison.",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-NC-CALC",
+      "name": "Calculer avec des petits nombres",
+      "domain": "NC",
+      "order": 2,
+      "skills": [
+        {
+          "code": "CP-NC-ADD20",
+          "name": "Additionner deux nombres (somme jusqu'à 20)",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        },
+        {
+          "code": "CP-NC-SUB20",
+          "name": "Soustraire dans les nombres jusqu'à 20",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CP-NC-ADD20"
+          ]
+        },
+        {
+          "code": "CP-NC-COMP10",
+          "name": "Connaître les compléments à 10 et à la dizaine supérieure",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CP-NC-ADD20"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-ADD100",
+      "name": "Additions jusqu'à 100",
+      "domain": "NC",
+      "order": 3,
+      "skills": [
+        {
+          "code": "CP-NC-ADD100",
+          "name": "Additionner deux nombres dont la somme est inférieure à 100",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-COMPAR",
+      "name": "Comparer et ranger les nombres",
+      "domain": "NC",
+      "order": 4,
+      "skills": [
+        {
+          "code": "CP-NC-COMPAR",
+          "name": "Comparer, encadrer et ranger les nombres jusqu'à 100",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-DIZ",
+      "name": "Calculer avec les dizaines",
+      "domain": "NC",
+      "order": 5,
+      "skills": [
+        {
+          "code": "CP-NC-DIZ",
+          "name": "Ajouter ou enlever des dizaines entières",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-MULT",
+      "name": "Des paquets égaux",
+      "domain": "NC",
+      "order": 6,
+      "skills": [
+        {
+          "code": "CP-NC-MULT",
+          "name": "Comprendre le sens de la multiplication avec de petits paquets égaux",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-PROB",
+      "name": "Petits problèmes",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "CP-NC-PROB",
+          "name": "Résoudre des problèmes en une ou deux étapes (nombres jusqu'à 30)",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-EURO",
+      "name": "Payer en euros",
+      "domain": "GM",
+      "order": 8,
+      "skills": [
+        {
+          "code": "CP-GM-EURO",
+          "name": "Utiliser les pièces et les billets en euros",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-LONGH",
+      "name": "Mesurer et lire l'heure",
+      "domain": "GM",
+      "order": 9,
+      "skills": [
+        {
+          "code": "CP-GM-LONGH",
+          "name": "Mesurer en centimètres et en mètres, lire l'heure entière",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CP-CH-FORMES",
+      "name": "Formes et solides",
+      "domain": "EG",
+      "order": 10,
+      "skills": [
+        {
+          "code": "CP-EG-FORMES",
+          "name": "Reconnaître et décrire des figures planes et des solides",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

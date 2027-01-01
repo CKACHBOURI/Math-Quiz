@@ -1,0 +1,233 @@
+{
+  "world": {
+    "code": "W-5E-6",
+    "title": "Le Monde des Priorités",
+    "description": "Visite huit monuments du monde, de Rome jusqu'à la porte de lumière d'Istanbul.",
+    "schoolLevel": "5E",
+    "order": 57,
+    "theme": "monuments",
+    "access": "Free"
+  },
+  "stages": [
+    {
+      "code": "5E-A6-S1",
+      "order": 1,
+      "title": "Rome : le Colisée",
+      "description": "Le voyage commence dans le grand amphithéâtre des Romains.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-SUB-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-ROM"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-SUB-T01"
+        }
+      ]
+    },
+    {
+      "code": "5E-A6-S2",
+      "order": 2,
+      "title": "Paris : la tour Eiffel",
+      "description": "Monte étage par étage, une question à la fois.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-DIS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-DIS-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-PAR"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-ROM"
+        }
+      ]
+    },
+    {
+      "code": "5E-A6-S3",
+      "order": 3,
+      "title": "Londres : Big Ben",
+      "description": "L'horloge sonne, mais rien ne presse : prends ton temps.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-EQU-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-EQU-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-LON"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-PAR"
+        }
+      ]
+    },
+    {
+      "code": "5E-A6-S4",
+      "order": 4,
+      "title": "Le Caire : les pyramides",
+      "description": "Pose tes réponses comme les pierres d'une pyramide.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-RES-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-RES-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-CAI"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-LON"
+        }
+      ]
+    },
+    {
+      "code": "5E-A6-S5",
+      "order": 5,
+      "title": "Agra : le Taj Mahal",
+      "description": "Tout est symétrique ici : vérifie chaque calcul deux fois.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-DVS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-DVS-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-AGR"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-CAI"
+        }
+      ]
+    },
+    {
+      "code": "5E-A6-S6",
+      "order": 6,
+      "title": "Pékin : la Grande Muraille",
+      "description": "Un long chemin de pierre : avance d'une tour à l'autre.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-AIR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-AIR-T03"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-PEK"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-AGR"
+        }
+      ]
+    },
+    {
+      "code": "5E-A6-S7",
+      "order": 7,
+      "title": "New York : la statue de la Liberté",
+      "description": "De nouveaux calculs t'attendent sous le flambeau.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-PRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-PRO-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-NYC"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-PEK"
+        }
+      ]
+    },
+    {
+      "code": "5E-A6-S8",
+      "order": 8,
+      "title": "Istanbul : le défi de Sainte-Sophie",
+      "description": "Dernière escale : passe la porte de lumière avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "5E-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-ROM"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-PAR"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-LON"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-CAI"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-AGR"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-PEK"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-MON-NYC"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-MON-IST"
+        }
+      ]
+    }
+  ]
+}

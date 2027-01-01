@@ -53,7 +53,7 @@ internal static class GuestEndpoints
 
         group.MapGet("/worlds", (HttpRequest http, GuestSessionStore store, GuestPlayService guests, CancellationToken ct) =>
                 WithSessionAsync(http, store, async session => Results.Ok(await guests.GetWorldsAsync(session, ct))))
-            .WithName("GetGuestWorlds").WithSummary("Carte de la classe de la session invité (stages Premium verrouillés).");
+            .WithName("GetGuestWorlds").WithSummary("Carte de la classe de la session invité.");
 
         group.MapPost("/stages/{stageCode}/runs", (string stageCode, HttpRequest http, GuestSessionStore store, GuestPlayService guests, CancellationToken ct) =>
                 WithSessionAsync(http, store, async session =>

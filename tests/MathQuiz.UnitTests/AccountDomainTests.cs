@@ -131,17 +131,25 @@ public class AccessTierContentTests
     [InlineData("Exercises", "exercises")]
     public void EveryLevel_HasFreeContent(string folder, string arrayProperty)
     {
-        var files = Directory.GetFiles(Path.Combine(TestPaths.ContentRoot, folder), "*.json");
-        Assert.Equal(9, files.Length);
-        foreach (var file in files)
+        // Un niveau peut avoir plusieurs fichiers (exercices de base, problèmes sur les monuments) : on regroupe par niveau.
+        var tiersByLevel = new Dictionary<string, List<string?>>(StringComparer.Ordinal);
+        foreach (var file in Directory.GetFiles(Path.Combine(TestPaths.ContentRoot, folder), "*.json"))
         {
             using var document = JsonDocument.Parse(File.ReadAllText(file));
-            var tiers = document.RootElement.GetProperty(arrayProperty).EnumerateArray()
-                .Select(e => e.TryGetProperty("accessTier", out var tier) ? tier.GetString() : "Premium")
-                .ToList();
+            foreach (var exercise in document.RootElement.GetProperty(arrayProperty).EnumerateArray())
+            {
+                var level = exercise.GetProperty("schoolLevel").GetString()!;
+                if (!tiersByLevel.TryGetValue(level, out var tiers)) tiersByLevel[level] = tiers = [];
+                tiers.Add(exercise.TryGetProperty("accessTier", out var tier) ? tier.GetString() : "Premium");
+            }
+        }
+
+        Assert.Equal(9, tiersByLevel.Count);
+        foreach (var (level, tiers) in tiersByLevel)
+        {
             Assert.All(tiers, t => Assert.Contains(t, new[] { "Free", "Premium" }));
-            Assert.True(tiers.Contains("Free"), $"{Path.GetFileName(file)} : aucun contenu gratuit.");
-            Assert.True(tiers.Contains("Premium"), $"{Path.GetFileName(file)} : aucun contenu Premium.");
+            Assert.True(tiers.Contains("Free"), $"{level} : aucun contenu gratuit.");
+            Assert.True(tiers.Contains("Premium"), $"{level} : aucun contenu Premium.");
         }
     }
 }

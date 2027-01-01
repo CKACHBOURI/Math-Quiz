@@ -1,16 +1,1158 @@
-{ "templates": [
-  { "id": "CE1-ADD-T01", "accessTier": "Free", "skillCode": "CE1-NC-ADD3", "schoolLevel": "CE1", "title": "Additions à trois chiffres", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
-    "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 100, "max": 899 }, { "name": "b", "min": 10, "max": 99 } ],
-    "solution": "a + b", "answerFormat": "Integer",
-    "distractors": [ { "expression": "a + b - 10", "errorCode": "ForgotCarry", "feedback": "As-tu pensé à la retenue ?" } ],
-    "hint": "Ajoute d'abord les unités, puis les dizaines, sans oublier la retenue.", "explanation": "{a} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CE1-TAB-T01", "skillCode": "CE1-NC-TAB25", "schoolLevel": "CE1", "title": "Tables de 2 et de 5", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
-    "question": "{t} × {n} = ?", "variables": [ { "name": "t", "values": [ 2, 5 ] }, { "name": "n", "min": 1, "max": 10 } ],
-    "solution": "t * n", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 4,
-    "distractors": [ { "expression": "t + n", "errorCode": "AddedInsteadOfMultiplied", "feedback": "× veut dire « fois » : {n} fois {t}." }, { "expression": "t * (n + 1)", "errorCode": "TableOffByOne" } ],
-    "hint": "Compte de {t} en {t}, {n} fois.", "explanation": "{t} × {n} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CE1-DBL-T01", "skillCode": "CE1-NC-DOUBLE", "schoolLevel": "CE1", "title": "Le double", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
-    "question": "Quel est le double de {a} ?", "variables": [ { "name": "a", "min": 2, "max": 50 } ],
-    "solution": "2 * a", "answerFormat": "Integer",
-    "distractors": [ { "expression": "a + 2", "errorCode": "AddedTwo", "feedback": "Le double, c'est {a} + {a}, pas {a} + 2." } ],
-    "hint": "Le double de {a}, c'est {a} + {a}.", "explanation": "{a} + {a} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "CE1-ADD-T01",
+      "accessTier": "Free",
+      "skillCode": "CE1-NC-ADD3",
+      "schoolLevel": "CE1",
+      "title": "Additions avec des centaines",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 100,
+          "max": 899
+        },
+        {
+          "name": "b",
+          "min": 10,
+          "max": 99
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 10",
+          "feedback": "As-tu oublié une retenue ?"
+        },
+        {
+          "expression": "a + b + 10",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "a + b - 100",
+          "feedback": "Vérifie les centaines."
+        }
+      ],
+      "hint": "Commence par les unités, puis les dizaines.",
+      "explanation": "{a} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-ADD-T02",
+      "skillCode": "CE1-NC-ADD3",
+      "schoolLevel": "CE1",
+      "title": "Additions avec des centaines",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + 19 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 21,
+          "max": 180
+        }
+      ],
+      "solution": "a + 19",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 20",
+          "feedback": "Ajouter 19, c'est ajouter 20 puis enlever 1."
+        },
+        {
+          "expression": "a + 21",
+          "feedback": "Après avoir ajouté 20, il faut enlever 1."
+        },
+        {
+          "expression": "a + 9",
+          "feedback": "Tu as oublié une dizaine."
+        }
+      ],
+      "hint": "Ajoute 20, puis enlève 1.",
+      "explanation": "{a} + 20 − 1 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-TAB-T01",
+      "skillCode": "CE1-NC-TAB25",
+      "schoolLevel": "CE1",
+      "title": "Tables de multiplication",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{t} × {n} = ?",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            2,
+            5,
+            10
+          ]
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "constraints": [
+        "t * n != t + n"
+      ],
+      "solution": "t * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "t + n",
+          "feedback": "Le signe × veut dire « fois »."
+        },
+        {
+          "expression": "t * (n + 1)",
+          "feedback": "Tu as compté une fois de trop."
+        },
+        {
+          "expression": "t * (n - 1)",
+          "feedback": "Tu as oublié une fois."
+        }
+      ],
+      "hint": "Compte de {t} en {t}.",
+      "explanation": "{t} × {n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-TAB-T02",
+      "skillCode": "CE1-NC-TAB25",
+      "schoolLevel": "CE1",
+      "title": "Tables de multiplication",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{t} × {n} = ?",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "solution": "t * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "t + n",
+          "feedback": "Le signe × veut dire « fois »."
+        },
+        {
+          "expression": "t * (n + 1)",
+          "feedback": "Tu as compté une fois de trop."
+        },
+        {
+          "expression": "t * (n - 1)",
+          "feedback": "Tu as oublié une fois."
+        }
+      ],
+      "hint": "Compte de {t} en {t}.",
+      "explanation": "{t} × {n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-NUM-T01",
+      "skillCode": "CE1-NC-NUM1000",
+      "schoolLevel": "CE1",
+      "title": "Les nombres jusqu'à 1 000",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est formé de {c} centaines, {d} dizaines et {u} unités ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "d",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "u",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "c != u",
+        "d != u"
+      ],
+      "solution": "100 * c + 10 * d + u",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * u + 10 * d + c",
+          "feedback": "Les centaines s'écrivent à gauche."
+        },
+        {
+          "expression": "100 * c + 10 * u + d",
+          "feedback": "Tu as échangé les dizaines et les unités."
+        },
+        {
+          "expression": "c + d + u",
+          "feedback": "Une centaine vaut 100."
+        }
+      ],
+      "hint": "{c} centaines, c'est {=100 * c}.",
+      "explanation": "{=100 * c} + {=10 * d} + {u} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-NUM-T02",
+      "skillCode": "CE1-NC-NUM1000",
+      "schoolLevel": "CE1",
+      "title": "Les nombres jusqu'à 1 000",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans {n}, combien y a-t-il de dizaines en tout ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "d",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "u",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "n",
+          "expression": "100*c+10*d+u"
+        }
+      ],
+      "constraints": [
+        "c != d",
+        "d != u"
+      ],
+      "solution": "10 * c + d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "d",
+          "feedback": "C'est le chiffre des dizaines. Une centaine contient aussi 10 dizaines."
+        },
+        {
+          "expression": "c",
+          "feedback": "Ce sont les centaines."
+        },
+        {
+          "expression": "10 * d + u",
+          "feedback": "Regarde le début du nombre."
+        }
+      ],
+      "hint": "Une centaine, c'est 10 dizaines.",
+      "explanation": "{n} contient {answer} dizaines et {u} unités.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-DBL-T01",
+      "skillCode": "CE1-NC-DOUBLE",
+      "schoolLevel": "CE1",
+      "title": "Les doubles",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel est le double de {a} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 5,
+          "max": 50
+        }
+      ],
+      "solution": "2 * a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 2",
+          "feedback": "Le double, c'est deux fois le nombre."
+        },
+        {
+          "expression": "2 * a - 10",
+          "feedback": "As-tu oublié une retenue ?"
+        },
+        {
+          "expression": "2 * a + 2",
+          "feedback": "Presque ! Vérifie les unités."
+        }
+      ],
+      "hint": "Calcule {a} + {a}.",
+      "explanation": "{a} + {a} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-DBL-T02",
+      "skillCode": "CE1-NC-DOUBLE",
+      "schoolLevel": "CE1",
+      "title": "Les doubles",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Le double d'un nombre est {d}. Quel est ce nombre ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 6,
+          "max": 30
+        },
+        {
+          "name": "d",
+          "expression": "2*a"
+        }
+      ],
+      "solution": "a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * d",
+          "feedback": "On cherche le nombre de départ : il est plus petit."
+        },
+        {
+          "expression": "a + 1",
+          "feedback": "Presque ! Vérifie."
+        },
+        {
+          "expression": "d - 2",
+          "feedback": "Il faut partager en deux, pas enlever 2."
+        }
+      ],
+      "hint": "Cherche la moitié de {d}.",
+      "explanation": "{answer} + {answer} = {d}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-SUB-T01",
+      "skillCode": "CE1-NC-SUB3",
+      "schoolLevel": "CE1",
+      "title": "Soustractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} − {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 60,
+          "max": 400
+        },
+        {
+          "name": "b",
+          "min": 11,
+          "max": 49
+        }
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - b + 10",
+          "feedback": "Attention à la retenue."
+        },
+        {
+          "expression": "a - b - 10",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "a + b",
+          "feedback": "Le signe − veut dire enlever."
+        }
+      ],
+      "hint": "Enlève d'abord les dizaines, puis les unités.",
+      "explanation": "{a} − {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-SUB-T02",
+      "skillCode": "CE1-NC-SUB3",
+      "schoolLevel": "CE1",
+      "title": "Soustractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} − 9 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 21,
+          "max": 180
+        }
+      ],
+      "solution": "a - 9",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - 10",
+          "feedback": "Enlever 9, c'est enlever 10 puis ajouter 1."
+        },
+        {
+          "expression": "a - 11",
+          "feedback": "Après avoir enlevé 10, il faut ajouter 1."
+        },
+        {
+          "expression": "a - 8",
+          "feedback": "Presque ! Vérifie les unités."
+        }
+      ],
+      "hint": "Enlève 10, puis ajoute 1.",
+      "explanation": "{a} − 10 + 1 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-EUR-T01",
+      "skillCode": "CE1-GM-EUROH",
+      "schoolLevel": "CE1",
+      "title": "La monnaie et l'heure",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un jouet coûte {p} €. Tu paies avec un billet de 50 €. Combien te rend-on ?",
+      "variables": [
+        {
+          "name": "p",
+          "min": 12,
+          "max": 48
+        }
+      ],
+      "constraints": [
+        "p != 25"
+      ],
+      "solution": "50 - p",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "50 + p",
+          "feedback": "On te rend ce qui dépasse le prix."
+        },
+        {
+          "expression": "60 - p",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "p",
+          "feedback": "C'est le prix du jouet."
+        }
+      ],
+      "hint": "Compte de {p} jusqu'à 50.",
+      "explanation": "50 − {p} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-EUR-T02",
+      "skillCode": "CE1-GM-EUROH",
+      "schoolLevel": "CE1",
+      "title": "La monnaie et l'heure",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Tu as {n} pièces de 20 centimes. Combien de centimes as-tu ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "20 * n",
+      "answerFormat": "Integer",
+      "unit": "centimes",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "20 + n",
+          "feedback": "Chaque pièce vaut 20 centimes."
+        },
+        {
+          "expression": "2 * n",
+          "feedback": "2 ou 20 ? Regarde bien la pièce."
+        },
+        {
+          "expression": "20 * n + 20",
+          "feedback": "Une pièce de trop !"
+        }
+      ],
+      "hint": "Compte de 20 en 20.",
+      "explanation": "{n} × 20 = {answer} centimes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-CEN-T01",
+      "skillCode": "CE1-NC-CENT",
+      "schoolLevel": "CE1",
+      "title": "Calculer avec dizaines et centaines",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + {c} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 110,
+          "max": 490
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "c",
+          "expression": "100*k"
+        }
+      ],
+      "solution": "a + c",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 10 * k",
+          "feedback": "{c}, ce sont des centaines, pas des dizaines."
+        },
+        {
+          "expression": "a + c + 100",
+          "feedback": "Une centaine de trop !"
+        },
+        {
+          "expression": "a + k",
+          "feedback": "{c}, ce sont des centaines, pas des unités."
+        }
+      ],
+      "hint": "Seul le chiffre des centaines change.",
+      "explanation": "{a} + {c} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-CEN-T02",
+      "skillCode": "CE1-NC-CENT",
+      "schoolLevel": "CE1",
+      "title": "Calculer avec dizaines et centaines",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × 10 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 11,
+          "max": 99
+        }
+      ],
+      "solution": "10 * a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 10",
+          "feedback": "Le signe × veut dire « fois »."
+        },
+        {
+          "expression": "100 * a",
+          "feedback": "Tu as multiplié par 100."
+        },
+        {
+          "expression": "10 * a + 10",
+          "feedback": "Une fois de trop !"
+        }
+      ],
+      "hint": "Chaque unité devient une dizaine.",
+      "explanation": "{a} × 10 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-LON-T01",
+      "skillCode": "CE1-GM-METRE",
+      "schoolLevel": "CE1",
+      "title": "Longueurs et masses",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de centimètres y a-t-il dans {m} m {c} cm ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "name": "c",
+          "min": 10,
+          "max": 90,
+          "step": 5
+        }
+      ],
+      "solution": "100 * m + c",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * m + c",
+          "feedback": "1 mètre vaut 100 centimètres."
+        },
+        {
+          "expression": "m + c",
+          "feedback": "1 mètre vaut 100 centimètres."
+        },
+        {
+          "expression": "1000 * m + c",
+          "feedback": "1 mètre vaut 100 centimètres, pas 1 000."
+        }
+      ],
+      "hint": "1 m = 100 cm.",
+      "explanation": "{=100 * m} + {c} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-LON-T02",
+      "skillCode": "CE1-GM-METRE",
+      "schoolLevel": "CE1",
+      "title": "Longueurs et masses",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un sac pèse {a} kg, un autre pèse {b} kg. Combien pèsent-ils ensemble ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 45
+        },
+        {
+          "name": "b",
+          "min": 5,
+          "max": 38
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "unit": "kg",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b + 10",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "abs(a - b)",
+          "feedback": "« Ensemble » : il faut ajouter."
+        },
+        {
+          "expression": "a + b - 10",
+          "feedback": "As-tu oublié une retenue ?"
+        }
+      ],
+      "hint": "« Ensemble » : on ajoute.",
+      "explanation": "{a} + {b} = {answer} kg.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-PRB-T01",
+      "skillCode": "CE1-NC-PROB",
+      "schoolLevel": "CE1",
+      "title": "Problèmes en deux étapes",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Emma achète {n} paquets de {k} images. Elle en donne {d}. Combien d'images lui reste-t-il ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "name": "k",
+          "values": [
+            5,
+            10
+          ]
+        },
+        {
+          "name": "d",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "n + k > d"
+      ],
+      "solution": "n * k - d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n * k",
+          "feedback": "N'oublie pas les images données."
+        },
+        {
+          "expression": "n * k + d",
+          "feedback": "Elle donne des images : elle en a moins."
+        },
+        {
+          "expression": "n + k - d",
+          "feedback": "Il y a plusieurs paquets : il faut multiplier."
+        }
+      ],
+      "hint": "Calcule d'abord toutes les images, puis enlève.",
+      "explanation": "{n} × {k} − {d} = {answer} images.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-PRB-T02",
+      "skillCode": "CE1-NC-PROB",
+      "schoolLevel": "CE1",
+      "title": "Problèmes en deux étapes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Ali a {a} cartes. Mia en a {b} de moins. Combien de cartes a Mia ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 36,
+          "max": 90
+        },
+        {
+          "name": "b",
+          "min": 11,
+          "max": 25
+        }
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "« De moins » : Mia en a moins qu'Ali."
+        },
+        {
+          "expression": "a - b + 10",
+          "feedback": "Attention à la retenue."
+        },
+        {
+          "expression": "a - b - 10",
+          "feedback": "Une dizaine de trop !"
+        }
+      ],
+      "hint": "Mia en a moins qu'Ali.",
+      "explanation": "{a} − {b} = {answer} cartes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MOI-T01",
+      "skillCode": "CE1-NC-MOITIE",
+      "schoolLevel": "CE1",
+      "title": "Les moitiés",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quelle est la moitié de {d} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 6,
+          "max": 45
+        },
+        {
+          "name": "d",
+          "expression": "2*a"
+        }
+      ],
+      "solution": "a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * d",
+          "feedback": "La moitié est plus petite que le nombre."
+        },
+        {
+          "expression": "a + 5",
+          "feedback": "Presque ! Partage d'abord les dizaines."
+        },
+        {
+          "expression": "d - 2",
+          "feedback": "Il faut partager en deux, pas enlever 2."
+        }
+      ],
+      "hint": "Partage {d} en deux parts égales.",
+      "explanation": "{answer} + {answer} = {d}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MOI-T02",
+      "skillCode": "CE1-NC-MOITIE",
+      "schoolLevel": "CE1",
+      "title": "Les moitiés",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Deux enfants partagent {d} billes en parts égales. Combien de billes reçoit chacun ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 5,
+          "max": 25
+        },
+        {
+          "name": "d",
+          "expression": "2*a"
+        }
+      ],
+      "solution": "a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "d - 2",
+          "feedback": "On partage en deux parts égales."
+        },
+        {
+          "expression": "2 * d",
+          "feedback": "Chacun reçoit moins que le total."
+        },
+        {
+          "expression": "a + 1",
+          "feedback": "Presque ! Vérifie."
+        }
+      ],
+      "hint": "Cherche la moitié de {d}.",
+      "explanation": "{d} = {answer} + {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-FRA-T01",
+      "skillCode": "CE1-NC-FRAC",
+      "schoolLevel": "CE1",
+      "title": "Premières fractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "On coupe une pizza en {d} parts égales. Tu manges {a} parts. Quelle fraction de la pizza as-tu mangée ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 7
+        }
+      ],
+      "constraints": [
+        "a < d",
+        "gcd(a, d) == 1"
+      ],
+      "solution": "a / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "1 / d",
+          "feedback": "C'est une seule part."
+        },
+        {
+          "expression": "(d - a) / d",
+          "feedback": "C'est ce qui reste."
+        },
+        {
+          "expression": "(a + 1) / d",
+          "feedback": "Recompte les parts mangées."
+        },
+        {
+          "expression": "(a - 1) / d",
+          "feedback": "Recompte les parts mangées."
+        }
+      ],
+      "hint": "Le nombre du bas dit en combien de parts on a coupé.",
+      "explanation": "{a} parts sur {d} : {a}/{d}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-FRA-T02",
+      "skillCode": "CE1-NC-FRAC",
+      "schoolLevel": "CE1",
+      "title": "Premières fractions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien font {a}/{d} + {b}/{d} ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            5,
+            8,
+            10
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "a + b < d - 1",
+        "gcd(a + b, d) == 1",
+        "a + b > 2"
+      ],
+      "solution": "(a + b) / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (2 * d)",
+          "feedback": "On garde le même nombre en bas."
+        },
+        {
+          "expression": "(a + b - 1) / d",
+          "feedback": "Recompte les parts."
+        },
+        {
+          "expression": "(a + b + 1) / d",
+          "feedback": "Recompte les parts."
+        }
+      ],
+      "hint": "Ajoute le nombre de parts ; la taille des parts ne change pas.",
+      "explanation": "{a} + {b} = {=a + b}, donc {a}/{d} + {b}/{d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-GEO-T01",
+      "skillCode": "CE1-EG-FORMES",
+      "schoolLevel": "CE1",
+      "title": "Solides, figures et angle droit",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Tu construis {n} cubes séparés avec des pailles. Combien d'arêtes faut-il en tout ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "solution": "12 * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "6 * n",
+          "feedback": "6, c'est le nombre de faces."
+        },
+        {
+          "expression": "8 * n",
+          "feedback": "8, c'est le nombre de sommets."
+        },
+        {
+          "expression": "12 + n",
+          "feedback": "Chaque cube a 12 arêtes."
+        }
+      ],
+      "hint": "Un cube a 12 arêtes.",
+      "explanation": "{n} × 12 = {answer} arêtes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-GEO-T02",
+      "skillCode": "CE1-EG-FORMES",
+      "schoolLevel": "CE1",
+      "title": "Solides, figures et angle droit",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un rectangle a deux côtés de {a} cm. Les deux autres côtés mesurent {b} cm. Quelle est la longueur des 4 côtés mis bout à bout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 5,
+          "max": 15
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a > b"
+      ],
+      "solution": "2 * a + 2 * b",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Il y a 4 côtés à compter."
+        },
+        {
+          "expression": "2 * a + b",
+          "feedback": "Il manque un côté."
+        },
+        {
+          "expression": "a + 2 * b",
+          "feedback": "Il manque un côté."
+        }
+      ],
+      "hint": "Ajoute les 4 côtés.",
+      "explanation": "{a} + {b} + {a} + {b} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

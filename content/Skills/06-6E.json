@@ -1,8 +1,162 @@
-{ "schoolLevel": "6E", "chapters": [
-  { "code": "6E-NC-DEC", "name": "Nombres décimaux", "domain": "NC", "order": 1, "skills": [
-    { "code": "6E-NC-DECMUL", "name": "Multiplier deux nombres décimaux", "officialReference": "Cycle 3 – Nombres décimaux (repère 6ème à vérifier)", "prerequisites": [ "CM2-NC-DECMUL" ] } ] },
-  { "code": "6E-OGD-POURC", "name": "Pourcentages", "domain": "OGD", "order": 2, "skills": [
-    { "code": "6E-OGD-POURC", "name": "Appliquer un pourcentage simple", "officialReference": "Cycle 3 – Proportionnalité (repère 6ème à vérifier)", "prerequisites": [ "CM2-OGD-PROP" ] } ] },
-  { "code": "6E-GM-AIRE", "name": "Aires et angles", "domain": "GM", "order": 3, "skills": [
-    { "code": "6E-GM-AIREREC", "name": "Calculer l'aire d'un rectangle et d'un carré", "officialReference": "Cycle 3 – Grandeurs et mesures (repère 6ème à vérifier)", "prerequisites": [ "CM1-GM-PERIREC" ] },
-    { "code": "6E-GM-ANGLE", "name": "Connaître la mesure d'un angle droit", "officialReference": "Cycle 3 – Grandeurs et mesures (repère 6ème à vérifier)" } ] } ] }
+{
+  "schoolLevel": "6E",
+  "chapters": [
+    {
+      "code": "6E-NC-DEC",
+      "name": "Nombres décimaux",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "6E-NC-DECMUL",
+          "name": "Multiplier deux nombres décimaux",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM2-NC-DECMUL"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "6E-OGD-POURC",
+      "name": "Pourcentages",
+      "domain": "OGD",
+      "order": 2,
+      "skills": [
+        {
+          "code": "6E-OGD-POURC",
+          "name": "Appliquer un pourcentage simple",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM2-OGD-PROP"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "6E-GM-AIRE",
+      "name": "Aires et angles",
+      "domain": "GM",
+      "order": 3,
+      "skills": [
+        {
+          "code": "6E-GM-AIREREC",
+          "name": "Calculer l'aire d'un rectangle et d'un carré",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM1-GM-PERIREC"
+          ]
+        },
+        {
+          "code": "6E-GM-ANGLE",
+          "name": "Mesurer des angles et utiliser la somme des angles d'un triangle",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-FRACOMP",
+      "name": "Fractions : quotient et comparaison",
+      "domain": "NC",
+      "order": 4,
+      "skills": [
+        {
+          "code": "6E-NC-FRACOMP",
+          "name": "Comprendre a/b comme un quotient, comparer et simplifier des fractions",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-FRAOP",
+      "name": "Calculer avec des fractions",
+      "domain": "NC",
+      "order": 5,
+      "skills": [
+        {
+          "code": "6E-NC-FRAOP",
+          "name": "Additionner, soustraire des fractions et les multiplier par un entier",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-PROP",
+      "name": "Proportionnalité",
+      "domain": "OGD",
+      "order": 6,
+      "skills": [
+        {
+          "code": "6E-OGD-PROP",
+          "name": "Résoudre des problèmes de proportionnalité, par exemple par retour à l'unité",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-DECIM",
+      "name": "Nombres décimaux",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "6E-NC-DECIM",
+          "name": "Comparer, encadrer et arrondir des nombres décimaux",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-DIVIS",
+      "name": "Divisions",
+      "domain": "NC",
+      "order": 8,
+      "skills": [
+        {
+          "code": "6E-NC-DIVIS",
+          "name": "Effectuer des divisions euclidiennes et décimales",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-PREALG",
+      "name": "Nombre inconnu et suites",
+      "domain": "AP",
+      "order": 9,
+      "skills": [
+        {
+          "code": "6E-AP-PREALG",
+          "name": "Trouver un nombre inconnu, prolonger une suite, suivre un programme",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-PROBA",
+      "name": "Probabilités",
+      "domain": "OGD",
+      "order": 10,
+      "skills": [
+        {
+          "code": "6E-OGD-PROBA",
+          "name": "Calculer une probabilité simple, l'écrire sous forme de fraction, de décimal ou de pourcentage",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "6E-CH-CERCLE",
+      "name": "Périmètre du cercle, volumes et durées",
+      "domain": "GM",
+      "order": 11,
+      "skills": [
+        {
+          "code": "6E-GM-CERCLE",
+          "name": "Calculer le périmètre d'un cercle, un volume en cubes et des durées",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

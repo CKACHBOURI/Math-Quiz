@@ -16,6 +16,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<ContentOptions>(builder.Configuration.GetSection(ContentOptions.SectionName));
 builder.Services.Configure<PlanOptions>(builder.Configuration.GetSection(PlanOptions.SectionName));
+builder.Services.Configure<MathQuiz.Application.Gaming.AdOptions>(
+    builder.Configuration.GetSection(MathQuiz.Application.Gaming.AdOptions.SectionName));
 builder.Services.Configure<LegalOptions>(builder.Configuration.GetSection(LegalOptions.SectionName));
 builder.Services.Configure<MathQuiz.Application.Gaming.GuestSessionOptions>(
     builder.Configuration.GetSection(MathQuiz.Application.Gaming.GuestSessionOptions.SectionName));
@@ -111,7 +113,15 @@ var defaultFiles = new DefaultFilesOptions();
 defaultFiles.DefaultFileNames.Clear();
 defaultFiles.DefaultFileNames.Add("jeu.html");
 app.UseDefaultFiles(defaultFiles);
-app.UseStaticFiles();
+// Les pages HTML sont revérifiées à chaque visite : sans cette consigne, un navigateur peut garder une ancienne page (et donc
+// l'ancien jeu) après une mise à jour. Le script et le style, eux, portent un numéro de version dans leur adresse.
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = context =>
+    {
+        if (context.File.Name.EndsWith(".html", StringComparison.OrdinalIgnoreCase)) context.Context.Response.Headers.CacheControl = "no-cache";
+    },
+});
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();

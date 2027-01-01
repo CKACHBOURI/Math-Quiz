@@ -6,20 +6,27 @@
     "schoolLevel": "3E",
     "order": 39,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "3E-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : pourcentages et grandeurs composées.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "3E-AFF-T01"
+          "count": 2,
+          "exercise": "3E-EVO-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-EVO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-021"
         }
       ]
     },
@@ -31,29 +38,41 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "3E-AFF-T01"
+          "count": 2,
+          "exercise": "3E-EVO-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-001"
+          "exercise": "3E-EVO-T02"
         },
         {
-          "count": 2,
-          "exercise": "3E-AFF-T01"
+          "count": 1,
+          "exercise": "3E-FIX-022"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-EVO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-EVO-T02"
         }
       ]
     },
     {
       "code": "3E-A4-S3",
       "order": 3,
-      "title": "Atelier : Probabilité dans une urne",
+      "title": "Atelier : Trigonométrie et triangles semblables",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "3E-PROBA-T01"
+          "count": 2,
+          "exercise": "3E-TRI-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-TRI-T02"
         },
         {
           "count": 1,
@@ -69,29 +88,49 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "3E-AFF-T01"
+          "count": 1,
+          "exercise": "3E-EVO-T01"
         },
         {
-          "count": 3,
-          "exercise": "3E-PROBA-T01"
+          "count": 1,
+          "exercise": "3E-EVO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-TRI-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-TRI-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-023"
         }
       ]
     },
     {
       "code": "3E-A4-S5",
       "order": 5,
-      "title": "Atelier : Théorème de Thalès",
+      "title": "Atelier : Puissances et espace",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "3E-THAL-T01"
+          "count": 1,
+          "exercise": "3E-FIX-025"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-ESP-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-003"
+          "exercise": "3E-FIX-024"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-026"
         }
       ]
     },
@@ -103,12 +142,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "3E-PROBA-T01"
+          "count": 1,
+          "exercise": "3E-TRI-T01"
         },
         {
-          "count": 3,
-          "exercise": "3E-THAL-T01"
+          "count": 1,
+          "exercise": "3E-TRI-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-ESP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-027"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "3E-AFF-T01"
+          "count": 1,
+          "exercise": "3E-EVO-T01"
         },
         {
-          "count": 2,
-          "exercise": "3E-PROBA-T01"
+          "count": 1,
+          "exercise": "3E-EVO-T02"
         },
         {
-          "count": 2,
-          "exercise": "3E-THAL-T01"
+          "count": 1,
+          "exercise": "3E-TRI-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-TRI-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-ESP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-024"
         }
       ]
     },
@@ -141,20 +200,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "3E-AFF-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "3E-PROBA-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "3E-THAL-T01"
+          "count": 1,
+          "exercise": "3E-EVO-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-001"
+          "exercise": "3E-EVO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-TRI-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-TRI-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-ESP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-025"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-021"
         },
         {
           "count": 1,
@@ -162,7 +233,7 @@
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-003"
+          "exercise": "3E-FIX-026"
         }
       ]
     }

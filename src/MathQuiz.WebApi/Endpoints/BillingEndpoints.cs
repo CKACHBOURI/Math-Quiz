@@ -66,6 +66,7 @@ internal static class BillingEndpoints
             var session = provider.FindSession(sessionId);
             if (session is null) return Results.NotFound();
             var plan = WebUtility.HtmlEncode(session.Plan.Label);
+            var price = WebUtility.HtmlEncode(session.Plan.Price);
             var id = WebUtility.HtmlEncode(sessionId);
             var html = $$"""
                 <!DOCTYPE html>
@@ -73,7 +74,7 @@ internal static class BillingEndpoints
                 <title>Paiement simulé</title><link rel="stylesheet" href="/jeu.css"></head>
                 <body><section class="card narrow center">
                 <h2>Paiement simulé (développement)</h2>
-                <p>MathQuiz Premium — formule {{plan}} ({{SimulatedWebPaymentProvider.DurationLabel(session.Plan)}}).</p>
+                <p>MathQuiz sans publicité — formule {{plan}}, {{price}}.</p>
                 <p>Aucune carte, aucun paiement réel : cette page remplace celle du prestataire de paiement.</p>
                 <form method="post" action="{{SimulatedWebPaymentProvider.CheckoutPath}}{{id}}/pay"><button type="submit">Payer (simulation)</button></form>
                 <form method="post" action="{{SimulatedWebPaymentProvider.CheckoutPath}}{{id}}/cancel"><button type="submit" class="ghost">Annuler</button></form>

@@ -6,24 +6,27 @@
     "schoolLevel": "CM1",
     "order": 24,
     "theme": "mountain",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CM1-A3-S1",
       "order": 1,
       "title": "Le pied de la montagne",
-      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "description": "Première notion de l'aventure : multiples et diviseurs.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM1-DIV-T01"
+          "count": 2,
+          "exercise": "CM1-MDI-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-MDI-T02"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-001"
+          "exercise": "CM1-FIX-015"
         }
       ]
     },
@@ -35,25 +38,37 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 6,
-          "exercise": "CM1-DIV-T01"
+          "count": 3,
+          "exercise": "CM1-MDI-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-MDI-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-016"
         }
       ]
     },
     {
       "code": "CM1-A3-S3",
       "order": 3,
-      "title": "Atelier : Périmètre du rectangle",
+      "title": "Atelier : Multiplications et calcul réfléchi",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM1-PER-T01"
+          "count": 2,
+          "exercise": "CM1-MUL-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-MUL-T02"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-002"
+          "exercise": "CM1-FIX-017"
         }
       ]
     },
@@ -65,29 +80,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM1-PER-T01"
+          "count": 1,
+          "exercise": "CM1-MUL-T01"
         },
         {
-          "count": 3,
-          "exercise": "CM1-DIV-T01"
+          "count": 1,
+          "exercise": "CM1-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-MDI-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-MDI-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-015"
         }
       ]
     },
     {
       "code": "CM1-A3-S5",
       "order": 5,
-      "title": "Atelier : Additionner des dixièmes",
+      "title": "Atelier : Les fractions",
       "description": "Encore une notion : reprends ton souffle.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM1-DEC-T01"
+          "count": 2,
+          "exercise": "CM1-FRA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-FRA-T02"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-003"
+          "exercise": "CM1-FIX-001"
         }
       ]
     },
@@ -99,12 +130,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CM1-DEC-T01"
+          "count": 1,
+          "exercise": "CM1-FRA-T01"
         },
         {
-          "count": 3,
-          "exercise": "CM1-PER-T01"
+          "count": 1,
+          "exercise": "CM1-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-MUL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-018"
         }
       ]
     },
@@ -116,16 +163,32 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM1-DIV-T01"
+          "count": 1,
+          "exercise": "CM1-MDI-T01"
         },
         {
-          "count": 2,
-          "exercise": "CM1-PER-T01"
+          "count": 1,
+          "exercise": "CM1-MDI-T02"
         },
         {
-          "count": 3,
-          "exercise": "CM1-DEC-T01"
+          "count": 1,
+          "exercise": "CM1-MUL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-019"
         }
       ]
     },
@@ -137,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM1-DIV-T01"
+          "count": 1,
+          "exercise": "CM1-MDI-T01"
         },
         {
-          "count": 2,
-          "exercise": "CM1-PER-T01"
+          "count": 1,
+          "exercise": "CM1-MDI-T02"
         },
         {
-          "count": 2,
-          "exercise": "CM1-DEC-T01"
+          "count": 1,
+          "exercise": "CM1-MUL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-016"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-017"
         },
         {
           "count": 1,
           "exercise": "CM1-FIX-001"
-        },
-        {
-          "count": 1,
-          "exercise": "CM1-FIX-002"
-        },
-        {
-          "count": 1,
-          "exercise": "CM1-FIX-003"
         }
       ]
     }

@@ -1,8 +1,162 @@
-{ "schoolLevel": "CM1", "chapters": [
-  { "code": "CM1-NC-DIV", "name": "La division euclidienne", "domain": "NC", "order": 1, "skills": [
-    { "code": "CM1-NC-DIVEUC", "name": "Déterminer le quotient d'une division euclidienne", "officialReference": "Cycle 3 – Nombres et calculs (repère CM1 à vérifier)", "prerequisites": [ "CE2-NC-PARTAGE" ] } ] },
-  { "code": "CM1-NC-FRADEC", "name": "Fractions et nombres décimaux", "domain": "NC", "order": 2, "skills": [
-    { "code": "CM1-NC-FRAC", "name": "Comprendre et utiliser des fractions simples", "officialReference": "Cycle 3 – Fractions (repère CM1 à vérifier)" },
-    { "code": "CM1-NC-DECADD", "name": "Additionner des nombres décimaux (dixièmes)", "officialReference": "Cycle 3 – Nombres décimaux (repère CM1 à vérifier)", "prerequisites": [ "CM1-NC-FRAC" ] } ] },
-  { "code": "CM1-GM-PERIM", "name": "Périmètres", "domain": "GM", "order": 3, "skills": [
-    { "code": "CM1-GM-PERIREC", "name": "Calculer le périmètre d'un rectangle", "officialReference": "Cycle 3 – Grandeurs et mesures (repère CM1 à vérifier)", "prerequisites": [ "CE1-GM-METRE" ] } ] } ] }
+{
+  "schoolLevel": "CM1",
+  "chapters": [
+    {
+      "code": "CM1-NC-DIV",
+      "name": "La division euclidienne",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "CM1-NC-DIVEUC",
+          "name": "Déterminer le quotient et le reste d'une division euclidienne par un nombre à un chiffre",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE2-NC-PARTAGE"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CM1-NC-FRADEC",
+      "name": "Fractions et nombres décimaux",
+      "domain": "NC",
+      "order": 2,
+      "skills": [
+        {
+          "code": "CM1-NC-FRAC",
+          "name": "Comprendre, comparer et additionner des fractions, prendre une fraction d'une quantité",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        },
+        {
+          "code": "CM1-NC-DECADD",
+          "name": "Additionner et soustraire des nombres décimaux",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM1-NC-FRAC"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CM1-GM-PERIM",
+      "name": "Périmètres",
+      "domain": "GM",
+      "order": 3,
+      "skills": [
+        {
+          "code": "CM1-GM-PERIREC",
+          "name": "Calculer le périmètre d'un polygone, mesurer une aire en comptant des carreaux",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE1-GM-METRE"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-CONV",
+      "name": "Convertir des mesures",
+      "domain": "GM",
+      "order": 4,
+      "skills": [
+        {
+          "code": "CM1-GM-CONV",
+          "name": "Connaître les relations entre les unités de longueur, de masse et de contenance",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-DUREE",
+      "name": "Calculer des durées",
+      "domain": "GM",
+      "order": 5,
+      "skills": [
+        {
+          "code": "CM1-GM-DUREE",
+          "name": "Calculer des durées et des horaires en heures et minutes",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-GRANDS",
+      "name": "Les nombres jusqu'à 999 999",
+      "domain": "NC",
+      "order": 6,
+      "skills": [
+        {
+          "code": "CM1-NC-GRANDS",
+          "name": "Lire, écrire, décomposer et comparer les nombres jusqu'à 999 999",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-MULTDIV",
+      "name": "Multiples et diviseurs",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "CM1-NC-MULTDIV",
+          "name": "Reconnaître les multiples de 2, 5 et 10, utiliser les mots multiple et diviseur",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-MULENT",
+      "name": "Multiplications et calcul réfléchi",
+      "domain": "NC",
+      "order": 8,
+      "skills": [
+        {
+          "code": "CM1-NC-MULENT",
+          "name": "Multiplier des nombres entiers, mentalement ou en posant l'opération",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-DECIM",
+      "name": "Les nombres décimaux",
+      "domain": "NC",
+      "order": 9,
+      "skills": [
+        {
+          "code": "CM1-NC-DECIM",
+          "name": "Comprendre dixièmes et centièmes, comparer des nombres décimaux",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-PROB",
+      "name": "Problèmes et proportionnalité",
+      "domain": "NC",
+      "order": 10,
+      "skills": [
+        {
+          "code": "CM1-NC-PROB",
+          "name": "Résoudre des problèmes à étapes et des situations de proportionnalité simples",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM1-CH-GEOPROB",
+      "name": "Géométrie et hasard",
+      "domain": "EG",
+      "order": 11,
+      "skills": [
+        {
+          "code": "CM1-EG-GEOPROB",
+          "name": "Connaître les figures, les angles et le vocabulaire du hasard",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

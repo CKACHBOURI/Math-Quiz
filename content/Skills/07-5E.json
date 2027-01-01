@@ -1,8 +1,162 @@
-{ "schoolLevel": "5E", "chapters": [
-  { "code": "5E-NC-REL", "name": "Nombres relatifs", "domain": "NC", "order": 1, "skills": [
-    { "code": "5E-NC-RELADD", "name": "Additionner et comparer des nombres relatifs", "officialReference": "Cycle 4 – Nombres et calculs (repère 5ème à vérifier)" } ] },
-  { "code": "5E-NC-CALC", "name": "Calcul numérique et littéral", "domain": "NC", "order": 2, "skills": [
-    { "code": "5E-NC-PRIO", "name": "Appliquer les priorités opératoires", "officialReference": "Cycle 4 – Nombres et calculs (repère 5ème à vérifier)", "prerequisites": [ "CE2-NC-TABLES" ] },
-    { "code": "5E-NC-SUBST", "name": "Calculer la valeur d'une expression littérale (substitution)", "officialReference": "Cycle 4 – Calcul littéral (repère 5ème à vérifier)", "prerequisites": [ "5E-NC-PRIO" ] } ] },
-  { "code": "5E-NC-FRA", "name": "Fractions", "domain": "NC", "order": 3, "skills": [
-    { "code": "5E-NC-FRAADD", "name": "Additionner des fractions dont un dénominateur est multiple de l'autre", "officialReference": "Cycle 4 – Fractions (repère 5ème à vérifier)", "prerequisites": [ "CM2-NC-FRAADD" ] } ] } ] }
+{
+  "schoolLevel": "5E",
+  "chapters": [
+    {
+      "code": "5E-NC-REL",
+      "name": "Nombres relatifs",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "5E-NC-RELADD",
+          "name": "Additionner et comparer des nombres relatifs",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-NC-CALC",
+      "name": "Calcul numérique et littéral",
+      "domain": "NC",
+      "order": 2,
+      "skills": [
+        {
+          "code": "5E-NC-PRIO",
+          "name": "Appliquer les priorités opératoires",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE2-NC-TABLES"
+          ]
+        },
+        {
+          "code": "5E-NC-SUBST",
+          "name": "Produire une formule et calculer la valeur d'une expression littérale",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "5E-NC-PRIO"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "5E-NC-FRA",
+      "name": "Fractions",
+      "domain": "NC",
+      "order": 3,
+      "skills": [
+        {
+          "code": "5E-NC-FRAADD",
+          "name": "Additionner et soustraire des fractions de dénominateurs quelconques",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM2-NC-FRAADD"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-DISTRIB",
+      "name": "Distributivité et réduction",
+      "domain": "NC",
+      "order": 4,
+      "skills": [
+        {
+          "code": "5E-NC-DISTRIB",
+          "name": "Développer, factoriser et réduire une expression littérale",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-EQUA",
+      "name": "Équations simples",
+      "domain": "NC",
+      "order": 5,
+      "skills": [
+        {
+          "code": "5E-NC-EQUA",
+          "name": "Résoudre des équations du type x + a = b ou ax = b",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-RELSUB",
+      "name": "Soustraire des nombres relatifs",
+      "domain": "NC",
+      "order": 6,
+      "skills": [
+        {
+          "code": "5E-NC-RELSUB",
+          "name": "Soustraire des nombres relatifs et enchaîner les calculs",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-DIVIS",
+      "name": "Nombres premiers, carrés et cubes",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "5E-NC-DIVIS",
+          "name": "Utiliser les critères de divisibilité, les nombres premiers, les carrés et les cubes",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-AIRES",
+      "name": "Aires et volumes",
+      "domain": "GM",
+      "order": 8,
+      "skills": [
+        {
+          "code": "5E-GM-AIRES",
+          "name": "Calculer l'aire d'un triangle, d'un parallélogramme, d'un disque et le volume d'un prisme",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-PROP",
+      "name": "Proportionnalité et pourcentages",
+      "domain": "OGD",
+      "order": 9,
+      "skills": [
+        {
+          "code": "5E-OGD-PROP",
+          "name": "Résoudre des problèmes de proportionnalité et de pourcentage",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-ANGLES",
+      "name": "Angles, triangles et parallélogrammes",
+      "domain": "EG",
+      "order": 10,
+      "skills": [
+        {
+          "code": "5E-EG-ANGLES",
+          "name": "Utiliser les propriétés des angles, des triangles et des parallélogrammes",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "5E-CH-STATS",
+      "name": "Statistiques et probabilités",
+      "domain": "OGD",
+      "order": 11,
+      "skills": [
+        {
+          "code": "5E-OGD-STATS",
+          "name": "Calculer une moyenne, une fréquence et une probabilité",
+          "officialReference": "Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

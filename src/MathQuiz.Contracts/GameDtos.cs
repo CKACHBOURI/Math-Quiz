@@ -45,10 +45,10 @@ public sealed record StageRunDto(Guid RunId, string StageCode, string StageTitle
 /// <summary>Réponse à la question <see cref="QuestionIndex"/> (à partir de 0). Le numéro d'essai est tenu par le serveur.</summary>
 public sealed record StageAnswerRequest(int QuestionIndex, string Answer, bool HintUsed = false);
 
-/// <summary>Bilan d'une partie terminée.</summary>
 /// <summary>
 /// Bilan d'une partie terminée. <see cref="Stars"/> va de 0 à 5. <see cref="Review"/> donne, question par question,
 /// le résultat et la correction : en mode évaluation, c'est le seul moment où l'enfant les découvre.
+/// <see cref="Ad"/> : publicité à montrer avant l'étape suivante, ou null (ADR-0025).
 /// </summary>
 public sealed record StageCompletionDto(
     int Stars,
@@ -62,7 +62,11 @@ public sealed record StageCompletionDto(
     bool NextStageUnlocked,
     IReadOnlyList<StageReviewItemDto>? Review = null,
     int CorrectCount = 0,
-    int MaxStars = 5);
+    int MaxStars = 5,
+    AdDto? Ad = null);
+
+/// <summary>Publicité hébergée par MathQuiz, sans lien ni traceur ; fermable après <see cref="CloseAfterSeconds"/> secondes.</summary>
+public sealed record AdDto(string Advertiser, string Title, string Text, string ImageUrl, int CloseAfterSeconds);
 
 /// <summary>Correction d'une question de la partie, révélée dans le bilan final.</summary>
 public sealed record StageReviewItemDto(int QuestionIndex, bool IsCorrect, string Feedback, string CorrectAnswer, string? Explanation);

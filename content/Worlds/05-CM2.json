@@ -12,13 +12,17 @@
     {
       "code": "CM2-S1",
       "order": 1,
-      "title": "Fractions de même dénominateur",
+      "title": "Additionner des fractions",
       "description": "Premiers pas : prends le temps, deux essais par question.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CM2-FRA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-FRA-T02"
         },
         {
           "count": 1,
@@ -29,13 +33,21 @@
     {
       "code": "CM2-S2",
       "order": 2,
-      "title": "Entraînement : fractions de même dénominateur",
+      "title": "Entraînement : additionner des fractions",
       "description": "Encore un peu de pratique pour devenir rapide et sûr.",
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "CM2-FRA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-004"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "CM2-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FRA-001"
         }
       ]
     },
@@ -60,16 +80,24 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "CM2-FRA-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FRA-001"
+          "exercise": "CM2-FRA-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM2-FIX-004"
+        },
+        {
+          "count": 1,
           "exercise": "CM2-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FRA-T02"
         }
       ]
     },
@@ -81,12 +109,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "CM2-DEC-T01"
         },
         {
+          "count": 2,
+          "exercise": "CM2-DEC-T02"
+        },
+        {
           "count": 1,
-          "exercise": "CM2-FIX-002"
+          "exercise": "CM2-FIX-005"
         }
       ]
     },
@@ -98,12 +130,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CM2-FRA-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM2-FRA-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CM2-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DEC-T02"
         },
         {
           "count": 1,
@@ -123,12 +163,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "CM2-PROP-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-003"
+          "exercise": "CM2-PROP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-007"
         },
         {
           "count": 1,
@@ -144,20 +188,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "CM2-FRA-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM2-FRA-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CM2-DEC-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "CM2-DEC-T02"
+        },
+        {
+          "count": 1,
           "exercise": "CM2-PROP-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-003"
+          "exercise": "CM2-PROP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-008"
         }
       ]
     }

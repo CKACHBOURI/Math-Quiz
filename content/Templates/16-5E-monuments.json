@@ -1,0 +1,444 @@
+{
+  "templates": [
+    {
+      "id": "5E-MON-ROM",
+      "skillCode": "5E-NC-PRIO",
+      "schoolLevel": "5E",
+      "title": "Les billets du Colisée",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Une famille achète {a} billets à {p} € et {b} billets à {q} € pour visiter le Colisée. Combien paie-t-elle en tout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "p",
+          "min": 11,
+          "max": 18
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "q",
+          "min": 4,
+          "max": 9
+        }
+      ],
+      "solution": "a * p + b * q",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a * p + b) * q",
+          "errorCode": "IgnoredPriority",
+          "feedback": "Les deux multiplications se calculent avant l'addition."
+        },
+        {
+          "expression": "a * p",
+          "feedback": "N'oublie pas les autres billets."
+        },
+        {
+          "expression": "(a + b) * (p + q)",
+          "feedback": "Les deux sortes de billets n'ont pas le même prix."
+        }
+      ],
+      "hint": "Écris {a} × {p} + {b} × {q}.",
+      "explanation": "{a} × {p} + {b} × {q} = {=a * p} + {=b * q} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-MON-PAR",
+      "skillCode": "5E-NC-RELADD",
+      "schoolLevel": "5E",
+      "title": "Le froid au sommet de la tour Eiffel",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Un matin d'hiver, il fait {a} °C au pied de la tour Eiffel. Au sommet, il fait {b} °C de moins. Quelle est la température au sommet ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": -3,
+          "max": 4
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 7
+        }
+      ],
+      "constraints": [
+        "a < b"
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "unit": "°C",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfSubtracted",
+          "feedback": "Il fait plus froid au sommet : la température baisse."
+        },
+        {
+          "expression": "b - a",
+          "errorCode": "ReversedSubtraction",
+          "feedback": "On part de {a} et on descend de {b}."
+        },
+        {
+          "expression": "a - b + 1",
+          "feedback": "Presque ! Vérifie ton calcul."
+        }
+      ],
+      "hint": "Pars de {a} sur une droite graduée et descends de {b}.",
+      "explanation": "On part de {a} et on descend de {b} : la température est de {answer} °C.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-MON-LON",
+      "skillCode": "5E-NC-PRIO",
+      "schoolLevel": "5E",
+      "title": "Le bus de Big Ben",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un bus part vers Big Ben avec {a} passagers. À chacun des {b} arrêts suivants, {c} passagers montent et personne ne descend. Combien y a-t-il de passagers à l'arrivée ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "solution": "a + b * c",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) * c",
+          "errorCode": "IgnoredPriority",
+          "feedback": "La multiplication {b} × {c} se calcule avant l'addition."
+        },
+        {
+          "expression": "b * c",
+          "feedback": "N'oublie pas les passagers du départ."
+        },
+        {
+          "expression": "a + b + c",
+          "feedback": "Il faut multiplier le nombre d'arrêts par {c}."
+        }
+      ],
+      "hint": "Écris {a} + {b} × {c}.",
+      "explanation": "{b} × {c} = {=b * c}, puis {a} + {=b * c} = {answer} passagers.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-MON-CAI",
+      "skillCode": "5E-NC-SUBST",
+      "schoolLevel": "5E",
+      "title": "Une balade près des pyramides",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Le prix d'une balade près des pyramides, en euros, est {f} + {k} × h, où h est le nombre d'heures. Quel est le prix pour h = {h} ?",
+      "variables": [
+        {
+          "name": "f",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "name": "k",
+          "min": 4,
+          "max": 12
+        },
+        {
+          "name": "h",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "solution": "f + k * h",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(f + k) * h",
+          "errorCode": "IgnoredPriority",
+          "feedback": "La multiplication {k} × {h} se calcule avant l'addition."
+        },
+        {
+          "expression": "k * h",
+          "feedback": "N'oublie pas la partie fixe."
+        },
+        {
+          "expression": "f + k + h",
+          "feedback": "Le signe × veut dire multiplier."
+        }
+      ],
+      "hint": "Remplace h par {h}.",
+      "explanation": "{f} + {k} × {h} = {f} + {=k * h} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-MON-AGR",
+      "skillCode": "5E-NC-FRAADD",
+      "schoolLevel": "5E",
+      "title": "Les plantations du Taj Mahal",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Dans un jardin comme celui du Taj Mahal, les rosiers occupent {a}/{d} de la surface et les cyprès {b}/{=k * d}. Quelle fraction de la surface occupent-ils ensemble ? Donne une fraction irréductible.",
+      "variables": [
+        {
+          "name": "d",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "name": "k",
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a * k + b < k * d"
+      ],
+      "solution": "a / d + b / (k * d)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (d + k * d)",
+          "errorCode": "AddedDenominators",
+          "feedback": "Il faut d'abord mettre les deux fractions au même dénominateur."
+        },
+        {
+          "expression": "(a + b) / (k * d)",
+          "feedback": "Mets d'abord les fractions au même dénominateur."
+        },
+        {
+          "expression": "(a * k + b + 1) / (k * d)",
+          "feedback": "Vérifie ton addition."
+        }
+      ],
+      "hint": "Mets {a}/{d} sur {=k * d}.",
+      "explanation": "{a}/{d} + {b}/{=k * d} = {=a * k}/{=k * d} + {b}/{=k * d} = {=a * k + b}/{=k * d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-MON-PEK",
+      "skillCode": "5E-NC-RELADD",
+      "schoolLevel": "5E",
+      "title": "L'hiver sur la Grande Muraille",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "En hiver, il fait {a} °C à l'aube sur la Grande Muraille. À midi, la température a augmenté de {b} °C. Quelle température fait-il à midi ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": -12,
+          "max": -3
+        },
+        {
+          "name": "b",
+          "min": 4,
+          "max": 15
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "unit": "°C",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - b",
+          "errorCode": "SubtractedInsteadOfAdded",
+          "feedback": "La température augmente : on ajoute."
+        },
+        {
+          "expression": "abs(a) + b",
+          "errorCode": "IgnoredSign",
+          "feedback": "Attention au signe : on part de {a}."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Presque ! Vérifie ton calcul."
+        }
+      ],
+      "hint": "Pars de {a} sur une droite graduée et monte de {b}.",
+      "explanation": "({a}) + {b} = {answer} °C.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-MON-NYC",
+      "skillCode": "5E-NC-SUBST",
+      "schoolLevel": "5E",
+      "title": "L'escalier de la statue de la Liberté",
+      "difficulty": 2,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans l'escalier de la statue de la Liberté, une visiteuse a monté {k} × n + {s} marches au bout de n minutes. Combien de marches a-t-elle montées pour n = {n} ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 8,
+          "max": 15
+        },
+        {
+          "name": "s",
+          "min": 4,
+          "max": 20
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 8
+        }
+      ],
+      "solution": "k * n + s",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "k * (n + s)",
+          "errorCode": "IgnoredPriority",
+          "feedback": "La multiplication {k} × {n} se calcule avant l'addition."
+        },
+        {
+          "expression": "k * n",
+          "feedback": "N'oublie pas les {s} marches."
+        },
+        {
+          "expression": "k + n + s",
+          "feedback": "Il faut multiplier {k} par {n}."
+        }
+      ],
+      "hint": "Remplace n par {n}.",
+      "explanation": "{k} × {n} + {s} = {=k * n} + {s} = {answer} marches.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "5E-MON-IST",
+      "skillCode": "5E-NC-FRAADD",
+      "schoolLevel": "5E",
+      "title": "La mosaïque de Sainte-Sophie",
+      "difficulty": 3,
+      "experiencePoints": 25,
+      "estimatedDurationSeconds": 90,
+      "question": "Une équipe restaure {a}/{d} d'une mosaïque le lundi et {b}/{=k * d} le mardi. Quelle fraction de la mosaïque a-t-elle restaurée ? Donne une fraction irréductible.",
+      "variables": [
+        {
+          "name": "d",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "name": "k",
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a * k + b < k * d"
+      ],
+      "solution": "a / d + b / (k * d)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (d + k * d)",
+          "errorCode": "AddedDenominators",
+          "feedback": "Il faut d'abord mettre les deux fractions au même dénominateur."
+        },
+        {
+          "expression": "(a + b) / (k * d)",
+          "feedback": "Mets d'abord les fractions au même dénominateur."
+        },
+        {
+          "expression": "(a * k + b + 1) / (k * d)",
+          "feedback": "Vérifie ton addition."
+        }
+      ],
+      "hint": "Mets {a}/{d} sur {=k * d}.",
+      "explanation": "{a}/{d} + {b}/{=k * d} = {=a * k}/{=k * d} + {b}/{=k * d} = {=a * k + b}/{=k * d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

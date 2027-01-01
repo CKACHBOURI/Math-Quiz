@@ -6,24 +6,27 @@
     "schoolLevel": "CP",
     "order": 21,
     "theme": "mountain",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CP-A3-S1",
       "order": 1,
       "title": "Le pied de la montagne",
-      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "description": "Première notion de l'aventure : calculer avec les dizaines.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CP-ADD-T01"
+          "count": 2,
+          "exercise": "CP-DIZ-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-DIZ-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-001"
+          "exercise": "CP-FIX-014"
         }
       ]
     },
@@ -35,25 +38,37 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 6,
-          "exercise": "CP-ADD-T01"
+          "count": 3,
+          "exercise": "CP-DIZ-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-DIZ-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-015"
         }
       ]
     },
     {
       "code": "CP-A3-S3",
       "order": 3,
-      "title": "Atelier : Soustractions jusqu'à 20",
+      "title": "Atelier : Des paquets égaux",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CP-SUB-T01"
+          "count": 2,
+          "exercise": "CP-PAQ-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-PAQ-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-002"
+          "exercise": "CP-FIX-016"
         }
       ]
     },
@@ -65,29 +80,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-PAQ-T01"
         },
         {
-          "count": 3,
-          "exercise": "CP-ADD-T01"
+          "count": 1,
+          "exercise": "CP-PAQ-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-DIZ-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-DIZ-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-014"
         }
       ]
     },
     {
       "code": "CP-A3-S5",
       "order": 5,
-      "title": "Atelier : Compléments à 10",
+      "title": "Atelier : Petits problèmes",
       "description": "Encore une notion : reprends ton souffle.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CP-COMP-T01"
+          "count": 2,
+          "exercise": "CP-PRB-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-PRB-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-003"
+          "exercise": "CP-FIX-018"
         }
       ]
     },
@@ -99,12 +130,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-PRB-T01"
         },
         {
-          "count": 3,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-PRB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-019"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-PAQ-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-PAQ-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-017"
         }
       ]
     },
@@ -116,16 +163,32 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
+          "count": 1,
+          "exercise": "CP-DIZ-T01"
         },
         {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-DIZ-T02"
         },
         {
-          "count": 3,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-PAQ-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-PAQ-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-PRB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-018"
         }
       ]
     },
@@ -137,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-DIZ-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-001"
+          "exercise": "CP-DIZ-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-002"
+          "exercise": "CP-PAQ-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-003"
+          "exercise": "CP-PAQ-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-PRB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-015"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-016"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-019"
         }
       ]
     }

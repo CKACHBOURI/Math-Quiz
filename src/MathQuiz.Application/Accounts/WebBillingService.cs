@@ -23,17 +23,20 @@ public sealed class WebBillingOptions
     /// <summary>Adresse publique du site, pour les pages de retour après paiement (ex. https://mathquiz.fr).</summary>
     public string? PublicBaseUrl { get; set; }
 
-    /// <summary>Formules proposées sur le site ; les prix sont fixés chez le prestataire, jamais dans le code.</summary>
+    /// <summary>Formules proposées sur le site ; le montant prélevé est fixé chez le prestataire, jamais dans le code.</summary>
     public List<WebPlanOptions> Plans { get; set; } = [];
 }
 
 public sealed class WebPlanOptions
 {
-    /// <summary>Code de la formule côté site (« monthly », « yearly »).</summary>
+    /// <summary>Code de la formule côté site (« solo », « family »).</summary>
     public string Code { get; set; } = string.Empty;
 
-    /// <summary>Libellé affiché (« Mensuel »).</summary>
+    /// <summary>Libellé affiché (« Famille »).</summary>
     public string Label { get; set; } = string.Empty;
+
+    /// <summary>Prix affiché au parent (« 4,99 € / mois ») : doit être identique au prix réglé chez le prestataire.</summary>
+    public string Price { get; set; } = string.Empty;
 
     /// <summary>Identifiant produit MathQuiz enregistré sur l'abonnement.</summary>
     public string ProductId { get; set; } = string.Empty;
@@ -42,8 +45,12 @@ public sealed class WebPlanOptions
     public string? ProviderPriceId { get; set; }
 }
 
-/// <summary>Demande de page de paiement hébergée chez le prestataire.</summary>
-public sealed record WebCheckoutRequest(Guid ParentAccountId, string Email, WebPlanOptions Plan, string SuccessUrl, string CancelUrl);
+/// <summary>
+/// Demande de page de paiement hébergée chez le prestataire. <see cref="ReplacesSubscriptionId"/> : abonnement web en cours
+/// dont on change la formule ; le prestataire doit le modifier, jamais en ouvrir un deuxième (double prélèvement).
+/// </summary>
+public sealed record WebCheckoutRequest(
+    Guid ParentAccountId, string Email, WebPlanOptions Plan, string SuccessUrl, string CancelUrl, string? ReplacesSubscriptionId = null);
 
 /// <summary>Événement de paiement confirmé par le prestataire (signature vérifiée).</summary>
 public sealed record WebBillingEvent(
@@ -82,7 +89,8 @@ public sealed partial class WebBillingService(
     IWebPaymentProvider? provider = null)
 {
     public IReadOnlyList<WebPlanDto> GetPlans() =>
-        provider is null ? [] : options.Value.Plans.Select(p => new WebPlanDto(p.Code, p.Label)).ToList();
+        provider is null ? [] : options.Value.Plans
+            .Select(p => new WebPlanDto(p.Code, p.Label, p.Price, entitlements.MaxChildProfiles(entitlements.PlanOf(p.ProductId)))).ToList();
 
     /// <summary>
     /// Ouvre une page de paiement pour une formule. Le parent doit demander l'accès immédiat et renoncer au délai de
@@ -99,10 +107,7 @@ public sealed partial class WebBillingService(
                 "Pour un accès immédiat, il faut le demander et renoncer au délai de rétractation de 14 jours.");
         }
 
-        if ((await entitlements.ResolveAsync(parentAccountId, cancellationToken)).HasPremium)
-        {
-            throw new ConflictException("already-premium", "Ce compte a déjà un abonnement Premium actif.");
-        }
+        var replaces = await FindSubscriptionToReplaceAsync(parentAccountId, plan, cancellationToken);
 
         var baseUrl = (options.Value.PublicBaseUrl ?? string.Empty).TrimEnd('/');
         if (baseUrl.Length == 0) throw new ServiceUnavailableException("L'adresse publique du site (Billing:Web:PublicBaseUrl) n'est pas configurée.");
@@ -111,9 +116,33 @@ public sealed partial class WebBillingService(
         await db.SaveChangesAsync(cancellationToken);
 
         var url = await provider.CreateCheckoutAsync(
-            new WebCheckoutRequest(parentAccountId, email, plan, $"{baseUrl}/jeu.html?abonnement=ok", $"{baseUrl}/jeu.html?abonnement=annule"),
+            new WebCheckoutRequest(parentAccountId, email, plan, $"{baseUrl}/jeu.html?abonnement=ok", $"{baseUrl}/jeu.html?abonnement=annule", replaces),
             cancellationToken);
         return new WebCheckoutDto(url);
+    }
+
+    /// <summary>
+    /// Compte déjà abonné : seul le passage à une formule plus complète est possible, en modifiant l'abonnement web en
+    /// cours. Renvoie son identifiant chez le prestataire, ou null si le compte n'est pas abonné.
+    /// </summary>
+    private async Task<string?> FindSubscriptionToReplaceAsync(Guid parentAccountId, WebPlanOptions plan, CancellationToken cancellationToken)
+    {
+        var access = await entitlements.ResolveAsync(parentAccountId, cancellationToken);
+        if (!access.HasPremium) return null;
+        if (entitlements.PlanOf(plan.ProductId) <= access.Plan)
+        {
+            throw new ConflictException("already-subscribed", "Ce compte a déjà un abonnement actif avec cette formule ou une formule plus complète.");
+        }
+
+        var now = Now();
+        var active = (await db.Subscriptions.AsNoTracking().Where(s => s.ParentAccountId == parentAccountId).ToListAsync(cancellationToken))
+            .Where(s => s.GrantsAccessAt(now)).ToList();
+        if (active.Exists(s => s.Store != StoreKind.Web))
+        {
+            throw new ConflictException("change-plan-in-store", "Cet abonnement a été pris dans l'application mobile : changez de formule depuis la boutique.");
+        }
+
+        return active[0].OriginalTransactionId;
     }
 
     /// <summary>

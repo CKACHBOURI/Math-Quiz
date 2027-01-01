@@ -1,19 +1,1186 @@
-{ "templates": [
-  { "id": "4E-PUIS-T01", "accessTier": "Free", "skillCode": "4E-NC-PUISS", "schoolLevel": "4E", "title": "Puissances", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 30,
-    "question": "Calcule {a} puissance {n}.", "variables": [ { "name": "a", "min": 2, "max": 5 }, { "name": "n", "min": 2, "max": 4 } ],
-    "solution": "a ^ n", "answerFormat": "Integer",
-    "distractors": [ { "expression": "a * n", "errorCode": "MultipliedByExponent", "feedback": "{a} puissance {n}, c'est {a} multiplié par lui-même {n} fois, pas {a} × {n}." } ],
-    "hint": "Multiplie {a} par lui-même {n} fois.", "explanation": "{a} puissance {n} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "4E-EQ-T01", "skillCode": "4E-NC-EQ1", "schoolLevel": "4E", "title": "Équation ax + b = c", "difficulty": 3, "experiencePoints": 25, "estimatedDurationSeconds": 90,
-    "question": "Résous l'équation {a}x + {b} = {c}. Quelle est la valeur de x ?",
-    "variables": [ { "name": "x", "min": -10, "max": 10 }, { "name": "a", "min": 2, "max": 9 }, { "name": "b", "min": 1, "max": 20 }, { "name": "c", "expression": "a * x + b" } ],
-    "solution": "x", "answerFormat": "Integer",
-    "distractors": [ { "expression": "(c + b) / a", "errorCode": "WrongInverseOperation", "feedback": "Pour isoler {a}x, on soustrait {b} des deux côtés." }, { "expression": "c - b", "errorCode": "ForgotToDivide", "feedback": "Tu as trouvé {a}x. Divise maintenant par {a}." } ],
-    "hint": "Soustrais {b} des deux côtés, puis divise par {a}.", "explanation": "{a}x = {c} − {b} = {=c - b}, donc x = {=c - b} ÷ {a} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "4E-PYTH-T01", "skillCode": "4E-EG-PYTH", "schoolLevel": "4E", "title": "Calculer l'hypoténuse", "difficulty": 3, "experiencePoints": 25, "estimatedDurationSeconds": 90,
-    "question": "ABC est un triangle rectangle en A avec AB = {u} cm et AC = {v} cm. Calcule BC.",
-    "variables": [ { "name": "t", "values": [ 0, 1, 2 ] }, { "name": "k", "min": 1, "max": 4 },
-      { "name": "u", "expression": "k * if(t == 0, 3, if(t == 1, 5, 8))" }, { "name": "v", "expression": "k * if(t == 0, 4, if(t == 1, 12, 15))" } ],
-    "solution": "sqrt(u ^ 2 + v ^ 2)", "answerFormat": "Integer", "unit": "cm",
-    "distractors": [ { "expression": "u + v", "errorCode": "AddedSides", "feedback": "Le théorème de Pythagore porte sur les carrés des longueurs." }, { "expression": "u ^ 2 + v ^ 2", "errorCode": "ForgotSquareRoot", "feedback": "Tu as trouvé BC². Il reste à prendre la racine carrée." } ],
-    "hint": "BC² = AB² + AC².", "explanation": "BC² = {u}² + {v}² = {=u ^ 2} + {=v ^ 2} = {=u ^ 2 + v ^ 2}, donc BC = {answer} cm.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "4E-PUIS-T01",
+      "accessTier": "Free",
+      "skillCode": "4E-NC-PUISS",
+      "schoolLevel": "4E",
+      "title": "Puissances",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule {a} puissance {n}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "constraints": [
+        "a ^ n != a * n"
+      ],
+      "solution": "a ^ n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * n",
+          "feedback": "Une puissance est une multiplication répétée."
+        },
+        {
+          "expression": "a ^ (n - 1)",
+          "feedback": "Il manque un facteur."
+        },
+        {
+          "expression": "a ^ (n + 1)",
+          "feedback": "Un facteur de trop !"
+        }
+      ],
+      "hint": "Multiplie {n} facteurs égaux à {a}.",
+      "explanation": "{a} puissance {n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-PUIS-T02",
+      "skillCode": "4E-NC-PUISS",
+      "schoolLevel": "4E",
+      "title": "Puissances",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "2 puissance {m} × 2 puissance {n} = 2 puissance … Quel exposant manque ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 8
+        }
+      ],
+      "constraints": [
+        "m != n"
+      ],
+      "solution": "m + n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "m * n",
+          "feedback": "On ajoute les exposants."
+        },
+        {
+          "expression": "m + n + 1",
+          "feedback": "Compte tous les facteurs."
+        },
+        {
+          "expression": "abs(m - n)",
+          "feedback": "On ajoute les exposants."
+        }
+      ],
+      "hint": "Compte tous les facteurs égaux à 2.",
+      "explanation": "{m} facteurs puis {n} facteurs : {answer} facteurs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-EQ-T01",
+      "skillCode": "4E-NC-EQ1",
+      "schoolLevel": "4E",
+      "title": "Équations ax + b = c",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Résous l'équation {a}x + {b} = {c}. Quelle est la valeur de x ?",
+      "variables": [
+        {
+          "name": "x",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "c",
+          "expression": "a*x+b"
+        }
+      ],
+      "constraints": [
+        "x != 0"
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c - b",
+          "feedback": "Il reste à diviser par {a}."
+        },
+        {
+          "expression": "-x",
+          "feedback": "Vérifie le signe."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie en remplaçant x dans l'équation."
+        }
+      ],
+      "hint": "Enlève {b}, puis divise par {a}.",
+      "explanation": "{a}x = {=c - b}, donc x = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-EQ-T02",
+      "skillCode": "4E-NC-EQ1",
+      "schoolLevel": "4E",
+      "title": "Équations ax + b = c",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Résous l'équation {a}x − {b} = {c}. Quelle est la valeur de x ?",
+      "variables": [
+        {
+          "name": "x",
+          "min": 2,
+          "max": 12
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "c",
+          "expression": "a*x-b"
+        }
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c + b",
+          "feedback": "Il reste à diviser par {a}."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie en remplaçant x dans l'équation."
+        },
+        {
+          "expression": "x - 1",
+          "feedback": "Vérifie en remplaçant x dans l'équation."
+        }
+      ],
+      "hint": "Ajoute {b}, puis divise par {a}.",
+      "explanation": "{a}x = {=c + b}, donc x = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-PYTH-T01",
+      "skillCode": "4E-EG-PYTH",
+      "schoolLevel": "4E",
+      "title": "Théorème de Pythagore",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "ABC est un triangle rectangle en A avec AB = {u} cm et AC = {v} cm. Calcule BC.",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "u",
+          "expression": "k*if(t==0,3,if(t==1,5,8))"
+        },
+        {
+          "name": "v",
+          "expression": "k*if(t==0,4,if(t==1,12,15))"
+        }
+      ],
+      "constraints": [
+        "sqrt(u ^ 2 + v ^ 2) != v + 2 * k - 1"
+      ],
+      "solution": "sqrt(u ^ 2 + v ^ 2)",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "u + v",
+          "feedback": "On ajoute les carrés, pas les longueurs."
+        },
+        {
+          "expression": "u ^ 2 + v ^ 2",
+          "feedback": "C'est BC² : il faut encore prendre la racine carrée."
+        },
+        {
+          "expression": "v + 2 * k - 1",
+          "feedback": "Calcule BC² = AB² + AC²."
+        }
+      ],
+      "hint": "BC² = AB² + AC².",
+      "explanation": "{=u ^ 2} + {=v ^ 2} = {=u ^ 2 + v ^ 2}, donc BC = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-PYTH-T02",
+      "skillCode": "4E-EG-PYTH",
+      "schoolLevel": "4E",
+      "title": "Théorème de Pythagore",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "DEF est un triangle rectangle en D. EF = {w} cm et DE = {u} cm. Calcule DF.",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "u",
+          "expression": "k*if(t==0,3,if(t==1,5,8))"
+        },
+        {
+          "name": "v",
+          "expression": "k*if(t==0,4,if(t==1,12,15))"
+        },
+        {
+          "name": "w",
+          "expression": "k*if(t==0,5,if(t==1,13,17))"
+        }
+      ],
+      "solution": "v",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "w - u",
+          "feedback": "On soustrait les carrés, pas les longueurs."
+        },
+        {
+          "expression": "w + u",
+          "feedback": "DF est plus court que l'hypoténuse EF."
+        },
+        {
+          "expression": "w ^ 2 - u ^ 2",
+          "feedback": "C'est DF² : il faut encore prendre la racine carrée."
+        }
+      ],
+      "hint": "EF est l'hypoténuse : DF² = EF² − DE².",
+      "explanation": "{=w ^ 2} − {=u ^ 2} = {=v ^ 2}, donc DF = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-EQ2-T01",
+      "skillCode": "4E-NC-EQ2",
+      "schoolLevel": "4E",
+      "title": "Équations avec x des deux côtés",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Résous l'équation {a}x + {b} = {c}x + {d}. Quelle est la valeur de x ?",
+      "variables": [
+        {
+          "name": "x",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "a",
+          "expression": "c+k"
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 15
+        },
+        {
+          "name": "d",
+          "expression": "k*x+b"
+        }
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "d - b",
+          "feedback": "Il reste à diviser par {k}."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie en remplaçant x des deux côtés."
+        },
+        {
+          "expression": "-x",
+          "feedback": "Vérifie le signe."
+        }
+      ],
+      "hint": "Enlève {c}x de chaque côté.",
+      "explanation": "{k}x + {b} = {d}, donc {k}x = {=d - b} et x = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-REL-T01",
+      "skillCode": "4E-NC-RELMUL",
+      "schoolLevel": "4E",
+      "title": "Multiplier et diviser des relatifs",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule ({a}) × ({b}).",
+      "variables": [
+        {
+          "name": "a",
+          "min": -12,
+          "max": 12
+        },
+        {
+          "name": "b",
+          "min": -12,
+          "max": 12
+        }
+      ],
+      "constraints": [
+        "a < 0 or b < 0",
+        "abs(a) > 1",
+        "abs(b) > 1",
+        "a + b != 0"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "-a * b",
+          "feedback": "Applique la règle des signes."
+        },
+        {
+          "expression": "a + b",
+          "feedback": "Il faut multiplier."
+        },
+        {
+          "expression": "-(a + b)",
+          "feedback": "Il faut multiplier."
+        }
+      ],
+      "hint": "Deux signes identiques : résultat positif. Deux signes différents : négatif.",
+      "explanation": "({a}) × ({b}) = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-REL-T02",
+      "skillCode": "4E-NC-RELMUL",
+      "schoolLevel": "4E",
+      "title": "Multiplier et diviser des relatifs",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule ({p}) ÷ ({a}).",
+      "variables": [
+        {
+          "name": "a",
+          "min": -9,
+          "max": 9
+        },
+        {
+          "name": "q",
+          "min": -9,
+          "max": 9
+        },
+        {
+          "name": "p",
+          "expression": "a*q"
+        }
+      ],
+      "constraints": [
+        "abs(a) > 1",
+        "abs(q) > 1",
+        "a < 0 or q < 0"
+      ],
+      "solution": "q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "-q",
+          "feedback": "Applique la règle des signes."
+        },
+        {
+          "expression": "p - a",
+          "feedback": "Il faut diviser."
+        },
+        {
+          "expression": "p * a",
+          "feedback": "Il faut diviser."
+        }
+      ],
+      "hint": "Trouve d'abord le signe du résultat.",
+      "explanation": "({a}) × ({answer}) = {p}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-FRM-T01",
+      "skillCode": "4E-NC-FRAMUL",
+      "schoolLevel": "4E",
+      "title": "Multiplier et diviser des fractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Calcule {a}/{b} × {c}/{d}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1,
+          "max": 7
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "d",
+          "min": 3,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "gcd(a, b) == 1",
+        "gcd(c, d) == 1",
+        "a < b",
+        "c < d"
+      ],
+      "solution": "a * c / (b * d)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * d / (b * c)",
+          "feedback": "C'est une division."
+        },
+        {
+          "expression": "(a + c) / (b + d)",
+          "feedback": "Il faut multiplier."
+        },
+        {
+          "expression": "(a * c + 1) / (b * d)",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "On multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+      "explanation": "{=a * c}/{=b * d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-FRM-T02",
+      "skillCode": "4E-NC-FRAMUL",
+      "schoolLevel": "4E",
+      "title": "Multiplier et diviser des fractions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Calcule {a}/{b} ÷ {c}/{d}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1,
+          "max": 7
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "c",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "d",
+          "min": 3,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "gcd(a, b) == 1",
+        "gcd(c, d) == 1",
+        "a < b",
+        "c < d",
+        "a * d != b * c"
+      ],
+      "solution": "a * d / (b * c)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * c / (b * d)",
+          "feedback": "Diviser, c'est multiplier par l'inverse."
+        },
+        {
+          "expression": "b * c / (a * d)",
+          "feedback": "Il faut inverser la deuxième fraction."
+        },
+        {
+          "expression": "(a * d + 1) / (b * c)",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "Diviser par {c}/{d}, c'est multiplier par {d}/{c}.",
+      "explanation": "{a}/{b} × {d}/{c} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-P10-T01",
+      "skillCode": "4E-NC-PUIS10",
+      "schoolLevel": "4E",
+      "title": "Puissances de 10 et notation scientifique",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien vaut {a} × 10 puissance {n} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 9.9,
+          "step": 0.1
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a * 10 ^ n",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * 10 ^ (n - 1)",
+          "feedback": "Décale d'un rang de plus."
+        },
+        {
+          "expression": "a * 10 ^ (n + 1)",
+          "feedback": "Un rang de trop !"
+        },
+        {
+          "expression": "a * 10 * n",
+          "feedback": "10 puissance {n}, ce n'est pas 10 × {n}."
+        }
+      ],
+      "hint": "10 puissance {n} = {=10 ^ n}.",
+      "explanation": "{a} × {=10 ^ n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-P10-T02",
+      "skillCode": "4E-NC-PUIS10",
+      "schoolLevel": "4E",
+      "title": "Puissances de 10 et notation scientifique",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "{v} = {a} × 10 puissance … Quel exposant manque ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 9.9,
+          "step": 0.1
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 7
+        },
+        {
+          "name": "v",
+          "expression": "a*10^n"
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + 1",
+          "feedback": "Compte les rangs, pas les chiffres."
+        },
+        {
+          "expression": "n - 1",
+          "feedback": "Compte tous les rangs."
+        },
+        {
+          "expression": "-n",
+          "feedback": "Le nombre est grand : l'exposant est positif."
+        }
+      ],
+      "hint": "De combien de rangs la virgule se déplace-t-elle ?",
+      "explanation": "La virgule se déplace de {answer} rangs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-LIT-T01",
+      "skillCode": "4E-NC-LITT",
+      "schoolLevel": "4E",
+      "title": "Développer et factoriser",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "On développe {k}({a}x + {b}). Quel est le nombre sans x ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "k * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "b",
+          "feedback": "Il faut aussi multiplier {b} par {k}."
+        },
+        {
+          "expression": "k + b",
+          "feedback": "Multiplie {k} par {b}."
+        },
+        {
+          "expression": "k * a",
+          "feedback": "C'est le nombre de x."
+        }
+      ],
+      "hint": "On multiplie chaque terme par {k}.",
+      "explanation": "{=k * a}x + {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-LIT-T02",
+      "skillCode": "4E-NC-LITT",
+      "schoolLevel": "4E",
+      "title": "Développer et factoriser",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Calcule {a}x² − {b}x pour x = −{n}.",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "solution": "a * n ^ 2 + b * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * n ^ 2 - b * n",
+          "feedback": "−{b} × (−{n}) est positif."
+        },
+        {
+          "expression": "-a * n ^ 2 + b * n",
+          "feedback": "Le carré d'un nombre négatif est positif."
+        },
+        {
+          "expression": "2 * a * n + b * n",
+          "feedback": "x² veut dire x × x."
+        },
+        {
+          "expression": "-a * n ^ 2 - b * n",
+          "feedback": "Attention aux signes."
+        }
+      ],
+      "hint": "Le carré d'un nombre négatif est positif.",
+      "explanation": "{a} × {=n ^ 2} + {=b * n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-THA-T01",
+      "skillCode": "4E-EG-THALES",
+      "schoolLevel": "4E",
+      "title": "Thalès et cosinus",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans le triangle ABC, M est sur [AB], N est sur [AC] et (MN) est parallèle à (BC). AM = {m} cm, AB = {=k * m} cm et MN = {n} cm. Calcule BC.",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "m",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 8
+        }
+      ],
+      "constraints": [
+        "m != n"
+      ],
+      "solution": "k * n",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + k * m - m",
+          "feedback": "Les longueurs sont proportionnelles : il faut multiplier."
+        },
+        {
+          "expression": "k * n + n",
+          "feedback": "Vérifie le rapport AB/AM."
+        },
+        {
+          "expression": "k + n",
+          "feedback": "Il faut multiplier par {k}."
+        }
+      ],
+      "hint": "AB est {k} fois plus grand que AM.",
+      "explanation": "BC = {k} × {n} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-VIT-T01",
+      "skillCode": "4E-OGD-VITESSE",
+      "schoolLevel": "4E",
+      "title": "Proportionnalité et vitesse",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un cycliste parcourt {d} km en {h} heures. Quelle est sa vitesse moyenne, en km/h ?",
+      "variables": [
+        {
+          "name": "v",
+          "min": 12,
+          "max": 30
+        },
+        {
+          "name": "h",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "d",
+          "expression": "v*h"
+        }
+      ],
+      "solution": "v",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "d * h",
+          "feedback": "Vitesse = distance ÷ temps."
+        },
+        {
+          "expression": "d - h",
+          "feedback": "Vitesse = distance ÷ temps."
+        },
+        {
+          "expression": "v + 2",
+          "feedback": "Vérifie ta division."
+        }
+      ],
+      "hint": "Combien de kilomètres en 1 heure ?",
+      "explanation": "{d} ÷ {h} = {answer} km/h.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-VIT-T02",
+      "skillCode": "4E-OGD-VITESSE",
+      "schoolLevel": "4E",
+      "title": "Proportionnalité et vitesse",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un article à {n} € augmente de {p} %. Quel est son nouveau prix ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 40,
+          "max": 200,
+          "step": 20
+        },
+        {
+          "name": "p",
+          "values": [
+            5,
+            10,
+            20,
+            25
+          ]
+        }
+      ],
+      "constraints": [
+        "n != 100"
+      ],
+      "solution": "n * (1 + p / 100)",
+      "answerFormat": "Auto",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + p",
+          "feedback": "{p} %, ce n'est pas {p} €."
+        },
+        {
+          "expression": "n * p / 100",
+          "feedback": "C'est seulement l'augmentation."
+        },
+        {
+          "expression": "n * (1 - p / 100)",
+          "feedback": "Le prix augmente."
+        }
+      ],
+      "hint": "Calcule l'augmentation, puis ajoute-la.",
+      "explanation": "{n} + {=n * p / 100} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-STA-T01",
+      "skillCode": "4E-OGD-STATS",
+      "schoolLevel": "4E",
+      "title": "Statistiques et probabilités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quelle est la médiane de la série {a} ; {b} ; {c} ; {d} ; {e} ?",
+      "variables": [
+        {
+          "name": "p",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "q",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "r",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "name": "s",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "expression": "a+p"
+        },
+        {
+          "name": "c",
+          "expression": "b+q"
+        },
+        {
+          "name": "d",
+          "expression": "c+r"
+        },
+        {
+          "name": "e",
+          "expression": "d+s"
+        }
+      ],
+      "solution": "c",
+      "answerFormat": "Auto",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b + c + d + e) / 5",
+          "feedback": "C'est la moyenne."
+        },
+        {
+          "expression": "b",
+          "feedback": "Il doit y avoir autant de valeurs avant qu'après."
+        },
+        {
+          "expression": "d",
+          "feedback": "Il doit y avoir autant de valeurs avant qu'après."
+        }
+      ],
+      "hint": "C'est la valeur du milieu de la série rangée.",
+      "explanation": "Deux valeurs avant, deux valeurs après : {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-STA-T02",
+      "skillCode": "4E-OGD-STATS",
+      "schoolLevel": "4E",
+      "title": "Statistiques et probabilités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "La probabilité de gagner à un jeu est {a}/{b}. Quelle est la probabilité de ne pas gagner ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 7
+        }
+      ],
+      "constraints": [
+        "a < b - 1",
+        "gcd(a, b) == 1"
+      ],
+      "solution": "(b - a) / b",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a / b",
+          "feedback": "C'est la probabilité de gagner."
+        },
+        {
+          "expression": "b / a",
+          "feedback": "Une probabilité est comprise entre 0 et 1."
+        },
+        {
+          "expression": "(b - a - 1) / b",
+          "feedback": "Les deux probabilités font 1 en tout."
+        }
+      ],
+      "hint": "La somme des deux probabilités est 1.",
+      "explanation": "1 − {a}/{b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "4E-VOL-T01",
+      "skillCode": "4E-GM-VOLUMES",
+      "schoolLevel": "4E",
+      "title": "Nombres premiers et volumes",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Une pyramide a une base d'aire {b} cm² et une hauteur de {h} cm. Quel est son volume ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 12
+        },
+        {
+          "name": "h",
+          "min": 4,
+          "max": 15
+        },
+        {
+          "name": "b",
+          "expression": "3*k"
+        }
+      ],
+      "solution": "b * h / 3",
+      "answerFormat": "Integer",
+      "unit": "cm³",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "b * h",
+          "feedback": "C'est le volume du prisme : il faut diviser par 3."
+        },
+        {
+          "expression": "b * h / 3 + b",
+          "feedback": "Vérifie ton calcul."
+        },
+        {
+          "expression": "b + h",
+          "feedback": "Volume = aire de la base × hauteur ÷ 3."
+        }
+      ],
+      "hint": "Volume = aire de la base × hauteur ÷ 3.",
+      "explanation": "{b} × {h} ÷ 3 = {answer} cm³.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

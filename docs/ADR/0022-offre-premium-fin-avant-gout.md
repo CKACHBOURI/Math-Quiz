@@ -3,6 +3,7 @@
 - Statut : accepté — 2026-12-15
 - Applique [ADR-0011](0011-freemium-abonnement-in-app.md) (l'offre s'adresse au parent) au découpage de
   [ADR-0021](0021-offre-par-aventure.md) (1re aventure gratuite, première étape des suivantes en avant-goût).
+- Moment de l'offre remplacé par [ADR-0025](0025-gratuit-avec-publicite-solo-famille.md) : lien sur l'écran de publicité. Le contrôle parental reste.
 
 ## Contexte
 L'avant-goût (première étape de la 2e aventure) est le moment où l'enfant a fini une aventure complète et découvert la

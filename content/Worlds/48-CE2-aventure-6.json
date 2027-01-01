@@ -1,0 +1,233 @@
+{
+  "world": {
+    "code": "W-CE2-6",
+    "title": "Le Monde des Tables",
+    "description": "Visite huit monuments du monde, de Rome jusqu'à la porte de lumière d'Istanbul.",
+    "schoolLevel": "CE2",
+    "order": 53,
+    "theme": "monuments",
+    "access": "Free"
+  },
+  "stages": [
+    {
+      "code": "CE2-A6-S1",
+      "order": 1,
+      "title": "Rome : le Colisée",
+      "description": "Le voyage commence dans le grand amphithéâtre des Romains.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-ROM"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A6-S2",
+      "order": 2,
+      "title": "Paris : la tour Eiffel",
+      "description": "Monte étage par étage, une question à la fois.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-SUB-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-PAR"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-ROM"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A6-S3",
+      "order": 3,
+      "title": "Londres : Big Ben",
+      "description": "L'horloge sonne, mais rien ne presse : prends ton temps.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-NUM-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-LON"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-PAR"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A6-S4",
+      "order": 4,
+      "title": "Le Caire : les pyramides",
+      "description": "Pose tes réponses comme les pierres d'une pyramide.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-X10-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-X10-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-CAI"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-LON"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A6-S5",
+      "order": 5,
+      "title": "Agra : le Taj Mahal",
+      "description": "Tout est symétrique ici : vérifie chaque calcul deux fois.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-LON-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-LON-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-AGR"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-CAI"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A6-S6",
+      "order": 6,
+      "title": "Pékin : la Grande Muraille",
+      "description": "Un long chemin de pierre : avance d'une tour à l'autre.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-PRB-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-PEK"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-AGR"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A6-S7",
+      "order": 7,
+      "title": "New York : la statue de la Liberté",
+      "description": "De nouveaux calculs t'attendent sous le flambeau.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-MAS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MAS-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-NYC"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-PEK"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A6-S8",
+      "order": 8,
+      "title": "Istanbul : le défi de Sainte-Sophie",
+      "description": "Dernière escale : passe la porte de lumière avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-ROM"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-PAR"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-LON"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-CAI"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-AGR"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-PEK"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MON-NYC"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MON-IST"
+        }
+      ]
+    }
+  ]
+}

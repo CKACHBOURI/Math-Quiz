@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 namespace MathQuiz.Application.Gaming;
 
 /// <summary>
-/// Mode invité anonyme (ADR-0018) : jouer les stages gratuits d'une classe sans compte. Mêmes règles que pour un profil
+/// Mode invité anonyme (ADR-0018) : jouer les stages ouverts d'une classe sans compte. Mêmes règles que pour un profil
 /// enfant (questions tirées et corrigées par le serveur, une réponse par question, étoiles, verrous), mais la
 /// progression n'est gardée qu'en mémoire, le temps de la session.
 /// </summary>
@@ -18,6 +18,7 @@ public sealed class GuestPlayService(
     GuestSessionStore store,
     StageService stages,
     ExerciseService exercises,
+    AdService ads,
     TimeProvider timeProvider,
     IOptions<GuestSessionOptions> options)
 {
@@ -94,6 +95,8 @@ public sealed class GuestPlayService(
                 session.Id, stage.Code, stage.BestStars, stage.BestScorePercent, stage.CompletedCount, saved.SavedAtUtc));
         }
 
+        // Les étapes déjà réussies comptent : revenir en invité ne remet pas la fréquence de la publicité à zéro (ADR-0025).
+        session.PassedRuns = session.Stages.Values.Count(s => s.IsPassed);
         session.AddExperience(RestorableExperience(saved));
         return true;
     }
@@ -201,7 +204,8 @@ public sealed class GuestPlayService(
                 session.AddExperience(outcome.BonusExperience);
                 run.ExperienceEarned += outcome.BonusExperience;
                 run.IsCompleted = true;
-                completion = outcome.ToDto(stageProgress.BestStars, run.ExperienceEarned, session.TotalExperience);
+                var ad = outcome.Stars == 0 ? null : ads.Next(AccessContext.Anonymous, ++session.PassedRuns);
+                completion = outcome.ToDto(stageProgress.BestStars, run.ExperienceEarned, session.TotalExperience) with { Ad = ad };
             }
 
             return new StageAnswerResultDto(

@@ -27,19 +27,19 @@ Le serveur ne parle aux prestataires de paiement qu'à travers des **adaptateurs
 
 | Prestataire | À faire | Ce qu'il faut transmettre à l'équipe (jamais par e-mail ni dans Git) |
 |---|---|---|
-| **Stripe** (site web) | Créer le compte, compléter l'activation du mode *live* (entreprise, compte bancaire, TVA), créer le produit « MathQuiz Premium » avec un prix mensuel et un prix annuel récurrents | Clés de **test** d'abord : clé secrète `sk_test_…`, identifiants de prix `price_…` ; plus tard les équivalents *live* |
+| **Stripe** (site web) | Créer le compte, compléter l'activation du mode *live* (entreprise, compte bancaire, TVA), créer deux produits mensuels : « MathQuiz Solo » (3 €) et « MathQuiz Famille » (4,99 €) | Clés de **test** d'abord : clé secrète `sk_test_…`, identifiants de prix `price_…` ; plus tard les équivalents *live* |
 | **Apple** (iPhone, iPad) | Apple Developer Program, accord « Paid Apps » signé, informations bancaires et fiscales, abonnements auto-renouvelables dans App Store Connect (groupe d'abonnement, prix) | Identifiant de l'application (bundle id), clé d'API App Store Server (fichier `.p8`, identifiant de clé, identifiant d'émetteur) |
 | **Google** (Android) | Google Play Console, profil de paiements (compte marchand), abonnements et offres de base | Nom du paquet de l'application, compte de service Google Cloud autorisé sur la Play Console (fichier JSON) |
 
-Les **identifiants produits** doivent correspondre à la configuration : boutiques `mathquiz.premium.monthly` et
-`mathquiz.premium.yearly` (`Billing:PremiumProductIds`) ; site web `mathquiz.premium.web.monthly` et
-`mathquiz.premium.web.yearly` (`Billing:Web:Plans`). Les prix ne sont jamais dans le code.
+Les **identifiants produits** doivent correspondre à la configuration : boutiques `mathquiz.solo.monthly` et
+`mathquiz.family.monthly` (`Billing:PremiumProductIds`) ; site web `mathquiz.solo.web.monthly` et
+`mathquiz.family.web.monthly` (`Billing:Web:Plans`). Le prix affiché (`Price`) doit être identique à celui du prestataire (ADR-0025).
 
 ## 3. Adaptateurs à développer (équipe)
 
 | Adaptateur | Contenu | Tests |
 |---|---|---|
-| **Stripe** (`Billing:Web:Provider=Stripe`) | Page de paiement Stripe Checkout en mode abonnement (identifiant du compte parent en métadonnées) ; notifications (*webhooks*) vérifiées avec le secret de signature : paiement, renouvellement, impayé, résiliation, remboursement ; portail client Stripe pour gérer et résilier depuis l'espace parent | Mode test Stripe, cartes de test, outil Stripe CLI pour rejouer les notifications |
+| **Stripe** (`Billing:Web:Provider=Stripe`) | Page de paiement Stripe Checkout en mode abonnement (identifiant du compte parent en métadonnées) ; notifications (*webhooks*) vérifiées avec le secret de signature : paiement, renouvellement, impayé, résiliation, remboursement ; passage de Solo à Famille en modifiant l'abonnement existant (`ReplacesSubscriptionId`) ; portail client Stripe pour gérer et résilier depuis l'espace parent | Mode test Stripe, cartes de test, outil Stripe CLI pour rejouer les notifications |
 | **App Store** | Vérification des transactions signées (App Store Server API) et des notifications serveur (*App Store Server Notifications V2*), avec la chaîne de certificats d'Apple | Bac à sable (*sandbox*) d'App Store Connect |
 | **Google Play** | Lecture de l'état d'un abonnement (Google Play Developer API) et notifications en temps réel (*Real-time developer notifications*, via Pub/Sub) | Testeurs de licence de la Play Console |
 
@@ -62,7 +62,7 @@ Réglages existants :
 | `MATHQUIZ_SITE_BASE_URL` | `Billing:Web:PublicBaseUrl` | Adresse publique du site, ex. `https://mathquiz.fr` (pages de retour après paiement) |
 
 Identifiants de prix (après création chez Stripe), en variables d'environnement de l'API :
-`Billing__Web__Plans__0__ProviderPriceId=price_…` (mensuel) et `Billing__Web__Plans__1__ProviderPriceId=price_…` (annuel),
+`Billing__Web__Plans__0__ProviderPriceId=price_…` (Solo) et `Billing__Web__Plans__1__ProviderPriceId=price_…` (Famille),
 dans l'ordre de `Billing:Web:Plans`.
 
 Adresses à déclarer chez les prestataires (HTTPS obligatoire) :
@@ -76,13 +76,14 @@ Adresses à déclarer chez les prestataires (HTTPS obligatoire) :
 
 Sur un environnement de préproduction (`ASPNETCORE_ENVIRONMENT=Staging`), avec les **clés de test** et les bacs à sable :
 
-- [ ] Paiement web mensuel et annuel : retour sur le site, abonnement actif, étapes Premium ouvertes.
+- [ ] Paiement web Solo et Famille : retour sur le site, abonnement actif, plus de publicité.
+- [ ] Passage de Solo à Famille : un seul abonnement, un seul prélèvement.
 - [ ] Paiement annulé sur la page du prestataire : rien n'est activé.
 - [ ] Renouvellement, impayé (période de grâce), résiliation, remboursement : l'état de l'abonnement suit.
 - [ ] Notification à la signature invalide : refusée (400), aucune modification.
 - [ ] Même notification reçue deux fois : un seul abonnement.
 - [ ] Achat dans l'application (iOS, Android), restauration des achats, résiliation depuis la boutique.
-- [ ] Compte déjà abonné : le paiement web est refusé (pas de double paiement).
+- [ ] Compte déjà abonné à la même formule : le paiement web est refusé (pas de double paiement).
 - [ ] Renonciation au délai de rétractation présente dans l'export RGPD du compte.
 - [ ] Suppression du compte : rappel que la résiliation se fait chez la boutique ou le prestataire.
 - [ ] Journaux : aucun jeton, secret, numéro de carte ni donnée personnelle.

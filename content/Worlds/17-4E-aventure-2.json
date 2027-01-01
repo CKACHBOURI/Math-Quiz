@@ -6,20 +6,27 @@
     "schoolLevel": "4E",
     "order": 18,
     "theme": "islands",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "4E-A2-S1",
       "order": 1,
       "title": "Le ponton du départ",
-      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "description": "Première notion de l'aventure : équations avec x des deux côtés.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-FIX-010"
+        },
+        {
+          "count": 3,
+          "exercise": "4E-EQ2-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-009"
         }
       ]
     },
@@ -31,29 +38,37 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "4E-PUIS-T01"
+          "count": 2,
+          "exercise": "4E-EQ2-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-001"
+          "exercise": "4E-FIX-009"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-010"
         },
         {
           "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "exercise": "4E-EQ2-T01"
         }
       ]
     },
     {
       "code": "4E-A2-S3",
       "order": 3,
-      "title": "Atelier : Équation ax + b = c",
+      "title": "Atelier : Multiplier et diviser des relatifs",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "4E-EQ-T01"
+          "count": 2,
+          "exercise": "4E-REL-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-REL-T02"
         },
         {
           "count": 1,
@@ -69,29 +84,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-REL-T01"
         },
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-REL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-011"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-EQ2-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-009"
         }
       ]
     },
     {
       "code": "4E-A2-S5",
       "order": 5,
-      "title": "Atelier : Calculer l'hypoténuse",
+      "title": "Atelier : Multiplier et diviser des fractions",
       "description": "Encore une notion : prends ton temps.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "4E-PYTH-T01"
+          "count": 2,
+          "exercise": "4E-FRM-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-FRM-T02"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-003"
+          "exercise": "4E-FIX-012"
         }
       ]
     },
@@ -103,12 +134,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-FRM-T01"
         },
         {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-FRM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-013"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-REL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-REL-T02"
         }
       ]
     },
@@ -120,16 +163,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-EQ2-T01"
         },
         {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-FIX-010"
         },
         {
-          "count": 2,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-REL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-REL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FRM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FRM-T02"
         }
       ]
     },
@@ -141,16 +196,28 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-EQ2-T01"
         },
         {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-FIX-009"
         },
         {
-          "count": 2,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-REL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-REL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FRM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FRM-T02"
         },
         {
           "count": 1,
@@ -158,7 +225,7 @@
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-003"
+          "exercise": "4E-FIX-012"
         }
       ]
     }

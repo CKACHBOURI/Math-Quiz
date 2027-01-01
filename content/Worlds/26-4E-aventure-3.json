@@ -6,24 +6,27 @@
     "schoolLevel": "4E",
     "order": 28,
     "theme": "mountain",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "4E-A3-S1",
       "order": 1,
       "title": "Le pied de la montagne",
-      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "description": "Première notion de l'aventure : puissances de 10 et notation scientifique.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 4,
-          "exercise": "4E-PUIS-T01"
+          "count": 2,
+          "exercise": "4E-P10-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-P10-T02"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-001"
+          "exercise": "4E-FIX-014"
         }
       ]
     },
@@ -35,25 +38,37 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 6,
-          "exercise": "4E-PUIS-T01"
+          "count": 3,
+          "exercise": "4E-P10-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-P10-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-015"
         }
       ]
     },
     {
       "code": "4E-A3-S3",
       "order": 3,
-      "title": "Atelier : Équation ax + b = c",
+      "title": "Atelier : Développer et factoriser",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "4E-EQ-T01"
+          "count": 2,
+          "exercise": "4E-LIT-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-LIT-T02"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-002"
+          "exercise": "4E-FIX-016"
         }
       ]
     },
@@ -65,29 +80,49 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-LIT-T01"
         },
         {
-          "count": 3,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-LIT-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-P10-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-P10-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-014"
         }
       ]
     },
     {
       "code": "4E-A3-S5",
       "order": 5,
-      "title": "Atelier : Calculer l'hypoténuse",
+      "title": "Atelier : Thalès et cosinus",
       "description": "Encore une notion : reprends ton souffle.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-FIX-019"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-THA-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-003"
+          "exercise": "4E-FIX-018"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-020"
         }
       ]
     },
@@ -99,12 +134,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "4E-PYTH-T01"
+          "count": 2,
+          "exercise": "4E-THA-T01"
         },
         {
-          "count": 3,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-FIX-018"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-LIT-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-LIT-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-017"
         }
       ]
     },
@@ -116,16 +163,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-P10-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-P10-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-LIT-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-LIT-T02"
         },
         {
           "count": 2,
-          "exercise": "4E-EQ-T01"
+          "exercise": "4E-THA-T01"
         },
         {
-          "count": 3,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-FIX-019"
         }
       ]
     },
@@ -137,28 +196,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-P10-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-001"
+          "exercise": "4E-P10-T02"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-002"
+          "exercise": "4E-LIT-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-003"
+          "exercise": "4E-LIT-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-THA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-015"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-016"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-018"
         }
       ]
     }

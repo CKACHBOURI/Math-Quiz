@@ -39,7 +39,7 @@ il reste listé dans le catalogue avec `locked: true` pour que l'application pui
 | POST | `/account/refresh` | `{ refreshToken }` → nouveaux jetons |
 | POST | `/account/forgot-password` | `{ email }` → 202, code envoyé par e-mail |
 | POST | `/account/reset-password` | `{ email, resetCode, newPassword }` → 204 |
-| GET 🔒 | `/account` | E-mail, offre (`Free`/`Premium`), nombre max. de profils, abonnement |
+| GET 🔒 | `/account` | E-mail, offre (`Free`, `Solo` ou `Family`), nombre max. de profils, abonnement |
 | POST 🔒 | `/account/change-password` | `{ currentPassword, newPassword }` → 204 |
 | GET 🔒 | `/account/consents` | Historique des consentements |
 | POST 🔒 | `/account/consents/child-data` | `{ documentsVersion }` : redonner le consentement |
@@ -77,9 +77,13 @@ Barème : 1 point au 1er essai, ½ au 2e ; 50 % → ★, 70 % → ★★, 90 % �
 Dans `review`, une réponse fausse sans message ciblé (erreur fréquente, unité, fraction à simplifier) porte le message
 « Ce n'est pas la bonne réponse. Regarde la correction juste en dessous. » : la question est terminée, on ne peut plus réessayer.
 
+`completion.ad` (profil enfant et invité) : publicité à montrer avant la suite, ou `null` :
+`{ advertiser, title, text, imageUrl, closeAfterSeconds }`. Toutes les `Ads:EveryStages` étapes réussies (2 par défaut),
+jamais après une étape ratée ni pour un abonné (ADR-0025).
+
 ## Mode invité (ADR-0018)
 
-Jouer sans compte les stages **gratuits** d'une classe. Aucune donnée personnelle ; la progression n'existe qu'en mémoire
+Jouer sans compte tous les stages d'une classe, avec publicité (ADR-0025). Aucune donnée personnelle ; la progression n'existe qu'en mémoire
 du serveur, le temps de la session (2 h sans activité, 24 h au plus ; effacée au redémarrage). Toutes les routes sauf la
 création demandent l'en-tête `X-Guest-Session: <token>` ; session absente, inconnue ou expirée → 401 `guest-session-expired`.
 
@@ -110,8 +114,8 @@ synchronisation hors ligne, administration (routes du cahier des charges §17).
 
 | Méthode | Route | Description |
 |---|---|---|
-| GET | `/billing/web/plans` | Formules `[{ code, label }]` (sans prix : affichés par le prestataire) ; vide si le paiement web est désactivé |
-| POST | `/billing/web/checkout` 🔒 | `{ plan, acceptImmediateAccess }` → `{ url }` de la page de paiement du prestataire. `acceptImmediateAccess` obligatoire (renonciation au délai de rétractation, enregistrée comme consentement `ImmediateAccessWaiver`). 400 formule inconnue ou renonciation absente, 409 `already-premium`, 503 paiement web indisponible |
+| GET | `/billing/web/plans` | Formules `[{ code, label, price, maxChildProfiles }]` (`solo`, `family`) ; vide si le paiement web est désactivé |
+| POST | `/billing/web/checkout` 🔒 | `{ plan, acceptImmediateAccess }` → `{ url }` de la page de paiement du prestataire. `acceptImmediateAccess` obligatoire (renonciation au délai de rétractation, enregistrée comme consentement `ImmediateAccessWaiver`). 400 formule inconnue ou renonciation absente, 409 `already-subscribed` (même formule ou formule moins complète) ou `change-plan-in-store` (abonnement pris dans une boutique), 503 paiement web indisponible |
 | POST | `/billing/web/notifications` | Notification signée du prestataire (en-tête de signature propre au prestataire) : crée ou met à jour l'abonnement `Web`. 400 si la signature est invalide |
 
 Réglages : `Billing:Web:Provider` (`None` par défaut, `Simulated` en développement — interdit en production),

@@ -31,7 +31,7 @@ h2 { margin: 0 0 12px; font-size: 1.3rem; }
 .center { text-align: center; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .row.center { justify-content: center; }
-.row.between { justify-content: space-between; }
+.row.end { justify-content: flex-end; }
 label { display: block; font-weight: 600; margin: 12px 0 4px; }
 label.check { font-weight: 400; display: flex; gap: 8px; align-items: flex-start; }
 label.check input { width: auto; margin-top: 4px; }
@@ -42,7 +42,7 @@ button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #
 button.ghost { background: #e7e9ee; color: var(--ink); box-shadow: 0 3px 0 #c3c7d0; }
 .row button { margin-top: 0; }
 form .row { margin-top: 14px; }
-button:focus-visible, select:focus-visible, input:focus-visible, .stage:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 .message { color: var(--muted); min-height: 1.2em; }
 .message.error { color: var(--ko); }
@@ -59,14 +59,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .world.recommended { outline: 3px solid var(--accent); }
 .world header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
 .world h3 { margin: 0; font-size: 1.2rem; }
-.world p { margin: 6px 0 12px; }
 .badge { background: rgb(255 255 255 / 70%); border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; font-weight: 600; }
-.path { display: flex; gap: 12px; flex-wrap: wrap; align-items: stretch; }
-.stage { margin: 0; flex: 1 1 160px; padding: 12px; border-radius: 12px; background: rgb(255 255 255 / 88%); color: var(--ink); text-align: left; border: 2px solid transparent; }
-.stage:hover:not(:disabled) { border-color: var(--accent); }
-.stage .name { display: block; font-weight: 700; }
-.stage .info { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-.stage.challenge { background: rgb(255 248 219 / 95%); }
 .stars { color: var(--star); letter-spacing: 2px; }
 .stars .off { color: #c9ccd4; }
 .stars.big { font-size: 3rem; margin: 8px 0; }
@@ -78,6 +71,8 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .theme-mountain { background: linear-gradient(135deg, #e3e1ef, #bdb9d8); }
 .theme-harbor { background: linear-gradient(135deg, #cde7ee, #93c6d4); }
 .theme-desert { background: linear-gradient(135deg, #f9e8c2, #edcb85); }
+.theme-glacier { background: linear-gradient(135deg, #dff3fb, #a3d3ee); }
+.theme-monuments { background: linear-gradient(135deg, #fdeecb, #e9b98a); }
 .theme-islands { background: linear-gradient(135deg, #c8efe6, #8ad8c6); }
 .theme-citadel { background: linear-gradient(135deg, #e6dcef, #c2aedb); }
 
@@ -95,13 +90,14 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 footer { margin-top: 24px; color: var(--muted); }
 footer a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-#view-map > .row h2 { color: #fff; text-shadow: 0 2px 4px rgb(0 0 0 / 30%); }
 #view-play .question { color: #1d4fa8; }
 #view-result { background: linear-gradient(180deg, #fffbe8, #fff); }
 
 /* Île et compagnon (repris du client Unity). Tailles en cqw : tout suit la largeur de l'île. */
 .island { position: relative; container-type: inline-size; aspect-ratio: 1672 / 941; margin: 0 auto;
   background: url("img/island.svg?v=1") center / 100% 100% no-repeat; border-radius: 12px; overflow: hidden; }
+/* Image peinte si elle est déposée, sinon le dessin (docs/Specifications/Decors-aventures.md). */
+.island.decor-island { background-image: url("img/island-peinte.jpg"), url("img/island.svg?v=1"); }
 .pin { position: absolute; width: 5.8cqw; height: 5.8cqw; margin: -2.9cqw 0 0 -2.9cqw; padding: 0;
   display: grid; place-items: center; border-radius: 50%; border: 0.4cqw solid #fff8da; border-bottom-width: 0.65cqw;
   font-size: 2.3cqw; font-weight: 800; background: #ffce52; color: #392d29; box-shadow: 0 0.3cqw 0.8cqw rgb(0 0 0 / 30%); }
@@ -122,7 +118,7 @@ footer a { color: var(--accent); }
 
 /* Partie et bilan en popup sur la carte. */
 body.has-popup::before { content: ""; position: fixed; inset: 0; z-index: 9; background: rgb(8 29 53 / 52%); }
-#view-stage, #view-play, #view-result, #view-parent { position: fixed; z-index: 10; top: 50%; left: 50%; translate: -50% -50%; margin: 0;
+#view-stage, #view-play, #view-result, #view-ad, #view-parent { position: fixed; z-index: 10; top: 50%; left: 50%; translate: -50% -50%; margin: 0;
   width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
   box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: popup-in 0.22s ease-out; }
 #view-result { width: min(560px, calc(100vw - 24px)); }
@@ -137,9 +133,6 @@ body.has-popup::before { content: ""; position: fixed; inset: 0; z-index: 9; bac
 .hero { grid-area: hero; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
 .hero-sprite { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff8da;
   background: #ffe9a8 url("img/companions.png") 0 0 / 200% 200% no-repeat; box-shadow: 0 2px 6px rgb(0 0 0 / 30%); }
-.hero-name { margin-top: -8px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; padding: 2px 10px;
-  border-radius: 999px; border: 2px solid #fff8da; background: #123550; color: #fff; font-size: 12px; font-weight: 800;
-  white-space: nowrap; }
 
 /* Aventure encore fermée. */
 .island.locked::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(20 30 45 / 50%); backdrop-filter: grayscale(0.7); }
@@ -164,7 +157,7 @@ body { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inse
 .pin-badge { font-size: max(1.3cqw, 11px); transform: translate(-50%, max(3.1cqw, 25px)); }
 .companion { --hero: max(6cqw, 46px); width: var(--hero); height: var(--hero); left: calc(var(--hero) / -2); top: calc(var(--hero) * -0.93); }
 .island-veil { font-size: max(2cqw, 14px); }
-#view-stage, #view-play, #view-result, #view-parent { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+#view-stage, #view-play, #view-result, #view-ad, #view-parent { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 
 @media (max-width: 700px) {
   body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
@@ -182,23 +175,23 @@ body { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inse
 
 /* ----- Popups aux couleurs de l'aventure jouée (body[data-decor]) ----- */
 /* Bandeau du décor en haut de la fenêtre, puis couleurs propres à chaque aventure (variables). */
-body[data-decor] :is(#view-stage, #view-play, #view-result, #view-parent) {
+body[data-decor] :is(#view-stage, #view-play, #view-result, #view-ad, #view-parent) {
   border: 0.25rem solid var(--pop-edge); border-bottom-width: 0.5rem; border-radius: 26px;
   background: var(--pop-bg); color: var(--pop-ink); padding-top: 0; overflow-x: hidden;
 }
-body[data-decor] :is(#view-stage, #view-play, #view-result, #view-parent)::before {
+body[data-decor] :is(#view-stage, #view-play, #view-result, #view-ad, #view-parent)::before {
   content: ""; display: block; height: 76px; margin: 0 -22px 16px;
   background-image: var(--pop-banner); background-repeat: no-repeat;
   background-position: var(--pop-banner-pos, center 62%); background-size: var(--pop-banner-size, cover);
   -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
 }
-body[data-decor] :is(#view-stage, #view-play, #view-result, #view-parent) h2,
+body[data-decor] :is(#view-stage, #view-play, #view-result, #view-ad, #view-parent) h2,
 body[data-decor] #view-play .question { color: var(--pop-title); }
 body[data-decor] #view-play .meta { color: var(--pop-muted); }
 body[data-decor] .progress { background: var(--pop-track); height: 13px; }
 body[data-decor] #progress-bar { background: var(--pop-fill); }
-body[data-decor] :is(#view-stage, #view-play, #view-result, #view-parent) button { background: var(--pop-btn); color: #fff; box-shadow: 0 4px 0 var(--pop-btn-edge); border-radius: 16px; }
-body[data-decor] :is(#view-stage, #view-play, #view-result, #view-parent) button.ghost { background: var(--pop-ghost); color: var(--pop-ghost-ink); box-shadow: 0 4px 0 var(--pop-ghost-edge); }
+body[data-decor] :is(#view-stage, #view-play, #view-result, #view-ad, #view-parent) button { background: var(--pop-btn); color: #fff; box-shadow: 0 4px 0 var(--pop-btn-edge); border-radius: 16px; }
+body[data-decor] :is(#view-stage, #view-play, #view-result, #view-ad, #view-parent) button.ghost { background: var(--pop-ghost); color: var(--pop-ghost-ink); box-shadow: 0 4px 0 var(--pop-ghost-edge); }
 body[data-decor] :is(#next, #next-stage, #answer-form button) { background: var(--pop-gold); color: #392d29; box-shadow: 0 4px 0 var(--pop-gold-edge); }
 body[data-decor] #view-play .choices button { background: var(--pop-choice); color: var(--pop-title); border: 2px solid var(--pop-choice-edge); box-shadow: 0 4px 0 var(--pop-choice-edge); }
 body[data-decor] #view-play input { background: var(--pop-choice); border: 2px solid var(--pop-choice-edge); border-radius: 12px; color: var(--pop-ink); }
@@ -215,7 +208,7 @@ body[data-decor="island"], body.on-auth {
   --pop-title: #123952; --pop-muted: #26726f; --pop-track: #d7e5df; --pop-fill: #18a383;
   --pop-btn: #107971; --pop-btn-edge: #065450; --pop-ghost: #345675; --pop-ghost-ink: #fff; --pop-ghost-edge: #203954;
   --pop-gold: #ffce52; --pop-gold-edge: #df8d26; --pop-choice: #fffdf7; --pop-choice-edge: #c9a874;
-  --pop-hint: #fff3c4; --pop-veil: rgb(8 29 53 / 52%); --pop-banner: url("img/island.svg?v=1");
+  --pop-hint: #fff3c4; --pop-veil: rgb(8 29 53 / 52%); --pop-banner: url("img/island-peinte.jpg"), url("img/island.svg?v=1");
   --pop-banner-pos: 85% 30%; --pop-banner-size: 170% auto; /* le château et la rivière */
 }
 /* L'océan : écume, sable et bleu marin. */
@@ -228,12 +221,13 @@ body[data-decor="ocean"] {
   --pop-banner-pos: 95% 18%; --pop-banner-size: 150% auto; /* horizon, phare et derniers îlots */
 }
 @media (max-width: 700px) {
-  body[data-decor] :is(#view-stage, #view-play, #view-result, #view-parent)::before { margin: 0 -16px 12px; height: 60px; }
+  body[data-decor] :is(#view-stage, #view-play, #view-result, #view-ad, #view-parent)::before { margin: 0 -16px 12px; height: 60px; }
 }
 
 /* ----- Page de connexion aux couleurs de l'île ----- */
 body.on-auth::after { content: ""; position: fixed; inset: 0; z-index: -1;
-  background: linear-gradient(rgb(255 255 255 / 0%) 45%, rgb(8 29 53 / 40%)), url("img/school.svg") center 70% / cover no-repeat; }
+  background: linear-gradient(rgb(255 255 255 / 0%) 45%, rgb(8 29 53 / 40%)),
+    url("img/school.jpg") center 70% / cover no-repeat, url("img/school.svg") center 70% / cover no-repeat; }
 body.on-auth .notice { background: rgb(255 250 240 / 85%); }
 body.on-auth #view-auth { margin-top: 28px; padding-top: 0; overflow: hidden; border: 0.25rem solid var(--pop-edge);
   border-bottom-width: 0.5rem; border-radius: 26px; background: var(--pop-bg); color: var(--pop-ink);
@@ -265,7 +259,7 @@ body.on-auth footer, body.on-auth footer a { color: #fff; text-shadow: 0 1px 3px
 /* ----- Téléphone en portrait : chaque aventure occupe tout l'écran, les boutons flottent par-dessus ----- */
 @media (max-width: 700px) {
   body.on-map { padding: 0; }
-  body.on-map :is(h1, .notice, footer, #view-map > .row h2, .world > p, .path) { display: none; }
+  body.on-map :is(h1, .notice, footer) { display: none; }
   /* Joueur, XP et déconnexion en haut, par-dessus la carte. */
   body.on-map .top { position: fixed; z-index: 5; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left));
     right: max(8px, env(safe-area-inset-right)); pointer-events: none; }
@@ -293,11 +287,10 @@ body.on-auth footer, body.on-auth footer a { color: #fff; text-shadow: 0 1px 3px
   body.on-map .pin-badge { font-size: 12px; transform: translate(-50%, 31px); }
   body.on-map .companion { --hero: 52px; }
   body.on-map .hero-sprite { width: 54px; height: 54px; }
-  body.on-map .hero-name { max-width: 90px; font-size: 11px; }
 }
 
 /* Page d'accueil : l'école en fond et dans le bandeau de la carte de connexion. */
-body.on-auth { --pop-banner: url("img/school.svg"); --pop-banner-pos: 50% 38%; --pop-banner-size: 150% auto; }
+body.on-auth { --pop-banner: url("img/school.jpg"), url("img/school.svg"); --pop-banner-pos: 50% 46%; --pop-banner-size: 150% auto; }
 /* La carte de connexion est centrée verticalement dans l'écran, les liens du bas centrés sous elle. */
 body.on-auth { display: flex; flex-direction: column; min-height: 100svh; }
 body.on-auth #view-auth { width: 100%; margin-block: auto; }
@@ -320,7 +313,6 @@ body[data-decor="island"] { --pop-quit: #c0573f; --pop-quit-edge: #8e3b28; } /* 
 body[data-decor="ocean"] { --pop-quit: #f06c55; --pop-quit-edge: #c24b38; }  /* corail */
 
 /* Bilan détaillé : une ligne par question, juste (vert) ou fausse (orangé), avec la correction. */
-.review-title { margin: 18px 0 8px; text-align: left; color: var(--pop-title, inherit); }
 .review { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; }
 .review li { border-radius: 12px; padding: 10px 12px; }
 .review li.ok { background: #dcf4e3; color: #155347; }
@@ -331,9 +323,11 @@ body[data-decor="ocean"] { --pop-quit: #f06c55; --pop-quit-edge: #c24b38; }  /* 
 .review .review-explanation { font-size: 0.9rem; opacity: 0.85; }
 #view-result { width: min(640px, calc(100vw - 24px)); }
 
-/* ----- Aventures 3 et 4 : montagne (sommet) et désert (puits) ----- */
+/* ----- Aventures 3 à 6 : montagne (sommet), désert (puits), glacier (grotte) et monuments (porte) ----- */
 .island.decor-mountain { background-image: url("img/mountain.jpg"), url("img/mountain.svg"); }
 .island.decor-desert { background-image: url("img/desert.jpg"), url("img/desert.svg"); }
+.island.decor-glacier { background-image: url("img/glacier.jpg"), linear-gradient(#4786ec, #dff3fb 45%, #8fcbe8); }
+.island.decor-monuments { background-image: url("img/monuments.jpg"), linear-gradient(#5a96fa, #f7d9b0 45%, #6f9a5c); }
 /* Montagne : neige, pierre et vert sapin. */
 body[data-decor="mountain"] {
   --pop-bg: linear-gradient(180deg, #f7fbfe, #e3edf4); --pop-edge: #a9bccb; --pop-ink: #1f3a50;
@@ -353,6 +347,28 @@ body[data-decor="desert"] {
   --pop-hint: #fff3c4; --pop-veil: rgb(70 40 10 / 45%); --pop-banner: url("img/desert.jpg"), url("img/desert.svg");
   --pop-banner-pos: 96% 16%; --pop-banner-size: 150% auto; /* oasis et puits */
   --pop-quit: #2f8f9d; --pop-quit-edge: #1f6470; /* l'eau du puits */
+}
+/* Glacier : glace bleue, neige et lueur de la lanterne. */
+body[data-decor="glacier"] {
+  --pop-bg: linear-gradient(180deg, #f6fcff, #d8eefa); --pop-edge: #8cc6e6; --pop-ink: #123a5c;
+  --pop-title: #15507f; --pop-muted: #37698c; --pop-track: #c8e4f4; --pop-fill: #1f9fd0;
+  --pop-btn: #1b6fae; --pop-btn-edge: #124d7c; --pop-ghost: #d6ebf7; --pop-ghost-ink: #15507f; --pop-ghost-edge: #8cc6e6;
+  --pop-gold: #ffcf6b; --pop-gold-edge: #d9922e; --pop-choice: #ffffff; --pop-choice-edge: #8cc6e6;
+  --pop-hint: #fff3c4; --pop-veil: rgb(10 34 66 / 50%);
+  --pop-banner: url("img/glacier.jpg"), linear-gradient(#4786ec, #dff3fb);
+  --pop-banner-pos: 94% 10%; --pop-banner-size: 150% auto; /* grotte de glace et drapeau */
+  --pop-quit: #c0573f; --pop-quit-edge: #8e3b28;
+}
+/* Monuments : parchemin de voyage, laiton et bleu nuit. */
+body[data-decor="monuments"] {
+  --pop-bg: linear-gradient(180deg, #fffaf0, #f7e7cb); --pop-edge: #d8aa5c; --pop-ink: #3a2a3f;
+  --pop-title: #4a3268; --pop-muted: #7a5a6e; --pop-track: #eedcb9; --pop-fill: #d98a2b;
+  --pop-btn: #5b4391; --pop-btn-edge: #3e2c69; --pop-ghost: #f0dfbd; --pop-ghost-ink: #4a3268; --pop-ghost-edge: #d8aa5c;
+  --pop-gold: #ffd06a; --pop-gold-edge: #d1912c; --pop-choice: #fffdf6; --pop-choice-edge: #d8aa5c;
+  --pop-hint: #fff3c4; --pop-veil: rgb(40 26 62 / 50%);
+  --pop-banner: url("img/monuments.jpg"), linear-gradient(#5a96fa, #f7d9b0);
+  --pop-banner-pos: 90% 8%; --pop-banner-size: 150% auto; /* Sainte-Sophie et porte de lumière */
+  --pop-quit: #c0573f; --pop-quit-edge: #8e3b28;
 }
 
 /* ----- Réaction de l'avatar selon le résultat (bulle, étincelles, hochement de tête) ----- */
@@ -414,7 +430,6 @@ body[data-decor="desert"] {
   #view-result h2 { margin-bottom: 4px; }
   #view-result .stars.big { font-size: 2.2rem; margin: 2px 0; }
   #view-result #result-text { margin: 6px 0; font-size: 0.92rem; }
-  #view-result .review-title { margin: 8px 0 6px; }
 }
 /* Barre du joueur : pastille (compagnon, nom, XP) à gauche, bouton de sortie à droite, bien distinct. */
 .hud { background: none; padding: 0; gap: 10px; }
@@ -498,7 +513,6 @@ body[data-decor] #stage-play { background: var(--pop-gold); color: #392d29; box-
 }
 
 /* Mode invité : partie sauvegardée sur l'appareil (ADR-0019). */
-.guest-saved { margin: 8px 0 0; font-weight: 700; color: #107971; }
 .guest-box button.link { margin: 2px 0 0; padding: 0; background: none; box-shadow: none; color: #6a7f93; font-size: 0.85rem;
   text-decoration: underline; }
 
@@ -553,17 +567,16 @@ body.on-auth #view-auth h2 { font-size: 1.3rem; }
   color: #155347; font-weight: 600; }
 .guest-import input:disabled + span { color: #6a7f93; font-weight: 500; }
 
-/* ----- Offre Premium : message à l'enfant dans le bilan, offre derrière le contrôle parental (ADR-0022) ----- */
-.premium-offer { margin: 10px 0 4px; padding: 12px 14px; border-radius: 16px; text-align: center;
-  background: linear-gradient(180deg, #fff6d8, #ffe9a8); border: 2px solid #f2c14e; color: #5a3d0c; }
-.premium-offer p { margin: 0 0 8px; }
-.premium-offer-title { font-size: 1.1rem; font-weight: 800; }
-.premium-offer button { margin: 4px 0 0; }
+/* ----- Publicité entre deux étapes, et offre d'abonnement derrière le contrôle parental (ADR-0025, ADR-0022) ----- */
+#view-ad { width: min(460px, calc(100vw - 24px)); }
+#view-ad .ad-label { display: inline-block; margin: 0 0 8px; padding: 2px 12px; border-radius: 999px; background: #fff; color: #444;
+  border: 1px solid #999; font-size: 0.85rem; font-weight: 700; }
+#view-ad .ad-image { display: block; width: 100%; max-height: 38dvh; object-fit: cover; border-radius: 16px; }
+#view-ad h2 { margin: 10px 0 4px; }
+#view-ad p { margin: 4px 0; }
+body[data-decor] #view-ad button.link { background: none; box-shadow: none; color: inherit; font-size: 0.9rem; text-decoration: underline; }
 #view-parent { width: min(460px, calc(100vw - 24px)); }
 #view-parent form { text-align: left; }
-.premium-benefits { list-style: none; padding: 0; margin: 8px 0 12px; text-align: left; display: grid; gap: 8px; }
-.premium-benefits li { padding: 8px 12px; border-radius: 12px; background: rgb(255 255 255 / 70%); font-weight: 600; }
-.premium-store { font-size: 0.9rem; color: var(--pop-muted, #5c6475); }
 
 /* ----- Choix de l'offre et paiement sur le site (ADR-0023) ----- */
 .plan-offer { margin: 14px 0; padding: 12px 14px; border-radius: 16px; background: #fff8e1; border: 2px solid #f2c14e; }
@@ -586,3 +599,27 @@ body.on-auth #view-auth h2 { font-size: 1.3rem; }
 
 /* Outils de développement (ADR-0024) : masqués tant que le serveur ne les active pas (production, préproduction). */
 body:not(.dev-tools) .dev-only { display: none !important; }
+
+/* Étape tout en haut d'un décor (sommet de la montagne) : bulle à gauche de l'avatar. */
+.companion-anchor.high .mood-bubble { left: auto; right: max(3.6cqw, 32px); bottom: max(1.2cqw, 10px); translate: none; }
+.companion-anchor.high .mood-bubble::after { display: none; }
+@media (max-width: 700px) {
+  /* Montagne, désert, glacier et monuments sur téléphone : l'étape 8 est en haut de l'image. La carte commence donc plus bas, pour que
+     l'étape et l'avatar ne soient pas cachés par l'en-tête ; au-dessus, le bleu du ciel de l'image. */
+  body.on-map .island.decor-mountain { --top: 112px; }
+  body.on-map .island:is(.decor-desert, .decor-glacier) { --top: 62px; }
+  body.on-map .island.decor-monuments { --top: 100px; }
+  body.on-map .island-scroll:not(.whole) .island:is(.decor-mountain, .decor-desert, .decor-glacier, .decor-monuments) {
+    --drop: calc(max(8px, env(safe-area-inset-top)) + var(--top));
+    margin-top: var(--drop); height: calc(100svh - var(--drop)); width: calc((100svh - var(--drop)) * 1672 / 941);
+    -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-mountain) { background: #0078ee; }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-desert) { background: #2f9dfb; }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-glacier) { background: #4786ec; }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-monuments) { background: #5a96fa; }
+}
+
+.web-plans button small { display: block; font-size: 0.8rem; font-weight: 600; }
+
+/* Application Android : aucun achat proposé tant que l'achat Google Play n'est pas branché (ADR-0026). */
+.in-app #ad-adult, .in-app footer { display: none; }

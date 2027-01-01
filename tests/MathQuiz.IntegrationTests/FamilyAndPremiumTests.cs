@@ -11,20 +11,34 @@ public sealed partial class FamilyAndPremiumTests(AccountsApiFactory factory) : 
 {
     private const string FreeTemplate = "CE2-MUL-001";
     private const string PremiumTemplate = "CE2-MUL-T02";
-    private const string Product = "mathquiz.premium.monthly";
+    private const string Product = "mathquiz.family.monthly";
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly HttpClient _anonymous = factory.CreateClient();
 
     [Fact]
     public async Task Catalog_ShowsPremiumContentAsLocked_ForAnonymousAndFreeAccounts()
     {
-        var anonymous = await _anonymous.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
-        Assert.Equal(18, anonymous!.Items.Count(e => e.AccessTier == "Free"));
-        Assert.All(anonymous.Items, e => Assert.Equal(e.AccessTier == "Premium", e.Locked));
+        var anonymous = await CatalogAsync(_anonymous);
+        Assert.Equal(18, anonymous.Count(e => e.AccessTier == "Free"));
+        Assert.All(anonymous, e => Assert.Equal(e.AccessTier == "Premium", e.Locked));
 
         var (client, _) = await factory.CreateParentAsync();
-        var free = await client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
-        Assert.Equal(36, free!.Items.Count(e => e.Locked));
+        var free = await CatalogAsync(client);
+        Assert.Equal(anonymous.Count - 18, free.Count(e => e.Locked));
+    }
+
+    /// <summary>Tout le catalogue, page par page (100 exercices au maximum par page).</summary>
+    private static async Task<List<ExerciseSummaryDto>> CatalogAsync(HttpClient client)
+    {
+        var items = new List<ExerciseSummaryDto>();
+        PagedResult<ExerciseSummaryDto>? result;
+        do
+        {
+            result = await client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>($"/api/v1/exercises?pageSize=100&page={(items.Count / 100) + 1}", Json);
+            items.AddRange(result!.Items);
+        }
+        while (items.Count < result.TotalCount && result.Items.Count > 0);
+        return items;
     }
 
     [Fact]
@@ -45,7 +59,7 @@ public sealed partial class FamilyAndPremiumTests(AccountsApiFactory factory) : 
     }
 
     [Fact]
-    public async Task FreePlan_AllowsOneChild_PremiumAllowsMore()
+    public async Task FreeAndSoloPlans_AllowOneChild_FamilyAllowsMore()
     {
         var (client, _) = await factory.CreateParentAsync();
         await AccountTests.CreateChildAsync(client, "Léa", "CE2");
@@ -54,10 +68,20 @@ public sealed partial class FamilyAndPremiumTests(AccountsApiFactory factory) : 
         Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
         Assert.Contains("child-profile-limit-free", await second.Content.ReadAsStringAsync(), StringComparison.Ordinal);
 
-        await PurchaseAsync(client, $"sim:{Guid.NewGuid():N}:30");
+        var solo = await client.PostAsJsonAsync("/api/v1/subscription/purchases",
+            new SubmitPurchaseRequest("AppStore", "mathquiz.solo.monthly", $"sim:{Guid.NewGuid():N}:30"));
+        Assert.Equal(HttpStatusCode.OK, solo.StatusCode);
         var account = await client.GetFromJsonAsync<AccountDto>("/api/v1/account", Json);
-        Assert.Equal("Premium", account!.Plan);
-        Assert.Equal(4, account.MaxChildProfiles);
+        Assert.Equal("Solo", account!.Plan);
+        Assert.Equal(1, account.MaxChildProfiles);
+        var refused = await client.PostAsJsonAsync("/api/v1/children", new ChildProfileRequest("Tom", "CP", "owl-2"));
+        Assert.Equal(HttpStatusCode.Conflict, refused.StatusCode);
+        Assert.Contains("Famille", await refused.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+        await PurchaseAsync(client, $"sim:{Guid.NewGuid():N}:30");
+        account = await client.GetFromJsonAsync<AccountDto>("/api/v1/account", Json);
+        Assert.Equal("Family", account!.Plan);
+        Assert.Equal(10, account.MaxChildProfiles);
         Assert.True(account.Subscription!.IsSandbox);
 
         await AccountTests.CreateChildAsync(client, "Tom", "CP");
@@ -74,8 +98,8 @@ public sealed partial class FamilyAndPremiumTests(AccountsApiFactory factory) : 
         Assert.Equal("Active", subscription.Status);
 
         Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync("/api/v1/exercises/generate", new GenerateExercisesRequest(PremiumTemplate, 1))).StatusCode);
-        var catalog = await client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
-        Assert.DoesNotContain(catalog!.Items, e => e.Locked);
+        var catalog = await CatalogAsync(client);
+        Assert.DoesNotContain(catalog, e => e.Locked);
 
         // Soumettre à nouveau le même achat (restauration) est idempotent.
         Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync("/api/v1/subscription/purchases", new SubmitPurchaseRequest("AppStore", Product, token))).StatusCode);

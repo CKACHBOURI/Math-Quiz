@@ -6,20 +6,27 @@
     "schoolLevel": "CE2",
     "order": 13,
     "theme": "islands",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CE2-A2-S1",
       "order": 1,
       "title": "Le ponton du départ",
-      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "description": "Première notion de l'aventure : heures et minutes.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CE2-MUL-001"
+          "count": 2,
+          "exercise": "CE2-HEU-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-HEU-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-003"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE2-MUL-001"
+          "count": 2,
+          "exercise": "CE2-HEU-T01"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-001"
+          "exercise": "CE2-HEU-T02"
         },
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
+          "count": 1,
+          "exercise": "CE2-FIX-008"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T02"
         }
       ]
     },
     {
       "code": "CE2-A2-S3",
       "order": 3,
-      "title": "Atelier : Multiplier par un chiffre",
+      "title": "Atelier : Grandes additions et soustractions",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE2-MUL-T02"
+          "count": 2,
+          "exercise": "CE2-ADD-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-SUB-T01"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-002"
+          "exercise": "CE2-FIX-009"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE2-MUL-T02"
+          "count": 1,
+          "exercise": "CE2-ADD-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
+          "count": 1,
+          "exercise": "CE2-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-010"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T02"
         }
       ]
     },
     {
       "code": "CE2-A2-S5",
       "order": 5,
-      "title": "Atelier : Partages équitables",
+      "title": "Atelier : Les nombres jusqu'à 10 000",
       "description": "Encore une notion : prends ton temps.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE2-PART-T01"
+          "count": 2,
+          "exercise": "CE2-NUM-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-NUM-T02"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-003"
+          "exercise": "CE2-FIX-011"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE2-PART-T01"
+          "count": 1,
+          "exercise": "CE2-NUM-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE2-MUL-T02"
+          "count": 1,
+          "exercise": "CE2-NUM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-012"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-SUB-T01"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE2-MUL-T02"
+          "count": 1,
+          "exercise": "CE2-HEU-T02"
         },
         {
-          "count": 2,
-          "exercise": "CE2-PART-T01"
+          "count": 1,
+          "exercise": "CE2-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-NUM-T02"
         }
       ]
     },
@@ -141,24 +200,36 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
-        },
-        {
-          "count": 2,
-          "exercise": "CE2-MUL-T02"
-        },
-        {
-          "count": 2,
-          "exercise": "CE2-PART-T01"
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-002"
+          "exercise": "CE2-HEU-T02"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-003"
+          "exercise": "CE2-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-NUM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-009"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-011"
         }
       ]
     }

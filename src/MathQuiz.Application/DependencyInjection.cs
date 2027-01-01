@@ -23,6 +23,10 @@ public static class DependencyInjection
         services.AddScoped<FamilyService>();
         services.AddScoped<ProgressService>();
         services.AddScoped<SubscriptionService>();
+        services.AddOptions<AdOptions>()
+            .Validate(o => o.IsValid(), "Publicité (Ads) : fréquence, délai ou annonce invalide ; les images doivent être hébergées par MathQuiz (img/…).")
+            .ValidateOnStart();
+        services.AddSingleton<AdService>();
         services.AddScoped<StageService>();
         services.AddOptions<GuestSessionOptions>();
         services.AddSingleton<GuestSessionStore>();

@@ -12,30 +12,42 @@
     {
       "code": "6E-S1",
       "order": 1,
-      "title": "Décimal × décimal",
+      "title": "Multiplier des décimaux",
       "description": "Premiers pas : prends le temps, deux essais par question.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "6E-DEC-T01"
         },
         {
+          "count": 2,
+          "exercise": "6E-DEC-T02"
+        },
+        {
           "count": 1,
-          "exercise": "6E-FIX-001"
+          "exercise": "6E-FIX-004"
         }
       ]
     },
     {
       "code": "6E-S2",
       "order": 2,
-      "title": "Entraînement : décimal × décimal",
+      "title": "Entraînement : multiplier des décimaux",
       "description": "Encore un peu de pratique pour devenir rapide et sûr.",
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "6E-DEC-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-DEC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-005"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "6E-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DEC-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-004"
         }
       ]
     },
@@ -60,33 +80,45 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "6E-DEC-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-001"
+          "exercise": "6E-DEC-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "6E-FIX-005"
+        },
+        {
+          "count": 1,
           "exercise": "6E-DEC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DEC-T02"
         }
       ]
     },
     {
       "code": "6E-S3",
       "order": 5,
-      "title": "Appliquer un pourcentage",
+      "title": "Pourcentages",
       "description": "Une nouvelle compétence à découvrir.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "6E-POURC-T01"
         },
         {
+          "count": 2,
+          "exercise": "6E-POURC-T02"
+        },
+        {
           "count": 1,
-          "exercise": "6E-FIX-002"
+          "exercise": "6E-FIX-006"
         }
       ]
     },
@@ -98,12 +130,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "6E-DEC-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "6E-DEC-T02"
+        },
+        {
+          "count": 1,
           "exercise": "6E-POURC-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-POURC-T02"
         },
         {
           "count": 1,
@@ -123,12 +163,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "6E-AIRE-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-003"
+          "exercise": "6E-AIRE-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-002"
         },
         {
           "count": 1,
@@ -144,20 +188,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "6E-DEC-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "6E-DEC-T02"
+        },
+        {
+          "count": 1,
           "exercise": "6E-POURC-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "6E-POURC-T02"
+        },
+        {
+          "count": 1,
           "exercise": "6E-AIRE-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-003"
+          "exercise": "6E-AIRE-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-008"
         }
       ]
     }

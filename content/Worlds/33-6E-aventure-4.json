@@ -6,20 +6,27 @@
     "schoolLevel": "6E",
     "order": 36,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "6E-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : probabilités.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-FIX-022"
+        },
+        {
+          "count": 3,
+          "exercise": "6E-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-021"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "6E-DEC-T01"
+          "count": 2,
+          "exercise": "6E-PRB-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-001"
+          "exercise": "6E-FIX-023"
         },
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-022"
         }
       ]
     },
     {
       "code": "6E-A4-S3",
       "order": 3,
-      "title": "Atelier : Appliquer un pourcentage",
+      "title": "Atelier : Angles et triangles",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "6E-POURC-T01"
+          "count": 2,
+          "exercise": "6E-ANG-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-ANG-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-002"
+          "exercise": "6E-FIX-001"
         }
       ]
     },
@@ -69,25 +88,41 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-PRB-T01"
         },
         {
-          "count": 3,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-FIX-023"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-024"
         }
       ]
     },
     {
       "code": "6E-A4-S5",
       "order": 5,
-      "title": "Atelier : Aire du rectangle",
+      "title": "Atelier : Périmètre du cercle, volumes et durées",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "6E-AIRE-T01"
+          "count": 2,
+          "exercise": "6E-CER-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-CER-T02"
         },
         {
           "count": 1,
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-ANG-T01"
         },
         {
-          "count": 3,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-026"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-PRB-T01"
         },
         {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-FIX-021"
         },
         {
-          "count": 2,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T02"
         }
       ]
     },
@@ -141,24 +200,36 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-PRB-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-001"
+          "exercise": "6E-FIX-022"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-002"
+          "exercise": "6E-ANG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ANG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-CER-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-023"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-025"
         },
         {
           "count": 1,

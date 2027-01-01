@@ -4,7 +4,7 @@
   "curriculumVersion": {
     "code": "FR-MATH-C2C3C4",
     "name": "Programmes de mathématiques – cycles 2, 3 et 4",
-    "officialReference": "À compléter : références des bulletins officiels en vigueur (programmes et repères annuels de progression), à vérifier par un relecteur pédagogique."
+    "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 ; Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 ; Programme de cycle 4, arrêté du 18 février 2026, BOEN n° 10 du 5 mars 2026 (classe de 5e) ; Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classes de 4e et 3e). Correspondance avec les classes à vérifier par un relecteur pédagogique."
   },
   "cycles": [
     { "code": "C2", "name": "Cycle 2 – cycle des apprentissages fondamentaux", "levels": [

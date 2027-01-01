@@ -237,7 +237,10 @@ namespace MathQuiz.ExerciseEngine.Generation
             }
 
             // Compléments plausibles si les distracteurs ne suffisent pas.
-            var offsets = new Rational[] { 1, -1, 2, -2, 10, -10, new Rational(1, 2), 5, -5, 3 };
+            // Pour une fraction, on reste dans la même famille (5/9 → 4/9, 7/9) : 14/9 se repérerait au premier coup d'œil.
+            var offsets = template.AnswerFormat == AnswerFormat.Fraction && !expected.IsInteger
+                ? new[] { -1, 1, -2, 2, 3, 4, 5 }.Select(n => new Rational(n, expected.Denominator)).ToArray()
+                : new Rational[] { 1, -1, 2, -2, 10, -10, new Rational(1, 2), 5, -5, 3 };
             var allowNegative = expected.Sign < 0 || wrongAnswers.Any(w => w.Value.Sign < 0);
             foreach (var offset in offsets)
             {

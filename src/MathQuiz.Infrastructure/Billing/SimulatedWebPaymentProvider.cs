@@ -18,12 +18,15 @@ public sealed class SimulatedWebPaymentProvider(TimeProvider timeProvider) : IWe
     public const string SignatureHeaderName = "X-Simulated-Signature";
     public const string CheckoutPath = "/api/v1/billing/web/simulated/";
 
+    /// <summary>Toutes les formules sont mensuelles.</summary>
+    public const int DurationDays = 30;
+
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly byte[] _secret = RandomNumberGenerator.GetBytes(32);
     private readonly ConcurrentDictionary<string, PendingCheckout> _sessions = new(StringComparer.Ordinal);
 
     /// <summary>Session de paiement en attente (une heure au plus).</summary>
-    public sealed record PendingCheckout(Guid ParentAccountId, WebPlanOptions Plan, string SuccessUrl, string CancelUrl, DateTime ExpiresAtUtc);
+    public sealed record PendingCheckout(Guid ParentAccountId, WebPlanOptions Plan, string SuccessUrl, string CancelUrl, DateTime ExpiresAtUtc, string? ReplacesSubscriptionId = null);
 
     /// <summary>Notification au format du prestataire simulé.</summary>
     public sealed record Notification(string Type, Guid ParentAccountId, string SubscriptionId, string ProductId, string Status, DateTime ExpiresAtUtc);
@@ -34,7 +37,7 @@ public sealed class SimulatedWebPaymentProvider(TimeProvider timeProvider) : IWe
         foreach (var expired in _sessions.Where(s => s.Value.ExpiresAtUtc <= now).Select(s => s.Key).ToList()) _sessions.TryRemove(expired, out _);
 
         var sessionId = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
-        _sessions[sessionId] = new PendingCheckout(request.ParentAccountId, request.Plan, request.SuccessUrl, request.CancelUrl, now.AddHours(1));
+        _sessions[sessionId] = new PendingCheckout(request.ParentAccountId, request.Plan, request.SuccessUrl, request.CancelUrl, now.AddHours(1), request.ReplacesSubscriptionId);
         var origin = new Uri(request.SuccessUrl).GetLeftPart(UriPartial.Authority);
         return Task.FromResult($"{origin}{CheckoutPath}{sessionId}");
     }
@@ -46,10 +49,9 @@ public sealed class SimulatedWebPaymentProvider(TimeProvider timeProvider) : IWe
     public (string Payload, string Signature, string SuccessUrl)? Pay(string sessionId)
     {
         if (FindSession(sessionId) is null || !_sessions.TryRemove(sessionId, out var session)) return null;
-        var days = string.Equals(session.Plan.Code, "yearly", StringComparison.Ordinal) ? 365 : 30;
         var notification = new Notification(
-            "subscription.updated", session.ParentAccountId, $"simweb_{sessionId}", session.Plan.ProductId,
-            nameof(SubscriptionStatus.Active), timeProvider.GetUtcNow().UtcDateTime.AddDays(days));
+            "subscription.updated", session.ParentAccountId, session.ReplacesSubscriptionId ?? $"simweb_{sessionId}", session.Plan.ProductId,
+            nameof(SubscriptionStatus.Active), timeProvider.GetUtcNow().UtcDateTime.AddDays(DurationDays));
         var payload = JsonSerializer.Serialize(notification, Json);
         return (payload, Sign(payload), session.SuccessUrl);
     }
@@ -89,8 +91,4 @@ public sealed class SimulatedWebPaymentProvider(TimeProvider timeProvider) : IWe
     }
 
     public string SignatureHeader => SignatureHeaderName;
-
-    /// <summary>Texte de durée pour la page simulée (« 30 jours »).</summary>
-    public static string DurationLabel(WebPlanOptions plan) =>
-        string.Equals(plan.Code, "yearly", StringComparison.Ordinal) ? "365 jours" : "30 jours";
 }

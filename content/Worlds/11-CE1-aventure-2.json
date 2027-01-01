@@ -6,20 +6,27 @@
     "schoolLevel": "CE1",
     "order": 12,
     "theme": "islands",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CE1-A2-S1",
       "order": 1,
       "title": "Le ponton du départ",
-      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "description": "Première notion de l'aventure : les doubles.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CE1-ADD-T01"
+          "count": 2,
+          "exercise": "CE1-DBL-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-DBL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-009"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE1-ADD-T01"
+          "count": 2,
+          "exercise": "CE1-DBL-T01"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-001"
+          "exercise": "CE1-DBL-T02"
         },
         {
-          "count": 2,
-          "exercise": "CE1-ADD-T01"
+          "count": 1,
+          "exercise": "CE1-FIX-010"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-DBL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-DBL-T02"
         }
       ]
     },
     {
       "code": "CE1-A2-S3",
       "order": 3,
-      "title": "Atelier : Tables de 2 et de 5",
+      "title": "Atelier : Soustractions",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE1-TAB-T01"
+          "count": 2,
+          "exercise": "CE1-SUB-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-SUB-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-002"
+          "exercise": "CE1-FIX-011"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE1-TAB-T01"
+          "count": 1,
+          "exercise": "CE1-SUB-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE1-ADD-T01"
+          "count": 1,
+          "exercise": "CE1-SUB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-012"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-DBL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-DBL-T02"
         }
       ]
     },
     {
       "code": "CE1-A2-S5",
       "order": 5,
-      "title": "Atelier : Le double",
+      "title": "Atelier : La monnaie et l'heure",
       "description": "Encore une notion : prends ton temps.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE1-DBL-T01"
+          "count": 2,
+          "exercise": "CE1-EUR-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE1-EUR-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-003"
+          "exercise": "CE1-FIX-013"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE1-DBL-T01"
+          "count": 1,
+          "exercise": "CE1-EUR-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE1-TAB-T01"
+          "count": 1,
+          "exercise": "CE1-EUR-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-014"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-SUB-T02"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE1-ADD-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CE1-TAB-T01"
-        },
-        {
-          "count": 2,
+          "count": 1,
           "exercise": "CE1-DBL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-DBL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-SUB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-EUR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-EUR-T02"
         }
       ]
     },
@@ -141,24 +200,36 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE1-ADD-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CE1-TAB-T01"
-        },
-        {
-          "count": 2,
+          "count": 1,
           "exercise": "CE1-DBL-T01"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-002"
+          "exercise": "CE1-DBL-T02"
         },
         {
           "count": 1,
-          "exercise": "CE1-FIX-003"
+          "exercise": "CE1-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-SUB-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-EUR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-EUR-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-011"
+        },
+        {
+          "count": 1,
+          "exercise": "CE1-FIX-015"
         }
       ]
     }

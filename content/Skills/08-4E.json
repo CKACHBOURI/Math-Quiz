@@ -1,8 +1,166 @@
-{ "schoolLevel": "4E", "chapters": [
-  { "code": "4E-NC-REL", "name": "Relatifs et puissances", "domain": "NC", "order": 1, "skills": [
-    { "code": "4E-NC-RELMUL", "name": "Multiplier des nombres relatifs", "officialReference": "Cycle 4 – Nombres et calculs (repère 4ème à vérifier)", "prerequisites": [ "5E-NC-RELADD" ] },
-    { "code": "4E-NC-PUISS", "name": "Calculer une puissance d'exposant entier positif", "officialReference": "Cycle 4 – Puissances (repère 4ème à vérifier)", "prerequisites": [ "CE2-NC-TABLES" ] } ] },
-  { "code": "4E-NC-EQ", "name": "Équations", "domain": "NC", "order": 2, "skills": [
-    { "code": "4E-NC-EQ1", "name": "Résoudre une équation du premier degré ax + b = c", "officialReference": "Cycle 4 – Calcul littéral (repère 4ème à vérifier)", "prerequisites": [ "5E-NC-SUBST", "4E-NC-RELMUL" ] } ] },
-  { "code": "4E-EG-PYTH", "name": "Théorème de Pythagore", "domain": "EG", "order": 3, "skills": [
-    { "code": "4E-EG-PYTH", "name": "Calculer la longueur de l'hypoténuse avec le théorème de Pythagore", "officialReference": "Cycle 4 – Espace et géométrie (repère 4ème à vérifier)", "prerequisites": [ "4E-NC-PUISS" ] } ] } ] }
+{
+  "schoolLevel": "4E",
+  "chapters": [
+    {
+      "code": "4E-NC-REL",
+      "name": "Relatifs et puissances",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "4E-NC-RELMUL",
+          "name": "Multiplier et diviser des nombres relatifs",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "5E-NC-RELADD"
+          ]
+        },
+        {
+          "code": "4E-NC-PUISS",
+          "name": "Calculer une puissance d'exposant entier positif",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE2-NC-TABLES"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "4E-NC-EQ",
+      "name": "Équations",
+      "domain": "NC",
+      "order": 2,
+      "skills": [
+        {
+          "code": "4E-NC-EQ1",
+          "name": "Résoudre une équation du premier degré ax + b = c",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "5E-NC-SUBST",
+            "4E-NC-RELMUL"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "4E-EG-PYTH",
+      "name": "Théorème de Pythagore",
+      "domain": "EG",
+      "order": 3,
+      "skills": [
+        {
+          "code": "4E-EG-PYTH",
+          "name": "Calculer une longueur avec le théorème de Pythagore",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "4E-NC-PUISS"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-EQ2",
+      "name": "Équations avec x des deux côtés",
+      "domain": "NC",
+      "order": 4,
+      "skills": [
+        {
+          "code": "4E-NC-EQ2",
+          "name": "Résoudre une équation du premier degré du type ax + b = cx + d",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-FRAMUL",
+      "name": "Multiplier et diviser des fractions",
+      "domain": "NC",
+      "order": 5,
+      "skills": [
+        {
+          "code": "4E-NC-FRAMUL",
+          "name": "Multiplier et diviser des fractions",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-PUIS10",
+      "name": "Puissances de 10 et notation scientifique",
+      "domain": "NC",
+      "order": 6,
+      "skills": [
+        {
+          "code": "4E-NC-PUIS10",
+          "name": "Utiliser les puissances de 10 et la notation scientifique",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-LITT",
+      "name": "Développer et factoriser",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "4E-NC-LITT",
+          "name": "Développer, factoriser et réduire avec la distributivité simple",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-THALES",
+      "name": "Thalès et cosinus",
+      "domain": "EG",
+      "order": 8,
+      "skills": [
+        {
+          "code": "4E-EG-THALES",
+          "name": "Calculer une longueur avec le théorème de Thalès, connaître le cosinus",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-VITESSE",
+      "name": "Proportionnalité et vitesse",
+      "domain": "OGD",
+      "order": 9,
+      "skills": [
+        {
+          "code": "4E-OGD-VITESSE",
+          "name": "Résoudre des problèmes de proportionnalité, de pourcentage et de vitesse",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-STATS",
+      "name": "Statistiques et probabilités",
+      "domain": "OGD",
+      "order": 10,
+      "skills": [
+        {
+          "code": "4E-OGD-STATS",
+          "name": "Calculer une moyenne, une médiane et une probabilité",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "4E-CH-VOLUMES",
+      "name": "Nombres premiers et volumes",
+      "domain": "GM",
+      "order": 11,
+      "skills": [
+        {
+          "code": "4E-GM-VOLUMES",
+          "name": "Décomposer en facteurs premiers, calculer le volume d'une pyramide ou d'un cône",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

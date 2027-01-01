@@ -6,20 +6,27 @@
     "schoolLevel": "4E",
     "order": 38,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "4E-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : proportionnalité et vitesse.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "4E-PUIS-T01"
+          "count": 2,
+          "exercise": "4E-VIT-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-VIT-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-021"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "4E-PUIS-T01"
+          "count": 2,
+          "exercise": "4E-VIT-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-001"
+          "exercise": "4E-VIT-T02"
         },
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-FIX-022"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-VIT-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-VIT-T02"
         }
       ]
     },
     {
       "code": "4E-A4-S3",
       "order": 3,
-      "title": "Atelier : Équation ax + b = c",
+      "title": "Atelier : Statistiques et probabilités",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "4E-EQ-T01"
+          "count": 2,
+          "exercise": "4E-STA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-STA-T02"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-002"
+          "exercise": "4E-FIX-023"
         }
       ]
     },
@@ -69,29 +88,49 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-VIT-T01"
         },
         {
-          "count": 3,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-VIT-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-STA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-STA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-024"
         }
       ]
     },
     {
       "code": "4E-A4-S5",
       "order": 5,
-      "title": "Atelier : Calculer l'hypoténuse",
+      "title": "Atelier : Nombres premiers et volumes",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-FIX-026"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-VOL-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-003"
+          "exercise": "4E-FIX-025"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-027"
         }
       ]
     },
@@ -103,12 +142,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-STA-T01"
         },
         {
-          "count": 3,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-STA-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "4E-VOL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-025"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
+          "count": 1,
+          "exercise": "4E-VIT-T01"
         },
         {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
+          "count": 1,
+          "exercise": "4E-VIT-T02"
         },
         {
-          "count": 2,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-STA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-STA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-VOL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-026"
         }
       ]
     },
@@ -141,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "4E-PUIS-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "4E-EQ-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "4E-PYTH-T01"
+          "count": 1,
+          "exercise": "4E-VIT-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-001"
+          "exercise": "4E-VIT-T02"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-002"
+          "exercise": "4E-STA-T01"
         },
         {
           "count": 1,
-          "exercise": "4E-FIX-003"
+          "exercise": "4E-STA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-VOL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-027"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-023"
+        },
+        {
+          "count": 1,
+          "exercise": "4E-FIX-025"
         }
       ]
     }

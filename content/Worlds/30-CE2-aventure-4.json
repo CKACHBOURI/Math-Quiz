@@ -6,20 +6,27 @@
     "schoolLevel": "CE2",
     "order": 33,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CE2-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : masses et contenances.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CE2-MUL-001"
+          "count": 2,
+          "exercise": "CE2-MAS-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MAS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-019"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CE2-MUL-001"
+          "count": 2,
+          "exercise": "CE2-MAS-T01"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-001"
+          "exercise": "CE2-MAS-T02"
         },
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
+          "count": 1,
+          "exercise": "CE2-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MAS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MAS-T02"
         }
       ]
     },
     {
       "code": "CE2-A4-S3",
       "order": 3,
-      "title": "Atelier : Multiplier par un chiffre",
+      "title": "Atelier : Les fractions",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE2-MUL-T02"
+          "count": 2,
+          "exercise": "CE2-FRA-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-FRA-T02"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-002"
+          "exercise": "CE2-FIX-021"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
+          "count": 1,
+          "exercise": "CE2-MAS-T01"
         },
         {
-          "count": 3,
-          "exercise": "CE2-MUL-T02"
+          "count": 1,
+          "exercise": "CE2-MAS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-022"
         }
       ]
     },
     {
       "code": "CE2-A4-S5",
       "order": 5,
-      "title": "Atelier : Partages équitables",
+      "title": "Atelier : Figures, solides et symétrie",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CE2-PART-T01"
+          "count": 2,
+          "exercise": "CE2-GEO-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-GEO-T02"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-003"
+          "exercise": "CE2-FIX-023"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE2-MUL-T02"
+          "count": 1,
+          "exercise": "CE2-FRA-T01"
         },
         {
-          "count": 3,
-          "exercise": "CE2-PART-T01"
+          "count": 1,
+          "exercise": "CE2-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-024"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
+          "count": 1,
+          "exercise": "CE2-MAS-T01"
         },
         {
-          "count": 2,
-          "exercise": "CE2-MUL-T02"
+          "count": 1,
+          "exercise": "CE2-MAS-T02"
         },
         {
-          "count": 2,
-          "exercise": "CE2-PART-T01"
+          "count": 1,
+          "exercise": "CE2-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T02"
         }
       ]
     },
@@ -141,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CE2-MUL-001"
-        },
-        {
-          "count": 2,
-          "exercise": "CE2-MUL-T02"
-        },
-        {
-          "count": 2,
-          "exercise": "CE2-PART-T01"
+          "count": 1,
+          "exercise": "CE2-MAS-T01"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-001"
+          "exercise": "CE2-MAS-T02"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-002"
+          "exercise": "CE2-FRA-T01"
         },
         {
           "count": 1,
-          "exercise": "CE2-FIX-003"
+          "exercise": "CE2-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-019"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-025"
         }
       ]
     }

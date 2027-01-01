@@ -1,7 +1,154 @@
-{ "schoolLevel": "CE2", "chapters": [
-  { "code": "CE2-NC-MUL", "name": "La multiplication", "domain": "NC", "order": 1, "skills": [
-    { "code": "CE2-NC-TABLES", "name": "Connaître les tables de multiplication de 2 à 10", "officialReference": "Cycle 2 – Calcul mental (repère CE2 à vérifier)", "prerequisites": [ "CE1-NC-TAB25" ] },
-    { "code": "CE2-NC-MUL21", "name": "Multiplier un nombre à deux chiffres par un nombre à un chiffre", "officialReference": "Cycle 2 – Calcul (repère CE2 à vérifier)", "prerequisites": [ "CE2-NC-TABLES" ] },
-    { "code": "CE2-NC-PARTAGE", "name": "Résoudre des problèmes de partage équitable", "officialReference": "Cycle 2 – Résolution de problèmes (repère CE2 à vérifier)", "prerequisites": [ "CE2-NC-TABLES" ] } ] },
-  { "code": "CE2-GM-TEMPS", "name": "Le temps et les durées", "domain": "GM", "order": 2, "skills": [
-    { "code": "CE2-GM-HMIN", "name": "Connaître la relation entre heures et minutes", "officialReference": "Cycle 2 – Grandeurs et mesures (repère CE2 à vérifier)" } ] } ] }
+{
+  "schoolLevel": "CE2",
+  "chapters": [
+    {
+      "code": "CE2-NC-MUL",
+      "name": "La multiplication",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "CE2-NC-TABLES",
+          "name": "Connaître les tables de multiplication de 2 à 10",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE1-NC-TAB25"
+          ]
+        },
+        {
+          "code": "CE2-NC-MUL21",
+          "name": "Multiplier un nombre à deux ou trois chiffres",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE2-NC-TABLES"
+          ]
+        },
+        {
+          "code": "CE2-NC-PARTAGE",
+          "name": "Résoudre des problèmes de partage équitable, utiliser la division",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE2-NC-TABLES"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CE2-GM-TEMPS",
+      "name": "Le temps et les durées",
+      "domain": "GM",
+      "order": 2,
+      "skills": [
+        {
+          "code": "CE2-GM-HMIN",
+          "name": "Convertir des heures en minutes et calculer des durées",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-ADDSUB",
+      "name": "Grandes additions et soustractions",
+      "domain": "NC",
+      "order": 3,
+      "skills": [
+        {
+          "code": "CE2-NC-ADDSUB",
+          "name": "Additionner et soustraire des nombres jusqu'à 10 000",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-NUM10000",
+      "name": "Les nombres jusqu'à 10 000",
+      "domain": "NC",
+      "order": 4,
+      "skills": [
+        {
+          "code": "CE2-NC-NUM10000",
+          "name": "Lire, écrire, décomposer et comparer les nombres jusqu'à 10 000",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-MULTIPLES",
+      "name": "Multiples, × 10 et × 100",
+      "domain": "NC",
+      "order": 5,
+      "skills": [
+        {
+          "code": "CE2-NC-MULTIPLES",
+          "name": "Reconnaître des multiples, multiplier par 10 et par 100",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-PERIM",
+      "name": "Longueurs et périmètre",
+      "domain": "GM",
+      "order": 6,
+      "skills": [
+        {
+          "code": "CE2-GM-PERIM",
+          "name": "Utiliser les unités de longueur et calculer un périmètre",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-PROB",
+      "name": "Problèmes à étapes",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "CE2-NC-PROB",
+          "name": "Résoudre des problèmes en une, deux ou trois étapes",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-MASSE",
+      "name": "Masses et contenances",
+      "domain": "GM",
+      "order": 8,
+      "skills": [
+        {
+          "code": "CE2-GM-MASSE",
+          "name": "Utiliser les unités de masse (g, kg, t) et de contenance (L, dL, cL)",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-FRAC",
+      "name": "Les fractions",
+      "domain": "NC",
+      "order": 9,
+      "skills": [
+        {
+          "code": "CE2-NC-FRAC",
+          "name": "Comparer, additionner et soustraire des fractions inférieures ou égales à 1",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CE2-CH-SYM",
+      "name": "Figures, solides et symétrie",
+      "domain": "EG",
+      "order": 10,
+      "skills": [
+        {
+          "code": "CE2-EG-SYM",
+          "name": "Décrire des figures et des solides, reconnaître un axe de symétrie",
+          "officialReference": "Programme de cycle 2, arrêté du 22 octobre 2024, BOEN n° 41 du 31 octobre 2024 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,1203 @@
-{ "templates": [
-  { "id": "CE2-MUL-001", "accessTier": "Free", "skillCode": "CE2-NC-TABLES", "schoolLevel": "CE2", "title": "Tables de multiplication", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
-    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 2, "max": 10 }, { "name": "b", "min": 2, "max": 10 } ],
-    "solution": "a * b", "answerFormat": "Integer",
-    "distractors": [ { "expression": "a + b", "errorCode": "AddedInsteadOfMultiplied", "feedback": "Attention : il faut multiplier, pas additionner." }, { "expression": "a * b + a", "errorCode": "TableOffByOne" } ],
-    "hint": "Récite la table de {a}.", "explanation": "{a} × {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CE2-MUL-T02", "skillCode": "CE2-NC-MUL21", "schoolLevel": "CE2", "title": "Multiplier par un chiffre", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
-    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 12, "max": 99 }, { "name": "b", "min": 2, "max": 9 } ],
-    "solution": "a * b", "answerFormat": "Integer",
-    "distractors": [ { "expression": "(a - a % 10) * b + a % 10", "errorCode": "MultipliedOnlyTens", "feedback": "N'oublie pas de multiplier aussi les unités." } ],
-    "hint": "Décompose : {=a - a % 10} × {b} puis {=a % 10} × {b}.", "explanation": "{=a - a % 10} × {b} = {=(a - a % 10) * b} et {=a % 10} × {b} = {=(a % 10) * b}, donc {a} × {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CE2-PART-T01", "skillCode": "CE2-NC-PARTAGE", "schoolLevel": "CE2", "title": "Partages équitables", "difficulty": 2, "experiencePoints": 15, "estimatedDurationSeconds": 45,
-    "question": "On partage équitablement {n} billes entre {b} enfants. Combien de billes reçoit chaque enfant ?",
-    "variables": [ { "name": "b", "min": 2, "max": 9 }, { "name": "q", "min": 2, "max": 10 }, { "name": "n", "expression": "b * q" } ],
-    "solution": "q", "answerFormat": "Integer", "unit": "billes",
-    "distractors": [ { "expression": "n - b", "errorCode": "SubtractedInsteadOfShared", "feedback": "On partage entre {b} enfants : cherche combien de fois {b} dans {n}." } ],
-    "hint": "Cherche le nombre qui, multiplié par {b}, donne {n}.", "explanation": "{b} × {answer} = {n}, donc chaque enfant reçoit {answer} billes.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "CE2-MUL-001",
+      "accessTier": "Free",
+      "skillCode": "CE2-NC-TABLES",
+      "schoolLevel": "CE2",
+      "title": "Tables de multiplication",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Il faut multiplier, pas additionner."
+        },
+        {
+          "expression": "a * b + a",
+          "feedback": "Tu as compté une fois de trop."
+        },
+        {
+          "expression": "a * b - a",
+          "feedback": "Tu as oublié une fois."
+        }
+      ],
+      "hint": "Récite la table de {a}.",
+      "explanation": "{a} × {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MUL-T03",
+      "skillCode": "CE2-NC-TABLES",
+      "schoolLevel": "CE2",
+      "title": "Tables de multiplication",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre complète : {a} × … = {p} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "p",
+          "expression": "a*b"
+        }
+      ],
+      "solution": "b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "p - a",
+          "feedback": "Cherche dans la table de {a}."
+        },
+        {
+          "expression": "b + 1",
+          "feedback": "Presque ! Vérifie dans la table."
+        },
+        {
+          "expression": "b - 1",
+          "feedback": "Presque ! Vérifie dans la table."
+        }
+      ],
+      "hint": "Récite la table de {a} jusqu'à {p}.",
+      "explanation": "{a} × {answer} = {p}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MUL-T02",
+      "skillCode": "CE2-NC-MUL21",
+      "schoolLevel": "CE2",
+      "title": "Multiplier un grand nombre",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "{a} × {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 99
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a % 10 != 0"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a - a % 10) * b + a % 10",
+          "feedback": "Il faut multiplier aussi les unités."
+        },
+        {
+          "expression": "a * b + b",
+          "feedback": "Tu as compté une fois de trop."
+        },
+        {
+          "expression": "a * b - 10",
+          "feedback": "As-tu oublié une retenue ?"
+        }
+      ],
+      "hint": "Multiplie les dizaines, puis les unités, puis ajoute.",
+      "explanation": "{=a - a % 10} × {b} + {=a % 10} × {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MUL-T04",
+      "skillCode": "CE2-NC-MUL21",
+      "schoolLevel": "CE2",
+      "title": "Multiplier un grand nombre",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × {d} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "d",
+          "expression": "10*k"
+        }
+      ],
+      "solution": "a * d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * k",
+          "feedback": "{d}, ce sont des dizaines."
+        },
+        {
+          "expression": "a * d * 10",
+          "feedback": "Un zéro de trop !"
+        },
+        {
+          "expression": "a + d",
+          "feedback": "Le signe × veut dire « fois »."
+        }
+      ],
+      "hint": "Calcule {a} × {k}, puis pense aux dizaines.",
+      "explanation": "{a} × {k} = {=a * k}, donc {a} × {d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-PART-T01",
+      "skillCode": "CE2-NC-PARTAGE",
+      "schoolLevel": "CE2",
+      "title": "Partages équitables",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "On partage équitablement {n} billes entre {b} enfants. Combien de billes reçoit chaque enfant ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "q",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "n",
+          "expression": "b*q"
+        }
+      ],
+      "solution": "q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - b",
+          "feedback": "Partager, ce n'est pas enlever."
+        },
+        {
+          "expression": "q + 1",
+          "feedback": "Vérifie avec une multiplication."
+        },
+        {
+          "expression": "n + b",
+          "feedback": "Chacun reçoit moins que le total."
+        }
+      ],
+      "hint": "Cherche dans la table de {b}.",
+      "explanation": "{b} × {answer} = {n}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-PART-T02",
+      "skillCode": "CE2-NC-PARTAGE",
+      "schoolLevel": "CE2",
+      "title": "Partages équitables",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{n} ÷ {b} = ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "q",
+          "min": 3,
+          "max": 10
+        },
+        {
+          "name": "n",
+          "expression": "b*q"
+        }
+      ],
+      "solution": "q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - b",
+          "feedback": "Le signe ÷ veut dire partager."
+        },
+        {
+          "expression": "q + 1",
+          "feedback": "Vérifie avec une multiplication."
+        },
+        {
+          "expression": "q - 1",
+          "feedback": "Vérifie avec une multiplication."
+        }
+      ],
+      "hint": "Combien de fois {b} dans {n} ?",
+      "explanation": "{b} × {answer} = {n}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-HEU-T01",
+      "skillCode": "CE2-GM-HMIN",
+      "schoolLevel": "CE2",
+      "title": "Heures et minutes",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien de minutes y a-t-il dans {h} h {m} min ?",
+      "variables": [
+        {
+          "name": "h",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "m",
+          "min": 5,
+          "max": 55,
+          "step": 5
+        }
+      ],
+      "solution": "60 * h + m",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * h + m",
+          "feedback": "Une heure dure 60 minutes, pas 100."
+        },
+        {
+          "expression": "60 * h",
+          "feedback": "N'oublie pas les {m} minutes."
+        },
+        {
+          "expression": "h + m",
+          "feedback": "Une heure dure 60 minutes."
+        }
+      ],
+      "hint": "1 h = 60 min.",
+      "explanation": "{h} × 60 + {m} = {answer} minutes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-HEU-T02",
+      "skillCode": "CE2-GM-HMIN",
+      "schoolLevel": "CE2",
+      "title": "Heures et minutes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un film commence à {h} h {m} et finit à {h} h {f}. Combien de minutes dure-t-il ?",
+      "variables": [
+        {
+          "name": "h",
+          "min": 14,
+          "max": 20
+        },
+        {
+          "name": "m",
+          "min": 5,
+          "max": 20,
+          "step": 5
+        },
+        {
+          "name": "d",
+          "min": 15,
+          "max": 30,
+          "step": 5
+        },
+        {
+          "name": "f",
+          "expression": "m+d"
+        }
+      ],
+      "constraints": [
+        "m >= 10"
+      ],
+      "solution": "d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "f",
+          "feedback": "C'est la minute de la fin."
+        },
+        {
+          "expression": "m + f",
+          "feedback": "Cherche l'écart entre le début et la fin."
+        },
+        {
+          "expression": "d + 5",
+          "feedback": "Presque ! Recompte de 5 en 5."
+        }
+      ],
+      "hint": "Avance de 5 en 5 à partir de {m}.",
+      "explanation": "{f} − {m} = {answer} minutes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-ADD-T01",
+      "skillCode": "CE2-NC-ADDSUB",
+      "schoolLevel": "CE2",
+      "title": "Grandes additions et soustractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1100,
+          "max": 6900
+        },
+        {
+          "name": "b",
+          "min": 120,
+          "max": 990
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 100",
+          "feedback": "As-tu oublié une retenue ?"
+        },
+        {
+          "expression": "a + b + 10",
+          "feedback": "Vérifie les dizaines."
+        },
+        {
+          "expression": "a + b + 100",
+          "feedback": "Vérifie les centaines."
+        }
+      ],
+      "hint": "Aligne bien les unités sous les unités.",
+      "explanation": "{a} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-SUB-T01",
+      "skillCode": "CE2-NC-ADDSUB",
+      "schoolLevel": "CE2",
+      "title": "Grandes additions et soustractions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "{a} − {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1200,
+          "max": 8900
+        },
+        {
+          "name": "b",
+          "min": 110,
+          "max": 790
+        }
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - b + 100",
+          "feedback": "Attention à la retenue."
+        },
+        {
+          "expression": "a - b - 10",
+          "feedback": "Vérifie les dizaines."
+        },
+        {
+          "expression": "a + b",
+          "feedback": "Le signe − veut dire enlever."
+        }
+      ],
+      "hint": "Aligne bien les unités sous les unités.",
+      "explanation": "{a} − {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-NUM-T01",
+      "skillCode": "CE2-NC-NUM10000",
+      "schoolLevel": "CE2",
+      "title": "Les nombres jusqu'à 10 000",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est égal à {m} × 1 000 + {c} × 100 + {u} ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "c",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "u",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "m != c"
+      ],
+      "solution": "1000 * m + 100 * c + u",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "1000 * m + 100 * c + 10 * u",
+          "feedback": "{u}, ce sont des unités."
+        },
+        {
+          "expression": "100 * m + 10 * c + u",
+          "feedback": "{m}, ce sont des milliers."
+        },
+        {
+          "expression": "1000 * c + 100 * m + u",
+          "feedback": "Tu as échangé les milliers et les centaines."
+        }
+      ],
+      "hint": "Écris les milliers, les centaines, les dizaines, les unités.",
+      "explanation": "{=1000 * m} + {=100 * c} + {u} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-NUM-T02",
+      "skillCode": "CE2-NC-NUM10000",
+      "schoolLevel": "CE2",
+      "title": "Les nombres jusqu'à 10 000",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans {n}, combien y a-t-il de centaines en tout ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "c",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "d",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "u",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "n",
+          "expression": "1000*m+100*c+10*d+u"
+        }
+      ],
+      "constraints": [
+        "m != c"
+      ],
+      "solution": "10 * m + c",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c",
+          "feedback": "C'est le chiffre des centaines. Un millier contient aussi 10 centaines."
+        },
+        {
+          "expression": "100 * m + 10 * c + d",
+          "feedback": "C'est le nombre de dizaines."
+        },
+        {
+          "expression": "m",
+          "feedback": "Ce sont les milliers."
+        }
+      ],
+      "hint": "Un millier, c'est 10 centaines.",
+      "explanation": "{n} contient {answer} centaines.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-X10-T01",
+      "skillCode": "CE2-NC-MULTIPLES",
+      "schoolLevel": "CE2",
+      "title": "Multiples, × 10 et × 100",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × 100 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 99
+        }
+      ],
+      "solution": "100 * a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * a",
+          "feedback": "C'est le résultat de {a} × 10."
+        },
+        {
+          "expression": "1000 * a",
+          "feedback": "Un zéro de trop !"
+        },
+        {
+          "expression": "a + 100",
+          "feedback": "Le signe × veut dire « fois »."
+        }
+      ],
+      "hint": "Chaque unité devient une centaine.",
+      "explanation": "{a} × 100 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-X10-T02",
+      "skillCode": "CE2-NC-MULTIPLES",
+      "schoolLevel": "CE2",
+      "title": "Multiples, × 10 et × 100",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est un multiple de {k} ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 6,
+          "max": 9
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 9
+        }
+      ],
+      "solution": "k * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "k * n + 1",
+          "feedback": "Cherche dans la table de {k}."
+        },
+        {
+          "expression": "k * n - 1",
+          "feedback": "Cherche dans la table de {k}."
+        },
+        {
+          "expression": "k * n + 2",
+          "feedback": "Cherche dans la table de {k}."
+        }
+      ],
+      "hint": "Les multiples de {k} sont dans la table de {k}.",
+      "explanation": "{k} × {n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-LON-T01",
+      "skillCode": "CE2-GM-PERIM",
+      "schoolLevel": "CE2",
+      "title": "Longueurs et périmètre",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de millimètres y a-t-il dans {c} cm {m} mm ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 2,
+          "max": 15
+        },
+        {
+          "name": "m",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "solution": "10 * c + m",
+      "answerFormat": "Integer",
+      "unit": "mm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * c + m",
+          "feedback": "1 cm vaut 10 mm."
+        },
+        {
+          "expression": "c + m",
+          "feedback": "1 cm vaut 10 mm."
+        },
+        {
+          "expression": "10 * c",
+          "feedback": "N'oublie pas les {m} mm."
+        }
+      ],
+      "hint": "1 cm = 10 mm.",
+      "explanation": "{=10 * c} + {m} = {answer} mm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-LON-T02",
+      "skillCode": "CE2-GM-PERIM",
+      "schoolLevel": "CE2",
+      "title": "Longueurs et périmètre",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un triangle a des côtés de {a} cm, {b} cm et {c} cm. Quel est son périmètre ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 5,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 5,
+          "max": 9
+        },
+        {
+          "name": "c",
+          "min": 4,
+          "max": 9
+        }
+      ],
+      "solution": "a + b + c",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Il y a 3 côtés."
+        },
+        {
+          "expression": "a + b + 2 * c",
+          "feedback": "Un côté est compté deux fois."
+        },
+        {
+          "expression": "a + b + c + 1",
+          "feedback": "Vérifie ton addition."
+        }
+      ],
+      "hint": "Le périmètre est la longueur du tour.",
+      "explanation": "{a} + {b} + {c} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-PRB-T01",
+      "skillCode": "CE2-NC-PROB",
+      "schoolLevel": "CE2",
+      "title": "Problèmes à étapes",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un cinéma vend {a} places à {p} € et reçoit aussi {b} € pour le pop-corn. Combien reçoit-il en tout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 6,
+          "max": 20
+        },
+        {
+          "name": "p",
+          "min": 5,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 15,
+          "max": 60
+        }
+      ],
+      "constraints": [
+        "a * p > b"
+      ],
+      "solution": "a * p + b",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + p + b",
+          "feedback": "Chaque place coûte {p} € : il faut multiplier."
+        },
+        {
+          "expression": "a * p",
+          "feedback": "N'oublie pas le pop-corn."
+        },
+        {
+          "expression": "a * p - b",
+          "feedback": "Il reçoit cet argent : il faut l'ajouter."
+        }
+      ],
+      "hint": "Calcule d'abord le prix de toutes les places.",
+      "explanation": "{a} × {p} + {b} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-PRB-T02",
+      "skillCode": "CE2-NC-PROB",
+      "schoolLevel": "CE2",
+      "title": "Problèmes à étapes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Nina a {a} timbres. Paul en a {k} fois plus. Combien de timbres a Paul ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 40
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "solution": "a * k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + k",
+          "feedback": "« {k} fois plus » : il faut multiplier."
+        },
+        {
+          "expression": "a * (k + 1)",
+          "feedback": "Cela ferait une fois de trop."
+        },
+        {
+          "expression": "a * k - a",
+          "feedback": "Il manque une fois."
+        }
+      ],
+      "hint": "« {k} fois plus » : on multiplie.",
+      "explanation": "{a} × {k} = {answer} timbres.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MAS-T01",
+      "skillCode": "CE2-GM-MASSE",
+      "schoolLevel": "CE2",
+      "title": "Masses et contenances",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de grammes y a-t-il dans {k} kg {g} g ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "g",
+          "min": 50,
+          "max": 900,
+          "step": 50
+        }
+      ],
+      "solution": "1000 * k + g",
+      "answerFormat": "Integer",
+      "unit": "g",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * k + g",
+          "feedback": "1 kg vaut 1 000 g."
+        },
+        {
+          "expression": "k + g",
+          "feedback": "1 kg vaut 1 000 g."
+        },
+        {
+          "expression": "1000 * k",
+          "feedback": "N'oublie pas les {g} g."
+        }
+      ],
+      "hint": "1 kg = 1 000 g.",
+      "explanation": "{=1000 * k} + {g} = {answer} g.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-MAS-T02",
+      "skillCode": "CE2-GM-MASSE",
+      "schoolLevel": "CE2",
+      "title": "Masses et contenances",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de centilitres y a-t-il dans {l} L ?",
+      "variables": [
+        {
+          "name": "l",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "100 * l",
+      "answerFormat": "Integer",
+      "unit": "cL",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * l",
+          "feedback": "Ce sont des décilitres."
+        },
+        {
+          "expression": "1000 * l",
+          "feedback": "1 L vaut 100 cL."
+        },
+        {
+          "expression": "100 + l",
+          "feedback": "1 L vaut 100 cL."
+        }
+      ],
+      "hint": "1 L = 100 cL.",
+      "explanation": "{l} × 100 = {answer} cL.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-FRA-T01",
+      "skillCode": "CE2-NC-FRAC",
+      "schoolLevel": "CE2",
+      "title": "Les fractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien font {a}/{d} + {b}/{d} ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "a + b < d - 1",
+        "gcd(a + b, d) == 1",
+        "gcd(a + b + 1, d) == 1",
+        "gcd(a + b - 1, d) == 1",
+        "a + b > 2"
+      ],
+      "solution": "(a + b) / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (2 * d)",
+          "feedback": "On garde le même dénominateur."
+        },
+        {
+          "expression": "(a + b - 1) / d",
+          "feedback": "Recompte les parts."
+        },
+        {
+          "expression": "(a + b + 1) / d",
+          "feedback": "Recompte les parts."
+        }
+      ],
+      "hint": "Ajoute les numérateurs, garde le dénominateur.",
+      "explanation": "{a} + {b} = {=a + b}, donc {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-FRA-T02",
+      "skillCode": "CE2-NC-FRAC",
+      "schoolLevel": "CE2",
+      "title": "Les fractions",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien font 1 − {a}/{d} ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a < d - 2",
+        "gcd(a, d) == 1",
+        "gcd(d - a - 1, d) == 1",
+        "gcd(d - a + 1, d) == 1",
+        "a > 1"
+      ],
+      "solution": "(d - a) / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a / d",
+          "feedback": "C'est ce qu'on enlève."
+        },
+        {
+          "expression": "(d - a - 1) / d",
+          "feedback": "1 est égal à {d}/{d}."
+        },
+        {
+          "expression": "(d - a + 1) / d",
+          "feedback": "1 est égal à {d}/{d}."
+        },
+        {
+          "expression": "(d - a - 2) / d",
+          "feedback": "1 est égal à {d}/{d}."
+        }
+      ],
+      "hint": "1 est égal à {d}/{d}.",
+      "explanation": "{d}/{d} − {a}/{d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-GEO-T01",
+      "skillCode": "CE2-EG-SYM",
+      "schoolLevel": "CE2",
+      "title": "Figures, solides et symétrie",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un losange a des côtés de {c} cm. Quel est son périmètre ?",
+      "variables": [
+        {
+          "name": "c",
+          "min": 3,
+          "max": 20
+        }
+      ],
+      "solution": "4 * c",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * c",
+          "feedback": "Un losange a 4 côtés égaux."
+        },
+        {
+          "expression": "3 * c",
+          "feedback": "Un losange a 4 côtés égaux."
+        },
+        {
+          "expression": "c + 4",
+          "feedback": "Il faut ajouter les 4 côtés."
+        }
+      ],
+      "hint": "Un losange a 4 côtés de même longueur.",
+      "explanation": "4 × {c} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE2-GEO-T02",
+      "skillCode": "CE2-EG-SYM",
+      "schoolLevel": "CE2",
+      "title": "Figures, solides et symétrie",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un cercle a un rayon de {r} cm. Combien mesure son diamètre ?",
+      "variables": [
+        {
+          "name": "r",
+          "min": 2,
+          "max": 25
+        }
+      ],
+      "solution": "2 * r",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "r",
+          "feedback": "C'est le rayon."
+        },
+        {
+          "expression": "r + 2",
+          "feedback": "Le diamètre est le double du rayon."
+        },
+        {
+          "expression": "4 * r",
+          "feedback": "Le diamètre est le double du rayon."
+        }
+      ],
+      "hint": "Le diamètre traverse tout le cercle en passant par le centre.",
+      "explanation": "2 × {r} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

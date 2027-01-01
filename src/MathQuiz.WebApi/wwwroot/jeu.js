@@ -2,9 +2,12 @@
 
 // Prototype web du parcours en stages. Toute la logique (questions, essais, étoiles, verrous) est décidée par le serveur.
 // Les jetons sont gardés en sessionStorage : ils disparaissent à la fermeture de l'onglet.
-const api = "/api/v1";
+const api = `${document.querySelector('meta[name="mathquiz-server"]')?.content ?? ""}/api/v1`;
+// Application Android (Capacitor, ADR-0026) : pas de vente ici tant que l'achat Google Play n'est pas branché.
+const inApp = Boolean(window.Capacitor?.isNativePlatform?.());
+document.documentElement.classList.toggle("in-app", inApp);
 const $ = (id) => document.getElementById(id);
-const views = ["view-auth", "view-children", "view-map", "view-stage", "view-play", "view-result", "view-parent"];
+const views = ["view-auth", "view-children", "view-map", "view-stage", "view-play", "view-result", "view-ad", "view-parent"];
 const avatars = { renard: "🦊", hibou: "🦉", tortue: "🐢", dragon: "🐉", invite: "🐧" };
 const documentsVersion = "2026-12";
 
@@ -22,7 +25,7 @@ let lastStageCode = null;
 let lastCompletion = null; // bilan de la dernière partie : fait sauter l'avatar au retour sur la carte
 
 // La fenêtre d'étape, la partie et le bilan s'ouvrent en popup par-dessus la carte, qui reste visible derrière (et inerte).
-const popups = ["view-stage", "view-play", "view-result", "view-parent"];
+const popups = ["view-stage", "view-play", "view-result", "view-ad", "view-parent"];
 
 function show(view) {
   const popup = popups.includes(view);
@@ -34,7 +37,7 @@ function show(view) {
   // Les popups prennent le style du décor de l'aventure jouée (île, océan…).
   if (popup) document.body.dataset.decor = currentDecor; else delete document.body.dataset.decor;
   $("hud").hidden = !tokens && !guest;
-  $("logout").textContent = guest ? "Quitter le mode invité" : "Se déconnecter";
+  $("logout").textContent = guest ? "Quitter" : "Se déconnecter";
   $("change-child").hidden = Boolean(guest);
 }
 
@@ -48,18 +51,18 @@ async function call(path, { method = "GET", body, auth = true, retry = true } = 
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth && tokens) headers.Authorization = `Bearer ${tokens.accessToken}`;
   if (auth && guest) headers["X-Guest-Session"] = guest.token;
-  const response = await fetch(`${api}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  const response = await fetch(`${api}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+    .catch(() => { throw new Error("Connexion impossible. Vérifie Internet."); });
   if (response.status === 401 && auth && guest) {
     // Session invité effacée (inactivité, redémarrage du serveur) : retour à l'accueil, où la sauvegarde permet de reprendre.
     endGuest(false);
-    setMessage("auth-message", readGuestSave()
-      ? "La partie invité s'est arrêtée. « Reprendre ma partie » te ramène à ton étape."
-      : "La partie invité a expiré. Choisis ta classe pour rejouer.", true);
+    setMessage("auth-message", readGuestSave() ? "" : "La partie a expiré.", true);
   }
   if (response.status === 401 && auth && retry && tokens && await refresh()) return call(path, { method, body, auth, retry: false });
   if (!response.ok) {
     let detail = response.statusText;
     try { const p = await response.json(); detail = p.detail || p.title || detail; } catch { /* corps non JSON */ }
+    if (response.status === 429) detail = "Attends une minute, puis réessaie.";
     const error = new Error(detail);
     error.status = response.status;
     throw error;
@@ -98,7 +101,7 @@ async function login(event) {
     await openChildren();
   } catch (e) {
     setMessage("auth-message", e.status === 401
-      ? "Connexion impossible : identifiants incorrects, e-mail pas encore confirmé, ou compte bloqué quelques minutes."
+      ? "E-mail ou mot de passe incorrect, ou e-mail pas encore confirmé."
       : e.message, true);
   }
 }
@@ -106,12 +109,12 @@ async function login(event) {
 async function register() {
   if ($("consents").hidden) {
     $("consents").hidden = false;
-    setMessage("auth-message", "Coche la case ci-dessus puis clique de nouveau sur « Créer un compte ».");
+    $("password-rule").hidden = false;
     return;
   }
 
   if (!$("c-all").checked) {
-    setMessage("auth-message", "La case doit être cochée pour créer le compte.", true);
+    setMessage("auth-message", "Cochez la case pour créer le compte.", true);
     return;
   }
 
@@ -124,8 +127,7 @@ async function register() {
         documentsVersion,
       },
     });
-    setMessage("auth-message", "Compte demandé. Ouvre le lien de confirmation reçu par e-mail (en développement : dossier dev-mail), puis connecte-toi. "
-      + "Avec le profil « sans confirmation d'e-mail », tu peux te connecter tout de suite.");
+    setMessage("auth-message", "Ouvrez le lien de confirmation reçu par e-mail, puis connectez-vous.");
   } catch (e) {
     setMessage("auth-message", e.message, true);
   }
@@ -181,11 +183,6 @@ function updateGuestBox() {
   const resume = Boolean(saved) && $("guest-level").value === saved.schoolLevel;
   $("guest-button").textContent = resume ? "Reprendre ma partie" : "Jouer en invité";
   $("guest-forget").hidden = !saved;
-  $("guest-saved").hidden = !saved;
-  if (saved) {
-    const level = [...$("guest-level").options].find((o) => o.value === saved.schoolLevel)?.text || saved.schoolLevel;
-    $("guest-saved").textContent = `Partie sauvegardée sur cet appareil : ${level}.`;
-  }
 }
 
 async function startGuest() {
@@ -202,7 +199,7 @@ async function startGuest() {
     await openMap(null, { whole: true });
     storeGuestSave(); // nouvelle sauvegarde (la précédente a été reprise, ou une autre classe a été choisie)
   } catch (e) {
-    setMessage("auth-message", `Mode invité indisponible : ${e.message}`, true);
+    setMessage("auth-message", e.message, true);
   }
 }
 
@@ -219,19 +216,30 @@ function endGuest(notifyServer) {
   show("view-auth");
 }
 
+let levelsRetry = 0;
+
 async function loadGuestLevels() {
   try {
     const levels = await call("/school-levels", { auth: false });
     $("guest-level").replaceChildren(...levels.map((l) => new Option(l.name, l.code)));
     const saved = readGuestSave();
     if (saved && levels.some((l) => l.code === saved.schoolLevel)) $("guest-level").value = saved.schoolLevel;
+    $("guest-button").disabled = false;
+    if (levelsRetry) setMessage("auth-message", "");
+    levelsRetry = 0;
     updateGuestBox();
-  } catch {
+  } catch (e) {
+    // Serveur injoignable (téléphone sans Internet…) : on le dit, et on réessaie tout seul.
     $("guest-button").disabled = true;
+    setMessage("auth-message", e.message, true);
+    clearTimeout(levelsRetry);
+    levelsRetry = setTimeout(loadGuestLevels, 5000);
   }
 }
 
 // ----- Profils enfants -----
+
+const planNames = { Free: "Gratuit", Solo: "Solo", Family: "Famille" };
 
 async function openChildren() {
   show("view-children");
@@ -255,11 +263,12 @@ async function openChildren() {
     return b;
   }));
   $("new-child").open = children.length === 0 || (Boolean(saved) && account.childProfileCount < account.maxChildProfiles);
-  $("plan").textContent = `Offre ${account.plan === "Premium" ? "Premium : tous les stages sont ouverts" : "gratuite : la première aventure de chaque classe est ouverte en entier"} · ${account.childProfileCount}/${account.maxChildProfiles} profils.`;
-  $("simulate-purchase").hidden = account.plan === "Premium";
-  // Juste après l'inscription (et tant que le compte est gratuit) : choix de l'offre, Gratuit restant le choix par défaut.
-  $("plan-offer").hidden = account.plan === "Premium";
-  if (account.plan !== "Premium") renderWebPlans("children");
+  $("plan").textContent = `${planNames[account.plan]} · ${account.childProfileCount}/${account.maxChildProfiles} profil${account.maxChildProfiles > 1 ? "s" : ""}`;
+  $("simulate-purchase").hidden = account.plan !== "Free";
+  // Compte gratuit : les deux formules. Solo pris sur le site : passage à Famille (une formule de boutique se change là-bas).
+  const canUpgrade = account.plan === "Solo" && account.subscription?.store === "Web";
+  $("plan-offer").hidden = inApp || (account.plan !== "Free" && !canUpgrade);
+  if (!$("plan-offer").hidden) renderWebPlans("children", canUpgrade ? account.maxChildProfiles : 0);
 }
 
 /** Case « Reprendre la partie invité » : visible avec une sauvegarde, utilisable seulement pour la même classe. */
@@ -292,8 +301,8 @@ async function updateImportBox() {
   const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
   const summary = `${plural(preview.stages, "étape")}, ${plural(preview.stars, "étoile")}, ${preview.totalExperience} XP`;
   $("child-import-text").textContent = sameLevel
-    ? `Reprendre la partie invité trouvée sur cet appareil (${level} : ${summary}). Sans cette case, le profil commence au début.`
-    : `Une partie invité en ${level} est sauvegardée sur cet appareil (${summary}) : choisis cette classe pour pouvoir la reprendre.`;
+    ? `Reprendre la partie invité (${summary})`
+    : `Partie invité à reprendre en ${level} (${summary})`;
 }
 
 async function createChild(event) {
@@ -310,8 +319,7 @@ async function createChild(event) {
         const imported = await call(`/children/${c.id}/guest-progress`, { method: "POST", body: { save: saved.save } });
         c.totalExperience = imported.totalExperience;
         forgetGuestSave(); // reprise faite une fois pour toutes : la sauvegarde invité n'est plus utile
-        alertAfterMap = `Partie invité reprise : ${imported.stagesImported} étape${imported.stagesImported > 1 ? "s" : ""}, `
-          + `${imported.starsImported} étoile${imported.starsImported > 1 ? "s" : ""} et ${imported.totalExperience} XP.`;
+        alertAfterMap = `Partie reprise : ${imported.starsImported} étoile${imported.starsImported > 1 ? "s" : ""}.`;
       } catch (e) {
         alertAfterMap = `La partie invité n'a pas pu être reprise : ${e.message}`;
       }
@@ -328,9 +336,9 @@ let alertAfterMap = null;
 async function simulatePurchase() {
   try {
     const tx = `web-${Date.now()}`;
-    await call("/subscription/purchases", { method: "POST", body: { store: "GooglePlay", productId: "mathquiz.premium.monthly", purchaseToken: `sim:${tx}:30` } });
+    await call("/subscription/purchases", { method: "POST", body: { store: "GooglePlay", productId: "mathquiz.family.monthly", purchaseToken: `sim:${tx}:30` } });
     await openChildren();
-    setMessage("children-message", "Abonnement simulé actif pour 30 jours (environnement de développement uniquement).");
+    setMessage("children-message", "Abonnement simulé actif.");
   } catch (e) {
     setMessage("children-message", `Simulation indisponible : ${e.message}`, true);
   }
@@ -374,9 +382,7 @@ async function openMap(result = null, { openNext = false, whole = false } = {}) 
   const worlds = await call(`${playerPath()}/worlds`);
   if (child !== profile) return;
   const own = worlds.filter(w => w.schoolLevel === profile.schoolLevel);
-  if (!own.length) setMessage("map-message", "Aucun parcours disponible pour cette classe. Recharge le profil.");
-  else if (guest) setMessage("map-message", "Mode invité : toute la première aventure est ouverte. Ta progression est gardée sur cet appareil seulement ; "
-    + "un parent peut créer un compte pour la retrouver partout.");
+  if (!own.length) setMessage("map-message", "Aucune aventure pour cette classe.");
   mapWorlds = own;
   const current = currentAdventure(own);
   const currentIndex = Math.max(0, own.findIndex((w) => w.code === current));
@@ -554,23 +560,29 @@ function renderWorld(w, result, adventure = 0, isCurrent = false) {
   badge.className = "badge";
   badge.textContent = w.schoolLevel; // la classe seulement : les étoiles sont déjà dans les médailles
   header.append(title, renderHero(), renderScores(w), badge);
-  const description = document.createElement("p");
-  description.textContent = w.description || "";
-  const path = document.createElement("div");
-  path.className = "path";
-  path.append(...w.stages.map(renderStage));
   const frame = document.createElement("div");
   frame.className = `island-scroll${w.locked ? " whole" : ""}`; // aventure fermée : la carte entière, sans défilement
   frame.append(renderIsland(w, result, adventure, isCurrent));
-  article.append(header, description, frame, path);
+  article.append(header, frame);
   return article;
 }
 
 // ----- Île et compagnon (repris du client Unity) -----
 
 // Position des repères d'étape sur l'image de l'île, en % de sa largeur et de sa hauteur.
-const pinX = [23, 34, 45, 55, 65, 54, 72, 82];
-const pinY = [73, 68, 64, 59, 52, 40, 37, 27];
+const defaultPins = { x: [23, 34, 45, 55, 65, 54, 72, 82], y: [73, 68, 64, 59, 52, 40, 37, 27] };
+// Positions propres à un décor, quand le chemin de son image peinte ne passe pas par les positions communes
+// (docs/Specifications/Decors-aventures.md). Exemple : ocean: { x: [8 valeurs], y: [8 valeurs] }.
+const decorPins = {
+  island: { x: [17.3, 28.7, 40, 50.8, 71.2, 59.2, 73.6, 87.9], y: [73.9, 69.9, 66.1, 61.8, 52.1, 39.3, 35.6, 29.2] },
+  ocean: { x: [19.9, 31.4, 42.9, 53.8, 64.9, 55.9, 73.4, 82.8], y: [72.7, 65.9, 60.7, 54.4, 49.2, 38, 37.2, 28.1] },
+  mountain: { x: [17.9, 28.8, 38.2, 64.2, 46.9, 59.4, 70.3, 83], y: [85.9, 69.7, 59.5, 51.6, 41.7, 33.7, 25.4, 15.2] },
+  desert: { x: [17.8, 33.6, 50.7, 69.2, 56.2, 67, 76.9, 85.9], y: [81.2, 67.8, 59.7, 51, 42.9, 34.9, 28.3, 21.8] },
+  glacier: { x: [27.2, 59.6, 76.3, 56.1, 39.2, 55, 71.1, 85.3], y: [78.9, 72.3, 60, 51.9, 42.9, 33.2, 27.6, 22.8] },
+  // Monuments : repères sur le chemin, à côté des panneaux, pour laisser lire le nom des villes.
+  monuments: { x: [37.4, 60.7, 92, 68.9, 31.4, 53, 72.9, 94], y: [81.6, 73.1, 57.2, 48.4, 46.5, 30.6, 25.8, 18.7] },
+};
+const pinsOf = (decor) => decorPins[decor] ?? defaultPins;
 // Planche 2 × 2 des compagnons : renard, hibou / tortue, dragon.
 const avatarTiles = { renard: "0% 0%", hibou: "100% 0%", tortue: "0% 100%", dragon: "100% 100%" };
 
@@ -624,15 +636,13 @@ function renderHero() {
   const sprite = document.createElement("div");
   sprite.className = "hero-sprite";
   paintAvatar(sprite, child?.avatarCode);
-  const name = document.createElement("div");
-  name.className = "hero-name";
-  name.textContent = child?.displayName || "";
-  hero.append(sprite, name);
+  hero.append(sprite);
   return hero;
 }
 
-// Décor de chaque aventure de la classe, dans l'ordre : l'île, l'océan, la montagne (vers le sommet), le désert (vers le puits).
-const decors = ["island", "ocean", "mountain", "desert"];
+// Décor de chaque aventure de la classe, dans l'ordre : l'île, l'océan, la montagne (vers le sommet), le désert (vers le puits),
+// le glacier (vers la grotte), les monuments du monde (vers la porte de lumière).
+const decors = ["island", "ocean", "mountain", "desert", "glacier", "monuments"];
 const stageDecor = {}; // code d'étape → décor de son aventure
 let currentDecor = "island"; // décor de la partie en cours
 
@@ -644,10 +654,11 @@ function renderIsland(w, result, adventure = 0, isCurrent = false) {
   if (w.locked) {
     const veil = document.createElement("p");
     veil.className = "island-veil";
-    veil.textContent = "🔒 Termine le défi de l'aventure précédente pour ouvrir celle-ci.";
+    veil.textContent = "🔒 Termine l'aventure précédente";
     island.append(veil);
   }
-  const stages = w.stages.slice(0, pinX.length);
+  const pins = pinsOf(decor);
+  const stages = w.stages.slice(0, pins.x.length);
   const firstOpen = stages.findIndex((s) => !s.locked && s.bestStars === 0);
   stages.forEach((s, i) => {
     const pin = document.createElement("button");
@@ -656,13 +667,13 @@ function renderIsland(w, result, adventure = 0, isCurrent = false) {
     pin.textContent = String(i + 1);
     pin.title = s.title;
     pin.setAttribute("aria-label", `Étape ${i + 1} : ${s.title}`);
-    pin.style.left = `${pinX[i]}%`;
-    pin.style.top = `${pinY[i]}%`;
+    pin.style.left = `${pins.x[i]}%`;
+    pin.style.top = `${pins.y[i]}%`;
     pin.disabled = s.locked;
     if (!s.locked) pin.addEventListener("click", () => openStage(s.code));
     const badge = document.createElement("span");
     badge.className = "pin-badge";
-    badge.textContent = s.locked ? (s.lockReason === "premium" ? "Premium" : "Verrouillé") : `${s.bestStars} / 5`;
+    badge.textContent = s.locked ? (s.lockReason === "premium" ? "Premium" : "🔒") : `${s.bestStars} / 5`;
     badge.style.left = pin.style.left;
     badge.style.top = pin.style.top;
     island.append(pin, badge);
@@ -670,9 +681,9 @@ function renderIsland(w, result, adventure = 0, isCurrent = false) {
 
   const trip = isCurrent ? journey(stages, result) : null;
   if (trip) {
-    island.dataset.focus = String(pinX[trip.to]); // centrage de la carte sur téléphone
+    island.dataset.focus = String(pins.x[trip.to]); // centrage de la carte sur téléphone
     island.classList.add("current");
-    island.append(companion(trip.from, trip.to, trip.jump && !reducedMotion.matches, result ? moodOf(result) : null));
+    island.append(companion(pins, trip.from, trip.to, trip.jump && !reducedMotion.matches, result ? moodOf(result) : null));
   }
   return island;
 }
@@ -902,9 +913,10 @@ function fireworks(island, left, top) {
   requestAnimationFrame(tick);
 }
 
-function companion(from, to, jump, mood = null) {
+function companion(pins, from, to, jump, mood = null) {
   const anchor = document.createElement("div");
-  anchor.className = "companion-anchor";
+  // Étape tout en haut du décor : la bulle se place à côté de l'avatar, sinon elle sortirait de la carte.
+  anchor.className = `companion-anchor${pins.y[to] < 24 ? " high" : ""}`;
   anchor.setAttribute("aria-hidden", "true");
   const shadow = document.createElement("div");
   shadow.className = "landing-shadow";
@@ -917,8 +929,8 @@ function companion(from, to, jump, mood = null) {
   // L'avatar se pose exactement sur le repère de l'étape, debout sur son bord haut (le numéro reste visible) :
   // le décalage vertical (--lift, moitié de la taille du repère) est réglé dans jeu.css.
   function pose(t, height) {
-    anchor.style.left = `${lerp(pinX[from], pinX[to], t)}%`;
-    anchor.style.top = `${lerp(pinY[from], pinY[to], t)}%`;
+    anchor.style.left = `${lerp(pins.x[from], pins.x[to], t)}%`;
+    anchor.style.top = `${lerp(pins.y[from], pins.y[to], t)}%`;
     hero.style.transform = `translateY(${-height}cqw)`;
     shadow.style.opacity = String(0.44 - Math.min(1, height / 7.3) * 0.32);
   }
@@ -926,7 +938,7 @@ function companion(from, to, jump, mood = null) {
   const isPerfect = mood?.level === "perfect";
   const perfect = isPerfect && !reducedMotion.matches;
   // Sans-faute : feux d'artifice (seulement si l'appareil accepte les animations).
-  const party = () => fireworks(anchor.parentElement, pinX[to], pinY[to]);
+  const party = () => fireworks(anchor.parentElement, pins.x[to], pins.y[to]);
   if (!jump) {
     pose(1, 0);
     if (mood) setTimeout(() => setTimeout(() => {
@@ -957,7 +969,7 @@ function companion(from, to, jump, mood = null) {
       }
       if (now - lastTrail > 40 && !reducedMotion.matches) {
         lastTrail = now;
-        jumpTrail(anchor.parentElement, lerp(pinX[from], pinX[to], t), lerp(pinY[from], pinY[to], t), height, perfect);
+        jumpTrail(anchor.parentElement, lerp(pins.x[from], pins.x[to], t), lerp(pins.y[from], pins.y[to], t), height, perfect);
       }
     }
     if (t >= 1) {
@@ -1069,26 +1081,6 @@ function chime() {
   } catch { /* son facultatif */ }
 }
 
-function renderStage(s) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = `stage${s.isChallenge ? " challenge" : ""}`;
-  const name = document.createElement("span");
-  name.className = "name";
-  name.textContent = `${s.locked ? "🔒" : s.isChallenge ? "🏆" : "▶"} ${s.title}`;
-  const info = document.createElement("span");
-  info.className = "info";
-  info.textContent = s.lockReason === "premium" ? "Avec l'abonnement Premium"
-    : s.lockReason === "previous-world" ? "Termine d'abord l'aventure précédente"
-    : s.lockReason === "previous-stage" ? "Gagne une étoile au stage précédent"
-    : `${s.questionCount} questions${s.completedCount ? ` · joué ${s.completedCount} fois` : ""}`;
-  b.append(name, starText(s.bestStars), info);
-  b.disabled = s.locked;
-  b.setAttribute("aria-label", `${s.title}, ${info.textContent}, ${s.bestStars} étoiles sur 5`);
-  if (!s.locked) b.addEventListener("click", () => openStage(s.code));
-  return b;
-}
-
 // ----- Partie -----
 
 /** Étape de la carte et sa place dans son aventure. */
@@ -1109,7 +1101,7 @@ function openStage(code) {
   $("stage-number").textContent = last || stage.isChallenge ? "🏆 Défi final" : `Étape ${number}`;
   $("stage-name").textContent = stage.title;
   $("stage-stars").replaceChildren(starText(stage.bestStars));
-  $("stage-info").textContent = `${stage.questionCount} questions${stage.completedCount ? ` · déjà jouée ${stage.completedCount} fois` : ""}`;
+  $("stage-info").textContent = `${stage.questionCount} questions`;
   setMessage("stage-message", "");
   $("stage-play").disabled = false;
   $("stage-play").onclick = () => startStage(code);
@@ -1140,26 +1132,33 @@ async function startStage(code) {
 // Les réponses données sont gardées ici (dans la page seulement) pour les montrer dans le bilan final.
 let given = [];
 
+/** Écriture des nombres pour l'enfant : 29037000 → 29 037 000, -5 → −5. Affichage seul : la réponse envoyée ne change pas. */
+function readable(text) {
+  return String(text ?? "")
+    .replace(/(^|[^\d,.])(\d{4,})/g, (_, before, digits) => before + digits.replace(/\B(?=(\d{3})+$)/g, "\u202f"))
+    .replace(/(^|[\s(])-(?=\d)/g, "$1−");
+}
+
 function questionText(q) {
-  return q.question + (q.unit ? ` (en ${q.unit})` : "");
+  return readable(q.question + (q.unit ? ` (en ${q.unit})` : ""));
 }
 
 function renderQuestion() {
   const q = run.questions[index];
   hintUsed = false;
   $("progress-bar").style.width = `${(index / run.questionCount) * 100}%`;
-  $("progress-text").textContent = `Question ${index + 1} sur ${run.questionCount} · une seule réponse, la correction est à la fin`;
+  $("progress-text").textContent = `Question ${index + 1} sur ${run.questionCount}`;
   $("question").textContent = questionText(q);
   $("feedback").hidden = true;
   $("hint").hidden = true;
-  $("hint").textContent = q.hint || "";
+  $("hint").textContent = readable(q.hint);
   $("hint-button").hidden = !q.hint;
   const isChoice = q.presentation !== "Input" && q.choices.length > 0;
   $("answer-form").hidden = isChoice;
   $("choices").replaceChildren(...(isChoice ? q.choices.map((c) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = c;
+    b.textContent = readable(c);
     b.addEventListener("click", () => answer(c));
     return b;
   }) : []));
@@ -1217,38 +1216,45 @@ function showResult(completion) {
   const titles = ["Continue de t'entraîner !", "C'est un bon début !", "Pas mal du tout !", "Bien joué !", "Très beau parcours !", "Parfait !"];
   $("result-title").textContent = titles[Math.min(completion.stars, titles.length - 1)];
   $("result-stars").replaceChildren(starText(completion.stars, max));
-  const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
-  const parts = [`${plural(completion.correctCount, "bonne")} ${completion.correctCount > 1 ? "réponses" : "réponse"} sur ${run.questions.length} (${completion.scorePercent} %).`];
-  if (completion.newStars > 0) parts.push(`${plural(completion.newStars, "nouvelle")} ${completion.newStars > 1 ? "étoiles" : "étoile"} : +${completion.bonusExperience} XP de bonus !`);
-  parts.push(`+${completion.experienceEarned} XP gagnés.`);
-  // Étape réussie et suite Premium fermée (fin de l'avant-goût de l'aventure) : l'offre d'abonnement est proposée,
-  // à l'adulte seulement (contrôle parental), jamais comme un achat présenté à l'enfant (ADR-0011, ADR-0022).
-  const next = stageAfter(lastStageCode);
-  const offer = completion.stars > 0 && !completion.nextStageUnlocked && next?.lockReason === "premium";
-  $("premium-offer").hidden = !offer;
-  if (offer) {
-    $("premium-offer-text").textContent = guest
-      ? `Bravo ! « ${next.title} » et les étapes suivantes font partie de MathQuiz Premium. Demande à un adulte de regarder avec toi : tes étoiles seront gardées.`
-      : `Bravo ! « ${next.title} » et les étapes suivantes font partie de MathQuiz Premium. Demande à un adulte de regarder avec toi.`;
-  }
-  if (completion.stars === 0) parts.push("Il faut au moins 1 étoile pour ouvrir l'étape suivante. Tu peux rejouer autant que tu veux.");
-  else if (completion.nextStageCode && !completion.nextStageUnlocked && !offer) parts.push("L'étape suivante n'est pas encore ouverte.");
-  $("result-text").textContent = parts.join(" ");
+  const parts = [`${completion.correctCount} / ${run.questions.length}`, `+${completion.experienceEarned} XP`];
+  if (completion.stars === 0) parts.push("1 étoile ouvre l'étape suivante");
+  $("result-text").textContent = parts.join(" · ");
   $("result-review").replaceChildren(...(completion.review || []).map((item) => reviewItem(item, run.questions, given)));
   // « Continuer » : retour à la carte, l'avatar saute vers l'étape suivante, puis la fenêtre de celle-ci s'ouvre.
   $("next-stage").hidden = !completion.nextStageUnlocked;
-  $("next-stage").onclick = () => openMap(completion, { openNext: true });
+  $("next-stage").onclick = () => leaveResult(() => openMap(completion, { openNext: true }));
 }
 
-/** Étape qui suit « code » dans son aventure, avec son état sur la carte (null pour le défi final). */
-function stageAfter(code) {
-  const world = mapWorlds.find((w) => w.stages.some((s) => s.code === code));
-  return world?.stages[world.stages.findIndex((s) => s.code === code) + 1] ?? null;
+// ----- Publicité entre deux étapes (ADR-0025) -----
+
+let afterAd = null; // suite du jeu une fois la publicité fermée
+let adTimer = 0;
+
+/** Sortie du bilan : la publicité décidée par le serveur est montrée une seule fois, puis le jeu continue. */
+function leaveResult(next) {
+  const ad = lastCompletion?.ad;
+  if (!ad) { next(); return; }
+  lastCompletion.ad = null;
+  afterAd = next;
+  $("ad-image").src = ad.imageUrl;
+  $("ad-title").textContent = ad.title;
+  $("ad-text").textContent = ad.text;
+  $("ad-advertiser").textContent = `Annonceur : ${ad.advertiser}`;
+  show("view-ad");
+  let left = ad.closeAfterSeconds;
+  const tick = () => {
+    $("ad-close").disabled = left > 0;
+    $("ad-close").textContent = left > 0 ? `Continuer (${left})` : "Continuer ▶";
+    if (left-- <= 0) clearInterval(adTimer);
+  };
+  clearInterval(adTimer);
+  adTimer = setInterval(tick, 1000);
+  tick();
 }
 
-// ----- Espace parent : contrôle parental et offre Premium -----
+// ----- Espace parent : contrôle parental et offre d'abonnement -----
 
-/** « Je suis un adulte » : invité → création d'un compte ; parent connecté → mot de passe du compte, puis l'offre. */
+/** « Parents : jouer sans publicité » : invité → création d'un compte ; parent connecté → mot de passe du compte, puis l'offre. */
 function openParentSpace() {
   $("parent-gate").hidden = Boolean(guest);
   $("parent-offer").hidden = true;
@@ -1279,34 +1285,40 @@ async function checkParentGate(event) {
 
 let webPlans = null; // formules proposées sur le site (vide si le paiement web n'est pas disponible)
 
-/** Boutons des formules (« S'abonner : Mensuel »…) dans un bloc d'offre ; « prefix » désigne le bloc (children, offer). */
-async function renderWebPlans(prefix) {
+/**
+ * Boutons des formules (« Famille : 4,99 € / mois »…) dans un bloc d'offre ; « prefix » désigne le bloc (children, offer).
+ * Seules les formules à plus de « moreThan » profils sont proposées (changement de formule).
+ */
+async function renderWebPlans(prefix, moreThan = 0) {
   try {
     webPlans ??= await call("/billing/web/plans", { auth: false });
   } catch {
     webPlans = [];
   }
-  $(`${prefix}-plans`).replaceChildren(...webPlans.map((plan) => {
+  $(`${prefix}-plans`).replaceChildren(...webPlans.filter((plan) => plan.maxChildProfiles > moreThan).map((plan) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = `S'abonner : ${plan.label}`;
+    const profiles = document.createElement("small");
+    profiles.textContent = plan.maxChildProfiles > 1 ? `Jusqu'à ${plan.maxChildProfiles} enfants` : "1 enfant";
+    b.append(`${plan.label} : ${plan.price}`, profiles);
     b.addEventListener("click", () => startWebCheckout(prefix, plan.code));
     return b;
   }));
   $(`${prefix}-waiver`).closest("label").hidden = webPlans.length === 0;
-  if (!webPlans.length) setMessage(`${prefix === "offer" ? "offer" : "children-plan"}-message`, "Le paiement sur le site n'est pas encore disponible : l'abonnement se prend dans l'application mobile.");
+  if (!webPlans.length) setMessage(`${prefix === "offer" ? "offer" : "children-plan"}-message`, "Abonnement bientôt disponible.");
 }
 
 /** Paiement d'une formule : la renonciation au délai de rétractation est exigée, puis le parent part chez le prestataire. */
 async function startWebCheckout(prefix, plan) {
   const messageId = prefix === "offer" ? "offer-message" : "children-plan-message";
   if (!$(`${prefix}-waiver`).checked) {
-    setMessage(messageId, "Cochez la demande d'accès immédiat pour continuer vers le paiement.", true);
+    setMessage(messageId, "Cochez la case pour continuer.", true);
     return;
   }
 
   try {
     const checkout = await call("/billing/web/checkout", { method: "POST", body: { plan, acceptImmediateAccess: true } });
+    sessionStorage.setItem("mq-plan", plan); // formule attendue au retour
     location.href = checkout.url; // page de paiement du prestataire (la carte ne passe jamais par MathQuiz)
   } catch (e) {
     setMessage(messageId, e.message, true);
@@ -1324,29 +1336,33 @@ async function handleCheckoutReturn() {
   history.replaceState(null, "", location.pathname);
   const messageId = $("view-map").hidden ? "children-message" : "map-message";
   if (outcome !== "ok") {
-    setMessage(messageId, "Paiement annulé : rien n'a été prélevé. Vous pouvez vous abonner quand vous voulez.");
+    setMessage(messageId, "Paiement annulé : rien n'a été prélevé.");
     return;
   }
 
-  setMessage(messageId, "Paiement reçu : activation de l'abonnement…");
+  const expected = sessionStorage.getItem("mq-plan");
+  sessionStorage.removeItem("mq-plan");
+  const active = "Abonnement actif : plus de publicité.";
+  setMessage(messageId, "Activation de l'abonnement…");
   for (let i = 0; i < 8; i++) {
     const account = await call("/account").catch(() => null);
-    if (account?.plan === "Premium") {
-      setMessage(messageId, "Abonnement Premium actif : toutes les aventures sont ouvertes !");
+    if (account && account.plan !== "Free" && (!expected || account.plan.toLowerCase() === expected)) {
+      setMessage(messageId, active);
       if (!$("view-map").hidden && child) await openMap();
-      else if (!$("view-children").hidden) await openChildren().then(() => setMessage("children-message", "Abonnement Premium actif : toutes les aventures sont ouvertes !"));
+      else if (!$("view-children").hidden) await openChildren().then(() => setMessage("children-message", active));
       return;
     }
     await new Promise((resolve) => setTimeout(resolve, 1500));
   }
 
-  setMessage(messageId, "Le paiement est en cours de confirmation : l'abonnement s'activera dans quelques minutes.", true);
+  setMessage(messageId, "Paiement en cours de confirmation : activation dans quelques minutes.", true);
 }
 
 /** Invité : l'adulte va créer son compte ; la partie reste sauvegardée sur l'appareil et sera reprise (ADR-0020). */
 function guestToAccount() {
   endGuest(true);
-  setMessage("auth-message", "Créez votre compte parent : la partie de votre enfant sera reprise dans son profil.");
+  setMessage("auth-message", "");
+  $("password-rule").hidden = false;
   if ($("consents").hidden) $("consents").hidden = false;
   $("email").focus();
 }
@@ -1357,11 +1373,12 @@ function reviewItem(item, questions, answers) {
   const q = questions[item.questionIndex];
   const lines = [
     ["review-question", `${item.isCorrect ? "✔" : "✘"} ${q ? questionText(q) : `Question ${item.questionIndex + 1}`}`],
-    ["review-answer", `Ta réponse : ${answers[item.questionIndex] ?? "—"}`],
-    ["review-feedback", item.feedback],
+    // Bonne réponse : la question et la réponse suffisent ; la correction n'est montrée qu'après une erreur.
+    ["review-answer", `Ta réponse : ${readable(answers[item.questionIndex] ?? "—")}`],
+    ["review-feedback", item.isCorrect ? "" : readable(item.feedback)],
   ];
-  if (!item.isCorrect) lines.push(["review-correct", `Bonne réponse : ${item.correctAnswer}`]);
-  if (item.explanation) lines.push(["review-explanation", item.explanation]);
+  if (!item.isCorrect) lines.push(["review-correct", `Bonne réponse : ${readable(item.correctAnswer)}`]);
+  if (!item.isCorrect && item.explanation) lines.push(["review-explanation", readable(item.explanation)]);
   li.append(...lines.filter(([, text]) => text).map(([cls, text]) => {
     const p = document.createElement("p");
     p.className = cls;
@@ -1383,13 +1400,14 @@ $("simulate-purchase").addEventListener("click", simulatePurchase);
 $("change-child").addEventListener("click", () => openChildren().catch((e) => setMessage("children-message", e.message, true)));
 // Quitter en cours de série : le bilan des étapes déjà terminées est montré avant la carte.
 $("quit").addEventListener("click", () => openMap());
-$("back-map").addEventListener("click", () => openMap(lastCompletion));
-$("replay").addEventListener("click", () => startStage(lastStageCode));
-$("premium-adult").addEventListener("click", openParentSpace);
+$("back-map").addEventListener("click", () => leaveResult(() => openMap(lastCompletion)));
+$("replay").addEventListener("click", () => leaveResult(() => startStage(lastStageCode)));
+$("ad-close").addEventListener("click", () => afterAd?.());
+$("ad-adult").addEventListener("click", openParentSpace);
 $("gate-form").addEventListener("submit", checkParentGate);
-$("gate-cancel").addEventListener("click", () => show("view-result"));
-$("offer-later").addEventListener("click", () => show("view-result"));
-$("guest-offer-later").addEventListener("click", () => show("view-result"));
+$("gate-cancel").addEventListener("click", () => show("view-ad"));
+$("offer-later").addEventListener("click", () => show("view-ad"));
+$("guest-offer-later").addEventListener("click", () => show("view-ad"));
 $("guest-offer-account").addEventListener("click", guestToAccount);
 $("stage-later").addEventListener("click", () => show("view-map"));
 $("hint-button").addEventListener("click", () => { $("hint").hidden = false; hintUsed = true; });
@@ -1401,6 +1419,19 @@ $("guest-forget").addEventListener("click", forgetGuestSave);
 $("world-prev").addEventListener("click", () => showWorld(mapIndex - 1));
 $("world-next").addEventListener("click", () => showWorld(mapIndex + 1));
 loadGuestLevels();
+
+/** Bouton Retour du téléphone : même effet que le bouton de sortie de la fenêtre ouverte ; sur l'accueil, quitte le jeu. */
+function goBack() {
+  const exits = {
+    "view-stage": "stage-later", "view-play": "quit", "view-result": "back-map", "view-ad": "ad-close",
+    "view-parent": guest ? "guest-offer-later" : "gate-cancel",
+  };
+  const open = popups.find((v) => !$(v).hidden);
+  if (open) $(exits[open]).click(); // sans effet tant que le bouton est désactivé (publicité, réponse en cours)
+  else if (!$("view-map").hidden && !guest) $("change-child").click();
+  else window.Capacitor.Plugins.App.minimizeApp();
+}
+if (inApp) window.Capacitor.Plugins.App.addListener("backButton", goBack);
 
 /** Outils de développement (achat simulé, banc d'essai, mention « prototype ») : seulement si le serveur les active. */
 async function loadClientConfig() {

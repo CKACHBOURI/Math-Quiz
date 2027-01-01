@@ -1,0 +1,365 @@
+{
+  "templates": [
+    {
+      "id": "CP-MON-ROM",
+      "skillCode": "CP-NC-ADD20",
+      "schoolLevel": "CP",
+      "title": "Les visiteurs du Colisée",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "Devant le Colisée, tu comptes {a} visiteurs, puis {b} autres arrivent. Combien y a-t-il de visiteurs en tout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 1",
+          "errorCode": "CountingOffByOne",
+          "feedback": "Presque ! Recompte en partant de {a}."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "abs(a - b)",
+          "feedback": "On cherche combien il y en a en tout."
+        }
+      ],
+      "hint": "Pars de {a} et avance de {b}.",
+      "explanation": "{a} + {b} = {answer} visiteurs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-MON-PAR",
+      "skillCode": "CP-NC-SUB20",
+      "schoolLevel": "CP",
+      "title": "Les marches de la tour Eiffel",
+      "difficulty": 2,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "À la tour Eiffel, tu montes un escalier de {a} marches. Tu en as déjà monté {b}. Combien de marches reste-t-il ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfSubtracted",
+          "feedback": "On cherche ce qui reste : on enlève les marches déjà montées."
+        },
+        {
+          "expression": "a - b + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a - b - 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Pars de {a} et recule de {b}.",
+      "explanation": "{a} − {b} = {answer} marches.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-MON-LON",
+      "skillCode": "CP-NC-COMP10",
+      "schoolLevel": "CP",
+      "title": "Les coups de Big Ben",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 25,
+      "question": "Il est 10 heures : Big Ben sonne 10 coups. Tu as déjà entendu {a} coups. Combien de coups vas-tu encore entendre ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "solution": "10 - a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 + a",
+          "errorCode": "AddedInsteadOfComplement",
+          "feedback": "Il y a 10 coups en tout : cherche ce qui manque pour aller à 10."
+        },
+        {
+          "expression": "11 - a",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "9 - a",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Combien manque-t-il à {a} pour faire 10 ?",
+      "explanation": "{a} + {answer} = 10.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-MON-CAI",
+      "skillCode": "CP-NC-ADD20",
+      "schoolLevel": "CP",
+      "title": "Une pyramide de cubes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "Tu construis une petite pyramide avec {a} cubes en bas et {b} cubes au-dessus. Combien de cubes utilises-tu ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 6,
+          "max": 12
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - b",
+          "errorCode": "SubtractedInsteadOfAdded",
+          "feedback": "On met tous les cubes ensemble : il faut ajouter."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a + b - 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Pars de {a} et avance de {b}.",
+      "explanation": "{a} + {b} = {answer} cubes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-MON-AGR",
+      "skillCode": "CP-NC-COMP10",
+      "schoolLevel": "CP",
+      "title": "Les fleurs du Taj Mahal",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 25,
+      "question": "Tu veux planter 10 fleurs dans un jardin comme celui du Taj Mahal. Tu en as déjà planté {a}. Combien de fleurs dois-tu encore planter ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "solution": "10 - a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 + a",
+          "errorCode": "AddedInsteadOfComplement",
+          "feedback": "Il faut 10 fleurs en tout : cherche ce qui manque."
+        },
+        {
+          "expression": "11 - a",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "9 - a",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Combien manque-t-il à {a} pour faire 10 ?",
+      "explanation": "{a} + {answer} = 10.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-MON-PEK",
+      "skillCode": "CP-NC-SUB20",
+      "schoolLevel": "CP",
+      "title": "Les marcheurs de la Grande Muraille",
+      "difficulty": 2,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "{a} marcheurs avancent sur la Grande Muraille. {b} s'arrêtent pour se reposer. Combien de marcheurs continuent ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfSubtracted",
+          "feedback": "Des marcheurs s'arrêtent : il faut les enlever."
+        },
+        {
+          "expression": "a - b + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a - b - 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Pars de {a} et recule de {b}.",
+      "explanation": "{a} − {b} = {answer} marcheurs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-MON-NYC",
+      "skillCode": "CP-NC-ADD20",
+      "schoolLevel": "CP",
+      "title": "La couronne de la statue de la Liberté",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "La couronne de la statue de la Liberté a 7 rayons. Tu dessines les 7 rayons, puis {b} étoiles. Combien de dessins as-tu faits en tout ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "solution": "7 + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "6 + b",
+          "errorCode": "CountingOffByOne",
+          "feedback": "Presque ! Recompte en partant de 7."
+        },
+        {
+          "expression": "8 + b",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "b",
+          "feedback": "N'oublie pas les 7 rayons."
+        }
+      ],
+      "hint": "Pars de 7 et avance de {b}.",
+      "explanation": "7 + {b} = {answer} dessins.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-MON-IST",
+      "skillCode": "CP-NC-SUB20",
+      "schoolLevel": "CP",
+      "title": "Les chats d'Istanbul",
+      "difficulty": 2,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "Devant Sainte-Sophie, {a} chats dorment au soleil. {b} chats s'en vont. Combien de chats reste-t-il ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "errorCode": "AddedInsteadOfSubtracted",
+          "feedback": "Des chats s'en vont : il faut les enlever."
+        },
+        {
+          "expression": "a - b + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a - b - 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Pars de {a} et recule de {b}.",
+      "explanation": "{a} − {b} = {answer} chats.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

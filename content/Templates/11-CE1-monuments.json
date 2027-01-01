@@ -1,0 +1,370 @@
+{
+  "templates": [
+    {
+      "id": "CE1-MON-ROM",
+      "skillCode": "CE1-NC-TAB25",
+      "schoolLevel": "CE1",
+      "title": "Les groupes du Colisée",
+      "difficulty": 2,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "Des visiteurs entrent au Colisée par groupes de {t}. Déjà {n} groupes sont entrés. Combien de visiteurs sont entrés ?",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            2,
+            5
+          ]
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 10
+        }
+      ],
+      "solution": "t * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "t + n",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "Il y a {n} groupes de {t} : on multiplie."
+        },
+        {
+          "expression": "t * n + t",
+          "feedback": "Un groupe de trop !"
+        },
+        {
+          "expression": "t * n - t",
+          "feedback": "Il manque un groupe."
+        }
+      ],
+      "hint": "Compte de {t} en {t}, {n} fois.",
+      "explanation": "{n} × {t} = {answer} visiteurs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MON-PAR",
+      "skillCode": "CE1-NC-ADD3",
+      "schoolLevel": "CE1",
+      "title": "Monter la tour Eiffel",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "À la tour Eiffel, tu as déjà monté {a} marches. Tu en montes encore {b}. Combien de marches as-tu montées en tout ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 110,
+          "max": 550
+        },
+        {
+          "name": "b",
+          "min": 12,
+          "max": 99
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 10",
+          "errorCode": "ForgotCarry",
+          "feedback": "Vérifie la retenue des dizaines."
+        },
+        {
+          "expression": "a + b + 10",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "a + b - 100",
+          "feedback": "Vérifie les centaines."
+        }
+      ],
+      "hint": "Ajoute d'abord les dizaines, puis les unités.",
+      "explanation": "{a} + {b} = {answer} marches.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MON-LON",
+      "skillCode": "CE1-NC-DOUBLE",
+      "schoolLevel": "CE1",
+      "title": "Les photos de Big Ben",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 25,
+      "question": "Devant Big Ben, Léa prend {a} photos. Tom en prend le double. Combien de photos prend Tom ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 40
+        }
+      ],
+      "solution": "2 * a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 2",
+          "errorCode": "AddedTwoInsteadOfDoubling",
+          "feedback": "Le double, c'est deux fois le nombre."
+        },
+        {
+          "expression": "a",
+          "feedback": "Il en faut deux fois plus."
+        },
+        {
+          "expression": "2 * a + 2",
+          "feedback": "Presque ! Vérifie ton calcul."
+        }
+      ],
+      "hint": "Calcule {a} + {a}.",
+      "explanation": "{a} + {a} = {answer} photos.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MON-CAI",
+      "skillCode": "CE1-NC-ADD3",
+      "schoolLevel": "CE1",
+      "title": "Les blocs de la pyramide",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "Une maquette de pyramide compte {a} blocs. On ajoute {b} blocs. Combien de blocs compte-t-elle maintenant ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 110,
+          "max": 850
+        },
+        {
+          "name": "b",
+          "min": 12,
+          "max": 99
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 10",
+          "errorCode": "ForgotCarry",
+          "feedback": "Vérifie la retenue des dizaines."
+        },
+        {
+          "expression": "a + b + 10",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "a + b - 100",
+          "feedback": "Vérifie les centaines."
+        }
+      ],
+      "hint": "Ajoute d'abord les dizaines, puis les unités.",
+      "explanation": "{a} + {b} = {answer} blocs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MON-AGR",
+      "skillCode": "CE1-NC-TAB25",
+      "schoolLevel": "CE1",
+      "title": "Les arbres du Taj Mahal",
+      "difficulty": 2,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "Dans un jardin comme celui du Taj Mahal, on plante {n} rangées de {t} arbres. Combien d'arbres plante-t-on ?",
+      "variables": [
+        {
+          "name": "t",
+          "values": [
+            2,
+            5
+          ]
+        },
+        {
+          "name": "n",
+          "min": 3,
+          "max": 10
+        }
+      ],
+      "solution": "t * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "t + n",
+          "errorCode": "AddedInsteadOfMultiplied",
+          "feedback": "Il y a {n} rangées de {t} arbres : on multiplie."
+        },
+        {
+          "expression": "t * n + t",
+          "feedback": "Un groupe de trop !"
+        },
+        {
+          "expression": "t * n - t",
+          "feedback": "Il manque un groupe."
+        }
+      ],
+      "hint": "Compte de {t} en {t}, {n} fois.",
+      "explanation": "{n} × {t} = {answer} arbres.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MON-PEK",
+      "skillCode": "CE1-GM-METRE",
+      "schoolLevel": "CE1",
+      "title": "Mesurer la Grande Muraille",
+      "difficulty": 2,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "Pour mesurer un petit morceau de la Grande Muraille, tu déroules un ruban de {n} m. Quelle est la longueur du ruban en centimètres ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "100 * n",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * n",
+          "errorCode": "TenCentimetresPerMetre",
+          "feedback": "Dans 1 mètre, il y a 100 centimètres."
+        },
+        {
+          "expression": "1000 * n",
+          "feedback": "1 mètre vaut 100 centimètres."
+        },
+        {
+          "expression": "100 + n",
+          "feedback": "1 mètre vaut 100 centimètres."
+        }
+      ],
+      "hint": "1 m = 100 cm.",
+      "explanation": "{n} × 100 = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MON-NYC",
+      "skillCode": "CE1-NC-DOUBLE",
+      "schoolLevel": "CE1",
+      "title": "Le bateau de la statue de la Liberté",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 30,
+      "question": "Un bateau emmène {a} visiteurs vers la statue de la Liberté. Le bateau suivant en emmène le double. Combien de visiteurs emmène le bateau suivant ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 50
+        }
+      ],
+      "solution": "2 * a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 2",
+          "errorCode": "AddedTwoInsteadOfDoubling",
+          "feedback": "Le double, c'est deux fois le nombre."
+        },
+        {
+          "expression": "a",
+          "feedback": "Il en faut deux fois plus."
+        },
+        {
+          "expression": "2 * a + 2",
+          "feedback": "Presque ! Vérifie ton calcul."
+        }
+      ],
+      "hint": "Calcule {a} + {a}.",
+      "explanation": "{a} + {a} = {answer} visiteurs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CE1-MON-IST",
+      "skillCode": "CE1-NC-ADD3",
+      "schoolLevel": "CE1",
+      "title": "La foule de Sainte-Sophie",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} visiteurs admirent Sainte-Sophie. {b} autres visiteurs arrivent. Combien y a-t-il de visiteurs maintenant ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 110,
+          "max": 850
+        },
+        {
+          "name": "b",
+          "min": 12,
+          "max": 99
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 10",
+          "errorCode": "ForgotCarry",
+          "feedback": "Vérifie la retenue des dizaines."
+        },
+        {
+          "expression": "a + b + 10",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "a + b - 100",
+          "feedback": "Vérifie les centaines."
+        }
+      ],
+      "hint": "Ajoute d'abord les dizaines, puis les unités.",
+      "explanation": "{a} + {b} = {answer} visiteurs.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

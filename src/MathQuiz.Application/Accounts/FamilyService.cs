@@ -118,9 +118,9 @@ public sealed class FamilyService(
         {
             throw new ConflictException(
                 access.HasPremium ? "child-profile-limit" : "child-profile-limit-free",
-                access.HasPremium
+                access.Plan == AccountPlan.Family
                     ? $"Nombre maximal de profils enfants atteint ({max})."
-                    : $"L'offre gratuite permet {max} profil(s) enfant(s). L'abonnement Premium permet d'en ajouter.");
+                    : $"Votre offre permet {max} profil(s) enfant(s). La formule Famille permet d'en ajouter.");
         }
 
         var child = Domain(() => ChildProfile.Create(parentAccountId, request.DisplayName, request.SchoolLevel, request.AvatarCode));

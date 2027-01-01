@@ -1,10 +1,152 @@
-{ "schoolLevel": "3E", "chapters": [
-  { "code": "3E-OGD-FONC", "name": "Fonctions et probabilités", "domain": "OGD", "order": 1, "skills": [
-    { "code": "3E-OGD-AFFINE", "name": "Calculer l'image d'un nombre par une fonction affine", "officialReference": "Cycle 4 – Fonctions (repère 3ème à vérifier)", "prerequisites": [ "5E-NC-SUBST" ] },
-    { "code": "3E-OGD-PROBA", "name": "Calculer une probabilité dans une situation d'équiprobabilité", "officialReference": "Cycle 4 – Probabilités (repère 3ème à vérifier)", "prerequisites": [ "CM1-NC-FRAC" ] } ] },
-  { "code": "3E-NC-LIT", "name": "Calcul littéral et arithmétique", "domain": "NC", "order": 2, "skills": [
-    { "code": "3E-NC-IDREM", "name": "Utiliser l'égalité a² − b² = (a + b)(a − b)", "officialReference": "Cycle 4 – Calcul littéral (repère 3ème à vérifier)", "prerequisites": [ "4E-NC-PUISS" ] },
-    { "code": "3E-NC-PREMIER", "name": "Reconnaître un nombre premier", "officialReference": "Cycle 4 – Arithmétique (repère à vérifier)" } ] },
-  { "code": "3E-EG-THALES", "name": "Théorème de Thalès et trigonométrie", "domain": "EG", "order": 3, "skills": [
-    { "code": "3E-EG-THALES", "name": "Calculer une longueur avec le théorème de Thalès", "officialReference": "Cycle 4 – Espace et géométrie (repère 3ème à vérifier)", "prerequisites": [ "CM2-OGD-PROP" ] },
-    { "code": "3E-EG-TRIGO", "name": "Connaître les rapports trigonométriques dans le triangle rectangle", "officialReference": "Cycle 4 – Espace et géométrie (repère 3ème à vérifier)", "prerequisites": [ "4E-EG-PYTH" ] } ] } ] }
+{
+  "schoolLevel": "3E",
+  "chapters": [
+    {
+      "code": "3E-OGD-FONC",
+      "name": "Fonctions et probabilités",
+      "domain": "OGD",
+      "order": 1,
+      "skills": [
+        {
+          "code": "3E-OGD-AFFINE",
+          "name": "Calculer l'image d'un nombre par une fonction affine",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "5E-NC-SUBST"
+          ]
+        },
+        {
+          "code": "3E-OGD-PROBA",
+          "name": "Calculer une probabilité dans une situation d'équiprobabilité",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM1-NC-FRAC"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "3E-NC-LIT",
+      "name": "Calcul littéral et arithmétique",
+      "domain": "NC",
+      "order": 2,
+      "skills": [
+        {
+          "code": "3E-NC-IDREM",
+          "name": "Développer et factoriser, utiliser l'égalité a² − b² = (a + b)(a − b)",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "4E-NC-PUISS"
+          ]
+        },
+        {
+          "code": "3E-NC-PREMIER",
+          "name": "Décomposer en facteurs premiers et rendre une fraction irréductible",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "3E-EG-THALES",
+      "name": "Théorème de Thalès et trigonométrie",
+      "domain": "EG",
+      "order": 3,
+      "skills": [
+        {
+          "code": "3E-EG-THALES",
+          "name": "Calculer une longueur avec le théorème de Thalès",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM2-OGD-PROP"
+          ]
+        },
+        {
+          "code": "3E-EG-TRIGO",
+          "name": "Utiliser les rapports trigonométriques et les triangles semblables",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "4E-EG-PYTH"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "3E-CH-PROBA2",
+      "name": "Expériences à deux épreuves",
+      "domain": "OGD",
+      "order": 4,
+      "skills": [
+        {
+          "code": "3E-OGD-PROBA2",
+          "name": "Calculer des probabilités dans des expériences à une ou deux épreuves",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "3E-CH-STATS",
+      "name": "Statistiques",
+      "domain": "OGD",
+      "order": 5,
+      "skills": [
+        {
+          "code": "3E-OGD-STATS",
+          "name": "Calculer et interpréter une moyenne, une médiane et une étendue",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "3E-CH-LINEAIRE",
+      "name": "Images et antécédents",
+      "domain": "OGD",
+      "order": 6,
+      "skills": [
+        {
+          "code": "3E-OGD-LINEAIRE",
+          "name": "Déterminer une image ou un antécédent, reconnaître une fonction linéaire",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "3E-CH-EQPROD",
+      "name": "Équations produits et carrés",
+      "domain": "NC",
+      "order": 7,
+      "skills": [
+        {
+          "code": "3E-NC-EQPROD",
+          "name": "Résoudre des équations produits et des équations du type x² = a",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "3E-CH-EVOL",
+      "name": "Pourcentages et grandeurs composées",
+      "domain": "OGD",
+      "order": 8,
+      "skills": [
+        {
+          "code": "3E-OGD-EVOL",
+          "name": "Utiliser les coefficients multiplicateurs, les vitesses et les masses volumiques",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "3E-CH-ESPACE",
+      "name": "Puissances et espace",
+      "domain": "GM",
+      "order": 9,
+      "skills": [
+        {
+          "code": "3E-GM-ESPACE",
+          "name": "Calculer avec les puissances, les volumes et les sections de solides",
+          "officialReference": "Programme de cycle 4, BOEN n° 31 du 30 juillet 2020 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

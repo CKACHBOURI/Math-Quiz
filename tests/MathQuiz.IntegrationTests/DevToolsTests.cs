@@ -16,4 +16,14 @@ public sealed class DevToolsTests(DevToolsApiFactory factory) : IClassFixture<De
         var config = await client.GetFromJsonAsync<ClientConfigDto>("/api/v1/client-config", new JsonSerializerOptions(JsonSerializerDefaults.Web));
         Assert.True(config!.DevTools);
     }
+
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/jeu.html")]
+    public async Task HtmlPages_AreRecheckedByTheBrowser_SoAnUpdateIsSeenAtOnce(string path)
+    {
+        var response = await factory.CreateClient().GetAsync(new Uri(path, UriKind.Relative));
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.Headers.CacheControl!.NoCache);
+    }
 }

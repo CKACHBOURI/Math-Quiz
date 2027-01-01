@@ -38,7 +38,7 @@ public sealed partial class ApiTests(MathQuizApiFactory factory) : IClassFixture
     {
         var page = await _client.GetFromJsonAsync<PagedResult<SkillDto>>("/api/v1/skills?schoolLevel=CE2&pageSize=2", Json);
         Assert.Equal(2, page!.Items.Count);
-        Assert.Equal(4, page.TotalCount);
+        Assert.Equal(12, page.TotalCount);
         Assert.All(page.Items, s => Assert.Equal("CE2", s.SchoolLevel));
 
         var tables = await _client.GetFromJsonAsync<PagedResult<SkillDto>>("/api/v1/skills?search=CE2-NC-MUL21", Json);
@@ -63,20 +63,20 @@ public sealed partial class ApiTests(MathQuizApiFactory factory) : IClassFixture
         var report = await importer.ImportAsync(TestPaths.ContentRoot, CancellationToken.None);
         Assert.Empty(report.Errors);
         Assert.Equal(9, report.SchoolLevels);
-        Assert.Equal(27, report.Templates);
-        Assert.Equal(27, report.FixedExercises);
-        // 4 aventures × 9 classes, 8 étapes chacune.
-        Assert.Equal(36, report.Worlds);
-        Assert.Equal(288, report.Stages);
+        // 12 notions par classe (ADR-0027), plus 8 problèmes sur les monuments (6e aventure).
+        Assert.Equal(208 + 72, report.Templates);
+        Assert.Equal(239, report.FixedExercises);
+        // 6 aventures × 9 classes, 8 étapes chacune.
+        Assert.Equal(54, report.Worlds);
+        Assert.Equal(432, report.Stages);
 
         var list = await _client.GetFromJsonAsync<PagedResult<ExerciseSummaryDto>>("/api/v1/exercises?pageSize=100", Json);
-        Assert.Equal(54, list!.TotalCount);
+        Assert.Equal(208 + 72 + 239, list!.TotalCount);
 
-        // Offre par aventure (ADR-0021) : 1re aventure de chaque classe gratuite (9 × 8 étapes), première étape gratuite
-        // dans les 27 autres aventures, le reste Premium.
+        // Tout le jeu est ouvert (ADR-0025) : aucune étape Premium.
         var db = scope.ServiceProvider.GetRequiredService<MathQuizDbContext>();
-        Assert.Equal(72 + 27, await db.Stages.CountAsync(s => s.AccessTier == MathQuiz.Domain.Education.AccessTier.Free));
-        Assert.Equal(288 - 99, await db.Stages.CountAsync(s => s.AccessTier == MathQuiz.Domain.Education.AccessTier.Premium));
+        Assert.Equal(432, await db.Stages.CountAsync(s => s.AccessTier == MathQuiz.Domain.Education.AccessTier.Free));
+        Assert.Equal(0, await db.Stages.CountAsync(s => s.AccessTier == MathQuiz.Domain.Education.AccessTier.Premium));
     }
 
     [Fact]

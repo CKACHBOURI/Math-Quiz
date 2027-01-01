@@ -6,20 +6,27 @@
     "schoolLevel": "CP",
     "order": 31,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CP-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : payer en euros.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CP-ADD-T01"
+          "count": 2,
+          "exercise": "CP-EUR-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-EUR-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-020"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CP-ADD-T01"
+          "count": 2,
+          "exercise": "CP-EUR-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-001"
+          "exercise": "CP-EUR-T02"
         },
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
+          "count": 1,
+          "exercise": "CP-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-EUR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-EUR-T02"
         }
       ]
     },
     {
       "code": "CP-A4-S3",
       "order": 3,
-      "title": "Atelier : Soustractions jusqu'à 20",
+      "title": "Atelier : Mesurer et lire l'heure",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CP-SUB-T01"
+          "count": 2,
+          "exercise": "CP-LON-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-LON-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-002"
+          "exercise": "CP-FIX-022"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
+          "count": 1,
+          "exercise": "CP-EUR-T01"
         },
         {
-          "count": 3,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-EUR-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-LON-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-023"
         }
       ]
     },
     {
       "code": "CP-A4-S5",
       "order": 5,
-      "title": "Atelier : Compléments à 10",
+      "title": "Atelier : Formes et solides",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CP-COMP-T01"
+          "count": 2,
+          "exercise": "CP-FOR-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CP-FOR-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-003"
+          "exercise": "CP-FIX-024"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-LON-T01"
         },
         {
-          "count": 3,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FOR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FOR-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-025"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
+          "count": 1,
+          "exercise": "CP-EUR-T01"
         },
         {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
+          "count": 1,
+          "exercise": "CP-EUR-T02"
         },
         {
-          "count": 2,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-LON-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FOR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FOR-T02"
         }
       ]
     },
@@ -141,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CP-ADD-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CP-SUB-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CP-COMP-T01"
+          "count": 1,
+          "exercise": "CP-EUR-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-001"
+          "exercise": "CP-EUR-T02"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-002"
+          "exercise": "CP-LON-T01"
         },
         {
           "count": 1,
-          "exercise": "CP-FIX-003"
+          "exercise": "CP-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FOR-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FOR-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-022"
+        },
+        {
+          "count": 1,
+          "exercise": "CP-FIX-026"
         }
       ]
     }

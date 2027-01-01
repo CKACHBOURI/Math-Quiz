@@ -1,0 +1,261 @@
+{
+  "world": {
+    "code": "W-CE2-5",
+    "title": "Le Glacier des Tables",
+    "description": "Traverse le pays des glaces jusqu'à la grotte où brille une lumière bleue.",
+    "schoolLevel": "CE2",
+    "order": 43,
+    "theme": "glacier",
+    "access": "Free"
+  },
+  "stages": [
+    {
+      "code": "CE2-A5-S1",
+      "order": 1,
+      "title": "Les premiers pas sur la glace",
+      "description": "Avance doucement : on commence par une notion que tu connais bien.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T03"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-001"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A5-S2",
+      "order": 2,
+      "title": "Le pont de givre",
+      "description": "Traverse le pont en six questions.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MUL-T04"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-005"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-PART-T02"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A5-S3",
+      "order": 3,
+      "title": "Les cristaux bleus",
+      "description": "Deux notions se reflètent dans les cristaux.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-010"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A5-S4",
+      "order": 4,
+      "title": "La cascade gelée",
+      "description": "L'eau s'est arrêtée : prends ton temps toi aussi.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-NUM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-012"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-X10-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-X10-T02"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A5-S5",
+      "order": 5,
+      "title": "Le lac silencieux",
+      "description": "Tout est calme : concentre-toi sur chaque calcul.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-LON-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-LON-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-016"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-PRB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-PRB-T02"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A5-S6",
+      "order": 6,
+      "title": "Le sentier des stalactites",
+      "description": "Les trois notions se mélangent : lis bien chaque question.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-MAS-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MAS-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FRA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-GEO-T02"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A5-S7",
+      "order": 7,
+      "title": "Le souffle du blizzard",
+      "description": "Le vent se lève : encore six questions avant l'abri.",
+      "challenge": false,
+      "rounds": [
+        {
+          "count": 1,
+          "exercise": "CE2-MUL-001"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MUL-T03"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-002"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MUL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-MUL-T04"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-004"
+        }
+      ]
+    },
+    {
+      "code": "CE2-A5-S8",
+      "order": 8,
+      "title": "Le défi de la grotte de glace",
+      "description": "Le dernier défi : atteins la lumière de la grotte avec tout ce que tu as appris.",
+      "challenge": true,
+      "rounds": [
+        {
+          "count": 2,
+          "exercise": "CE2-PART-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-PART-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-HEU-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-ADD-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-SUB-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-006"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-003"
+        },
+        {
+          "count": 1,
+          "exercise": "CE2-FIX-009"
+        }
+      ]
+    }
+  ]
+}

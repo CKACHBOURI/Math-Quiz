@@ -8,7 +8,7 @@ Tous les fichiers sont en JSON UTF-8, propriétés en camelCase, énumérations 
 |---|---|---|
 | `Curriculum/` | `curriculum.json` | Système éducatif, matière, version de programme, cycles, niveaux, domaines, sources |
 | `Skills/` | `NN-NIVEAU.json` | Chapitres et compétences d'un niveau, avec prérequis |
-| `Templates/` | `NN-NIVEAU.json` | `{ "templates": [ ... ] }` modèles dynamiques |
+| `Templates/` | `NN-NIVEAU.json`, `NN-NIVEAU-monuments.json` | `{ "templates": [ ... ] }` modèles dynamiques |
 | `Exercises/` | `NN-NIVEAU.json` | `{ "exercises": [ ... ] }` exercices fixes |
 
 L'import (`ContentImporter`) est idempotent (clé : `code`/`id`) et valide chaque exercice avec `ContentValidator`.
@@ -34,8 +34,12 @@ L'import (`ContentImporter`) est idempotent (clé : `code`/`id`) et valide chaqu
   "constraints": [ "a != b" ],
   "solution": "a * b",
   "answerFormat": "Integer",
-  "presentation": "Input",
-  "distractors": [ { "expression": "a + b", "errorCode": "AddedInsteadOfMultiplied", "feedback": "Il faut multiplier." } ],
+  "presentation": "MultipleChoice", "choiceCount": 4,
+  "distractors": [
+    { "expression": "a + b", "errorCode": "AddedInsteadOfMultiplied", "feedback": "Il faut multiplier." },
+    { "expression": "a * b + a", "feedback": "Tu as compté une fois de trop." },
+    { "expression": "a * b - a", "feedback": "Tu as oublié une fois." }
+  ],
   "hint": "Récite la table de {a}.",
   "explanation": "{a} × {b} = {answer}.",
   "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL"
@@ -51,7 +55,7 @@ L'import (`ContentImporter`) est idempotent (clé : `code`/`id`) et valide chaqu
 | `decimalPlaces` | Arrondi attendu (au plus proche, demi éloigné de zéro). La valeur exacte est aussi acceptée. |
 | `requireSimplifiedFraction` | Une fraction équivalente non simplifiée renvoie `NotSimplified` (pas une erreur). |
 | `unit` | Unité facultative ; une unité différente renvoie `WrongUnit`. |
-| `presentation` | `Input` (saisie) ou `MultipleChoice` (`choiceCount` choix : solution + distracteurs + compléments). |
+| `presentation` | `Input` (saisie) ou `MultipleChoice` (`choiceCount` choix : solution + distracteurs + compléments). Tout le contenu actuel est en `MultipleChoice` avec 4 choix (ADR-0027) : prévoir au moins 3 distracteurs, plutôt 4 ou 5 car certains peuvent coïncider. |
 | `distractors` | Mauvaises réponses typiques : alimentent les QCM et la détection d'erreurs fréquentes (`errorCode`, `feedback`). |
 | `hint`, `explanation`, `question` | Marqueurs : `{a}` variable, `{=expr}` valeur calculée, `{answer}` réponse, `{{`/`}}` accolades. |
 
@@ -101,4 +105,4 @@ Règles contrôlées à l'import : niveau connu ; thème en minuscules (`a-z`, `
 chaque exercice existe ; un exercice fixe au plus 1 fois par stage, un modèle de 1 à 10 fois ; 15 questions maximum.
 Offre (ADR-0021) : `access` de l'aventure (`Free` ou `Premium`, défaut `Premium`), sauf si l'étape déclare son propre
 `access` ; une valeur inconnue est une erreur d'import. Les exercices d'une étape ouverte sont jouables quelle que soit
-leur offre dans le catalogue.
+leur offre dans le catalogue. Depuis l'ADR-0025, toutes les aventures sont déclarées `Free`.

@@ -12,13 +12,17 @@
     {
       "code": "5E-S1",
       "order": 1,
-      "title": "Addition de relatifs",
+      "title": "Additionner des nombres relatifs",
       "description": "Premiers pas : prends le temps, deux essais par question.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "5E-REL-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-REL-T02"
         },
         {
           "count": 1,
@@ -29,13 +33,21 @@
     {
       "code": "5E-S2",
       "order": 2,
-      "title": "Entraînement : addition de relatifs",
+      "title": "Entraînement : additionner des nombres relatifs",
       "description": "Encore un peu de pratique pour devenir rapide et sûr.",
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "5E-REL-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "5E-REL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-004"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "5E-REL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-REL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-001"
         }
       ]
     },
@@ -60,16 +80,24 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "5E-REL-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-001"
+          "exercise": "5E-REL-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "5E-FIX-004"
+        },
+        {
+          "count": 1,
           "exercise": "5E-REL-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-REL-T02"
         }
       ]
     },
@@ -81,12 +109,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "5E-PRIO-T01"
         },
         {
+          "count": 2,
+          "exercise": "5E-PRIO-T02"
+        },
+        {
           "count": 1,
-          "exercise": "5E-FIX-002"
+          "exercise": "5E-FIX-003"
         }
       ]
     },
@@ -98,12 +130,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "5E-REL-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "5E-REL-T02"
+        },
+        {
+          "count": 1,
           "exercise": "5E-PRIO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-PRIO-T02"
         },
         {
           "count": 1,
@@ -123,12 +163,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "5E-FRA-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-003"
+          "exercise": "5E-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-002"
         },
         {
           "count": 1,
@@ -144,20 +188,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "5E-REL-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "5E-REL-T02"
+        },
+        {
+          "count": 1,
           "exercise": "5E-PRIO-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "5E-PRIO-T02"
+        },
+        {
+          "count": 1,
           "exercise": "5E-FRA-T01"
         },
         {
           "count": 1,
-          "exercise": "5E-FIX-003"
+          "exercise": "5E-FRA-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "5E-FIX-006"
         }
       ]
     }

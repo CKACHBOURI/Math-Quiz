@@ -28,6 +28,7 @@ public sealed record ChangePasswordRequest(string CurrentPassword, string NewPas
 /// <summary>Suppression définitive du compte : le mot de passe est redemandé.</summary>
 public sealed record DeleteAccountRequest(string Password);
 
+/// <summary>Compte parent. <see cref="Plan"/> : « Free » (avec publicité), « Solo » ou « Family » (sans publicité).</summary>
 public sealed record AccountDto(
     string Email,
     bool EmailConfirmed,
@@ -72,8 +73,8 @@ public sealed record ClientConfigDto(bool DevTools);
 
 // ----- Paiement sur le site web (ADR-0023) -----
 
-/// <summary>Formule proposée sur le site (le prix est affiché par le prestataire de paiement).</summary>
-public sealed record WebPlanDto(string Code, string Label);
+/// <summary>Formule proposée sur le site : nom, prix affiché et nombre maximal de profils enfants.</summary>
+public sealed record WebPlanDto(string Code, string Label, string Price, int MaxChildProfiles);
 
 /// <summary>
 /// Lancement du paiement d'une formule. <see cref="AcceptImmediateAccess"/> : le parent demande l'accès immédiat et renonce

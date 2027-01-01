@@ -1,9 +1,160 @@
-{ "schoolLevel": "CM2", "chapters": [
-  { "code": "CM2-NC-FRA", "name": "Fractions", "domain": "NC", "order": 1, "skills": [
-    { "code": "CM2-NC-FRAADD", "name": "Additionner des fractions de même dénominateur", "officialReference": "Cycle 3 – Fractions (niveau à vérifier : CM2 ou 6ème)", "prerequisites": [ "CM1-NC-FRAC" ] } ] },
-  { "code": "CM2-NC-DEC", "name": "Calculer avec les décimaux", "domain": "NC", "order": 2, "skills": [
-    { "code": "CM2-NC-DECMUL", "name": "Multiplier un nombre décimal par un nombre entier", "officialReference": "Cycle 3 – Nombres décimaux (repère CM2 à vérifier)", "prerequisites": [ "CM1-NC-DECADD" ] },
-    { "code": "CM2-NC-DECCOMP", "name": "Comparer des nombres décimaux", "officialReference": "Cycle 3 – Nombres décimaux (repère CM2 à vérifier)", "prerequisites": [ "CM1-NC-DECADD" ] } ] },
-  { "code": "CM2-OGD-PROP", "name": "Proportionnalité", "domain": "OGD", "order": 3, "skills": [
-    { "code": "CM2-OGD-PROP", "name": "Résoudre un problème de proportionnalité simple", "officialReference": "Cycle 3 – Proportionnalité (repère CM2 à vérifier)", "prerequisites": [ "CE2-NC-MUL21" ] },
-    { "code": "CM2-GM-KM", "name": "Convertir des kilomètres en mètres", "officialReference": "Cycle 3 – Grandeurs et mesures (repère CM2 à vérifier)", "prerequisites": [ "CE1-GM-METRE" ] } ] } ] }
+{
+  "schoolLevel": "CM2",
+  "chapters": [
+    {
+      "code": "CM2-NC-FRA",
+      "name": "Fractions",
+      "domain": "NC",
+      "order": 1,
+      "skills": [
+        {
+          "code": "CM2-NC-FRAADD",
+          "name": "Additionner et soustraire des fractions",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM1-NC-FRAC"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CM2-NC-DEC",
+      "name": "Calculer avec les décimaux",
+      "domain": "NC",
+      "order": 2,
+      "skills": [
+        {
+          "code": "CM2-NC-DECMUL",
+          "name": "Multiplier un nombre décimal par un nombre entier",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM1-NC-DECADD"
+          ]
+        },
+        {
+          "code": "CM2-NC-DECCOMP",
+          "name": "Comparer, ranger et arrondir des nombres décimaux",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CM1-NC-DECADD"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CM2-OGD-PROP",
+      "name": "Proportionnalité",
+      "domain": "OGD",
+      "order": 3,
+      "skills": [
+        {
+          "code": "CM2-OGD-PROP",
+          "name": "Résoudre un problème de proportionnalité simple",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE2-NC-MUL21"
+          ]
+        },
+        {
+          "code": "CM2-GM-KM",
+          "name": "Convertir des longueurs et des masses, calculer avec les heures, minutes et secondes",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)",
+          "prerequisites": [
+            "CE1-GM-METRE"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CM2-CH-MILLIONS",
+      "name": "Les grands nombres",
+      "domain": "NC",
+      "order": 4,
+      "skills": [
+        {
+          "code": "CM2-NC-MILLIONS",
+          "name": "Lire, écrire et décomposer les nombres jusqu'à 999 999 999",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM2-CH-DIVDEC",
+      "name": "Division décimale",
+      "domain": "NC",
+      "order": 5,
+      "skills": [
+        {
+          "code": "CM2-NC-DIVDEC",
+          "name": "Diviser un nombre entier ou décimal par un nombre à un chiffre",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM2-CH-FRAQ",
+      "name": "Fraction d'une quantité",
+      "domain": "NC",
+      "order": 6,
+      "skills": [
+        {
+          "code": "CM2-NC-FRAQ",
+          "name": "Prendre une fraction d'une quantité, multiplier une fraction par un entier",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM2-CH-AIRE",
+      "name": "Les aires",
+      "domain": "GM",
+      "order": 7,
+      "skills": [
+        {
+          "code": "CM2-GM-AIRE",
+          "name": "Déterminer et convertir des aires",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM2-CH-HASARD",
+      "name": "Hasard et données",
+      "domain": "OGD",
+      "order": 8,
+      "skills": [
+        {
+          "code": "CM2-OGD-HASARD",
+          "name": "Exprimer une chance sous la forme « a chances sur b », lire des données",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM2-CH-DIVIS",
+      "name": "Diviseurs et multiples communs",
+      "domain": "NC",
+      "order": 9,
+      "skills": [
+        {
+          "code": "CM2-NC-DIVIS",
+          "name": "Trouver les diviseurs d'un nombre et des multiples communs",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    },
+    {
+      "code": "CM2-CH-ANGLES",
+      "name": "Angles, figures et solides",
+      "domain": "EG",
+      "order": 10,
+      "skills": [
+        {
+          "code": "CM2-EG-ANGLES",
+          "name": "Utiliser les angles, reconnaître des figures et des solides",
+          "officialReference": "Programme de cycle 3, arrêté du 10 avril 2025, BOEN n° 16 du 17 avril 2025 (classe et formulation à vérifier par un relecteur)"
+        }
+      ]
+    }
+  ]
+}

@@ -93,9 +93,11 @@ public class ContentFilesTests
 
     public static TheoryData<string> TemplateIds() => new(Items("Templates", "templates").Select(i => i.Item.GetProperty("id").GetString()!));
 
-    private static ExerciseTemplateDefinition Template(string id) =>
-        Items("Templates", "templates").Select(i => i.Item).Single(i => i.GetProperty("id").GetString() == id)
-            .Deserialize<ExerciseTemplateDefinition>(ContentJson.Options)!;
+    /// <summary>Lus une seule fois : 280 modèles relus à chaque tirage prendraient plusieurs minutes.</summary>
+    private static readonly Lazy<Dictionary<string, ExerciseTemplateDefinition>> Templates = new(() =>
+        Items("Templates", "templates").Select(i => i.Item.Deserialize<ExerciseTemplateDefinition>(ContentJson.Options)!).ToDictionary(t => t.Id));
+
+    private static ExerciseTemplateDefinition Template(string id) => Templates.Value[id];
 
     [Theory]
     [MemberData(nameof(TemplateIds))]
@@ -129,6 +131,48 @@ public class ContentFilesTests
             })
             .ToList();
         Assert.Empty(errors);
+    }
+
+    [Theory]
+    [MemberData(nameof(TemplateIds))]
+    public void Template_IsMultipleChoice_WithFourDistinctReadableChoices(string id)
+    {
+        // Base entièrement en QCM (ADR-0027) : aucune saisie libre, quatre choix écrits dans la même famille de nombres.
+        var template = Template(id);
+        Assert.Equal(PresentationMode.MultipleChoice, template.Presentation);
+        var beforeNegatives = template.SchoolLevel is "CP" or "CE1" or "CE2" or "CM1" or "CM2" or "6E";
+        var generator = new ExerciseGenerator();
+        for (var seed = 0; seed < 200; seed++)
+        {
+            var exercise = generator.Generate(template, seed);
+            Assert.Equal(4, exercise.Choices.Count);
+            Assert.Equal(4, exercise.Choices.Distinct().Count());
+            Assert.Contains(exercise.CorrectAnswerText, exercise.Choices);
+            if (beforeNegatives) Assert.DoesNotContain(exercise.Choices, c => c.StartsWith('-'));
+            if (template.AnswerFormat != AnswerFormat.Fraction) Assert.DoesNotContain(exercise.Choices, c => c.Contains('/'));
+            if (template.SchoolLevel is "CP" or "CE1" or "CE2") Assert.DoesNotContain(exercise.Choices, c => c.Contains(','));
+        }
+    }
+
+    [Fact]
+    public void FixedExercises_AreMultipleChoice_WithFourChoices()
+    {
+        var wrong = Items("Exercises", "exercises")
+            .Select(i => i.Item.Deserialize<FixedExerciseDefinition>(ContentJson.Options)!)
+            .Where(e => e.Type != FixedExerciseType.MultipleChoice || e.Choices.Distinct().Count() != 4 || !e.Choices.Contains(e.CorrectAnswer))
+            .Select(e => e.Id);
+        Assert.Empty(wrong);
+    }
+
+    [Fact]
+    public void EveryExercise_IsPlayedInAStage()
+    {
+        var played = Directory.EnumerateFiles(Path.Combine(TestPaths.ContentRoot, "Worlds"), "*.json")
+            .SelectMany(f => JsonSerializer.Deserialize<WorldFile>(File.ReadAllText(f), ContentJson.Options)!.Stages)
+            .SelectMany(s => s.Rounds).Select(r => r.Exercise).ToHashSet();
+        var all = Items("Exercises", "exercises").Concat(Items("Templates", "templates")).Select(i => i.Item.GetProperty("id").GetString()!);
+        var neverPlayed = all.Except(played).ToList();
+        Assert.Empty(neverPlayed);
     }
 
     [Fact]

@@ -12,30 +12,42 @@
     {
       "code": "3E-S1",
       "order": 1,
-      "title": "Image par une fonction affine",
+      "title": "Fonctions affines",
       "description": "Premiers pas : prends le temps, deux essais par question.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 2,
           "exercise": "3E-AFF-T01"
         },
         {
+          "count": 2,
+          "exercise": "3E-AFF-T02"
+        },
+        {
           "count": 1,
-          "exercise": "3E-FIX-001"
+          "exercise": "3E-FIX-003"
         }
       ]
     },
     {
       "code": "3E-S2",
       "order": 2,
-      "title": "Entraînement : image par une fonction affine",
+      "title": "Entraînement : fonctions affines",
       "description": "Encore un peu de pratique pour devenir rapide et sûr.",
       "challenge": false,
       "rounds": [
         {
-          "count": 5,
+          "count": 2,
           "exercise": "3E-AFF-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "3E-AFF-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-004"
         }
       ]
     },
@@ -47,8 +59,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 1,
           "exercise": "3E-AFF-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-AFF-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-003"
         }
       ]
     },
@@ -60,33 +80,49 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "3E-AFF-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-001"
+          "exercise": "3E-AFF-T02"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "3E-FIX-004"
+        },
+        {
+          "count": 1,
           "exercise": "3E-AFF-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-AFF-T02"
         }
       ]
     },
     {
       "code": "3E-S3",
       "order": 5,
-      "title": "Probabilité dans une urne",
+      "title": "Probabilités",
       "description": "Une nouvelle compétence à découvrir.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
+          "count": 1,
+          "exercise": "3E-FIX-006"
+        },
+        {
+          "count": 2,
           "exercise": "3E-PROBA-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-002"
+          "exercise": "3E-FIX-005"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-PROBA-T01"
         }
       ]
     },
@@ -98,12 +134,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "3E-AFF-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "3E-AFF-T02"
+        },
+        {
+          "count": 1,
           "exercise": "3E-PROBA-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-005"
         },
         {
           "count": 1,
@@ -123,12 +167,16 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
+          "count": 2,
           "exercise": "3E-THAL-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-003"
+          "exercise": "3E-THAL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-007"
         },
         {
           "count": 1,
@@ -144,20 +192,32 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
+          "count": 1,
           "exercise": "3E-AFF-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "3E-AFF-T02"
+        },
+        {
+          "count": 1,
           "exercise": "3E-PROBA-T01"
         },
         {
-          "count": 2,
+          "count": 1,
+          "exercise": "3E-FIX-006"
+        },
+        {
+          "count": 1,
           "exercise": "3E-THAL-T01"
         },
         {
           "count": 1,
-          "exercise": "3E-FIX-003"
+          "exercise": "3E-THAL-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "3E-FIX-008"
         }
       ]
     }

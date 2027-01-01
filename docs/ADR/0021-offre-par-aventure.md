@@ -3,6 +3,7 @@
 - Statut : accepté — 2026-12-15
 - Modifie [ADR-0011](0011-freemium-abonnement-in-app.md) pour les étapes du jeu (l'offre par exercice reste pour le
   catalogue d'exercices seuls).
+- Découpage remplacé par [ADR-0025](0025-gratuit-avec-publicite-solo-famille.md) : toutes les aventures sont gratuites, avec publicité. Le mécanisme `access` reste.
 
 ## Contexte
 Une étape devenait Premium dès qu'un de ses exercices l'était (`accessTier` par exercice, Premium par défaut). Le passage au
@@ -14,7 +15,7 @@ arrêté en plein parcours, ce qui frustre sans donner envie de s'abonner, et r�
   Une étape peut déclarer sa propre `"access"` pour faire exception. Une valeur inconnue est une erreur d'import.
 - **Règle de démonstration** :
   - la **première aventure de chaque classe est entièrement gratuite**, défi final compris (9 × 8 = 72 étapes) ;
-  - les aventures suivantes sont Premium, sauf leur **première étape**, gratuite (avant-goût, 27 étapes) ;
+  - les aventures suivantes sont Premium, sauf leur **première étape**, gratuite (avant-goût, 45 étapes depuis la 6e aventure, ADR-0016) ;
   - soit 99 étapes gratuites et 189 Premium. Le passage au payant arrive à une fin naturelle (« Débloque la suite »).
 - **Une étape ouverte donne accès à ses exercices** : une partie lancée sur une étape ouverte peut servir et corriger ses
   exercices même s'ils sont Premium dans le catalogue (`AccessContext.UnlockedByStage`, posé par le serveur seulement après

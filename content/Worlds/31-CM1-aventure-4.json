@@ -6,20 +6,27 @@
     "schoolLevel": "CM1",
     "order": 34,
     "theme": "desert",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CM1-A4-S1",
       "order": 1,
       "title": "Les premières dunes",
-      "description": "Chapeau sur la tête : la traversée commence.",
+      "description": "Première notion de l'aventure : les nombres décimaux.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CM1-DIV-T01"
+          "count": 2,
+          "exercise": "CM1-DCM-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-DCM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-020"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CM1-DIV-T01"
+          "count": 2,
+          "exercise": "CM1-DCM-T01"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-001"
+          "exercise": "CM1-DCM-T02"
         },
         {
-          "count": 2,
-          "exercise": "CM1-DIV-T01"
+          "count": 1,
+          "exercise": "CM1-FIX-021"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-DCM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-DCM-T02"
         }
       ]
     },
     {
       "code": "CM1-A4-S3",
       "order": 3,
-      "title": "Atelier : Périmètre du rectangle",
+      "title": "Atelier : Problèmes et proportionnalité",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM1-PER-T01"
+          "count": 2,
+          "exercise": "CM1-PRO-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-PRO-T02"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-002"
+          "exercise": "CM1-FIX-022"
         }
       ]
     },
@@ -69,29 +88,49 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM1-DIV-T01"
+          "count": 1,
+          "exercise": "CM1-DCM-T01"
         },
         {
-          "count": 3,
-          "exercise": "CM1-PER-T01"
+          "count": 1,
+          "exercise": "CM1-DCM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-PRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-023"
         }
       ]
     },
     {
       "code": "CM1-A4-S5",
       "order": 5,
-      "title": "Atelier : Additionner des dixièmes",
+      "title": "Atelier : Géométrie et hasard",
       "description": "Encore une notion : bois une gorgée et continue.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM1-DEC-T01"
+          "count": 1,
+          "exercise": "CM1-FIX-025"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-GEO-T01"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-003"
+          "exercise": "CM1-FIX-024"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-026"
         }
       ]
     },
@@ -103,12 +142,20 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM1-PER-T01"
+          "count": 1,
+          "exercise": "CM1-PRO-T01"
         },
         {
-          "count": 3,
-          "exercise": "CM1-DEC-T01"
+          "count": 1,
+          "exercise": "CM1-PRO-T02"
+        },
+        {
+          "count": 2,
+          "exercise": "CM1-GEO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-027"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM1-DIV-T01"
+          "count": 1,
+          "exercise": "CM1-DCM-T01"
         },
         {
-          "count": 2,
-          "exercise": "CM1-PER-T01"
+          "count": 1,
+          "exercise": "CM1-DCM-T02"
         },
         {
-          "count": 2,
-          "exercise": "CM1-DEC-T01"
+          "count": 1,
+          "exercise": "CM1-PRO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-GEO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-028"
         }
       ]
     },
@@ -141,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM1-DIV-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CM1-PER-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CM1-DEC-T01"
+          "count": 1,
+          "exercise": "CM1-DCM-T01"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-001"
+          "exercise": "CM1-DCM-T02"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-002"
+          "exercise": "CM1-PRO-T01"
         },
         {
           "count": 1,
-          "exercise": "CM1-FIX-003"
+          "exercise": "CM1-PRO-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-GEO-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-024"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-022"
+        },
+        {
+          "count": 1,
+          "exercise": "CM1-FIX-025"
         }
       ]
     }

@@ -6,24 +6,27 @@
     "schoolLevel": "6E",
     "order": 26,
     "theme": "mountain",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "6E-A3-S1",
       "order": 1,
       "title": "Le pied de la montagne",
-      "description": "Lace tes chaussures : la montée commence en douceur.",
+      "description": "Première notion de l'aventure : nombres décimaux.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 4,
-          "exercise": "6E-DEC-T01"
+          "count": 2,
+          "exercise": "6E-DCM-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-DCM-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-001"
+          "exercise": "6E-FIX-015"
         }
       ]
     },
@@ -35,25 +38,37 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 6,
-          "exercise": "6E-DEC-T01"
+          "count": 3,
+          "exercise": "6E-DCM-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-DCM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-016"
         }
       ]
     },
     {
       "code": "6E-A3-S3",
       "order": 3,
-      "title": "Atelier : Appliquer un pourcentage",
+      "title": "Atelier : Divisions",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "6E-POURC-T01"
+          "count": 2,
+          "exercise": "6E-DIV-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-DIV-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-002"
+          "exercise": "6E-FIX-017"
         }
       ]
     },
@@ -65,29 +80,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-DIV-T01"
         },
         {
-          "count": 3,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DCM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DCM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-015"
         }
       ]
     },
     {
       "code": "6E-A3-S5",
       "order": 5,
-      "title": "Atelier : Aire du rectangle",
+      "title": "Atelier : Nombre inconnu et suites",
       "description": "Encore une notion : reprends ton souffle.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "6E-AIRE-T01"
+          "count": 2,
+          "exercise": "6E-ALG-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "6E-ALG-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-003"
+          "exercise": "6E-FIX-019"
         }
       ]
     },
@@ -99,12 +130,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-ALG-T01"
         },
         {
-          "count": 3,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-ALG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-020"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-018"
         }
       ]
     },
@@ -116,16 +163,32 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
+          "count": 1,
+          "exercise": "6E-DCM-T01"
         },
         {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
+          "count": 1,
+          "exercise": "6E-DCM-T02"
         },
         {
-          "count": 3,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ALG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ALG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-019"
         }
       ]
     },
@@ -137,28 +200,40 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "6E-DEC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "6E-POURC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "6E-AIRE-T01"
+          "count": 1,
+          "exercise": "6E-DCM-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-001"
+          "exercise": "6E-DCM-T02"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-002"
+          "exercise": "6E-DIV-T01"
         },
         {
           "count": 1,
-          "exercise": "6E-FIX-003"
+          "exercise": "6E-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ALG-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-ALG-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-016"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-017"
+        },
+        {
+          "count": 1,
+          "exercise": "6E-FIX-020"
         }
       ]
     }

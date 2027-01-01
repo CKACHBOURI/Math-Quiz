@@ -28,7 +28,7 @@ public sealed class GuestTransferTests(AccountsApiFactory factory) : IClassFixtu
         var worlds = (await parent.GetFromJsonAsync<List<WorldDto>>($"/api/v1/children/{child.Id}/worlds", Json))!;
         Assert.Equal(5, worlds[0].Stages[0].BestStars);
         Assert.False(worlds[0].Stages[1].Locked);
-        Assert.Equal("premium", worlds[1].Stages[1].LockReason); // offre gratuite : le Premium reste fermé
+        Assert.Equal("previous-world", worlds[1].Stages[1].LockReason);
         Assert.Equal(experience, (await parent.GetFromJsonAsync<ChildProfileDto>($"/api/v1/children/{child.Id}", Json))!.TotalExperience);
 
         // Une seule reprise, dans un profil qui n'a pas encore joué : pas de double comptage.

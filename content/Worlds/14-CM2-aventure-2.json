@@ -6,20 +6,27 @@
     "schoolLevel": "CM2",
     "order": 15,
     "theme": "islands",
-    "access": "Premium"
+    "access": "Free"
   },
   "stages": [
     {
       "code": "CM2-A2-S1",
       "order": 1,
       "title": "Le ponton du départ",
-      "description": "Reprends des forces avec les calculs de ta première aventure.",
+      "description": "Première notion de l'aventure : comparer et arrondir des décimaux.",
       "challenge": false,
-      "access": "Free",
       "rounds": [
         {
-          "count": 5,
-          "exercise": "CM2-FRA-T01"
+          "count": 2,
+          "exercise": "CM2-CMP-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-CMP-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-003"
         }
       ]
     },
@@ -31,33 +38,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CM2-FRA-T01"
+          "count": 2,
+          "exercise": "CM2-CMP-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FRA-001"
+          "exercise": "CM2-CMP-T02"
         },
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
+          "count": 1,
+          "exercise": "CM2-FIX-009"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-CMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-CMP-T02"
         }
       ]
     },
     {
       "code": "CM2-A2-S3",
       "order": 3,
-      "title": "Atelier : Décimal × entier",
+      "title": "Atelier : Les grands nombres",
       "description": "Une notion à découvrir pas à pas.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM2-DEC-T01"
+          "count": 2,
+          "exercise": "CM2-NUM-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-NUM-T02"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-002"
+          "exercise": "CM2-FIX-010"
         }
       ]
     },
@@ -69,29 +88,45 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CM2-DEC-T01"
+          "count": 1,
+          "exercise": "CM2-NUM-T01"
         },
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
+          "count": 1,
+          "exercise": "CM2-NUM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-011"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-CMP-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-CMP-T02"
         }
       ]
     },
     {
       "code": "CM2-A2-S5",
       "order": 5,
-      "title": "Atelier : Proportionnalité : le prix des cahiers",
+      "title": "Atelier : Division décimale",
       "description": "Encore une notion : prends ton temps.",
       "challenge": false,
       "rounds": [
         {
-          "count": 4,
-          "exercise": "CM2-PROP-T01"
+          "count": 2,
+          "exercise": "CM2-DIV-T01"
+        },
+        {
+          "count": 2,
+          "exercise": "CM2-DIV-T02"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-003"
+          "exercise": "CM2-FIX-012"
         }
       ]
     },
@@ -103,12 +138,24 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 3,
-          "exercise": "CM2-PROP-T01"
+          "count": 1,
+          "exercise": "CM2-DIV-T01"
         },
         {
-          "count": 2,
-          "exercise": "CM2-DEC-T01"
+          "count": 1,
+          "exercise": "CM2-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-013"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-NUM-T02"
         }
       ]
     },
@@ -120,16 +167,28 @@
       "challenge": false,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
+          "count": 1,
+          "exercise": "CM2-CMP-T01"
         },
         {
-          "count": 2,
-          "exercise": "CM2-DEC-T01"
+          "count": 1,
+          "exercise": "CM2-CMP-T02"
         },
         {
-          "count": 2,
-          "exercise": "CM2-PROP-T01"
+          "count": 1,
+          "exercise": "CM2-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-NUM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DIV-T02"
         }
       ]
     },
@@ -141,24 +200,36 @@
       "challenge": true,
       "rounds": [
         {
-          "count": 2,
-          "exercise": "CM2-FRA-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CM2-DEC-T01"
-        },
-        {
-          "count": 2,
-          "exercise": "CM2-PROP-T01"
+          "count": 1,
+          "exercise": "CM2-CMP-T01"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-002"
+          "exercise": "CM2-CMP-T02"
         },
         {
           "count": 1,
-          "exercise": "CM2-FIX-003"
+          "exercise": "CM2-NUM-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-NUM-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DIV-T01"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-DIV-T02"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-010"
+        },
+        {
+          "count": 1,
+          "exercise": "CM2-FIX-012"
         }
       ]
     }

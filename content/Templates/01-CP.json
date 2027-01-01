@@ -1,16 +1,1180 @@
-{ "templates": [
-  { "id": "CP-ADD-T01", "accessTier": "Free", "skillCode": "CP-NC-ADD20", "schoolLevel": "CP", "title": "Additions jusqu'à 20", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 20,
-    "question": "{a} + {b} = ?", "variables": [ { "name": "a", "min": 1, "max": 10 }, { "name": "b", "min": 1, "max": 10 } ],
-    "constraints": [ "a + b <= 20" ], "solution": "a + b", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 3,
-    "distractors": [ { "expression": "a + b - 1", "errorCode": "CountingOffByOne", "feedback": "Presque ! Recompte en partant de {a}." }, { "expression": "abs(a - b)", "errorCode": "SubtractedInsteadOfAdded", "feedback": "Ici, il faut ajouter : on met ensemble." } ],
-    "hint": "Pars de {a} et avance de {b}.", "explanation": "{a} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CP-SUB-T01", "skillCode": "CP-NC-SUB20", "schoolLevel": "CP", "title": "Soustractions jusqu'à 20", "difficulty": 2, "experiencePoints": 10, "estimatedDurationSeconds": 25,
-    "question": "{a} − {b} = ?", "variables": [ { "name": "a", "min": 5, "max": 20 }, { "name": "b", "min": 1, "max": 10 } ],
-    "constraints": [ "b < a" ], "solution": "a - b", "answerFormat": "Integer",
-    "distractors": [ { "expression": "a + b", "errorCode": "AddedInsteadOfSubtracted", "feedback": "Attention au signe − : on enlève." } ],
-    "hint": "Pars de {a} et recule de {b}.", "explanation": "{a} − {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CP-COMP-T01", "skillCode": "CP-NC-COMP10", "schoolLevel": "CP", "title": "Compléments à 10", "difficulty": 1, "experiencePoints": 10, "estimatedDurationSeconds": 15,
-    "question": "Combien faut-il ajouter à {a} pour faire 10 ?", "variables": [ { "name": "a", "min": 1, "max": 9 } ],
-    "solution": "10 - a", "answerFormat": "Integer", "presentation": "MultipleChoice", "choiceCount": 3,
-    "distractors": [ { "expression": "10 + a", "errorCode": "AddedInsteadOfComplement", "feedback": "On cherche ce qui manque pour arriver à 10." } ],
-    "hint": "Compte sur tes doigts à partir de {a} jusqu'à 10.", "explanation": "{a} + {answer} = 10.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "CP-ADD-T01",
+      "accessTier": "Free",
+      "skillCode": "CP-NC-ADD20",
+      "schoolLevel": "CP",
+      "title": "Additions jusqu'à 20",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 10
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 1",
+          "feedback": "Presque ! Recompte en partant de {a}."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Tu as compté un de trop."
+        },
+        {
+          "expression": "abs(a - b)",
+          "feedback": "Le signe + veut dire ajouter."
+        }
+      ],
+      "hint": "Pars de {a} et avance de {b}.",
+      "explanation": "{a} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-ADD-T02",
+      "skillCode": "CP-NC-ADD20",
+      "schoolLevel": "CP",
+      "title": "Additions jusqu'à 20",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Léa a {a} billes. Elle en gagne {b}. Combien de billes a-t-elle maintenant ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 10
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a > b"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - b",
+          "feedback": "Elle gagne des billes : il faut ajouter."
+        },
+        {
+          "expression": "a + b - 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Elle gagne des billes : elle en a plus qu'avant.",
+      "explanation": "{a} + {b} = {answer} billes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-SUB-T01",
+      "skillCode": "CP-NC-SUB20",
+      "schoolLevel": "CP",
+      "title": "Soustractions jusqu'à 20",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} − {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 10
+        }
+      ],
+      "constraints": [
+        "b < a"
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Le signe − veut dire enlever."
+        },
+        {
+          "expression": "a - b + 1",
+          "feedback": "Presque ! Recompte en reculant."
+        },
+        {
+          "expression": "a - b - 1",
+          "feedback": "Presque ! Tu as reculé une fois de trop."
+        }
+      ],
+      "hint": "Pars de {a} et recule de {b}.",
+      "explanation": "{a} − {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-SUB-T02",
+      "skillCode": "CP-NC-SUB20",
+      "schoolLevel": "CP",
+      "title": "Soustractions jusqu'à 20",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Il y a {a} oiseaux sur un arbre. {b} s'envolent. Combien en reste-t-il ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 8,
+          "max": 20
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 7
+        }
+      ],
+      "constraints": [
+        "b < a"
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Des oiseaux partent : il faut les enlever."
+        },
+        {
+          "expression": "a - b + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a - b - 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Des oiseaux partent : il y en a moins qu'avant.",
+      "explanation": "{a} − {b} = {answer} oiseaux.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-NUM-T01",
+      "skillCode": "CP-NC-NUM100",
+      "schoolLevel": "CP",
+      "title": "Dizaines et unités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est formé de {d} dizaines et {u} unités ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "u",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "d != u"
+      ],
+      "solution": "10 * d + u",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * u + d",
+          "feedback": "Attention à l'ordre : les dizaines s'écrivent à gauche."
+        },
+        {
+          "expression": "d + u",
+          "feedback": "Une dizaine vaut 10, pas 1."
+        },
+        {
+          "expression": "10 * d",
+          "feedback": "N'oublie pas les unités."
+        }
+      ],
+      "hint": "{d} dizaines, c'est {=10 * d}.",
+      "explanation": "{=10 * d} + {u} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-NUM-T02",
+      "skillCode": "CP-NC-NUM100",
+      "schoolLevel": "CP",
+      "title": "Dizaines et unités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre vient juste avant {a} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 20,
+          "max": 90,
+          "step": 10
+        }
+      ],
+      "solution": "a - 1",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 1",
+          "feedback": "C'est le nombre juste après."
+        },
+        {
+          "expression": "a - 10",
+          "feedback": "Tu as reculé d'une dizaine entière."
+        },
+        {
+          "expression": "a - 2",
+          "feedback": "Tu as reculé une fois de trop."
+        }
+      ],
+      "hint": "Recule de 1.",
+      "explanation": "{a} − 1 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-COMP-T01",
+      "skillCode": "CP-NC-COMP10",
+      "schoolLevel": "CP",
+      "title": "Compléments à 10",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien faut-il ajouter à {a} pour faire 10 ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "solution": "10 - a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 + a",
+          "feedback": "On cherche ce qui manque pour aller à 10."
+        },
+        {
+          "expression": "11 - a",
+          "feedback": "Presque ! Recompte sur tes doigts."
+        },
+        {
+          "expression": "9 - a",
+          "feedback": "Presque ! Il manque encore 1."
+        }
+      ],
+      "hint": "Compte de {a} jusqu'à 10.",
+      "explanation": "{a} + {answer} = 10.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-COMP-T02",
+      "skillCode": "CP-NC-COMP10",
+      "schoolLevel": "CP",
+      "title": "Compléments à 10",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien faut-il ajouter à {a} pour aller à {d} ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "u",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "expression": "10*k+u"
+        },
+        {
+          "name": "d",
+          "expression": "10*k+10"
+        }
+      ],
+      "solution": "10 - u",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "u",
+          "feedback": "Ce sont les unités de {a}. Cherche ce qui manque."
+        },
+        {
+          "expression": "11 - u",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "20 - u",
+          "feedback": "Tu as compté une dizaine de trop."
+        }
+      ],
+      "hint": "Compte de {a} jusqu'à {d}.",
+      "explanation": "{a} + {answer} = {d}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-ADDC-T01",
+      "skillCode": "CP-NC-ADD100",
+      "schoolLevel": "CP",
+      "title": "Additions jusqu'à 100",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 11,
+          "max": 58
+        },
+        {
+          "name": "b",
+          "min": 11,
+          "max": 39
+        }
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b - 10",
+          "feedback": "As-tu oublié une dizaine ?"
+        },
+        {
+          "expression": "a + b + 10",
+          "feedback": "Tu as compté une dizaine de trop."
+        },
+        {
+          "expression": "a + b - 1",
+          "feedback": "Vérifie les unités."
+        }
+      ],
+      "hint": "Ajoute les dizaines, puis les unités.",
+      "explanation": "{a} + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-ADDC-T02",
+      "skillCode": "CP-NC-ADD100",
+      "schoolLevel": "CP",
+      "title": "Additions jusqu'à 100",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + 9 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 11,
+          "max": 88
+        }
+      ],
+      "solution": "a + 9",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + 10",
+          "feedback": "Ajouter 9, c'est ajouter 10 puis enlever 1."
+        },
+        {
+          "expression": "a + 8",
+          "feedback": "Presque ! Vérifie les unités."
+        },
+        {
+          "expression": "a + 11",
+          "feedback": "Après avoir ajouté 10, il faut enlever 1."
+        }
+      ],
+      "hint": "Ajoute 10, puis enlève 1.",
+      "explanation": "{a} + 10 − 1 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-CMP-T01",
+      "skillCode": "CP-NC-COMPAR",
+      "schoolLevel": "CP",
+      "title": "Comparer et ranger les nombres",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel est le plus grand de ces nombres ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "u",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "a",
+          "expression": "10*d+u"
+        },
+        {
+          "name": "b",
+          "expression": "10*u+d"
+        },
+        {
+          "name": "e",
+          "expression": "10*d+1"
+        },
+        {
+          "name": "g",
+          "expression": "10*d+9-u"
+        }
+      ],
+      "constraints": [
+        "d != u",
+        "a != g",
+        "e != g"
+      ],
+      "solution": "max(max(a, b), max(e, g))",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a",
+          "feedback": "Compare d'abord les dizaines."
+        },
+        {
+          "expression": "b",
+          "feedback": "Compare d'abord les dizaines."
+        },
+        {
+          "expression": "e",
+          "feedback": "Compare les dizaines, puis les unités."
+        },
+        {
+          "expression": "g",
+          "feedback": "Compare les dizaines, puis les unités."
+        }
+      ],
+      "hint": "Compare d'abord les dizaines, puis les unités.",
+      "explanation": "{answer} est le plus grand.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-CMP-T02",
+      "skillCode": "CP-NC-COMPAR",
+      "schoolLevel": "CP",
+      "title": "Comparer et ranger les nombres",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel est le plus petit de ces nombres ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "name": "u",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "a",
+          "expression": "10*d+u"
+        },
+        {
+          "name": "b",
+          "expression": "10*u+d"
+        },
+        {
+          "name": "e",
+          "expression": "10*d+9"
+        },
+        {
+          "name": "g",
+          "expression": "10*d+10"
+        }
+      ],
+      "constraints": [
+        "d != u"
+      ],
+      "solution": "min(min(a, b), min(e, g))",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a",
+          "feedback": "Compare d'abord les dizaines."
+        },
+        {
+          "expression": "b",
+          "feedback": "Compare d'abord les dizaines."
+        },
+        {
+          "expression": "e",
+          "feedback": "Compare les dizaines, puis les unités."
+        },
+        {
+          "expression": "g",
+          "feedback": "Compare d'abord les dizaines."
+        }
+      ],
+      "hint": "Cherche celui qui a le moins de dizaines.",
+      "explanation": "{answer} est le plus petit.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-DIZ-T01",
+      "skillCode": "CP-NC-DIZ",
+      "schoolLevel": "CP",
+      "title": "Calculer avec les dizaines",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} + {d} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 11,
+          "max": 49
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "d",
+          "expression": "10*k"
+        }
+      ],
+      "solution": "a + d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + k",
+          "feedback": "{d}, ce sont des dizaines, pas des unités."
+        },
+        {
+          "expression": "a + d + 10",
+          "feedback": "Une dizaine de trop !"
+        },
+        {
+          "expression": "a + d - 10",
+          "feedback": "Il manque une dizaine."
+        }
+      ],
+      "hint": "Seul le chiffre des dizaines change.",
+      "explanation": "{a} + {d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-DIZ-T02",
+      "skillCode": "CP-NC-DIZ",
+      "schoolLevel": "CP",
+      "title": "Calculer avec les dizaines",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} − 10 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 21,
+          "max": 99
+        }
+      ],
+      "solution": "a - 10",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a - 1",
+          "feedback": "Il faut enlever une dizaine, pas une unité."
+        },
+        {
+          "expression": "a + 10",
+          "feedback": "Le signe − veut dire enlever."
+        },
+        {
+          "expression": "a - 20",
+          "feedback": "Une dizaine de trop !"
+        }
+      ],
+      "hint": "Enlève une dizaine.",
+      "explanation": "{a} − 10 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-PAQ-T01",
+      "skillCode": "CP-NC-MULT",
+      "schoolLevel": "CP",
+      "title": "Des paquets égaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Il y a {n} paquets de {k} biscuits. Combien de biscuits en tout ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "n * k > 4"
+      ],
+      "solution": "n * k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + k",
+          "feedback": "Compte tous les paquets : {k}, encore {k}…"
+        },
+        {
+          "expression": "n * k + k",
+          "feedback": "Tu as compté un paquet de trop."
+        },
+        {
+          "expression": "n * k - k",
+          "feedback": "Tu as oublié un paquet."
+        }
+      ],
+      "hint": "Ajoute {k} autant de fois qu'il y a de paquets.",
+      "explanation": "{n} paquets de {k}, cela fait {answer} biscuits.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-PAQ-T02",
+      "skillCode": "CP-NC-MULT",
+      "schoolLevel": "CP",
+      "title": "Des paquets égaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "On range {q} crayons par paquets de {k}. Combien de paquets fait-on ?",
+      "variables": [
+        {
+          "name": "k",
+          "values": [
+            2,
+            5,
+            10
+          ]
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "q",
+          "expression": "k*n"
+        }
+      ],
+      "constraints": [
+        "q <= 30"
+      ],
+      "solution": "n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + 1",
+          "feedback": "Un paquet de trop !"
+        },
+        {
+          "expression": "q - k",
+          "feedback": "On ne cherche pas ce qui reste, mais le nombre de paquets."
+        },
+        {
+          "expression": "k",
+          "feedback": "C'est le nombre de crayons dans un paquet."
+        },
+        {
+          "expression": "n - 1",
+          "feedback": "Il manque un paquet."
+        }
+      ],
+      "hint": "Compte de {k} en {k} jusqu'à {q}.",
+      "explanation": "{answer} paquets de {k} font {q} crayons.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-PRB-T01",
+      "skillCode": "CP-NC-PROB",
+      "schoolLevel": "CP",
+      "title": "Petits problèmes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Tom a {a} images. Il en gagne {b}, puis il en perd {d}. Combien d'images a-t-il ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 6,
+          "max": 14
+        },
+        {
+          "name": "b",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "d",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "solution": "a + b - d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b + d",
+          "feedback": "Il en perd à la fin : il faut enlever."
+        },
+        {
+          "expression": "a + b",
+          "feedback": "N'oublie pas les images perdues."
+        },
+        {
+          "expression": "a - d",
+          "feedback": "N'oublie pas les images gagnées."
+        }
+      ],
+      "hint": "Fais les calculs l'un après l'autre.",
+      "explanation": "{a} + {b} − {d} = {answer} images.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-PRB-T02",
+      "skillCode": "CP-NC-PROB",
+      "schoolLevel": "CP",
+      "title": "Petits problèmes",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Dans un panier, il y a {t} fruits : {a} pommes, et les autres sont des poires. Combien y a-t-il de poires ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 4,
+          "max": 12
+        },
+        {
+          "name": "p",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "t",
+          "expression": "a+p"
+        }
+      ],
+      "constraints": [
+        "a != p"
+      ],
+      "solution": "p",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "t + a",
+          "feedback": "On connaît déjà le total : il faut enlever les pommes."
+        },
+        {
+          "expression": "p + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a",
+          "feedback": "C'est le nombre de pommes."
+        }
+      ],
+      "hint": "Enlève les pommes du total.",
+      "explanation": "{t} − {a} = {answer} poires.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-EUR-T01",
+      "skillCode": "CP-GM-EURO",
+      "schoolLevel": "CP",
+      "title": "Payer en euros",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Tu as un billet de 10 € et {n} pièces de 2 €. Combien d'euros as-tu ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "solution": "10 + 2 * n",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 + n",
+          "feedback": "Chaque pièce vaut 2 €, pas 1 €."
+        },
+        {
+          "expression": "2 * n",
+          "feedback": "N'oublie pas le billet de 10 €."
+        },
+        {
+          "expression": "12 + 2 * n",
+          "feedback": "Tu as compté une pièce de trop."
+        }
+      ],
+      "hint": "Compte d'abord les pièces : 2, 4, 6…",
+      "explanation": "10 + {=2 * n} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-EUR-T02",
+      "skillCode": "CP-GM-EURO",
+      "schoolLevel": "CP",
+      "title": "Payer en euros",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un livre coûte {p} €. Tu paies avec un billet de 20 €. Combien te rend-on ?",
+      "variables": [
+        {
+          "name": "p",
+          "min": 6,
+          "max": 18
+        }
+      ],
+      "constraints": [
+        "p != 10"
+      ],
+      "solution": "20 - p",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "20 + p",
+          "feedback": "On te rend ce qui dépasse le prix."
+        },
+        {
+          "expression": "21 - p",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "p",
+          "feedback": "C'est le prix du livre."
+        }
+      ],
+      "hint": "Compte de {p} jusqu'à 20.",
+      "explanation": "20 − {p} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-LON-T01",
+      "skillCode": "CP-GM-LONGH",
+      "schoolLevel": "CP",
+      "title": "Mesurer et lire l'heure",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un ruban mesure {a} cm. On coupe {b} cm. Combien mesure le ruban qui reste ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 30
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "solution": "a - b",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "On coupe : le ruban devient plus court."
+        },
+        {
+          "expression": "a - b + 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "a - b - 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "On coupe : le ruban devient plus court.",
+      "explanation": "{a} − {b} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-LON-T02",
+      "skillCode": "CP-GM-LONGH",
+      "schoolLevel": "CP",
+      "title": "Mesurer et lire l'heure",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Il est {h} heures. Quelle heure sera-t-il dans {d} heures ?",
+      "variables": [
+        {
+          "name": "h",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "d",
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "constraints": [
+        "h > d"
+      ],
+      "solution": "h + d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "h - d",
+          "feedback": "« Dans {d} heures » : on avance."
+        },
+        {
+          "expression": "h + d - 1",
+          "feedback": "Presque ! Recompte."
+        },
+        {
+          "expression": "h + d + 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Avance de {d} heures.",
+      "explanation": "{h} + {d} = {answer} heures.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-FOR-T01",
+      "skillCode": "CP-EG-FORMES",
+      "schoolLevel": "CP",
+      "title": "Formes et solides",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Tu dessines {n} triangles séparés. Combien de côtés as-tu tracés en tout ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "solution": "3 * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + 3",
+          "feedback": "Chaque triangle a 3 côtés."
+        },
+        {
+          "expression": "4 * n",
+          "feedback": "Un triangle a 3 côtés, pas 4."
+        },
+        {
+          "expression": "3 * n - 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Un triangle a 3 côtés.",
+      "explanation": "{n} fois 3 côtés, cela fait {answer} côtés.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CP-FOR-T02",
+      "skillCode": "CP-EG-FORMES",
+      "schoolLevel": "CP",
+      "title": "Formes et solides",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Tu dessines {n} carrés séparés. Combien de sommets y a-t-il en tout ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "solution": "4 * n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + 4",
+          "feedback": "Chaque carré a 4 sommets."
+        },
+        {
+          "expression": "3 * n",
+          "feedback": "Un carré a 4 sommets, pas 3."
+        },
+        {
+          "expression": "4 * n + 1",
+          "feedback": "Presque ! Recompte."
+        }
+      ],
+      "hint": "Un carré a 4 sommets.",
+      "explanation": "{n} fois 4 sommets, cela fait {answer} sommets.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

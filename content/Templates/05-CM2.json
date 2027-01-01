@@ -1,16 +1,1232 @@
-{ "templates": [
-  { "id": "CM2-FRA-T01", "accessTier": "Free", "skillCode": "CM2-NC-FRAADD", "schoolLevel": "CM2", "title": "Fractions de même dénominateur", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 30,
-    "question": "Combien font {a}/{d} + {b}/{d} ?", "variables": [ { "name": "d", "min": 3, "max": 12 }, { "name": "a", "min": 1, "max": 9 }, { "name": "b", "min": 1, "max": 9 } ],
-    "constraints": [ "a < d", "b < d", "a + b < d" ], "solution": "(a + b) / d", "answerFormat": "Fraction", "presentation": "MultipleChoice", "choiceCount": 4,
-    "distractors": [ { "expression": "(a + b) / (2 * d)", "errorCode": "AddedDenominators", "feedback": "On additionne les numérateurs et on garde le dénominateur." }, { "expression": "(a * b) / d", "errorCode": "MultipliedNumerators" } ],
-    "hint": "Les dénominateurs sont identiques.", "explanation": "On additionne les numérateurs ({a} + {b} = {=a + b}) et on conserve le dénominateur {d} : {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CM2-DEC-T01", "skillCode": "CM2-NC-DECMUL", "schoolLevel": "CM2", "title": "Décimal × entier", "difficulty": 3, "experiencePoints": 20, "estimatedDurationSeconds": 60,
-    "question": "{a} × {b} = ?", "variables": [ { "name": "a", "min": 1.1, "max": 9.9, "step": 0.1 }, { "name": "b", "min": 2, "max": 9 } ],
-    "constraints": [ "a != floor(a)" ], "solution": "a * b", "answerFormat": "Decimal",
-    "distractors": [ { "expression": "a * b * 10", "errorCode": "ForgotDecimalPoint", "feedback": "N'oublie pas la virgule dans le résultat." } ],
-    "hint": "Calcule {=a * 10} × {b}, puis replace la virgule.", "explanation": "{=a * 10} × {b} = {=a * 10 * b}, donc {a} × {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "CM2-PROP-T01", "skillCode": "CM2-OGD-PROP", "schoolLevel": "CM2", "title": "Proportionnalité : le prix des cahiers", "difficulty": 3, "experiencePoints": 25, "estimatedDurationSeconds": 60,
-    "question": "{n1} cahiers coûtent {=n1 * p} €. Combien coûtent {n2} cahiers ?", "variables": [ { "name": "p", "min": 2, "max": 9 }, { "name": "n1", "min": 2, "max": 5 }, { "name": "n2", "min": 6, "max": 10 } ],
-    "solution": "n2 * p", "answerFormat": "Integer", "unit": "€",
-    "distractors": [ { "expression": "n1 * p + (n2 - n1)", "errorCode": "AdditiveReasoning", "feedback": "Ce n'est pas une situation où l'on ajoute : cherche d'abord le prix d'un cahier." } ],
-    "hint": "Calcule d'abord le prix d'un seul cahier.", "explanation": "Un cahier coûte {=n1 * p} ÷ {n1} = {p} €, donc {n2} cahiers coûtent {n2} × {p} = {answer} €.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "CM2-FRA-T01",
+      "accessTier": "Free",
+      "skillCode": "CM2-NC-FRAADD",
+      "schoolLevel": "CM2",
+      "title": "Additionner des fractions",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien font {a}/{d} + {b}/{d} ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a + b < d - 1",
+        "a + b > 2",
+        "gcd(a + b, d) == 1",
+        "gcd(a + b + 1, d) == 1",
+        "gcd(a + b - 1, d) == 1"
+      ],
+      "solution": "(a + b) / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / (2 * d)",
+          "feedback": "On garde le dénominateur : on ne l'ajoute pas."
+        },
+        {
+          "expression": "(a + b + 1) / d",
+          "feedback": "Recompte les numérateurs."
+        },
+        {
+          "expression": "(a + b - 1) / d",
+          "feedback": "Recompte les numérateurs."
+        }
+      ],
+      "hint": "Le dénominateur ne change pas.",
+      "explanation": "{a} + {b} = {=a + b}, donc {a}/{d} + {b}/{d} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-FRA-T02",
+      "skillCode": "CM2-NC-FRAADD",
+      "schoolLevel": "CM2",
+      "title": "Additionner des fractions",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Combien font {a}/{d} + {b}/{e} ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "name": "k",
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "a",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 7
+        },
+        {
+          "name": "e",
+          "expression": "d*k"
+        }
+      ],
+      "constraints": [
+        "a < d",
+        "b < e",
+        "gcd(a, d) == 1",
+        "gcd(b, e) == 1",
+        "gcd(a * k + b, e) == 1"
+      ],
+      "solution": "(a * k + b) / e",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "(a + b) / e",
+          "feedback": "Mets d'abord les fractions au même dénominateur."
+        },
+        {
+          "expression": "(a + b) / (d + e)",
+          "feedback": "On n'ajoute pas les dénominateurs."
+        },
+        {
+          "expression": "(a * k + b + 1) / e",
+          "feedback": "Vérifie ton addition."
+        }
+      ],
+      "hint": "{a}/{d} = {=a * k}/{e}.",
+      "explanation": "{=a * k}/{e} + {b}/{e} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-DEC-T01",
+      "skillCode": "CM2-NC-DECMUL",
+      "schoolLevel": "CM2",
+      "title": "Décimal × entier",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × {b} = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 9.9,
+          "step": 0.1
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a * b",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b * 10",
+          "feedback": "Où faut-il placer la virgule ?"
+        },
+        {
+          "expression": "a * b / 10",
+          "feedback": "Où faut-il placer la virgule ?"
+        },
+        {
+          "expression": "a * b + 1",
+          "feedback": "Vérifie tes retenues."
+        }
+      ],
+      "hint": "Calcule sans la virgule, puis replace-la.",
+      "explanation": "{=10 * a} × {b} = {=10 * a * b}, donc {a} × {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-DEC-T02",
+      "skillCode": "CM2-NC-DECMUL",
+      "schoolLevel": "CM2",
+      "title": "Décimal × entier",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} × 100 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.11,
+          "max": 9.99,
+          "step": 0.01
+        }
+      ],
+      "solution": "100 * a",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * a",
+          "feedback": "C'est le résultat de {a} × 10."
+        },
+        {
+          "expression": "1000 * a",
+          "feedback": "C'est le résultat de {a} × 1 000."
+        },
+        {
+          "expression": "a / 100",
+          "feedback": "Multiplier par 100 donne un nombre plus grand."
+        }
+      ],
+      "hint": "Chaque chiffre prend une valeur 100 fois plus grande.",
+      "explanation": "{a} × 100 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-PROP-T01",
+      "skillCode": "CM2-OGD-PROP",
+      "schoolLevel": "CM2",
+      "title": "Proportionnalité",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{n1} cahiers coûtent {=n1 * p} €. Combien coûtent {n2} cahiers ?",
+      "variables": [
+        {
+          "name": "p",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "n1",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "n2",
+          "min": 6,
+          "max": 10
+        }
+      ],
+      "solution": "n2 * p",
+      "answerFormat": "Integer",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n1 * p + n2 - n1",
+          "feedback": "On n'ajoute pas le nombre de cahiers au prix."
+        },
+        {
+          "expression": "(n2 - 1) * p",
+          "feedback": "Il manque un cahier."
+        },
+        {
+          "expression": "(n2 + 1) * p",
+          "feedback": "Un cahier de trop !"
+        }
+      ],
+      "hint": "Cherche d'abord le prix d'un seul cahier.",
+      "explanation": "Un cahier coûte {p} €, donc {n2} cahiers coûtent {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-PROP-T02",
+      "skillCode": "CM2-OGD-PROP",
+      "schoolLevel": "CM2",
+      "title": "Proportionnalité",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Pour {n} personnes, il faut {q} g de farine. Combien en faut-il pour {m} personnes ?",
+      "variables": [
+        {
+          "name": "n",
+          "values": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "g",
+          "min": 20,
+          "max": 90,
+          "step": 10
+        },
+        {
+          "name": "q",
+          "expression": "n*g"
+        },
+        {
+          "name": "m",
+          "expression": "n*k"
+        }
+      ],
+      "solution": "q * k",
+      "answerFormat": "Integer",
+      "unit": "g",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "q + m - n",
+          "feedback": "La quantité est {k} fois plus grande."
+        },
+        {
+          "expression": "q * k + q",
+          "feedback": "Une fois de trop !"
+        },
+        {
+          "expression": "q + k",
+          "feedback": "La quantité est {k} fois plus grande."
+        }
+      ],
+      "hint": "{m} personnes, c'est {k} fois {n} personnes.",
+      "explanation": "{k} × {q} = {answer} g.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-CMP-T01",
+      "skillCode": "CM2-NC-DECCOMP",
+      "schoolLevel": "CM2",
+      "title": "Comparer et arrondir des décimaux",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Quel est le plus petit de ces nombres ?",
+      "variables": [
+        {
+          "name": "u",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "p",
+          "expression": "u+a/10"
+        },
+        {
+          "name": "q",
+          "expression": "u+(a-1)/10+b/100"
+        },
+        {
+          "name": "r",
+          "expression": "u+b/1000"
+        },
+        {
+          "name": "s",
+          "expression": "u+b/100"
+        }
+      ],
+      "solution": "r",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "p",
+          "feedback": "Compare chiffre par chiffre après la virgule."
+        },
+        {
+          "expression": "q",
+          "feedback": "Compare chiffre par chiffre après la virgule."
+        },
+        {
+          "expression": "s",
+          "feedback": "Compare les centièmes."
+        }
+      ],
+      "hint": "Compare les unités, puis les dixièmes, puis les centièmes.",
+      "explanation": "{answer} n'a ni dixième ni centième : c'est le plus petit.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-CMP-T02",
+      "skillCode": "CM2-NC-DECCOMP",
+      "schoolLevel": "CM2",
+      "title": "Comparer et arrondir des décimaux",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel est l'arrondi à l'unité de {n} ?",
+      "variables": [
+        {
+          "name": "u",
+          "min": 2,
+          "max": 40
+        },
+        {
+          "name": "f",
+          "min": 1,
+          "max": 99
+        },
+        {
+          "name": "n",
+          "expression": "u+f/100"
+        }
+      ],
+      "constraints": [
+        "f != 50",
+        "f % 10 != 0"
+      ],
+      "solution": "round(n)",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "u + 1 - (round(n) - u)",
+          "feedback": "Regarde le chiffre des dixièmes : plus ou moins de 5 ?"
+        },
+        {
+          "expression": "round(n) + 2",
+          "feedback": "Cherche l'entier le plus proche."
+        },
+        {
+          "expression": "round(n) - 2",
+          "feedback": "Cherche l'entier le plus proche."
+        }
+      ],
+      "hint": "Cherche le nombre entier le plus proche.",
+      "explanation": "L'entier le plus proche de {n} est {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-NUM-T01",
+      "skillCode": "CM2-NC-MILLIONS",
+      "schoolLevel": "CM2",
+      "title": "Les grands nombres",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quel nombre est égal à {m} millions et {k} milliers ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 2,
+          "max": 98
+        },
+        {
+          "name": "k",
+          "min": 11,
+          "max": 99
+        }
+      ],
+      "solution": "1000000 * m + 1000 * k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "1000000 * m + k",
+          "feedback": "{k}, ce sont des milliers."
+        },
+        {
+          "expression": "100000 * m + 1000 * k",
+          "feedback": "Un million, c'est 1 000 000."
+        },
+        {
+          "expression": "1000000 * m + 10000 * k",
+          "feedback": "{k} milliers, c'est {=1000 * k}."
+        }
+      ],
+      "hint": "{k} milliers, c'est {=1000 * k}.",
+      "explanation": "{=1000000 * m} + {=1000 * k} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-NUM-T02",
+      "skillCode": "CM2-NC-MILLIONS",
+      "schoolLevel": "CM2",
+      "title": "Les grands nombres",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien y a-t-il de milliers dans {n} ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "k",
+          "min": 101,
+          "max": 989
+        },
+        {
+          "name": "n",
+          "expression": "1000000*m+1000*k"
+        }
+      ],
+      "solution": "1000 * m + k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "k",
+          "feedback": "Un million contient aussi 1 000 milliers."
+        },
+        {
+          "expression": "m",
+          "feedback": "Ce sont les millions."
+        },
+        {
+          "expression": "100 * m + k",
+          "feedback": "Un million contient 1 000 milliers."
+        }
+      ],
+      "hint": "1 million = 1 000 milliers.",
+      "explanation": "{n} = {answer} × 1 000.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-DIV-T01",
+      "skillCode": "CM2-NC-DIVDEC",
+      "schoolLevel": "CM2",
+      "title": "Division décimale",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "{a} ÷ {b} = ?",
+      "variables": [
+        {
+          "name": "b",
+          "values": [
+            2,
+            4,
+            5,
+            8
+          ]
+        },
+        {
+          "name": "q",
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "r",
+          "min": 1,
+          "max": 7
+        },
+        {
+          "name": "a",
+          "expression": "b*q+r"
+        }
+      ],
+      "constraints": [
+        "r < b"
+      ],
+      "solution": "a / b",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "floor(a / b)",
+          "feedback": "On peut continuer la division après la virgule."
+        },
+        {
+          "expression": "floor(a / b) + r / 10",
+          "feedback": "Le reste ne s'écrit pas après la virgule."
+        },
+        {
+          "expression": "a / b + 1",
+          "feedback": "Vérifie avec une multiplication."
+        }
+      ],
+      "hint": "Continue la division après la virgule.",
+      "explanation": "{b} × {answer} = {a}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-DIV-T02",
+      "skillCode": "CM2-NC-DIVDEC",
+      "schoolLevel": "CM2",
+      "title": "Division décimale",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "{a} ÷ 10 = ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 1.1,
+          "max": 99.9,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "a != floor(a)"
+      ],
+      "solution": "a / 10",
+      "answerFormat": "Decimal",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * 10",
+          "feedback": "Diviser par 10 donne un nombre plus petit."
+        },
+        {
+          "expression": "a / 100",
+          "feedback": "C'est le résultat de {a} ÷ 100."
+        },
+        {
+          "expression": "a",
+          "feedback": "Chaque chiffre vaut 10 fois moins."
+        }
+      ],
+      "hint": "Chaque chiffre prend une valeur 10 fois plus petite.",
+      "explanation": "{a} ÷ 10 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-FRQ-T01",
+      "skillCode": "CM2-NC-FRAQ",
+      "schoolLevel": "CM2",
+      "title": "Fraction d'une quantité",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien font {k}/{d} de {n} ?",
+      "variables": [
+        {
+          "name": "d",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "name": "k",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "q",
+          "min": 4,
+          "max": 12
+        },
+        {
+          "name": "n",
+          "expression": "d*q"
+        }
+      ],
+      "constraints": [
+        "k < d",
+        "gcd(k, d) == 1",
+        "k != d - 1"
+      ],
+      "solution": "k * q",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "q",
+          "feedback": "C'est seulement 1/{d} de {n}."
+        },
+        {
+          "expression": "n - q",
+          "feedback": "C'est {=d - 1}/{d} de {n}."
+        },
+        {
+          "expression": "(k - 1) * q",
+          "feedback": "Il manque une part."
+        },
+        {
+          "expression": "(k + 1) * q",
+          "feedback": "Une part de trop !"
+        }
+      ],
+      "hint": "Cherche d'abord 1/{d} de {n}.",
+      "explanation": "{n} ÷ {d} = {q}, puis {q} × {k} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-FRQ-T02",
+      "skillCode": "CM2-NC-FRAQ",
+      "schoolLevel": "CM2",
+      "title": "Fraction d'une quantité",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien font {n} × {a}/{d} ?",
+      "variables": [
+        {
+          "name": "d",
+          "values": [
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "constraints": [
+        "gcd(n * a, d) == 1",
+        "gcd(n * a + 1, d) == 1",
+        "gcd(n + a, d) == 1",
+        "n * a != n + a"
+      ],
+      "solution": "n * a / d",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n * a / (n * d)",
+          "feedback": "On multiplie seulement le numérateur."
+        },
+        {
+          "expression": "(n + a) / d",
+          "feedback": "Il faut multiplier, pas ajouter."
+        },
+        {
+          "expression": "(n * a + 1) / d",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "{n} fois {a} parts.",
+      "explanation": "{n} × {a} = {=n * a}, donc {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-KM-T01",
+      "skillCode": "CM2-GM-KM",
+      "schoolLevel": "CM2",
+      "title": "Conversions et durées",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de mètres y a-t-il dans {k} km ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 1.1,
+          "max": 9.9,
+          "step": 0.1
+        }
+      ],
+      "constraints": [
+        "k != floor(k)"
+      ],
+      "solution": "1000 * k",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * k",
+          "feedback": "1 km vaut 1 000 m."
+        },
+        {
+          "expression": "10 * k",
+          "feedback": "1 km vaut 1 000 m."
+        },
+        {
+          "expression": "10000 * k",
+          "feedback": "1 km vaut 1 000 m."
+        }
+      ],
+      "hint": "1 km = 1 000 m.",
+      "explanation": "{k} × 1 000 = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-KM-T02",
+      "skillCode": "CM2-GM-KM",
+      "schoolLevel": "CM2",
+      "title": "Conversions et durées",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Combien de secondes y a-t-il dans {m} min {s} s ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "s",
+          "min": 5,
+          "max": 55,
+          "step": 5
+        }
+      ],
+      "solution": "60 * m + s",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "100 * m + s",
+          "feedback": "1 minute dure 60 secondes."
+        },
+        {
+          "expression": "60 * m",
+          "feedback": "N'oublie pas les {s} secondes."
+        },
+        {
+          "expression": "m + s",
+          "feedback": "1 minute dure 60 secondes."
+        }
+      ],
+      "hint": "1 min = 60 s.",
+      "explanation": "{=60 * m} + {s} = {answer} secondes.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-AIR-T01",
+      "skillCode": "CM2-GM-AIRE",
+      "schoolLevel": "CM2",
+      "title": "Les aires",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un rectangle mesure {L} cm sur {l} cm. Quelle est son aire ?",
+      "variables": [
+        {
+          "name": "L",
+          "min": 5,
+          "max": 15
+        },
+        {
+          "name": "l",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "L > l"
+      ],
+      "solution": "L * l",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2 * (L + l)",
+          "feedback": "C'est le périmètre."
+        },
+        {
+          "expression": "L + l",
+          "feedback": "Compte les carrés de 1 cm²."
+        },
+        {
+          "expression": "L * l - L",
+          "feedback": "Il manque une rangée."
+        }
+      ],
+      "hint": "Combien de carrés de 1 cm² dans le rectangle ?",
+      "explanation": "{L} × {l} = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-AIR-T02",
+      "skillCode": "CM2-GM-AIRE",
+      "schoolLevel": "CM2",
+      "title": "Les aires",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Combien de cm² y a-t-il dans {a} dm² ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 25
+        }
+      ],
+      "solution": "100 * a",
+      "answerFormat": "Integer",
+      "unit": "cm²",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "10 * a",
+          "feedback": "1 dm² est un carré de 10 cm sur 10 cm."
+        },
+        {
+          "expression": "1000 * a",
+          "feedback": "1 dm² = 100 cm²."
+        },
+        {
+          "expression": "a + 100",
+          "feedback": "Il faut multiplier."
+        }
+      ],
+      "hint": "1 dm² est un carré de 10 cm de côté.",
+      "explanation": "{a} × 100 = {answer} cm².",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-HAS-T01",
+      "skillCode": "CM2-OGD-HASARD",
+      "schoolLevel": "CM2",
+      "title": "Hasard et données",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un sac contient {r} billes rouges et {b} billes bleues. Tu as {r} chances sur combien de tirer une rouge ?",
+      "variables": [
+        {
+          "name": "r",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 8
+        }
+      ],
+      "constraints": [
+        "r != b"
+      ],
+      "solution": "r + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "b",
+          "feedback": "Compte toutes les billes du sac."
+        },
+        {
+          "expression": "r",
+          "feedback": "Compte toutes les billes du sac."
+        },
+        {
+          "expression": "r + b + 1",
+          "feedback": "Recompte les billes."
+        }
+      ],
+      "hint": "Compte toutes les billes du sac.",
+      "explanation": "Il y a {answer} billes : {r} chances sur {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-HAS-T02",
+      "skillCode": "CM2-OGD-HASARD",
+      "schoolLevel": "CM2",
+      "title": "Hasard et données",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un club compte {a} filles et {b} garçons. {n} membres font du judo, les autres font de la danse. Combien font de la danse ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 12,
+          "max": 30
+        },
+        {
+          "name": "b",
+          "min": 10,
+          "max": 25
+        },
+        {
+          "name": "n",
+          "min": 8,
+          "max": 20
+        }
+      ],
+      "constraints": [
+        "a > n"
+      ],
+      "solution": "a + b - n",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Enlève ceux qui font du judo."
+        },
+        {
+          "expression": "a + b + n",
+          "feedback": "Ceux qui font du judo sont déjà comptés."
+        },
+        {
+          "expression": "a - n",
+          "feedback": "N'oublie pas les garçons."
+        }
+      ],
+      "hint": "Cherche d'abord combien il y a de membres.",
+      "explanation": "{a} + {b} − {n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-DVS-T01",
+      "skillCode": "CM2-NC-DIVIS",
+      "schoolLevel": "CM2",
+      "title": "Diviseurs et multiples communs",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Quel est le plus petit multiple commun (différent de 0) de {a} et {b} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 3,
+          "max": 12
+        },
+        {
+          "name": "b",
+          "min": 4,
+          "max": 14
+        }
+      ],
+      "constraints": [
+        "a < b",
+        "gcd(a, b) > 1",
+        "lcm(a, b) < 70"
+      ],
+      "solution": "lcm(a, b)",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b",
+          "feedback": "C'est un multiple commun, mais pas le plus petit."
+        },
+        {
+          "expression": "a + b",
+          "feedback": "Écris les multiples de {a}, puis ceux de {b}."
+        },
+        {
+          "expression": "2 * lcm(a, b)",
+          "feedback": "Il y en a un plus petit."
+        },
+        {
+          "expression": "3 * lcm(a, b)",
+          "feedback": "Il y en a un plus petit."
+        }
+      ],
+      "hint": "Écris les premiers multiples de {b} et cherche ceux de {a}.",
+      "explanation": "{answer} est dans la table de {a} et dans celle de {b}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-DVS-T02",
+      "skillCode": "CM2-NC-DIVIS",
+      "schoolLevel": "CM2",
+      "title": "Diviseurs et multiples communs",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Quel nombre n'est pas un diviseur de {n} ?",
+      "variables": [
+        {
+          "name": "n",
+          "values": [
+            12,
+            18,
+            20,
+            24,
+            30,
+            36
+          ]
+        },
+        {
+          "name": "k",
+          "min": 5,
+          "max": 11
+        }
+      ],
+      "constraints": [
+        "n % k != 0"
+      ],
+      "solution": "k",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "2",
+          "feedback": "{n} est pair : 2 est un diviseur."
+        },
+        {
+          "expression": "n / 2",
+          "feedback": "{n} ÷ 2 tombe juste."
+        },
+        {
+          "expression": "n",
+          "feedback": "{n} ÷ {n} = 1 : {n} est un diviseur de lui-même."
+        }
+      ],
+      "hint": "Cherche celui dont la division a un reste.",
+      "explanation": "{n} ÷ {answer} ne tombe pas juste.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "CM2-ANG-T01",
+      "skillCode": "CM2-EG-ANGLES",
+      "schoolLevel": "CM2",
+      "title": "Angles, figures et solides",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Deux angles côte à côte forment un angle droit. Le premier mesure {a}°. Combien mesure le second ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 10,
+          "max": 80,
+          "step": 5
+        }
+      ],
+      "constraints": [
+        "a != 45"
+      ],
+      "solution": "90 - a",
+      "answerFormat": "Integer",
+      "unit": "°",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "180 - a",
+          "feedback": "Un angle droit mesure 90°, pas 180°."
+        },
+        {
+          "expression": "100 - a",
+          "feedback": "Un angle droit mesure 90°."
+        },
+        {
+          "expression": "90 + a",
+          "feedback": "Le second angle est plus petit que 90°."
+        }
+      ],
+      "hint": "Un angle droit mesure 90°.",
+      "explanation": "90 − {a} = {answer}°.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}

@@ -1,18 +1,1121 @@
-{ "templates": [
-  { "id": "3E-AFF-T01", "accessTier": "Free", "skillCode": "3E-OGD-AFFINE", "schoolLevel": "3E", "title": "Image par une fonction affine", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
-    "question": "Soit f(x) = {a}x + {b}. Calcule f({x}).", "variables": [ { "name": "a", "min": 2, "max": 9 }, { "name": "b", "min": 1, "max": 10 }, { "name": "x", "min": -5, "max": 5, "exclude": [ 0 ] } ],
-    "solution": "a * x + b", "answerFormat": "Integer",
-    "distractors": [ { "expression": "a * (x + b)", "errorCode": "ParenthesesError", "feedback": "On multiplie d'abord x par {a}, puis on ajoute {b}." } ],
-    "hint": "Remplace x par {x} : f({x}) = {a} × ({x}) + {b}.", "explanation": "f({x}) = {a} × ({x}) + {b} = {=a * x} + {b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "3E-PROBA-T01", "skillCode": "3E-OGD-PROBA", "schoolLevel": "3E", "title": "Probabilité dans une urne", "difficulty": 2, "experiencePoints": 20, "estimatedDurationSeconds": 45,
-    "question": "Une urne contient {r} boules rouges et {b} boules bleues indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité de tirer une boule rouge ?",
-    "variables": [ { "name": "r", "min": 1, "max": 9 }, { "name": "b", "min": 1, "max": 9 } ],
-    "solution": "r / (r + b)", "answerFormat": "Fraction",
-    "distractors": [ { "expression": "r / b", "errorCode": "RatioInsteadOfProbability", "feedback": "On divise par le nombre total de boules, pas par le nombre de boules bleues." } ],
-    "hint": "Probabilité = nombre de cas favorables ÷ nombre de cas possibles.", "explanation": "Il y a {r} boules rouges sur {=r + b} boules : la probabilité est {r}/{=r + b} = {answer}.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" },
-  { "id": "3E-THAL-T01", "skillCode": "3E-EG-THALES", "schoolLevel": "3E", "title": "Théorème de Thalès", "difficulty": 4, "experiencePoints": 30, "estimatedDurationSeconds": 120,
-    "question": "Dans le triangle ABC, M est sur [AB] et N sur [AC], avec (MN) parallèle à (BC). AM = {m} cm, AB = {=k * m} cm et AN = {n} cm. Calcule AC.",
-    "variables": [ { "name": "k", "values": [ 2, 3, 4 ] }, { "name": "m", "min": 2, "max": 6 }, { "name": "n", "min": 2, "max": 6 } ],
-    "constraints": [ "m != n" ], "solution": "k * n", "answerFormat": "Integer", "unit": "cm",
-    "distractors": [ { "expression": "n + (k * m - m)", "errorCode": "AdditiveReasoning", "feedback": "Le théorème de Thalès donne des rapports égaux : AM/AB = AN/AC." } ],
-    "hint": "AM/AB = AN/AC.", "explanation": "AM/AB = AN/AC donne {m}/{=k * m} = {n}/AC, donc AC = {n} × {=k * m} ÷ {m} = {answer} cm.", "status": "PendingValidation", "version": 1, "languageCode": "fr-FR", "source": "MATHQUIZ-ORIGINAL" } ] }
+{
+  "templates": [
+    {
+      "id": "3E-AFF-T01",
+      "accessTier": "Free",
+      "skillCode": "3E-OGD-AFFINE",
+      "schoolLevel": "3E",
+      "title": "Fonctions affines",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Soit f(x) = {a}x + {b}. Calcule f({x}).",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "x",
+          "min": -5,
+          "max": 5
+        }
+      ],
+      "constraints": [
+        "x != 0",
+        "x != 1"
+      ],
+      "solution": "a * x + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * (x + b)",
+          "feedback": "Seul x est multiplié par {a}."
+        },
+        {
+          "expression": "a * x - b",
+          "feedback": "Il faut ajouter {b}."
+        },
+        {
+          "expression": "a + x + b",
+          "feedback": "{a}x veut dire {a} × x."
+        }
+      ],
+      "hint": "Remplace x par {x}.",
+      "explanation": "{a} × ({x}) + {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-AFF-T02",
+      "skillCode": "3E-OGD-AFFINE",
+      "schoolLevel": "3E",
+      "title": "Fonctions affines",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "f est une fonction affine avec f(0) = {b} et f(1) = {c}. Quel est son coefficient directeur ?",
+      "variables": [
+        {
+          "name": "b",
+          "min": -9,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "min": -8,
+          "max": 8
+        },
+        {
+          "name": "c",
+          "expression": "a+b"
+        }
+      ],
+      "constraints": [
+        "abs(a) > 1",
+        "b != 0",
+        "a != b"
+      ],
+      "solution": "a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "b",
+          "feedback": "C'est l'ordonnée à l'origine."
+        },
+        {
+          "expression": "b - c",
+          "feedback": "Calcule f(1) − f(0)."
+        },
+        {
+          "expression": "c",
+          "feedback": "C'est f(1)."
+        }
+      ],
+      "hint": "De combien f augmente-t-elle quand x augmente de 1 ?",
+      "explanation": "f(1) − f(0) = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-PROBA-T01",
+      "skillCode": "3E-OGD-PROBA",
+      "schoolLevel": "3E",
+      "title": "Probabilités",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Une urne contient {r} boules rouges et {b} boules bleues indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité de tirer une boule rouge ?",
+      "variables": [
+        {
+          "name": "r",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "r != b"
+      ],
+      "solution": "r / (r + b)",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "r / b",
+          "feedback": "Compare aux {=r + b} boules de l'urne."
+        },
+        {
+          "expression": "b / (r + b)",
+          "feedback": "C'est la probabilité de tirer une bleue."
+        },
+        {
+          "expression": "1 / (r + b)",
+          "feedback": "Il y a {r} boules rouges."
+        }
+      ],
+      "hint": "Nombre de rouges ÷ nombre total de boules.",
+      "explanation": "{r}/{=r + b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-THAL-T01",
+      "skillCode": "3E-EG-THALES",
+      "schoolLevel": "3E",
+      "title": "Théorème de Thalès",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans le triangle ABC, M est sur [AB] et N sur [AC], avec (MN) parallèle à (BC). AM = {m} cm, AB = {=k * m} cm et AN = {n} cm. Calcule AC.",
+      "variables": [
+        {
+          "name": "k",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "m",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "n",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "constraints": [
+        "m != n"
+      ],
+      "solution": "k * n",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n + k * m - m",
+          "feedback": "Les longueurs sont proportionnelles : il faut multiplier."
+        },
+        {
+          "expression": "k * n + n",
+          "feedback": "Vérifie le rapport AB/AM."
+        },
+        {
+          "expression": "k * n + 1",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "AM/AB = AN/AC.",
+      "explanation": "AC = {k} × {n} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-THAL-T02",
+      "skillCode": "3E-EG-THALES",
+      "schoolLevel": "3E",
+      "title": "Théorème de Thalès",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un arbre a une ombre de {=k * o} m. Au même moment, un bâton de {h} m a une ombre de {o} m. Quelle est la hauteur de l'arbre ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "o",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "name": "h",
+          "min": 1,
+          "max": 3
+        }
+      ],
+      "constraints": [
+        "h != o"
+      ],
+      "solution": "k * h",
+      "answerFormat": "Integer",
+      "unit": "m",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "k * o + h - o",
+          "feedback": "Les longueurs sont proportionnelles."
+        },
+        {
+          "expression": "k * o",
+          "feedback": "C'est la longueur de l'ombre."
+        },
+        {
+          "expression": "k * h + h",
+          "feedback": "Vérifie le rapport des ombres."
+        }
+      ],
+      "hint": "L'ombre de l'arbre est {k} fois plus longue que celle du bâton.",
+      "explanation": "{k} × {h} = {answer} m.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-PR2-T01",
+      "skillCode": "3E-OGD-PROBA2",
+      "schoolLevel": "3E",
+      "title": "Expériences à deux épreuves",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "On lance deux fois une roue équilibrée à {n} secteurs, dont un seul est gagnant. Quelle est la probabilité de gagner les deux fois ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 3,
+          "max": 10
+        }
+      ],
+      "solution": "1 / n ^ 2",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "1 / n",
+          "feedback": "C'est la probabilité de gagner une fois."
+        },
+        {
+          "expression": "2 / n",
+          "feedback": "On multiplie les probabilités."
+        },
+        {
+          "expression": "1 / (2 * n)",
+          "feedback": "On multiplie 1/{n} par 1/{n}."
+        }
+      ],
+      "hint": "Combien d'issues possibles en deux lancers ?",
+      "explanation": "1/{n} × 1/{n} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-PR2-T02",
+      "skillCode": "3E-OGD-PROBA2",
+      "schoolLevel": "3E",
+      "title": "Expériences à deux épreuves",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "La probabilité d'un évènement est {p} %. On répète l'expérience {n} fois. Combien de réalisations peut-on espérer environ ?",
+      "variables": [
+        {
+          "name": "p",
+          "min": 10,
+          "max": 90,
+          "step": 10
+        },
+        {
+          "name": "n",
+          "min": 200,
+          "max": 1000,
+          "step": 100
+        }
+      ],
+      "constraints": [
+        "p != 50"
+      ],
+      "solution": "p * n / 100",
+      "answerFormat": "Auto",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - p * n / 100",
+          "feedback": "Ce sont les essais où il ne se réalise pas."
+        },
+        {
+          "expression": "p",
+          "feedback": "Calcule {p} % de {n}."
+        },
+        {
+          "expression": "p * n / 10",
+          "feedback": "Divise par 100."
+        }
+      ],
+      "hint": "Calcule {p} % de {n}.",
+      "explanation": "{p} × {n} ÷ 100 = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-STA-T01",
+      "skillCode": "3E-OGD-STATS",
+      "schoolLevel": "3E",
+      "title": "Statistiques",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quelle est l'étendue de la série {a} ; {b} ; {c} ; {d} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 8,
+          "max": 15
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "c",
+          "min": 16,
+          "max": 30
+        },
+        {
+          "name": "d",
+          "min": 8,
+          "max": 15
+        }
+      ],
+      "constraints": [
+        "a != d"
+      ],
+      "solution": "c - b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c",
+          "feedback": "C'est la plus grande valeur."
+        },
+        {
+          "expression": "d - a + c",
+          "feedback": "Étendue = plus grande valeur − plus petite valeur."
+        },
+        {
+          "expression": "c - a",
+          "feedback": "Cherche la plus petite valeur."
+        }
+      ],
+      "hint": "Étendue = plus grande valeur − plus petite valeur.",
+      "explanation": "{c} − {b} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-STA-T02",
+      "skillCode": "3E-OGD-STATS",
+      "schoolLevel": "3E",
+      "title": "Statistiques",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "La moyenne de 4 notes est {m}. Trois des notes sont {a}, {b} et {c}. Quelle est la quatrième ?",
+      "variables": [
+        {
+          "name": "m",
+          "min": 9,
+          "max": 15
+        },
+        {
+          "name": "a",
+          "min": 7,
+          "max": 18
+        },
+        {
+          "name": "b",
+          "min": 7,
+          "max": 18
+        },
+        {
+          "name": "c",
+          "min": 7,
+          "max": 18
+        },
+        {
+          "name": "d",
+          "expression": "4*m-a-b-c"
+        }
+      ],
+      "constraints": [
+        "d >= 2",
+        "d <= 20",
+        "d != m"
+      ],
+      "solution": "d",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "m",
+          "feedback": "La quatrième note n'est pas forcément égale à la moyenne."
+        },
+        {
+          "expression": "4 * m",
+          "feedback": "C'est la somme des 4 notes."
+        },
+        {
+          "expression": "d + 1",
+          "feedback": "Vérifie ta soustraction."
+        }
+      ],
+      "hint": "La somme des 4 notes est 4 × {m}.",
+      "explanation": "{=4 * m} − {a} − {b} − {c} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-IDR-T01",
+      "skillCode": "3E-NC-IDREM",
+      "schoolLevel": "3E",
+      "title": "Calcul littéral",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Calcule {a}² − {b}² en utilisant (a + b)(a − b).",
+      "variables": [
+        {
+          "name": "b",
+          "min": 11,
+          "max": 60
+        },
+        {
+          "name": "k",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "a",
+          "expression": "b+k"
+        }
+      ],
+      "constraints": [
+        "k != 1"
+      ],
+      "solution": "(a + b) * (a - b)",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + b",
+          "feedback": "Il faut encore multiplier par {k}."
+        },
+        {
+          "expression": "(a - b) ^ 2",
+          "feedback": "a² − b² n'est pas (a − b)²."
+        },
+        {
+          "expression": "(a + b) * (a - b) + 2 * k",
+          "feedback": "Vérifie : ({a} + {b}) × ({a} − {b})."
+        }
+      ],
+      "hint": "({a} + {b}) × ({a} − {b})",
+      "explanation": "{=a + b} × {k} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-IDR-T02",
+      "skillCode": "3E-NC-IDREM",
+      "schoolLevel": "3E",
+      "title": "Calcul littéral",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "On développe (x + {a})(x + {b}). Quel nombre multiplie x dans le résultat ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 9
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "a + b",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * b",
+          "feedback": "C'est le nombre sans x."
+        },
+        {
+          "expression": "a + b + 1",
+          "feedback": "Ajoute {a}x et {b}x."
+        },
+        {
+          "expression": "2 * (a + b)",
+          "feedback": "Il y a {a}x et {b}x."
+        }
+      ],
+      "hint": "On obtient x², {b}x, {a}x et {=a * b}.",
+      "explanation": "{a}x + {b}x = {answer}x.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-LIN-T01",
+      "skillCode": "3E-OGD-LINEAIRE",
+      "schoolLevel": "3E",
+      "title": "Images et antécédents",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Soit f(x) = {a}x − {b}. Quel nombre a pour image {c} ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "b",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "x",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "name": "c",
+          "expression": "a*x-b"
+        }
+      ],
+      "solution": "x",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a * c - b",
+          "feedback": "C'est l'image de {c}. On cherche son antécédent."
+        },
+        {
+          "expression": "c + b",
+          "feedback": "Il reste à diviser par {a}."
+        },
+        {
+          "expression": "x + 1",
+          "feedback": "Vérifie en calculant son image."
+        }
+      ],
+      "hint": "Résous {a}x − {b} = {c}.",
+      "explanation": "{a}x = {=c + b}, donc x = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-LIN-T02",
+      "skillCode": "3E-OGD-LINEAIRE",
+      "schoolLevel": "3E",
+      "title": "Images et antécédents",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "f est une fonction linéaire et f({u}) = {v}. Calcule f({w}).",
+      "variables": [
+        {
+          "name": "u",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "name": "a",
+          "min": 2,
+          "max": 9
+        },
+        {
+          "name": "w",
+          "min": 7,
+          "max": 12
+        },
+        {
+          "name": "v",
+          "expression": "a*u"
+        }
+      ],
+      "solution": "a * w",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "v + w - u",
+          "feedback": "Pour une fonction linéaire, f(x) = ax."
+        },
+        {
+          "expression": "v * w",
+          "feedback": "Cherche d'abord le coefficient."
+        },
+        {
+          "expression": "a * w + a",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "Cherche le coefficient : {v} ÷ {u}.",
+      "explanation": "f(x) = {a}x, donc f({w}) = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-EQP-T01",
+      "skillCode": "3E-NC-EQPROD",
+      "schoolLevel": "3E",
+      "title": "Équations produits et carrés",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "L'équation (x − {a})(x + {b}) = 0 a deux solutions. Quelle est la solution positive ?",
+      "variables": [
+        {
+          "name": "a",
+          "min": 2,
+          "max": 15
+        },
+        {
+          "name": "b",
+          "min": 2,
+          "max": 15
+        }
+      ],
+      "constraints": [
+        "a != b"
+      ],
+      "solution": "a",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "b",
+          "feedback": "x + {b} = 0 donne x = −{b}."
+        },
+        {
+          "expression": "a * b",
+          "feedback": "Un produit est nul si l'un des facteurs est nul."
+        },
+        {
+          "expression": "a + b",
+          "feedback": "Un produit est nul si l'un des facteurs est nul."
+        }
+      ],
+      "hint": "Un produit est nul si l'un de ses facteurs est nul.",
+      "explanation": "x − {a} = 0 donne x = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-EQP-T02",
+      "skillCode": "3E-NC-EQPROD",
+      "schoolLevel": "3E",
+      "title": "Équations produits et carrés",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Quelle est la solution positive de x² = {c} ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 3,
+          "max": 15
+        },
+        {
+          "name": "c",
+          "expression": "n^2"
+        }
+      ],
+      "solution": "n",
+      "answerFormat": "Auto",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "c / 2",
+          "feedback": "x² veut dire x × x, pas 2 × x."
+        },
+        {
+          "expression": "n + 1",
+          "feedback": "Vérifie en calculant le carré."
+        },
+        {
+          "expression": "2 * n",
+          "feedback": "Vérifie en calculant le carré."
+        }
+      ],
+      "hint": "Quel nombre positif a pour carré {c} ?",
+      "explanation": "{answer} × {answer} = {c}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-PRE-T01",
+      "skillCode": "3E-NC-PREMIER",
+      "schoolLevel": "3E",
+      "title": "Arithmétique",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Quel est le plus grand diviseur commun de {a} et {b} ?",
+      "variables": [
+        {
+          "name": "g",
+          "min": 4,
+          "max": 15
+        },
+        {
+          "name": "u",
+          "min": 2,
+          "max": 7
+        },
+        {
+          "name": "v",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "name": "a",
+          "expression": "g*u"
+        },
+        {
+          "name": "b",
+          "expression": "g*v"
+        }
+      ],
+      "constraints": [
+        "u < v",
+        "gcd(u, v) == 1"
+      ],
+      "solution": "gcd(a, b)",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "lcm(a, b)",
+          "feedback": "C'est un multiple commun."
+        },
+        {
+          "expression": "1",
+          "feedback": "Il y a un diviseur commun plus grand."
+        },
+        {
+          "expression": "a",
+          "feedback": "{a} ne divise pas {b}."
+        }
+      ],
+      "hint": "Décompose les deux nombres en facteurs premiers.",
+      "explanation": "{answer} divise {a} et {b}, et aucun nombre plus grand ne convient.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-EVO-T01",
+      "skillCode": "3E-OGD-EVOL",
+      "schoolLevel": "3E",
+      "title": "Pourcentages et grandeurs composées",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Un prix de {n} € baisse de {p} %. Quel est le nouveau prix ?",
+      "variables": [
+        {
+          "name": "n",
+          "min": 40,
+          "max": 300,
+          "step": 20
+        },
+        {
+          "name": "p",
+          "values": [
+            5,
+            10,
+            15,
+            20,
+            30
+          ]
+        }
+      ],
+      "constraints": [
+        "n != 100"
+      ],
+      "solution": "n * (1 - p / 100)",
+      "answerFormat": "Auto",
+      "unit": "€",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "n - p",
+          "feedback": "{p} %, ce n'est pas {p} €."
+        },
+        {
+          "expression": "n * p / 100",
+          "feedback": "C'est la baisse, pas le nouveau prix."
+        },
+        {
+          "expression": "n * (1 + p / 100)",
+          "feedback": "Le prix baisse."
+        }
+      ],
+      "hint": "Multiplie par 1 − {p}/100.",
+      "explanation": "{n} × {=1 - p / 100} = {answer} €.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-EVO-T02",
+      "skillCode": "3E-OGD-EVOL",
+      "schoolLevel": "3E",
+      "title": "Pourcentages et grandeurs composées",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Un objet de {m} g a un volume de {v} cm³. Quelle est sa masse volumique, en g/cm³ ?",
+      "variables": [
+        {
+          "name": "r",
+          "min": 2,
+          "max": 12
+        },
+        {
+          "name": "v",
+          "min": 5,
+          "max": 40,
+          "step": 5
+        },
+        {
+          "name": "m",
+          "expression": "r*v"
+        }
+      ],
+      "solution": "r",
+      "answerFormat": "Integer",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "m * v",
+          "feedback": "Masse volumique = masse ÷ volume."
+        },
+        {
+          "expression": "m - v",
+          "feedback": "Masse volumique = masse ÷ volume."
+        },
+        {
+          "expression": "r + 1",
+          "feedback": "Vérifie ta division."
+        }
+      ],
+      "hint": "Masse volumique = masse ÷ volume.",
+      "explanation": "{m} ÷ {v} = {answer} g/cm³.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-TRI-T01",
+      "skillCode": "3E-EG-TRIGO",
+      "schoolLevel": "3E",
+      "title": "Trigonométrie et triangles semblables",
+      "difficulty": 1,
+      "experiencePoints": 10,
+      "estimatedDurationSeconds": 45,
+      "question": "Deux triangles sont semblables. Les côtés du grand sont {k} fois plus longs. Un côté du petit mesure {a} cm. Combien mesure le côté correspondant du grand ?",
+      "variables": [
+        {
+          "name": "k",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "a",
+          "min": 3,
+          "max": 12
+        }
+      ],
+      "solution": "k * a",
+      "answerFormat": "Integer",
+      "unit": "cm",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "a + k",
+          "feedback": "{k} fois plus long : il faut multiplier."
+        },
+        {
+          "expression": "k ^ 2 * a",
+          "feedback": "Les longueurs sont multipliées par {k}, les aires par {k}²."
+        },
+        {
+          "expression": "k * a + k",
+          "feedback": "Vérifie ta multiplication."
+        }
+      ],
+      "hint": "Les longueurs sont proportionnelles.",
+      "explanation": "{k} × {a} = {answer} cm.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-TRI-T02",
+      "skillCode": "3E-EG-TRIGO",
+      "schoolLevel": "3E",
+      "title": "Trigonométrie et triangles semblables",
+      "difficulty": 2,
+      "experiencePoints": 15,
+      "estimatedDurationSeconds": 60,
+      "question": "Dans un triangle rectangle, le côté opposé à un angle mesure {o} cm et l'hypoténuse {h} cm. Combien vaut le sinus de cet angle ?",
+      "variables": [
+        {
+          "name": "h",
+          "values": [
+            5,
+            10,
+            20
+          ]
+        },
+        {
+          "name": "o",
+          "min": 1,
+          "max": 19
+        }
+      ],
+      "constraints": [
+        "o < h",
+        "2 * o != h"
+      ],
+      "solution": "o / h",
+      "answerFormat": "Fraction",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "h / o",
+          "feedback": "Un sinus est toujours plus petit que 1."
+        },
+        {
+          "expression": "(h - o) / h",
+          "feedback": "Sinus = opposé ÷ hypoténuse."
+        },
+        {
+          "expression": "o / (o + h)",
+          "feedback": "Divise par l'hypoténuse."
+        }
+      ],
+      "hint": "Sinus = opposé ÷ hypoténuse.",
+      "explanation": "{o} ÷ {h} = {answer}.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    },
+    {
+      "id": "3E-ESP-T01",
+      "skillCode": "3E-GM-ESPACE",
+      "schoolLevel": "3E",
+      "title": "Puissances et espace",
+      "difficulty": 3,
+      "experiencePoints": 20,
+      "estimatedDurationSeconds": 75,
+      "question": "Une maquette est agrandie {k} fois en longueur. Son volume était de {v} cm³. Quel est le nouveau volume ?",
+      "variables": [
+        {
+          "name": "k",
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "v",
+          "min": 2,
+          "max": 12
+        }
+      ],
+      "constraints": [
+        "v != 8"
+      ],
+      "solution": "k ^ 3 * v",
+      "answerFormat": "Integer",
+      "unit": "cm³",
+      "presentation": "MultipleChoice",
+      "choiceCount": 4,
+      "distractors": [
+        {
+          "expression": "k * v",
+          "feedback": "Les volumes sont multipliés par {k}³."
+        },
+        {
+          "expression": "k ^ 2 * v",
+          "feedback": "C'est pour les aires. Les volumes sont multipliés par {k}³."
+        },
+        {
+          "expression": "k ^ 3 + v",
+          "feedback": "Il faut multiplier par {=k ^ 3}."
+        }
+      ],
+      "hint": "Les volumes sont multipliés par {k}³.",
+      "explanation": "{=k ^ 3} × {v} = {answer} cm³.",
+      "status": "PendingValidation",
+      "version": 1,
+      "languageCode": "fr-FR",
+      "source": "MATHQUIZ-ORIGINAL"
+    }
+  ]
+}
