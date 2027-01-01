@@ -97,7 +97,7 @@ footer a { color: var(--accent); }
 .island { position: relative; container-type: inline-size; aspect-ratio: 1672 / 941; margin: 0 auto;
   background: url("img/island.svg?v=1") center / 100% 100% no-repeat; border-radius: 12px; overflow: hidden; }
 /* Image peinte si elle est déposée, sinon le dessin (docs/Specifications/Decors-aventures.md). */
-.island.decor-island { background-image: url("img/island-peinte.jpg"), url("img/island.svg?v=1"); }
+:is(.island, .map-backdrop).decor-island { background-image: url("img/island-peinte.jpg"), url("img/island.svg?v=1"); }
 .pin { position: absolute; width: 5.8cqw; height: 5.8cqw; margin: -2.9cqw 0 0 -2.9cqw; padding: 0;
   display: grid; place-items: center; border-radius: 50%; border: 0.4cqw solid #fff8da; border-bottom-width: 0.65cqw;
   font-size: 2.3cqw; font-weight: 800; background: #ffce52; color: #392d29; box-shadow: 0 0.3cqw 0.8cqw rgb(0 0 0 / 30%); }
@@ -138,7 +138,7 @@ body.has-popup::before { content: ""; position: fixed; inset: 0; z-index: 9; bac
 .island.locked::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(20 30 45 / 50%); backdrop-filter: grayscale(0.7); }
 .island-veil { position: absolute; inset: auto 10% 8% 10%; margin: 0; padding: 1cqw 2cqw; border-radius: 1.5cqw;
   background: rgb(18 53 80 / 88%); color: #fff; font-size: 2cqw; font-weight: 700; text-align: center; z-index: 2; }
-.island.decor-ocean { background-image: url("img/ocean.jpg"), url("img/ocean.svg?v=2"); }
+:is(.island, .map-backdrop).decor-ocean { background-image: url("img/ocean.jpg"), url("img/ocean.svg?v=2"); }
 
 /* ----- Téléphones Android et iOS ----- */
 html { -webkit-text-size-adjust: 100%; }
@@ -148,9 +148,14 @@ body { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inse
   max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
 /* La carte tient dans la hauteur de l'écran (téléphone en paysage) et défile au doigt si l'écran est trop étroit. */
 .island-scroll { margin: 4px 0 14px; border-radius: 12px; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-behavior: smooth; scrollbar-width: none; }
+  scroll-behavior: smooth; scrollbar-width: none; touch-action: pan-x pan-y; }
 .island-scroll::-webkit-scrollbar { display: none; }
-.island { width: min(100%, calc((100svh - 24px) * 1672 / 941)); }
+/* Décor qui prolonge la carte sur tout l'écran du téléphone quand elle est réduite (jeu.js, renderWorld). */
+.map-backdrop { display: none; }
+@property --intro-fade { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+/* --zoom et --pins : zoom à deux doigts (jeu.js, setMapZoom). */
+.island { width: calc(min(100%, (100svh - 24px) * 1672 / 941) * var(--zoom, 1)); }
+.island-scroll.zoomed { overflow: auto; overscroll-behavior: contain; }
 /* Tailles minimales pour le doigt et la lecture, quelle que soit la largeur de la carte. */
 .pin { --pin: max(5.8cqw, 44px); width: var(--pin); height: var(--pin); margin: calc(var(--pin) / -2) 0 0 calc(var(--pin) / -2);
   font-size: max(2.3cqw, 18px); }
@@ -165,7 +170,7 @@ body { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inse
   .notice { font-size: 0.8rem; }
   .world { padding: 12px; }
   /* Écran étroit (portrait) : la carte garde une taille jouable et se fait défiler. */
-  .island { width: 760px; min-width: 760px; }
+  .island { width: calc(760px * var(--zoom, 1)); min-width: calc(760px * var(--zoom, 1)); }
   .card { padding: 16px; }
   .question { font-size: 1.4rem; }
 }
@@ -281,11 +286,22 @@ body.on-auth footer, body.on-auth footer a { color: #fff; text-shadow: 0 1px 3px
   body.on-map .macaron { scale: 0.85; }
   /* La carte prend toute la hauteur de l'écran et défile au doigt de gauche à droite. */
   body.on-map .island-scroll { margin: 0; border-radius: 0; height: 100svh; }
-  body.on-map .island { height: 100svh; width: calc(100svh * 1672 / 941); min-width: 0; aspect-ratio: auto; border-radius: 0; }
+  body.on-map .island { --view: 100svh; --drop: 0px; --high: calc((var(--view) - var(--drop)) * var(--zoom, 1));
+    height: var(--high); width: calc(var(--high) * 1672 / 941); min-width: 0; aspect-ratio: auto; border-radius: 0;
+    margin-top: max(var(--drop), (var(--view) - var(--high)) / 2); /* carte réduite : centrée en hauteur */
+    --fade: clamp(0px, (var(--view) - var(--high)) / 2, 36px); }
+  body.on-map .map-backdrop { display: block; position: absolute; inset: 0; overflow: hidden; background-size: cover; background-position: center; }
+  body.on-map .map-backdrop::before { content: ""; position: absolute; inset: -40px; background: inherit; filter: blur(14px); }
+  body.on-map .map-backdrop.locked::before { filter: blur(14px) grayscale(0.5) brightness(0.55); }
+  body.on-map .island-scroll { position: relative; } /* au-dessus du décor */
+  /* Carte réduite : bords haut et bas fondus dans le décor. */
+  body.on-map .island-scroll.zoomed.zoomed-out:not(.whole) .island {
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
   /* L'île est ici très large : étapes, avatar et héros reprennent une taille de doigt raisonnable. */
-  body.on-map .pin { --pin: 54px; font-size: 22px; }
-  body.on-map .pin-badge { font-size: 12px; transform: translate(-50%, 31px); }
-  body.on-map .companion { --hero: 52px; }
+  body.on-map .pin { --pin: calc(54px * var(--pins, 1)); font-size: calc(22px * var(--pins, 1)); }
+  body.on-map .pin-badge { font-size: max(9px, 12px * var(--pins, 1)); transform: translate(-50%, calc(31px * var(--pins, 1))); }
+  body.on-map .companion { --hero: calc(52px * var(--pins, 1)); }
   body.on-map .hero-sprite { width: 54px; height: 54px; }
 }
 
@@ -324,10 +340,10 @@ body[data-decor="ocean"] { --pop-quit: #f06c55; --pop-quit-edge: #c24b38; }  /* 
 #view-result { width: min(640px, calc(100vw - 24px)); }
 
 /* ----- Aventures 3 à 6 : montagne (sommet), désert (puits), glacier (grotte) et monuments (porte) ----- */
-.island.decor-mountain { background-image: url("img/mountain.jpg"), url("img/mountain.svg"); }
-.island.decor-desert { background-image: url("img/desert.jpg"), url("img/desert.svg"); }
-.island.decor-glacier { background-image: url("img/glacier.jpg"), linear-gradient(#4786ec, #dff3fb 45%, #8fcbe8); }
-.island.decor-monuments { background-image: url("img/monuments.jpg"), linear-gradient(#5a96fa, #f7d9b0 45%, #6f9a5c); }
+:is(.island, .map-backdrop).decor-mountain { background-image: url("img/mountain.jpg"), url("img/mountain.svg"); }
+:is(.island, .map-backdrop).decor-desert { background-image: url("img/desert.jpg"), url("img/desert.svg"); }
+:is(.island, .map-backdrop).decor-glacier { background-image: url("img/glacier.jpg"), linear-gradient(#4786ec, #dff3fb 45%, #8fcbe8); }
+:is(.island, .map-backdrop).decor-monuments { background-image: url("img/monuments.jpg"), linear-gradient(#5a96fa, #f7d9b0 45%, #6f9a5c); }
 /* Montagne : neige, pierre et vert sapin. */
 body[data-decor="mountain"] {
   --pop-bg: linear-gradient(180deg, #f7fbfe, #e3edf4); --pop-edge: #a9bccb; --pop-ink: #1f3a50;
@@ -500,11 +516,17 @@ body[data-decor] #stage-play { background: var(--pop-gold); color: #392d29; box-
 .island-scroll.map-intro { overflow: hidden; pointer-events: none; background: #123550; }
 /* Téléphone : une aventure fermée montre toute sa carte (réduite à la largeur de l'écran, centrée), sans défilement. */
 @media (max-width: 700px) {
-  body.on-map .island-scroll.whole { display: flex; align-items: center; overflow: hidden; background: #123550; }
-  body.on-map .island-scroll.whole .island { width: 100%; height: auto; aspect-ratio: 1672 / 941; }
-  body.on-map .island-scroll.whole .pin { --pin: 28px; font-size: 13px; border-width: 2px; }
-  body.on-map .island-scroll.whole .pin-badge { font-size: 9px; transform: translate(-50%, 17px); padding: 1px 5px; }
-  body.on-map .island-scroll.whole .island-veil { inset: 2% 3% auto 3%; font-size: 11px; padding: 4px 8px; border-radius: 10px; }
+  body.on-map .island-scroll.map-intro { background: none; }
+  body.on-map .world .island-scroll.map-intro:not(.whole) .island {
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--intro-fade), #000 calc(100% - var(--intro-fade)), transparent);
+    mask-image: linear-gradient(transparent, #000 var(--intro-fade), #000 calc(100% - var(--intro-fade)), transparent); }
+  body.on-map .island-scroll.whole { display: flex; }
+  body.on-map .island-scroll.whole:not(.zoomed) { overflow: hidden; }
+  body.on-map .island-scroll.whole .island { width: calc(100% * var(--zoom, 1)); height: auto; aspect-ratio: 1672 / 941; flex: none; margin: auto; border-radius: 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); }
+  body.on-map .island-scroll.whole .pin { --pin: calc(28px * var(--pins, 1)); font-size: calc(13px * var(--pins, 1)); border-width: 2px; }
+  body.on-map .island-scroll.whole .pin-badge { font-size: calc(9px * var(--pins, 1)); transform: translate(-50%, calc(17px * var(--pins, 1))); padding: 1px 5px; }
+  body.on-map .island-scroll.whole .island-veil { inset: 9% 3% auto 3%; font-size: 11px; padding: 4px 8px; border-radius: 10px; }
 }
 /* Téléphone : l'aventure qui glisse en changeant de carte ne doit pas élargir la page (sinon le téléphone garde
    cette largeur et le bouton de sortie, à droite, sort de l'écran). */
@@ -519,7 +541,7 @@ body[data-decor] #stage-play { background: var(--pop-gold); color: #392d29; box-
 /* L'avatar se tient exactement sur le repère de l'étape : ses pieds sur le bord haut du repère, centré. */
 .companion-anchor { --lift: calc(max(5.8cqw, 44px) / 2); transform: translateY(calc(-1 * var(--lift))); }
 @media (max-width: 700px) {
-  body.on-map .companion-anchor { --lift: 27px; }
+  body.on-map .companion-anchor { --lift: calc(27px * var(--pins, 1)); }
   body.on-map .island-scroll.whole .companion-anchor { --lift: 14px; }
 }
 
@@ -568,12 +590,17 @@ body.on-auth #view-auth h2 { font-size: 1.3rem; }
 .guest-import input:disabled + span { color: #6a7f93; font-weight: 500; }
 
 /* ----- Publicité entre deux étapes, et offre d'abonnement derrière le contrôle parental (ADR-0025, ADR-0022) ----- */
-#view-ad { width: min(460px, calc(100vw - 24px)); }
+/* Panneau sur toute la page, image bord à bord ; sans le bandeau du jeu, pour bien distinguer l'annonce. */
+#view-ad, body[data-decor] #view-ad { inset: 0; translate: none; width: 100%; max-width: none; height: 100dvh; max-height: none; box-sizing: border-box;
+  border: 0; border-radius: 0; padding: calc(10px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom)); }
+#view-ad:not([hidden]) { display: flex; flex-direction: column; align-items: center; }
+body[data-decor] #view-ad::before { display: none; }
+#view-ad > :not(.ad-image) { margin-inline: 16px; }
 #view-ad .ad-label { display: inline-block; margin: 0 0 8px; padding: 2px 12px; border-radius: 999px; background: #fff; color: #444;
   border: 1px solid #999; font-size: 0.85rem; font-weight: 700; }
-#view-ad .ad-image { display: block; width: 100%; max-height: 38dvh; object-fit: cover; border-radius: 16px; }
-#view-ad h2 { margin: 10px 0 4px; }
-#view-ad p { margin: 4px 0; }
+#view-ad .ad-image { display: block; width: 100%; flex: 1 1 0; min-height: 90px; object-fit: cover; } /* prend toute la hauteur laissée par le texte */
+#view-ad h2 { margin-block: 12px 4px; }
+#view-ad p { margin-block: 4px; }
 body[data-decor] #view-ad button.link { background: none; box-shadow: none; color: inherit; font-size: 0.9rem; text-decoration: underline; }
 #view-parent { width: min(460px, calc(100vw - 24px)); }
 #view-parent form { text-align: left; }
@@ -611,12 +638,11 @@ body:not(.dev-tools) .dev-only { display: none !important; }
   body.on-map .island.decor-monuments { --top: 100px; }
   body.on-map .island-scroll:not(.whole) .island:is(.decor-mountain, .decor-desert, .decor-glacier, .decor-monuments) {
     --drop: calc(max(8px, env(safe-area-inset-top)) + var(--top));
-    margin-top: var(--drop); height: calc(100svh - var(--drop)); width: calc((100svh - var(--drop)) * 1672 / 941);
     -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
-  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-mountain) { background: #0078ee; }
-  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-desert) { background: #2f9dfb; }
-  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-glacier) { background: #4786ec; }
-  body.on-map .island-scroll:not(.whole):not(.map-intro):has(> .decor-monuments) { background: #5a96fa; }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):not(.zoomed-out):has(> .decor-mountain) { background: #0078ee; }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):not(.zoomed-out):has(> .decor-desert) { background: #2f9dfb; }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):not(.zoomed-out):has(> .decor-glacier) { background: #4786ec; }
+  body.on-map .island-scroll:not(.whole):not(.map-intro):not(.zoomed-out):has(> .decor-monuments) { background: #5a96fa; }
 }
 
 .web-plans button small { display: block; font-size: 0.8rem; font-weight: 600; }

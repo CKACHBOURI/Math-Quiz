@@ -442,18 +442,21 @@ function mapIntro(frame, { whole = false } = {}) {
   const left = Math.min(0, Math.max(width - scale * island.offsetWidth, width / 2 - scale * focus));
   frame.classList.add("map-intro");
   island.style.transition = "none";
+  island.style.setProperty("--intro-fade", "8%"); // bords fondus dans le décor tant que la carte est réduite
   island.style.transformOrigin = "0 0";
   island.style.transform = `translate(${frame.scrollLeft + left}px, ${top}px) scale(${scale})`;
   void island.offsetWidth;
   heroIntro.delay = overviewHold + zoomDuration;
   if (whole) launchMusic(); // arrivée sur la carte : petite musique de lancement, calée sur la vue d'ensemble et le zoom
   setTimeout(() => {
-    island.style.transition = `transform ${zoomDuration}ms cubic-bezier(0.45, 0, 0.2, 1)`;
+    island.style.transition = `transform ${zoomDuration}ms cubic-bezier(0.45, 0, 0.2, 1), --intro-fade ${zoomDuration}ms ease-in`;
+    island.style.setProperty("--intro-fade", "0%");
     island.style.transform = "";
   }, overviewHold);
   setTimeout(() => {
     island.style.transition = "";
     island.style.transformOrigin = "";
+    island.style.removeProperty("--intro-fade");
     frame.classList.remove("map-intro");
   }, overviewHold + zoomDuration + 50);
 }
@@ -490,6 +493,7 @@ function showWorld(index, { instant = false } = {}) {
     void cards[index].offsetWidth; // relance l'animation même si la même classe vient d'être retirée
     cards[index].classList.add(`enter-${direction}`);
   }
+  for (const frame of document.querySelectorAll(".island-scroll")) setMapZoom(frame, 1);
   mapIndex = index;
   $("worlds").classList.toggle("deck", cards.length > 1);
   $("worlds").dataset.behind = String(Math.min(2, cards.length - 1));
@@ -516,6 +520,83 @@ function centerMaps() {
     frame.scrollLeft = (focus / 100) * island.clientWidth - frame.clientWidth * 0.6;
     frame.style.scrollBehavior = "";
   }
+}
+
+// ----- Zoom de la carte à deux doigts -----
+
+/** Taille de la carte : 1 = vue habituelle. La carte est vraiment redimensionnée, elle défile donc toujours au doigt. */
+function setMapZoom(frame, zoom) {
+  const island = frame.firstElementChild;
+  frame.classList.toggle("zoomed", zoom !== 1);
+  frame.classList.toggle("zoomed-out", zoom < 1);
+  if (zoom === 1) {
+    island.style.removeProperty("--zoom");
+    island.style.removeProperty("--pins");
+    frame.style.height = "";
+    return;
+  }
+  // Ordinateur et tablette : le cadre suit la hauteur de la carte, il garde donc sa hauteur de départ.
+  if (!frame.style.height) frame.style.height = `${frame.clientHeight}px`;
+  island.style.setProperty("--zoom", String(zoom));
+  island.style.setProperty("--pins", String(Math.min(1.7, Math.max(0.52, zoom)))); // repères toujours lisibles
+}
+
+/** Écarter ou rapprocher deux doigts : de la carte entière à deux fois la vue habituelle, autour du point visé. */
+function enablePinch(frame) {
+  let pinch = null;
+  const measure = ([a, b]) => ({
+    distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+    x: (a.clientX + b.clientX) / 2,
+    y: (a.clientY + b.clientY) / 2,
+  });
+  const zoomOf = () => Number(frame.firstElementChild.style.getPropertyValue("--zoom")) || 1;
+
+  const draw = () => {
+    if (!pinch) return;
+    pinch.waiting = false;
+    setMapZoom(frame, Math.min(pinch.max, Math.max(pinch.min, (pinch.zoom * pinch.now.distance) / pinch.distance)));
+    // Le point de la carte saisi au départ reste sous les doigts.
+    const box = frame.firstElementChild.getBoundingClientRect();
+    frame.scrollLeft += box.left + pinch.u * box.width - pinch.now.x;
+    frame.scrollTop += box.top + pinch.v * box.height - pinch.now.y;
+  };
+
+  frame.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 2) return;
+    event.preventDefault(); // ni clic sur une étape, ni zoom de toute la page
+    const start = measure(event.touches);
+    const box = frame.firstElementChild.getBoundingClientRect();
+    const zoom = zoomOf();
+    pinch = {
+      zoom, distance: Math.max(1, start.distance), now: start, waiting: false,
+      u: (start.x - box.left) / box.width, v: (start.y - box.top) / box.height,
+      min: Math.min(1, (frame.clientWidth * zoom) / box.width),
+      max: Math.max(2, (2 * frame.clientHeight * zoom) / box.height),
+    };
+    frame.style.scrollBehavior = "auto";
+    frame.style.overflow = "hidden"; // arrête un défilement à un doigt déjà commencé
+  }, { passive: false });
+
+  frame.addEventListener("touchmove", (event) => {
+    if (!pinch || event.touches.length !== 2) return;
+    if (event.cancelable) event.preventDefault();
+    pinch.now = measure(event.touches);
+    if (!pinch.waiting) {
+      pinch.waiting = true;
+      requestAnimationFrame(draw);
+    }
+  }, { passive: false });
+
+  const end = (event) => {
+    if (!pinch || event.touches.length >= 2) return;
+    draw();
+    pinch = null;
+    frame.style.overflow = "";
+    frame.style.scrollBehavior = "";
+    if (Math.abs(zoomOf() - 1) < 0.04) setMapZoom(frame, 1); // presque la vue habituelle : on y revient
+  };
+  frame.addEventListener("touchend", end);
+  frame.addEventListener("touchcancel", end);
 }
 
 /**
@@ -563,7 +644,12 @@ function renderWorld(w, result, adventure = 0, isCurrent = false) {
   const frame = document.createElement("div");
   frame.className = `island-scroll${w.locked ? " whole" : ""}`; // aventure fermée : la carte entière, sans défilement
   frame.append(renderIsland(w, result, adventure, isCurrent));
-  article.append(header, frame);
+  enablePinch(frame);
+  // Téléphone : le même décor, agrandi et flou, remplit l'écran autour de la carte quand elle est réduite.
+  const backdrop = document.createElement("div");
+  backdrop.className = `map-backdrop decor-${decors[Math.min(adventure, decors.length - 1)]}${w.locked ? " locked" : ""}`;
+  backdrop.setAttribute("aria-hidden", "true");
+  article.append(header, backdrop, frame);
   return article;
 }
 
@@ -1391,7 +1477,10 @@ function reviewItem(item, questions, answers) {
 // ----- Démarrage -----
 
 // Téléphone tourné : la carte change de taille, on la recentre sur l'étape en cours.
-window.matchMedia("(orientation: portrait)").addEventListener("change", () => requestAnimationFrame(centerMaps));
+window.matchMedia("(orientation: portrait)").addEventListener("change", () => {
+  for (const frame of document.querySelectorAll(".island-scroll")) setMapZoom(frame, 1);
+  requestAnimationFrame(centerMaps);
+});
 $("login-form").addEventListener("submit", login);
 $("register-button").addEventListener("click", register);
 $("logout").addEventListener("click", logout);
