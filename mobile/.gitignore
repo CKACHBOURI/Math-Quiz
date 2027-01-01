@@ -1,0 +1,3 @@
+node_modules/
+# Copie de la page du jeu, refaite par « npm run sync »
+www/

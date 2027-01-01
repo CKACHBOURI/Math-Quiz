@@ -1,0 +1,22 @@
+{
+  "name": "mathquiz-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Application Android MathQuiz (Capacitor) : emballe la page du jeu de src/MathQuiz.WebApi/wwwroot",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "web": "node scripts/prepare.mjs",
+    "sync": "node scripts/prepare.mjs && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/app": "8.1.3",
+    "@capacitor/core": "8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  }
+}
